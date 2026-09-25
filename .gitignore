@@ -1,0 +1,12 @@
+*.roobj
+*.cost
+*_anim.sch
+*.char
+brij.000
+brij.001
+brij.sou
+tentacle.000
+tentacle.001
+tentacle.sou
+monster.sou
+preview_*.png

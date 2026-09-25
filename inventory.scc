@@ -1,0 +1,100 @@
+/* BRIJ - inventory items. Each object here is the "in your pocket" version
+ * of something picked up in a room. */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "inventory.sch"
+#include "pier.sch"
+#include "workshop.sch"
+
+room Inventory {
+
+    object telegram {
+        name = "telegram";
+        states = {
+            { 0, 0, "graphics/inventory/telegram.bmp" }
+        };
+        state = 1;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("WESTERN UNION. MERIDA, YUCATAN. 14 MARCH 1936.");
+            waitForMessage();
+            egoSay("FOUND IT STOP NOT WHAT WE THOUGHT STOP");
+            waitForMessage();
+            egoSay("TELL YOUR MOTHER STAY AWAY FROM THE WATER STOP DAD");
+            waitForMessage();
+            egoSay("Six months, and that's still the last thing he said to me.");
+            return;
+        case Preposition:
+            if(vrb == Give)
+                sntcPrepo[0] = "to";
+            else
+                sntcPrepo[0] = "with";
+            return;
+        case Give:
+            if(objB == augustin) {
+                Pier::showTelegramToAugustin();
+                return;
+            }
+            egoSay("I'm not handing that to just anyone.");
+            return;
+        }
+    }
+
+    object wire {
+        name = "spool of wire";
+        states = {
+            { 0, 0, "graphics/inventory/wire.bmp" }
+        };
+        state = 1;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Two hundred feet of copper. Enough antenna to hear the moon clear its throat.");
+            return;
+        case Preposition:
+            if(vrb == Give)
+                sntcPrepo[0] = "to";
+            else
+                sntcPrepo[0] = "with";
+            return;
+        case Give:
+            if(objB == augustin) {
+                egoSay("He just gave it to me. That'd be rude.");
+                return;
+            }
+            egoSay("I need this.");
+            return;
+        }
+    }
+
+    object log {
+        name = "signal log";
+        states = {
+            { 0, 0, "graphics/inventory/log.bmp" }
+        };
+        state = 1;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Twenty forty-one north. Eighty-nine oh-seven west.");
+            waitForMessage();
+            egoSay("Then STAY AWAY FROM THE WATER, then a fourth group I don't have the alphabet for yet.");
+            return;
+        case Preposition:
+            if(vrb == Give)
+                sntcPrepo[0] = "to";
+            else
+                sntcPrepo[0] = "with";
+            return;
+        case Give:
+            if(objB == augustin) {
+                egoSay("Better to tell him than hand it over.");
+                return;
+            }
+            egoSay("Nobody else would know what it meant.");
+            return;
+        }
+    }
+}
