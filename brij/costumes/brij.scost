@@ -1,0 +1,97 @@
+/* BRIJ - hero costume. Frames are 24x48, feet at the bottom.
+ * Palette slots 224-255 of the master palette (see tools/mkart.py). */
+
+palette([224-255]);
+flags = FLIP;
+
+picture walkS = {
+    glob = "../graphics/brij/walk_S_??.bmp",
+    position = { -12, -48 }
+};
+
+picture walkN = {
+    glob = "../graphics/brij/walk_N_??.bmp",
+    position = { -12, -48 }
+};
+
+picture walkE = {
+    glob = "../graphics/brij/walk_E_??.bmp",
+    position = { -12, -48 }
+};
+
+picture walkW = {
+    glob = "../graphics/brij/walk_E_??.bmp",
+    position = { -12, -48 }
+};
+
+picture standS = {
+    path = "../graphics/brij/stand_S.bmp",
+    position = { -12, -48 }
+};
+
+picture standN = {
+    path = "../graphics/brij/stand_N.bmp",
+    position = { -12, -48 }
+};
+
+picture standE = {
+    path = "../graphics/brij/stand_E.bmp",
+    position = { -12, -48 }
+};
+
+picture standW = {
+    path = "../graphics/brij/stand_E.bmp",
+    position = { -12, -48 }
+};
+
+picture talkS = {
+    glob = "../graphics/brij/talk_S_??.bmp",
+    position = { -12, -48 }
+};
+
+picture talkE = {
+    glob = "../graphics/brij/talk_E_??.bmp",
+    position = { -12, -48 }
+};
+
+picture talkW = {
+    glob = "../graphics/brij/talk_E_??.bmp",
+    position = { -12, -48 }
+};
+
+limb body;
+
+anim walk = {
+    E = { body(walkE00, walkE01, walkE02, walkE03) };
+    W = { body(walkW00, walkW01, walkW02, walkW03) };
+    S = { body(walkS00, walkS01, walkS02, walkS03) };
+    N = { body(walkN00, walkN01, walkN02, walkN03) };
+};
+
+anim stand = {
+    E = { body(standE) };
+    W = { body(standW) };
+    S = { body(standS) };
+    N = { body(standN) };
+};
+
+anim init = {
+    E = { body(standE) };
+    W = { body(standW) };
+    S = { body(standS) };
+    N = { body(standN) };
+};
+
+anim talkStart = {
+    E = { body(talkE00, talkE01) };
+    W = { body(talkW00, talkW01) };
+    S = { body(talkS00, talkS01) };
+    N = { body(standN) };
+};
+
+anim talkStop = {
+    E = { body(standE) };
+    W = { body(standW) };
+    S = { body(standS) };
+    N = { body(standN) };
+};

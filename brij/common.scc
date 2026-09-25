@@ -1,0 +1,556 @@
+/* BRIJ - engine setup, input handling, sentence logic, title screen.
+ * Interface scaffolding adapted from ScummC's OpenQuest example
+ * (GPL-2.0, Alban Bedel / Gerrit Karius). Game content is original.
+ */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "inventory.sch"
+#include "dialog.sch"
+#include "verbs.sch"
+#include "actors.sch"
+#include "workshop.sch"
+
+room Title {
+    image = "graphics/rooms/title.bmp";
+
+    script proceed(int area, int cmd, int btn) {
+        VAR_VERB_SCRIPT = ResRoom::inputHandler;
+        screenEffect(0x8787);
+        startRoom(Workshop);
+    }
+
+    local script entry() {
+        VAR_VERB_SCRIPT = proceed;
+    }
+}
+
+room EndCard {
+    image = "graphics/rooms/endcard.bmp";
+
+    script restart(int area, int cmd, int btn) {
+        if(area == 4) return;
+        restartGame();
+    }
+
+    local script entry() {
+        Verbs::showVerbs(0);
+        VAR_VERB_SCRIPT = restart;
+    }
+}
+
+room ResRoom {
+
+    // the GUI uses the first charset, so force its address
+    chset chset1 @ 1 = "vera-gui.char";
+    chset chtest = "vera.char";
+    chset dialogCharset = "vera-small.char";
+
+    int selVerb, altVerb;
+    int tryPick;
+
+    // Background thread: tracks the mouse, updates the sentence line and
+    // picks the right-click alternate verb.
+    script mouseWatch() {
+        int vrb, obj, target, alt, desc;
+
+        while(1) {
+            unless(cursorOn) {
+                if(altVerb) {
+                    setCurrentVerb(altVerb);
+                    setVerbOn();
+                    redrawVerb();
+                    altVerb = 0;
+                }
+                do breakScript() until(cursorOn);
+            }
+            if(isScriptRunning(VAR_SENTENCE_SCRIPT)) {
+                breakScript();
+                continue;
+            }
+
+            vrb = 0;
+            desc = 0;
+
+            obj = getObjectAt(VAR_VIRT_MOUSE_X, VAR_VIRT_MOUSE_Y);
+
+            unless(obj) {
+                obj = getActorAt(VAR_VIRT_MOUSE_X, VAR_VIRT_MOUSE_Y);
+                if(obj == VAR_EGO)
+                    obj = 0;
+                else if(actorObject[obj])
+                    desc = actorObject[obj];
+            }
+
+            unless(obj) {
+                obj = getVerbAt(VAR_MOUSE_X, VAR_MOUSE_Y);
+                if(obj >= invSlot0 && obj <= invSlot7) {
+                    obj = findInventory(VAR_EGO, obj - invSlot0 + 1 + invOffset);
+                    if(!selVerb || selVerb == PickUp)
+                        vrb = Use;
+                    else
+                        vrb = selVerb;
+                } else
+                    obj = 0;
+            }
+            unless(vrb)
+                vrb = selVerb ? selVerb : WalkTo;
+
+            unless(desc)
+                desc = obj;
+
+            if(sntcPrepo) {
+                target = sntcObjB;
+                if(obj == sntcObjA) {
+                    obj = 0;
+                    desc = 0;
+                }
+            } else target = sntcObjA;
+
+            unless(vrb == sntcVerb && obj == target) {
+                sntcVerb = vrb;
+                if(sntcPrepo) {
+                    sntcObjB = obj;
+                    sntcObjBDesc = desc;
+                } else {
+                    sntcObjA = obj;
+                    sntcObjADesc = desc;
+                }
+                setCurrentVerb(SntcLine);
+                redrawVerb();
+            }
+
+            if(obj) {
+                if(obj is Person)
+                    alt = TalkTo;
+                else if(obj is Openable)
+                    alt = Open;
+                else
+                    alt = LookAt;
+            } else
+                alt = 0;
+
+            if(alt != altVerb) {
+                if(altVerb) {
+                    setCurrentVerb(altVerb);
+                    setVerbOn();
+                    redrawVerb();
+                }
+                if(alt) {
+                    setCurrentVerb(alt);
+                    verbDim();
+                    redrawVerb();
+                }
+                altVerb = alt;
+            }
+
+            breakScript();
+        }
+    }
+
+    script showCursor() {
+        if(cursorOn) return;
+        cursorOn();
+        userPutOn();
+        cursorOn = 1;
+    }
+
+    script hideCursor() {
+        unless(cursorOn) return;
+        cursorOff();
+        userPutOff();
+        cursorOn = 0;
+    }
+
+    script cutsceneStart(int type) {
+        hideCursor();
+        if(type > 0) {
+            breakScript();
+            Verbs::showVerbs(0);
+        }
+    }
+
+    script cutsceneEnd(int type) {
+        showCursor();
+        if(type > 1)
+            Verbs::showVerbs(1);
+    }
+
+    script resetSntc(int vrb) {
+        sntcObjA = 0;
+        sntcObjADesc = 0;
+        if(sntcPrepo) {
+            undim(sntcPrepo);
+            sntcObjB = 0;
+            sntcObjBDesc = 0;
+        }
+        selVerb = vrb;
+        setCurrentVerb(SntcLine);
+        redrawVerb();
+    }
+
+    // What happens when an object has no script for the chosen verb.
+    script defaultAction(int vrb, int objA, int objB) {
+        switch(vrb) {
+        case WalkTo:
+            return;
+
+        case PickUp:
+            if(objA is Pickable && getObjectVerbEntrypoint(objA, InventoryObject)) {
+                startObject2(objA, InventoryObject, [ InventoryObject, objA ]);
+                if(VAR_RETURN) {
+                    pickupObject(VAR_RETURN, Inventory);
+                    setObjectClass(objA, [ 0x80 + ClassUntouchable ]);
+                    setObjectState(objA, 0);
+                    return;
+                }
+            }
+            if(objA is Person)
+                egoSay("I don't think they'd appreciate that.");
+            else
+                egoSay("I don't need that.");
+            break;
+
+        case Use:
+        case UsedWith:
+            if(objA is Person) {
+                egoSay("I can't use a person.");
+                break;
+            }
+            if(objB) {
+                if(vrb == Use) if(getObjectVerbEntrypoint(objB, UsedWith)) {
+                    startObject2(objB, UsedWith, [ UsedWith, objB, objA ]);
+                    break;
+                }
+                if(objB is Person)
+                    egoSay("That wouldn't help either of us.");
+                else
+                    egoSay("That doesn't work.");
+            } else
+                egoSay("I don't know how to use that.");
+            break;
+
+        case Give:
+            if(objB && objB is Person)
+                egoSay("I'd rather hold on to it.");
+            else
+                egoSay("I can't give that away.");
+            break;
+
+        case LookAt:
+            if(objA is Person)
+                egoSay("Someone I haven't met yet.");
+            else
+                egoSay("Nothing special about it.");
+            break;
+
+        case Push:
+            if(objA is Person)
+                egoSay("I'm not going to shove anybody.");
+            else
+                egoSay("It won't budge.");
+            break;
+
+        case Pull:
+            if(objA is Person)
+                egoSay("I'm not going to drag anybody.");
+            else
+                egoSay("It won't move.");
+            break;
+
+        case Open:
+            if(objA is Person) {
+                egoSay("People don't open.");
+                break;
+            }
+            if(objA is !Openable) {
+                egoSay("That doesn't open.");
+                break;
+            }
+            if(getObjectState(objA)) {
+                egoSay("It's already open.");
+                break;
+            }
+            setObjectState(objA, 1);
+            if(getObjectVerbEntrypoint(objA, SetBoxes))
+                startObject2(objA, SetBoxes, [ vrb, objA ]);
+            break;
+
+        case Close:
+            if(objA is Person) {
+                egoSay("People don't close.");
+                break;
+            }
+            if(objA is !Openable) {
+                egoSay("That doesn't close.");
+                break;
+            }
+            unless(getObjectState(objA)) {
+                egoSay("It's already closed.");
+                break;
+            }
+            setObjectState(objA, 0);
+            if(getObjectVerbEntrypoint(objA, SetBoxes))
+                startObject2(objA, SetBoxes, [ vrb, objA ]);
+            break;
+
+        case TalkTo:
+            if(objA is Person)
+                egoSay("They don't seem to be listening.");
+            else
+                egoSay("It doesn't answer.");
+            break;
+
+        default:
+            egoSay("No.");
+            break;
+        }
+        waitForMessage();
+    }
+
+    // Called by the engine for every queued sentence.
+    script sentenceHandler(int vrb, int objA, int objB) {
+        int owner, tmp, act;
+
+        if(vrb == SntcLine) {
+            vrb = sntcVerb;
+            objA = sntcObjA;
+            objB = sntcObjB;
+        }
+
+        owner = getObjectOwner(objA);
+
+        // Use and Give need the object in the inventory first
+        while(isAnyOf(vrb, [ Use, Give ])) {
+            unless(objB) {
+                if(getObjectVerbEntrypoint(objA, Preposition)) {
+                    startObject2(objA, Preposition, [ vrb, objA ]);
+                    if(sntcPrepo) {
+                        setCurrentVerb(SntcLine);
+                        redrawVerb();
+                        return;
+                    }
+                }
+                break;
+            }
+            if(owner != VAR_EGO) {
+                if(tryPick == objA) {
+                    tryPick = 0;
+                    return;
+                }
+                if(getObjectVerbEntrypoint(objA, InventoryObject)) {
+                    startObject2(objA, InventoryObject, [ InventoryObject, objA ]);
+                    tryPick = VAR_RETURN;
+                } else
+                    tryPick = objA;
+                doSentence(vrb, tryPick, 0, objB);
+                doSentence(PickUp, objA, 0, 0);
+                return;
+            } else
+                tryPick = 0;
+            break;
+        }
+
+        // walk to the object if it's in the room
+        if(objA <= 0xF || owner == 0xF) {
+            walkActorToObj(VAR_EGO, objA, 0);
+            waitForActor(VAR_EGO);
+            if(objA <= 0xF)
+                actorFace(VAR_EGO, objA);
+        } else if(objB) if(objB <= 0xF || getObjectOwner(objB) == 0xF) {
+            walkActorToObj(VAR_EGO, objB, 0);
+            waitForActor(VAR_EGO);
+            if(objB <= 0xF)
+                actorFace(VAR_EGO, objB);
+        }
+
+        if(objA <= 0xF) if(actorObject[objA]) {
+            act = objA;
+            objA = actorObject[objA];
+        }
+
+        if(getObjectVerbEntrypoint(objA, vrb)) {
+            startObject(2, objA, vrb, [ vrb, objA, objB ]);
+            do breakScript() until(cursorOn);
+        } else {
+            defaultAction(vrb, act ? act : objA, objB);
+        }
+        if(sntcPrepo && !objB) return;
+        resetSntc(0);
+    }
+
+    script keyboardHandler(int key) {
+        switch(key) {
+        case 'q':
+            shutdown();
+            break;
+        }
+    }
+
+    // Receives every mouse click and key press.
+    script inputHandler(int area, int cmd, int btn) {
+        int invCount, invOffsetMax;
+
+        egoPrintBegin();
+        egoPrintOverhead();
+        actorPrintEnd();
+
+        if(area == 4) {
+            keyboardHandler(cmd);
+            return;
+        }
+
+        if(isAnyOf(cmd, [ Give, Open, Close, PickUp, LookAt, TalkTo, Use, Push, Pull ])) {
+            resetSntc(cmd);
+            return;
+        }
+
+        if(cmd == invUp || cmd == invDown) {
+            invCount = getInventoryCount(VAR_EGO);
+            invOffset += (cmd == invUp ? -1 : 1) * INVENTORY_COL;
+            invOffsetMax = ((invCount + INVENTORY_COL - 1) / INVENTORY_COL - INVENTORY_LINE) * INVENTORY_COL;
+            if(invOffset > invOffsetMax)
+                invOffset = invOffsetMax;
+            if(invOffset < 0) invOffset = 0;
+            Verbs::showVerbs(1);
+            inventoryHandler(0);
+            return;
+        }
+
+        stopSentence();
+        mouseWatch();
+
+        if(btn == 2) unless(sntcPrepo ? sntcObjB : sntcObjA) {
+            setCurrentActor(VAR_EGO);
+            setActorStanding();
+            resetSntc(0);
+            return;
+        }
+
+        if(sntcPrepo ? sntcObjB : sntcObjA) {
+            if(cmd) selVerb = sntcVerb;
+            if(btn == 2 && altVerb) {
+                selVerb = altVerb;
+                mouseWatch();
+            }
+            doSentence(sntcVerb, sntcObjA, 0, sntcObjB);
+            return;
+        }
+        if(area != 2) return;
+
+        if(selVerb) resetSntc(0);
+        walkActorTo(VAR_EGO, VAR_VIRT_MOUSE_X, VAR_VIRT_MOUSE_Y);
+    }
+
+    script setInventoryIcon(int icon, int slot) {
+        setCurrentVerb(slot);
+        setVerbObject(icon, Inventory);
+        redrawVerb();
+    }
+
+    script inventoryHandler(int obj) {
+        int i, count;
+
+        count = getInventoryCount(VAR_EGO);
+        for(i = 0 ; i < INVENTORY_SLOTS ; i++) {
+            if(i + invOffset < count) {
+                obj = findInventory(VAR_EGO, i + 1 + invOffset);
+                setInventoryIcon(obj, invSlot0 + i);
+            } else {
+                setCurrentVerb(invSlot0 + i);
+                setVerbNameString(0);
+                redrawVerb();
+            }
+        }
+    }
+
+    script preEntry() {
+        Actors::loadObjects();
+    }
+
+    script quit() {
+        shutdown();
+    }
+
+    // First script the engine runs.
+    script main(int bootParam) {
+        VAR_MAINMENU_KEY = 319;      // F5
+        VAR_TALKSTOP_KEY = 46;       // .
+        VAR_RESTART_KEY = 322;       // F8
+        VAR_PAUSE_KEY = ' ';
+        VAR_CUTSCENEEXIT_KEY = 27;   // Esc
+
+        VAR_GAME_VERSION = 0;
+        VAR_GUI_COLORS[0] = [ 0x00, 0x00, 0x43, 0x00, 0xD7, 0x34, 0x52, 0x90, 0x00, 0x6A,
+                              0x06, 0x1A, 0xD5, 0xE5, 0xE3, 0xE5, 0xE3, 0xE5, 0xE3, 0xE5,
+                              0xE3, 0x00, 0x00, 0x00, 0x00, 0x14, 0xD7, 0xE5, 0xE3, 0xE5,
+                              0xE3, 0x37, 0x1C, 0xE5, 0xE3, 0xE5, 0xE3, 0x14, 0xD7, 0xE5,
+                              0xE3, 0xE5, 0xE3, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 ];
+
+        VAR_DEBUG_PASSWORD[0] = "";
+
+        VAR_PAUSE_MSG[0] = "Paused.";
+        VAR_QUIT_MSG[0] = "Leave Brij to it? (Y/N)Y";
+        VAR_RESTART_MSG[0] = "Start over? (Y/N)Y";
+
+        VAR_SAVE_BTN[0] = "Save";
+        VAR_LOAD_BTN[0] = "Load";
+        VAR_PLAY_BTN[0] = "Play";
+        VAR_CANCEL_BTN[0] = "Cancel";
+        VAR_QUIT_BTN[0] = "Quit";
+        VAR_OK_BTN[0] = "Ok";
+
+        VAR_SAVE_MSG[0] = "Saving '%%s'";
+        VAR_LOAD_MSG[0] = "Loading '%%s'";
+
+        VAR_MAIN_MENU_TITLE[0] = "Brij and the Long Wave";
+        VAR_SAVE_MENU_TITLE[0] = "Save game";
+        VAR_LOAD_MENU_TITLE[0] = "Load game";
+
+        VAR_NOT_SAVED_MSG[0] = "Game NOT saved";
+        VAR_NOT_LOADED_MSG[0] = "Game NOT loaded";
+
+        VAR_GAME_DISK_MSG[0] = "Insert disk %%c";
+        VAR_ENTER_NAME_MSG[0] = "You must enter a name";
+        VAR_SAVE_DISK_MSG[0] = "Insert your save disk";
+
+        VAR_OPEN_FAILED_MSG[0] = "Failed to open %%s (%%c%%d)";
+        VAR_READ_ERROR_MSG[0] = "Read error on disk %%c (%%c%%d)";
+
+        VAR_TIMER_NEXT = 2;
+
+        VAR_VERB_SCRIPT = inputHandler;
+        VAR_SENTENCE_SCRIPT = sentenceHandler;
+        VAR_INVENTORY_SCRIPT = inventoryHandler;
+        VAR_CUTSCENE_START_SCRIPT = cutsceneStart;
+        VAR_CUTSCENE_END_SCRIPT = cutsceneEnd;
+        VAR_PRE_ENTRY_SCRIPT = preEntry;
+
+        loadRoom(ResRoom);
+        lockRoom(ResRoom);
+
+        // 144 lines of room, 56 lines of verbs
+        setScreen(0, 144);
+
+        dimInt(actorObject, 0x10);
+
+        initCharset(chtest);
+
+        showCursor();
+        mouseWatch();
+
+        printBegin();
+        printCenter();
+        printOverhead();
+        printEnd();
+
+        // boot parameter 1 (scummvm -b 1) jumps straight into the workshop
+        if(bootParam == 1) {
+            skipIntro = 1;
+            startRoom(Workshop);
+            return;
+        }
+        screenEffect(0x0005);
+        startRoom(Title);
+    }
+}
