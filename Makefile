@@ -17,7 +17,10 @@ SCC_FLAGS = -V 6 -I $(SCUMMC)/include -I . -R .
 
 SRCS = common.scc verbs.scc dialog.scc actors.scc inventory.scc workshop.scc pier.scc
 OBJS = $(SRCS:.scc=.roobj)
-CHARS = vera-gui.char vera.char vera-small.char
+CHARS = vera-gui.char talk.char ui.char
+SOUNS = title_theme.soun workshop_night.soun pier_nocturne.soun finale.soun waves.soun \
+        radio_tune.soun signal.soun door.soun pickup.soun wire.soun pencil.soun
+SOUN = $(BIN)/soun
 
 all: brij.000
 
@@ -35,11 +38,11 @@ tentacle: tentacle.000 tentacle.001
 	$(SCC) -o $@ $(SCC_FLAGS) $<
 
 # extra dependencies: resources referenced at compile time
-common.roobj: $(CHARS) verbs.sch actors.sch inventory.sch workshop.sch dialog.sch
+common.roobj: $(CHARS) $(SOUNS) verbs.sch actors.sch inventory.sch workshop.sch dialog.sch
 verbs.roobj: verbs.sch
 actors.roobj: brij.cost brij_anim.sch augustin.cost augustin_anim.sch actors.sch
 workshop.roobj: brij_anim.sch workshop.sch pier.sch inventory.sch
-pier.roobj: pier.sch workshop.sch inventory.sch dialog.sch
+pier.roobj: pier.sch workshop.sch inventory.sch dialog.sch augustin_anim.sch
 inventory.roobj: inventory.sch pier.sch workshop.sch
 pier.roobj: pier.sch workshop.sch
 inventory.roobj: inventory.sch
@@ -51,13 +54,18 @@ brij.cost brij_anim.sch: costumes/brij.scost $(wildcard graphics/brij/*.bmp)
 augustin.cost augustin_anim.sch: costumes/augustin.scost $(wildcard graphics/augustin/*.bmp)
 	$(COST) -o augustin.cost -I costumes -header augustin_anim.sch -prefix augustin_anim_ $<
 
+%.soun: sounds/%.voc
+	$(SOUN) -o $@ -voc $<
+
 %.char: fonts/%.bmp
 	$(CHAR) -ochar $@ -ibmp $<
 
 art:
-	python3 tools/mkart.py
+	python3 tools/font.py
+	python3 tools/art.py
+	python3 tools/audio.py
 
 clean:
-	rm -f *.roobj *.cost *_anim.sch *.char brij.000 brij.001 brij.sou tentacle.000 tentacle.001 tentacle.sou monster.sou
+	rm -f *.roobj *.cost *_anim.sch *.char *.soun brij.000 brij.001 brij.sou tentacle.000 tentacle.001 tentacle.sou monster.sou
 
 .PHONY: all tentacle art clean

@@ -27,15 +27,14 @@ verb invSlot0 @ 100, invSlot1 @ 101, invSlot2 @ 102, invSlot3 @ 103,
      invSlot4 @ 104, invSlot5 @ 105, invSlot6 @ 106, invSlot7 @ 107;
 verb invUp, invDown;
 int invOffset;
-#define INVENTORY_COL   3
+#define INVENTORY_COL   4
 #define INVENTORY_LINE  2
 #define INVENTORY_SLOTS (INVENTORY_COL*INVENTORY_LINE)
 
-// Palette indices (see tools/mkart.py, master palette)
-// verb colours: light grey verbs, yellow highlight, beige panel, cyan sentence line
-#define VERB_COLOR       2
+// Interface colours (fixed palette slots, see tools/gfx.py)
+#define VERB_COLOR       15
 #define VERB_HI_COLOR    6
-#define VERB_DIM_COLOR   3
+#define VERB_DIM_COLOR   11
 #define VERB_BACK_COLOR  13
 #define SNTC_COLOR       9
 
@@ -64,9 +63,27 @@ actor augustin;
 room Title;
 room EndCard;
 
+// Music and ambience that should keep looping (0 for none)
+int musicSnd, ambienceSnd;
+
 room ResRoom {
     chset chtest;
     chset dialogCharset;
+
+    sound titleMusic;
+    sound workshopMusic;
+    sound pierMusic;
+    sound finaleMusic;
+    sound wavesSnd;
+    sound tuneSnd;
+    sound signalSnd;
+    sound doorSnd;
+    sound pickupSnd;
+    sound wireSnd;
+    sound pencilSnd;
+
+    script playMusic(int snd);
+    script playAmbience(int snd);
 
     script inputHandler(int area, int cmd, int btn);
     script keyboardHandler(int key);

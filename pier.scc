@@ -8,6 +8,7 @@
 #include "inventory.sch"
 #include "workshop.sch"
 #include "pier.sch"
+#include "augustin_anim.sch"
 
 room Pier {
 
@@ -19,8 +20,11 @@ room Pier {
     bit beenHere;
 
     local script entry() {
-        putActorAt(VAR_EGO, 20, 112, Pier);
-        walkActorTo(VAR_EGO, 60, 118);
+        ResRoom::playMusic(ResRoom::pierMusic);
+        ResRoom::playAmbience(ResRoom::wavesSnd);
+        putActorAt(VAR_EGO, 26, 104, Pier);
+        walkActorTo(VAR_EGO, 72, 120);
+        animateActor(augustin, augustin_anim_listen);
         unless(beenHere) {
             beenHere = 1;
             waitForActor(VAR_EGO);
@@ -198,15 +202,59 @@ room Pier {
         }
     }
 
-    object receiver {
-        x = 212;
-        y = 104;
+    object moon {
+        x = 208;
+        y = 8;
         w = 24;
-        h = 16;
-        name = "suitcase receiver";
+        h = 24;
+        name = "moon";
         dir = NORTH;
-        hs_x = 12;
-        hs_y = 20;
+        hs_x = -8;
+        hs_y = 120;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Same moon over Merida. Same moon over Sligo. That's about all we're sharing these days.");
+            return;
+        case PickUp:
+            egoSay("Dad promised it to me when I was six. I'm still waiting.");
+            return;
+        }
+    }
+
+    object lampPost {
+        x = 272;
+        y = 16;
+        w = 16;
+        h = 96;
+        name = "lamp post";
+        dir = EAST;
+        hs_x = -20;
+        hs_y = 112;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            if(Workshop::antennaUp)
+                egoSay("City property, and now one end of my antenna. Nobody's complained yet.");
+            else
+                egoSay("The only light on this end of the pier. Augustin picked his spot well.");
+            return;
+        case Push:
+        case Pull:
+            egoSay("It's bolted down. The city thought of that.");
+            return;
+        }
+    }
+
+    object receiver {
+        x = 224;
+        y = 88;
+        w = 48;
+        h = 40;
+        name = "suitcase receiver";
+        dir = EAST;
+        hs_x = -12;
+        hs_y = 36;
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
@@ -221,14 +269,14 @@ room Pier {
     }
 
     object shopDoor {
-        x = 8;
-        y = 40;
+        x = 16;
+        y = 64;
         w = 24;
-        h = 56;
+        h = 40;
         name = "shop door";
         dir = NORTH;
-        hs_x = 12;
-        hs_y = 72;
+        hs_x = 10;
+        hs_y = 40;
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
@@ -237,8 +285,9 @@ room Pier {
         case Open:
         case Use:
         case WalkTo:
-            walkActorTo(VAR_EGO, 20, 112);
+            walkActorTo(VAR_EGO, 26, 104);
             waitForActor(VAR_EGO);
+            startSound(ResRoom::doorSnd);
             screenEffect(0x0083);
             startRoom(Workshop);
             return;
@@ -246,14 +295,14 @@ room Pier {
     }
 
     object sign {
-        x = 112;
-        y = 8;
-        w = 112;
+        x = 96;
+        y = 32;
+        w = 48;
         h = 32;
         name = "sign";
         dir = NORTH;
-        hs_x = 56;
-        hs_y = 104;
+        hs_x = 26;
+        hs_y = 82;
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
@@ -267,14 +316,14 @@ room Pier {
     }
 
     object ocean {
-        x = 48;
-        y = 48;
-        w = 272;
-        h = 40;
+        x = 144;
+        y = 72;
+        w = 176;
+        h = 16;
         name = "Pacific";
         dir = NORTH;
-        hs_x = 132;
-        hs_y = 64;
+        hs_x = 36;
+        hs_y = 42;
 
         verb(int vrb, int objA, int objB) {
         case LookAt:

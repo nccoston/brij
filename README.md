@@ -16,11 +16,14 @@ See `design.md` for the premise, structure, art direction, and milestones.
 
 - `*.scc`, `*.sch`  game scripts and headers (ScummC language)
 - `costumes/`       actor costume definitions
-- `graphics/`       backgrounds, masks, walk boxes, sprites, icons (generated or imported)
-- `fonts/`          bitmap fonts (Bitstream Vera renders, from the ScummC examples)
-- `tools/mkart.py`  placeholder art generator, palette, BMP/box writers
-- `tools/importbg.py`  painting -> dithered SCUMM room converter
-- `Makefile`        `make tentacle` builds a game stock ScummVM can run
+- `paintings/`      high-resolution source art: room paintings, sprite sheets, icon sheet
+- `audio/`          source music and effects (mp3)
+- `graphics/`, `sounds/`, `fonts/`  engine-ready assets built from the sources
+- `tools/art.py`    paintings and sprite sheets to rooms, costumes, icons, walk boxes
+- `tools/font.py`   the hand-drawn pixel font
+- `tools/audio.py`  mp3 to 8-bit VOC
+- `tools/gfx.py`    shared helpers: palette contract, BMP/PNG/box writers, verb panel
+- `Makefile`        `make art` rebuilds assets, `make tentacle` builds the game
 
 ## Building
 
@@ -37,4 +40,5 @@ and intro, which is handy for testing.
 The interface scaffolding in `common.scc`, `verbs.scc`, and `dialog.scc` is
 adapted from ScummC's OpenQuest example (GPL-2.0, Alban Bedel and Gerrit
 Karius), so the scripts are GPL-2.0. The story, characters, and artwork are
-copyright the author.
+copyright the author. Art was generated with Magnific and music and effects with
+ElevenLabs, directed and processed for this project.

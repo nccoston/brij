@@ -1,71 +1,30 @@
-/* BRIJ - Augustin Reyes. Same frame geometry as Brij, using the fixed NPC
- * colour block 192-223 (filled by tools/mkart.py). */
+/* BRIJ - Augustin Reyes. Frames are 48x72 with the feet on the bottom row,
+ * sliced from paintings/augustin_sheet.png by tools/art.py.
+ * Palette slots 192-223 of every room. West is the east frames mirrored. */
 
 palette([192-223]);
 flags = FLIP;
 
-picture walkS = {
-    glob = "../graphics/augustin/walk_S_??.bmp",
-    position = { -12, -48 }
-};
+picture standE = { path = "../graphics/augustin/stand_E.bmp", position = { -24, -72 } };
+picture standW = { path = "../graphics/augustin/stand_E.bmp", position = { -24, -72 } };
+picture standS = { path = "../graphics/augustin/stand_S.bmp", position = { -24, -72 } };
+picture standN = { path = "../graphics/augustin/stand_N.bmp", position = { -24, -72 } };
 
-picture walkN = {
-    glob = "../graphics/augustin/walk_N_??.bmp",
-    position = { -12, -48 }
-};
+picture talkE = { path = "../graphics/augustin/talk_E_00.bmp", position = { -24, -72 } };
+picture talkW = { path = "../graphics/augustin/talk_E_00.bmp", position = { -24, -72 } };
+picture talkS = { path = "../graphics/augustin/talk_S_00.bmp", position = { -24, -72 } };
 
-picture walkE = {
-    glob = "../graphics/augustin/walk_E_??.bmp",
-    position = { -12, -48 }
-};
-
-picture walkW = {
-    glob = "../graphics/augustin/walk_E_??.bmp",
-    position = { -12, -48 }
-};
-
-picture standS = {
-    path = "../graphics/augustin/stand_S.bmp",
-    position = { -12, -48 }
-};
-
-picture standN = {
-    path = "../graphics/augustin/stand_N.bmp",
-    position = { -12, -48 }
-};
-
-picture standE = {
-    path = "../graphics/augustin/stand_E.bmp",
-    position = { -12, -48 }
-};
-
-picture standW = {
-    path = "../graphics/augustin/stand_E.bmp",
-    position = { -12, -48 }
-};
-
-picture talkS = {
-    glob = "../graphics/augustin/talk_S_??.bmp",
-    position = { -12, -48 }
-};
-
-picture talkE = {
-    glob = "../graphics/augustin/talk_E_??.bmp",
-    position = { -12, -48 }
-};
-
-picture talkW = {
-    glob = "../graphics/augustin/talk_E_??.bmp",
-    position = { -12, -48 }
-};
+picture listenE = { path = "../graphics/augustin/listen_E.bmp", position = { -24, -72 } };
+picture listenW = { path = "../graphics/augustin/listen_E.bmp", position = { -24, -72 } };
 
 limb body;
 
+/* He never walks in Act I, so walking reuses the standing frames. */
 anim walk = {
-    E = { body(walkE00, walkE01, walkE02, walkE03) };
-    W = { body(walkW00, walkW01, walkW02, walkW03) };
-    S = { body(walkS00, walkS01, walkS02, walkS03) };
-    N = { body(walkN00, walkN01, walkN02, walkN03) };
+    E = { body(standE) };
+    W = { body(standW) };
+    S = { body(standS) };
+    N = { body(standN) };
 };
 
 anim stand = {
@@ -83,9 +42,9 @@ anim init = {
 };
 
 anim talkStart = {
-    E = { body(talkE00, talkE01) };
-    W = { body(talkW00, talkW01) };
-    S = { body(talkS00, talkS01) };
+    E = { body(talkE, talkE, standE, talkE, standE, standE) };
+    W = { body(talkW, talkW, standW, talkW, standW, standW) };
+    S = { body(talkS, talkS, standS, talkS, standS, standS) };
     N = { body(standN) };
 };
 
@@ -94,4 +53,12 @@ anim talkStop = {
     W = { body(standW) };
     S = { body(standS) };
     N = { body(standN) };
+};
+
+/* Holding a headphone to his ear, listening to the band. */
+anim listen @ 24 = {
+    E = { body(listenE) };
+    W = { body(listenW) };
+    S = { body(listenE) };
+    N = { body(listenE) };
 };

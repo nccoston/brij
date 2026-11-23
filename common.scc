@@ -21,6 +21,8 @@ room Title {
     }
 
     local script entry() {
+        ResRoom::playAmbience(0);
+        ResRoom::playMusic(ResRoom::titleMusic);
         VAR_VERB_SCRIPT = proceed;
     }
 }
@@ -30,11 +32,15 @@ room EndCard {
 
     script restart(int area, int cmd, int btn) {
         if(area == 4) return;
+        stopSound(ResRoom::finaleMusic);
         restartGame();
     }
 
     local script entry() {
         Verbs::showVerbs(0);
+        ResRoom::playAmbience(0);
+        ResRoom::playMusic(0);
+        startSound(ResRoom::finaleMusic);
         VAR_VERB_SCRIPT = restart;
     }
 }
@@ -43,8 +49,47 @@ room ResRoom {
 
     // the GUI uses the first charset, so force its address
     chset chset1 @ 1 = "vera-gui.char";
-    chset chtest = "vera.char";
-    chset dialogCharset = "vera-small.char";
+    chset chtest = "talk.char";
+    chset dialogCharset = "ui.char";
+
+    // Music and effects, generated with ElevenLabs and converted by tools/audio.py
+    sound titleMusic = "title_theme.soun";
+    sound workshopMusic = "workshop_night.soun";
+    sound pierMusic = "pier_nocturne.soun";
+    sound finaleMusic = "finale.soun";
+    sound wavesSnd = "waves.soun";
+    sound tuneSnd = "radio_tune.soun";
+    sound signalSnd = "signal.soun";
+    sound doorSnd = "door.soun";
+    sound pickupSnd = "pickup.soun";
+    sound wireSnd = "wire.soun";
+    sound pencilSnd = "pencil.soun";
+
+    // Switch the looping music; 0 stops it.
+    script playMusic(int snd) {
+        if(snd == musicSnd) return;
+        if(musicSnd) stopSound(musicSnd);
+        musicSnd = snd;
+        if(snd) startSound(snd);
+    }
+
+    // Switch the looping background ambience; 0 stops it.
+    script playAmbience(int snd) {
+        if(snd == ambienceSnd) return;
+        if(ambienceSnd) stopSound(ambienceSnd);
+        ambienceSnd = snd;
+        if(snd) startSound(snd);
+    }
+
+    // Background thread: digital sounds do not loop by themselves, so
+    // restart the music and ambience whenever they run out.
+    script soundWatch() {
+        while(1) {
+            if(musicSnd) unless(isSoundRunning(musicSnd)) startSound(musicSnd);
+            if(ambienceSnd) unless(isSoundRunning(ambienceSnd)) startSound(ambienceSnd);
+            breakScript();
+        }
+    }
 
     int selVerb, altVerb;
     int tryPick;
@@ -199,6 +244,7 @@ room ResRoom {
             if(objA is Pickable && getObjectVerbEntrypoint(objA, InventoryObject)) {
                 startObject2(objA, InventoryObject, [ InventoryObject, objA ]);
                 if(VAR_RETURN) {
+                    startSound(pickupSnd);
                     pickupObject(VAR_RETURN, Inventory);
                     setObjectClass(objA, [ 0x80 + ClassUntouchable ]);
                     setObjectState(objA, 0);
@@ -538,6 +584,7 @@ room ResRoom {
 
         showCursor();
         mouseWatch();
+        soundWatch();
 
         printBegin();
         printCenter();
@@ -548,6 +595,11 @@ room ResRoom {
         if(bootParam == 1) {
             skipIntro = 1;
             startRoom(Workshop);
+            return;
+        }
+        // boot parameter 2 shows the end-of-act card
+        if(bootParam == 2) {
+            startRoom(EndCard);
             return;
         }
         screenEffect(0x0005);

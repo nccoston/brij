@@ -19,8 +19,8 @@ room Actors {
         setActorName("Brij");
         setActorWalkSpeed(2, 1);
         setActorTalkColor(BRIJ_TALK_COLOR);
-        setActorWidth(20);
-        setActorAnimSpeed(4);
+        setActorWidth(24);
+        setActorAnimSpeed(3);
 
         VAR_EGO = brij;
 
@@ -35,8 +35,8 @@ room Actors {
         setActorAnimSpeed(4);
         setObjectClass(augustin, [ 0x80 + Person ]);
         actorObject[augustin] = Pier::augustinObj;
-        putActorAt(augustin, 244, 122, Pier);
-        setActorDirection(WEST);
+        putActorAt(augustin, 208, 124, Pier);
+        setActorDirection(EAST);
 
         setCurrentActor(VAR_EGO);
     }

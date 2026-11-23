@@ -103,7 +103,7 @@ room Dialog {
             setCurrentVerb(dialogVerb0 + d);
             initVerb();
             setVerbNameString(dialogList[i]);
-            setVerbXY(12,145+11*d);
+            setVerbXY(12,146+10*d);
             setVerbColor(dialogColor);
             setVerbHiColor(dialogHiColor);
             setVerbOn();
@@ -123,7 +123,7 @@ room Dialog {
         if(first > firstSentence) {
             initVerb();
             setVerbName("\x03");
-            setVerbXY(2,145);
+            setVerbXY(2,146);
             setVerbColor(dialogColor);
             setVerbHiColor(dialogHiColor);
             setVerbOn();
@@ -137,7 +137,7 @@ room Dialog {
         if(last < lastSentence) {
             initVerb();
             setVerbName("\x02");
-            setVerbXY(2,145+4*11);
+            setVerbXY(2,186);
             setVerbColor(dialogColor);
             setVerbHiColor(dialogHiColor);
             setVerbOn();

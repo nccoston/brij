@@ -37,6 +37,9 @@ room Verbs {
     script setupVerbs() {
         int l, c, vrb;
 
+        // panel text uses the plain interface font
+        initCharset(ResRoom::dialogCharset);
+
         setCurrentVerb(backgroundVerb);
         initVerb();
         setVerbObject(background, Verbs);
@@ -47,8 +50,8 @@ room Verbs {
         setCurrentVerb(SntcLine);
         initVerb();
         setVerbName("%v{sntcVerb} %n{sntcObjADesc} %s{sntcPrepo} %n{sntcObjBDesc}");
-        setVerbXY(160, 145);
-        setVerbBackColor(VERB_BACK_COLOR);
+        setVerbXY(160, 144);
+        setVerbBackColor(0);
         setVerbColor(SNTC_COLOR);
         verbCenter();
 
@@ -60,44 +63,44 @@ room Verbs {
         setCurrentVerb(Give);
         initVerb();
         setVerbName("Give");
-        placeVerb(Give, 33, 159, 'g');
+        placeVerb(Give, 24, 156, 'g');
         setCurrentVerb(Open);
         initVerb();
         setVerbName("Open");
-        placeVerb(Open, 89, 159, 'o');
+        placeVerb(Open, 72, 156, 'o');
         setCurrentVerb(Close);
         initVerb();
         setVerbName("Close");
-        placeVerb(Close, 145, 159, 'c');
+        placeVerb(Close, 120, 156, 'c');
         setCurrentVerb(PickUp);
         initVerb();
         setVerbName("Pick up");
-        placeVerb(PickUp, 33, 173, 'p');
+        placeVerb(PickUp, 24, 172, 'p');
         setCurrentVerb(LookAt);
         initVerb();
         setVerbName("Look at");
-        placeVerb(LookAt, 89, 173, 'l');
+        placeVerb(LookAt, 72, 172, 'l');
         setCurrentVerb(TalkTo);
         initVerb();
         setVerbName("Talk to");
-        placeVerb(TalkTo, 145, 173, 't');
+        placeVerb(TalkTo, 120, 172, 't');
         setCurrentVerb(Use);
         initVerb();
         setVerbName("Use");
-        placeVerb(Use, 33, 187, 'u');
+        placeVerb(Use, 24, 188, 'u');
         setCurrentVerb(Push);
         initVerb();
         setVerbName("Push");
-        placeVerb(Push, 89, 187, 's');
+        placeVerb(Push, 72, 188, 's');
         setCurrentVerb(Pull);
         initVerb();
         setVerbName("Pull");
-        placeVerb(Pull, 145, 187, 'y');
+        placeVerb(Pull, 120, 188, 'y');
 
         setCurrentVerb(invUp);
         initVerb();
         setVerbName("\x03");
-        setVerbXY(180, 158);
+        setVerbXY(148, 160);
         setVerbBackColor(VERB_BACK_COLOR);
         setVerbColor(VERB_COLOR);
         setVerbHiColor(VERB_HI_COLOR);
@@ -106,7 +109,7 @@ room Verbs {
         setCurrentVerb(invDown);
         initVerb();
         setVerbName("\x02");
-        setVerbXY(180, 180);
+        setVerbXY(148, 184);
         setVerbBackColor(VERB_BACK_COLOR);
         setVerbColor(VERB_COLOR);
         setVerbHiColor(VERB_HI_COLOR);
@@ -116,13 +119,14 @@ room Verbs {
             for(c = 0 ; c < INVENTORY_COL ; c++, vrb++) {
                 setCurrentVerb(vrb);
                 initVerb();
-                setVerbXY(190 + c*42, 158 + l*21);
+                setVerbXY(160 + c*40, 152 + l*24);
+                setVerbBackColor(14);
                 setVerbOn();
             }
         dimInt(invObj, 8);
 
         saveVerbs(Give, Pull, 2);
-        saveVerbs(invSlot0, invSlot0 + 5, 3);
+        saveVerbs(invSlot0, invSlot0 + 7, 3);
 
         initCharset(ResRoom::chtest);
     }
@@ -136,7 +140,7 @@ room Verbs {
             redrawVerb();
 
             restoreVerbs(Give, Pull, 2);
-            restoreVerbs(invSlot0, invSlot0 + 5, 3);
+            restoreVerbs(invSlot0, invSlot0 + 7, 3);
 
             ResRoom::inventoryHandler(0);
 
@@ -151,7 +155,7 @@ room Verbs {
             redrawVerb();
         } else {
             saveVerbs(Give, Pull, 2);
-            saveVerbs(invSlot0, invSlot0 + 5, 3);
+            saveVerbs(invSlot0, invSlot0 + 7, 3);
 
             setCurrentVerb(SntcLine);
             setVerbOff();

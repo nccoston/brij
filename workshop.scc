@@ -19,11 +19,13 @@ room Workshop {
     bit initedGame;
 
     local script entry() {
+        ResRoom::playAmbience(0);
+        ResRoom::playMusic(ResRoom::workshopMusic);
         unless(initedGame) {
             initedGame = 1;
             Verbs::setupVerbs();
             Actors::setupActors();
-            putActorAt(VAR_EGO, 200, 122, Workshop);
+            putActorAt(VAR_EGO, 180, 128, Workshop);
             if(skipIntro) {
                 Verbs::showVerbs(1);
                 return;
@@ -48,19 +50,19 @@ room Workshop {
             return;
         }
         // coming back in from the pier
-        putActorAt(VAR_EGO, 296, 118, Workshop);
-        walkActorTo(VAR_EGO, 268, 120);
+        putActorAt(VAR_EGO, 258, 116, Workshop);
+        walkActorTo(VAR_EGO, 232, 126);
     }
 
     object radio {
-        x = 160;
-        y = 56;
-        w = 40;
-        h = 32;
+        x = 168;
+        y = 64;
+        w = 32;
+        h = 24;
         name = "radio set";
         dir = NORTH;
-        hs_x = 20;
-        hs_y = 58;
+        hs_x = 18;
+        hs_y = 54;
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
@@ -76,6 +78,7 @@ room Workshop {
                 cutscene(0) {
                     try {
                         egoSay("Up the drainpipe, over the roof, down to the lamp post on the pier.");
+                        startSound(ResRoom::wireSnd);
                         waitForMessage();
                         delay(60);
                         egoSay("Two hundred feet. That'll pull in anything south of Panama.");
@@ -103,8 +106,10 @@ room Workshop {
                 cutscene(2) {
                     try {
                         egoSay("Ten past three. Here it comes.");
+                        startSound(ResRoom::tuneSnd);
                         waitForMessage();
-                        delay(60);
+                        startSound(ResRoom::signalSnd);
+                        delay(120);
                         egoSay("There. Clear as a church bell.");
                         waitForMessage();
                         egoSay("Two, zero, four, one. Eight, nine, zero, seven.");
@@ -124,6 +129,7 @@ room Workshop {
                     }
                 }
                 decoded = 1;
+                startSound(ResRoom::pencilSnd);
                 pickupObject(Inventory::log, Inventory);
                 egoSay("I wrote it all down.");
                 return;
@@ -131,6 +137,7 @@ room Workshop {
             cutscene(0) {
                 try {
                     egoSay("Let's see what the band has to say.");
+                    startSound(ResRoom::tuneSnd);
                     waitForMessage();
                     delay(40);
                     unless(heardSignal) {
@@ -156,15 +163,40 @@ room Workshop {
         }
     }
 
+    object lamp {
+        x = 144;
+        y = 64;
+        w = 16;
+        h = 24;
+        name = "desk lamp";
+        dir = NORTH;
+        hs_x = 10;
+        hs_y = 54;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Dad's old brass lamp. He soldered half of the set under it and I soldered the rest.");
+            return;
+        case Use:
+        case Push:
+        case Pull:
+            egoSay("I can't read a dial in the dark.");
+            return;
+        case PickUp:
+            egoSay("It belongs on the bench.");
+            return;
+        }
+    }
+
     object window {
         x = 32;
-        y = 16;
-        w = 80;
-        h = 56;
+        y = 8;
+        w = 48;
+        h = 88;
         name = "window";
-        dir = NORTH;
-        hs_x = 40;
-        hs_y = 92;
+        dir = WEST;
+        hs_x = 68;
+        hs_y = 110;
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
@@ -179,12 +211,12 @@ room Workshop {
     object map {
         x = 128;
         y = 24;
-        w = 56;
+        w = 64;
         h = 40;
         name = "map";
         dir = NORTH;
-        hs_x = 28;
-        hs_y = 84;
+        hs_x = 24;
+        hs_y = 94;
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
@@ -204,14 +236,14 @@ room Workshop {
     }
 
     object photo {
-        x = 208;
+        x = 200;
         y = 32;
         w = 24;
-        h = 24;
+        h = 16;
         name = "photograph";
         dir = NORTH;
         hs_x = 12;
-        hs_y = 76;
+        hs_y = 86;
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
@@ -226,14 +258,14 @@ room Workshop {
     }
 
     object shelf {
-        x = 240;
-        y = 32;
+        x = 192;
+        y = 48;
         w = 32;
         h = 16;
         name = "shelf";
         dir = NORTH;
-        hs_x = 16;
-        hs_y = 76;
+        hs_x = 18;
+        hs_y = 70;
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
@@ -247,14 +279,14 @@ room Workshop {
     }
 
     object telegram {
-        x = 216;
-        y = 72;
+        x = 208;
+        y = 80;
         name = "telegram";
         class = { Pickable };
         dir = NORTH;
         trans = 0;
         states = {
-            { 8, 34, "graphics/workshop/telegram.bmp" }
+            { 6, 38, "graphics/workshop/telegram.bmp" }
         };
         state = 1;
 
@@ -274,14 +306,14 @@ room Workshop {
     }
 
     object door {
-        x = 280;
-        y = 24;
-        w = 32;
+        x = 240;
+        y = 32;
+        w = 40;
         h = 80;
         name = "door";
-        dir = EAST;
-        hs_x = 16;
-        hs_y = 94;
+        dir = NORTH;
+        hs_x = 18;
+        hs_y = 84;
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
@@ -290,8 +322,9 @@ room Workshop {
         case Open:
         case Use:
         case WalkTo:
-            walkActorTo(VAR_EGO, 296, 118);
+            walkActorTo(VAR_EGO, 258, 116);
             waitForActor(VAR_EGO);
+            startSound(ResRoom::doorSnd);
             screenEffect(0x0083);
             startRoom(Pier);
             return;
