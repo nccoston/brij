@@ -1,6 +1,6 @@
 BRIJ AND THE LONG WAVE: every line of text in the game
 
-716 lines, about 7271 words.
+715 lines, about 7260 words.
 
 HOW TO EDIT
   Change the words after the speaker's name. Leave the [ID] at the start of the line alone.
@@ -1114,10 +1114,9 @@ JAIPUR: the Jantar Mantar
 
   -- scene: finaleShot --
  [JAI-051] NANI: There. Somebody in this family can hold a tune at last.
- [JAI-052] NANI: The sea asked, and you answered. Now we may all sleep.
 
   -- arriving --
- [JAI-053] BRIJ: The Jantar Mantar. An observatory, two hundred years old. Nani comes here most afternoons.
+ [JAI-052] BRIJ: The Jantar Mantar. An observatory, two hundred years old. Nani comes here most afternoons.
 
   -- names of things you can point at --
  [JAI-031] THING: Nani

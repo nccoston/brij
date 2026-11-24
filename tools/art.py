@@ -163,6 +163,57 @@ def find_figures(rows):
         grid.append(line)
     return grid, mask
 
+def find_blobs(rows, count):
+    """Locate the `count` largest separate figures on a keyed sheet, even when
+    their bounding boxes overlap (arms flung out). Returns [(box, mask)] left
+    to right; each mask covers only that figure."""
+    base = [bytes(0 if is_bg(p) else 1 for p in row) for row in rows]
+    h, w = len(base), len(base[0])
+    parent = []
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    runs_by_row, prev = [], []
+    for y in range(h):
+        m, x, cur = base[y], 0, []
+        while True:
+            x = m.find(1, x)
+            if x < 0:
+                break
+            e = m.find(0, x)
+            if e < 0:
+                e = w
+            rid = len(parent)
+            parent.append(rid)
+            for (px0, px1, pid) in prev:
+                if px0 < e and x < px1:
+                    a, b = find(pid), find(rid)
+                    if a != b:
+                        parent[b] = a
+            cur.append((x, e, rid))
+            x = e
+        runs_by_row.append(cur)
+        prev = cur
+    size, box = {}, {}
+    for y, cur in enumerate(runs_by_row):
+        for x0, x1, rid in cur:
+            r = find(rid)
+            size[r] = size.get(r, 0) + x1 - x0
+            b = box.get(r)
+            box[r] = (x0, y, x1, y + 1) if b is None else (min(b[0], x0), b[1], max(b[2], x1), y + 1)
+    keep = sorted(sorted(size, key=lambda r: -size[r])[:count], key=lambda r: box[r][0])
+    out = []
+    for r in keep:
+        mask = [bytearray(w) for _ in range(h)]
+        for y, cur in enumerate(runs_by_row):
+            for x0, x1, rid in cur:
+                if find(rid) == r:
+                    mask[y][x0:x1] = b"\x01" * (x1 - x0)
+        out.append((box[r], mask))
+    return out
+
 def shrink(rows, mask, box, scale, canvas_w, canvas_h, anchor="head", flip=False):
     """Area-average one figure down to a canvas. Feet sit on the bottom row.
     Returns rows of (r, g, b) or None for transparent."""
@@ -171,6 +222,14 @@ def shrink(rows, mask, box, scale, canvas_w, canvas_h, anchor="head", flip=False
         top = range(y0, y0 + max(1, (y1 - y0) * 30 // 100))
         sx = n = 0
         for y in top:
+            m = mask[y]
+            for x in range(x0, x1):
+                if m[x]:
+                    sx += x; n += 1
+        ax = sx / n + 0.5
+    elif anchor == "torso":    # centre on the waist, which stays put while the arms fly about
+        sx = n = 0
+        for y in range(y1 - (y1 - y0) * 55 // 100, y1 - (y1 - y0) * 40 // 100):
             m = mask[y]
             for x in range(x0, x1):
                 if m[x]:
@@ -245,6 +304,32 @@ def write_costume_frames(folder, pal, canvases):
         write_bmp8(os.path.join(d, name + ".bmp"), cv, bmp_pal)
     return bmp_pal
 
+# --------------------------------------------------------------------------
+# The finale dance. Each dancer has a sheet of six poses in one row.
+# name: (how tall the figure stands on its dance sheet, in sheet pixels,
+#        measured from the top of the head to the soles; height in the game)
+# --------------------------------------------------------------------------
+DANCE_W, DANCE_H = 88, 96
+DANCE = {
+    "brij":     (520, BRIJ_HEIGHT),
+    "augustin": (691, AUGUSTIN_HEIGHT),
+    "dad":      (682, 67),
+    "mum":      (720, 62),
+}
+
+def dance_frames(name):
+    sheet_height, height = DANCE[name]
+    rows = decode(os.path.join(P, name + "_dance.png"))
+    blobs = find_blobs(rows, 6)
+    assert len(blobs) == 6, "%s dance sheet: expected 6 figures, got %d" % (name, len(blobs))
+    feet = max(b[0][3] for b in blobs)
+    frames = {}
+    for i, (box, mask) in enumerate(blobs):
+        # a lifted foot must not drop the figure: everybody stands on the same line
+        box = (box[0], box[1], box[2], feet if feet - box[3] < sheet_height // 5 else box[3])
+        frames["dance_%02d" % i] = shrink(rows, mask, box, height / sheet_height, DANCE_W, DANCE_H, anchor="torso")
+    return frames
+
 def build_brij():
     rows = decode(os.path.join(P, "brij_sheet.png"))
     grid, mask = find_figures(rows)
@@ -263,6 +348,7 @@ def build_brij():
     frames["stand_N"] = get(3, 4)
     frames["talk_E_00"] = graft_head(frames["stand_E"], get(3, 1))
     frames["talk_S_00"] = graft_head(frames["stand_S"], get(3, 3))
+    frames.update(dance_frames("brij"))
     pal, canvases = quantise_frames(frames)
     return write_costume_frames("brij", pal, canvases), canvases
 
@@ -283,6 +369,7 @@ def build_augustin():
     }
     frames["talk_E_00"] = graft_head(frames["stand_E"], get(1, True), rows=17)
     frames["talk_S_00"] = graft_head(frames["stand_S"], get(3, False), rows=17)
+    frames.update(dance_frames("augustin"))
     pal, canvases = quantise_frames(frames)
     return write_costume_frames("augustin", pal, canvases), canvases
 
@@ -357,6 +444,30 @@ anim talkStop = {
 # People who stand in the same room have to share that room's 31 local colours.
 SHARED = [("dad", "mum")]
 
+# The dance is the same in every direction; facing west mirrors it.
+SCOST_DANCE = """
+/* The finale dance: six poses from paintings/%(name)s_dance.png, %(w)dx%(h)d. */
+picture dance = { glob = "../graphics/%(name)s/dance_??.bmp", position = { -%(hw)d, -%(h)d } };
+
+anim dance @ 28 = {
+    E = { body(%(steps)s) };
+    W = { body(%(steps)s) };
+    S = { body(%(steps)s) };
+    N = { body(%(steps)s) };
+};
+""".replace("%(w)d", str(DANCE_W)).replace("%(h)d", str(DANCE_H)).replace("%(hw)d", str(DANCE_W // 2))
+
+def steps(order):
+    """Each pose is held for two animation ticks."""
+    return ", ".join("dance%02d, dance%02d" % (i, i) for i in order)
+
+DANCE_STEPS = {
+    "brij":     steps([0, 1, 3, 2, 4, 5, 3, 4]),
+    "mum":      steps([0, 1, 2, 3, 4, 5, 4, 3]),
+    "dad":      steps([0, 1, 2, 3, 5, 4, 5, 3]),
+    "augustin": steps([1, 2, 3, 4, 5, 0, 0, 4]),
+}
+
 def npc_frames(name):
     height, faces_left = CAST[name]
     rows = decode(os.path.join(P, name + "_sheet.png"))
@@ -369,12 +480,15 @@ def npc_frames(name):
     side_talk = shrink(rows, mask, g[1], scale, SPRITE_W, SPRITE_H, flip=faces_left)
     front = shrink(rows, mask, g[2], scale, SPRITE_W, SPRITE_H)
     front_talk = shrink(rows, mask, g[3], scale, SPRITE_W, SPRITE_H)
-    return {
+    frames = {
         "stand_E": side,
         "stand_S": front,
         "talk_E_00": graft_head(side, side_talk, rows=head),
         "talk_S_00": graft_head(front, front_talk, rows=head),
     }
+    if name in DANCE:
+        frames.update(dance_frames(name))
+    return frames
 
 def build_cast():
     """Costume frames for everyone in CAST. Returns {name: (bmp palette, {frame: Canvas})}."""
@@ -391,6 +505,8 @@ def build_cast():
             mine = {k.split("/")[1]: cv for k, cv in canvases.items() if k.startswith(name + "/")}
             with open(os.path.join(ROOT, "costumes", name + ".scost"), "w") as f:
                 f.write(SCOST % {"name": name})
+                if name in DANCE:
+                    f.write(SCOST_DANCE % {"name": name, "steps": DANCE_STEPS[name]})
             out[name] = (write_costume_frames(name, pal, mine), mine)
     return out
 
@@ -740,6 +856,23 @@ def main():
                     if v:
                         sheet.d[(k // 2) * SPRITE_H + y][((k % 2) * 4 + j) * SPRITE_W + x] = base + v - 1
     write_png(os.path.join(ROOT, "preview_cast.png"), sheet, rgb + [(0, 0, 0)] * (256 - len(rgb)), scale=3)
+    dsheet = Canvas(DANCE_W * 6, DANCE_H * 4, 0)
+    drgb = [(70, 60, 50)]
+    for k, (pal, cvs) in enumerate(((brij_pal, brij), (aug_pal, aug), cast["mum"], cast["dad"])):
+        base = len(drgb)
+        drgb += pal[1:32]
+        for j in range(6):
+            cv = cvs["dance_%02d" % j]
+            for y in range(DANCE_H):
+                for x in range(DANCE_W):
+                    if cv.d[y][x]:
+                        dsheet.d[k * DANCE_H + y][j * DANCE_W + x] = base + cv.d[y][x] - 1
+        st = cvs["stand_S"]             # the standing sprite at the left of each row, for size
+        for y in range(SPRITE_H):
+            for x in range(SPRITE_W):
+                if st.d[y][x] and x < 30:
+                    dsheet.d[k * DANCE_H + DANCE_H - SPRITE_H + y][x - 9 if x >= 9 else 0] = base + st.d[y][x] - 1
+    write_png(os.path.join(ROOT, "preview_dance.png"), dsheet, drgb + [(0, 0, 0)] * (256 - len(drgb)), scale=3)
     isheet = Canvas(ICON_W * 4, ICON_H * 4, 13)
     for k, (name, cv) in enumerate(icons.items()):
         for y in range(ICON_H):

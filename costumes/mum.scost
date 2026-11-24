@@ -48,3 +48,13 @@ anim talkStop = {
     S = { body(standS) };
     N = { body(standS) };
 };
+
+/* The finale dance: six poses from paintings/mum_dance.png, 88x96. */
+picture dance = { glob = "../graphics/mum/dance_??.bmp", position = { -44, -96 } };
+
+anim dance @ 28 = {
+    E = { body(dance00, dance00, dance01, dance01, dance02, dance02, dance03, dance03, dance04, dance04, dance05, dance05, dance04, dance04, dance03, dance03) };
+    W = { body(dance00, dance00, dance01, dance01, dance02, dance02, dance03, dance03, dance04, dance04, dance05, dance05, dance04, dance04, dance03, dance03) };
+    S = { body(dance00, dance00, dance01, dance01, dance02, dance02, dance03, dance03, dance04, dance04, dance05, dance05, dance04, dance04, dance03, dance03) };
+    N = { body(dance00, dance00, dance01, dance01, dance02, dance02, dance03, dance03, dance04, dance04, dance05, dance05, dance04, dance04, dance03, dance03) };
+};

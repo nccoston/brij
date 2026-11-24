@@ -62,3 +62,14 @@ anim listen @ 24 = {
     S = { body(listenE) };
     N = { body(listenE) };
 };
+
+/* The finale dance: six poses from paintings/augustin_dance.png, 88x96.
+ * It is the same in every direction; facing west mirrors it. */
+picture dance = { glob = "../graphics/augustin/dance_??.bmp", position = { -44, -96 } };
+
+anim dance @ 28 = {
+    E = { body(dance01, dance01, dance02, dance02, dance03, dance03, dance04, dance04, dance05, dance05, dance00, dance00, dance00, dance00, dance04, dance04) };
+    W = { body(dance01, dance01, dance02, dance02, dance03, dance03, dance04, dance04, dance05, dance05, dance00, dance00, dance00, dance00, dance04, dance04) };
+    S = { body(dance01, dance01, dance02, dance02, dance03, dance03, dance04, dance04, dance05, dance05, dance00, dance00, dance00, dance00, dance04, dance04) };
+    N = { body(dance01, dance01, dance02, dance02, dance03, dance03, dance04, dance04, dance05, dance05, dance00, dance00, dance00, dance00, dance04, dance04) };
+};

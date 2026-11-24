@@ -55,3 +55,14 @@ anim talkStop = {
     S = { body(standS) };
     N = { body(standN) };
 };
+
+/* The finale dance: six poses from paintings/brij_dance.png, 88x96.
+ * It is the same in every direction; facing west mirrors it. */
+picture dance = { glob = "../graphics/brij/dance_??.bmp", position = { -44, -96 } };
+
+anim dance @ 28 = {
+    E = { body(dance00, dance00, dance01, dance01, dance03, dance03, dance02, dance02, dance04, dance04, dance05, dance05, dance03, dance03, dance04, dance04) };
+    W = { body(dance00, dance00, dance01, dance01, dance03, dance03, dance02, dance02, dance04, dance04, dance05, dance05, dance03, dance03, dance04, dance04) };
+    S = { body(dance00, dance00, dance01, dance01, dance03, dance03, dance02, dance02, dance04, dance04, dance05, dance05, dance03, dance03, dance04, dance04) };
+    N = { body(dance00, dance00, dance01, dance01, dance03, dance03, dance02, dance02, dance04, dance04, dance05, dance05, dance03, dance03, dance04, dance04) };
+};

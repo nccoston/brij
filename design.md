@@ -66,7 +66,7 @@ Unlocks: Ireland after the cenote; Washington, Detroit, Singapore and Jaipur aft
 1. The cave: the ground shakes, the water starts to drop.
 2. The song is heard in each place Brij has been: Mum and Dad in the cenote ("Pack the kettle. We're going home."), Maeve in the pub, Mr. Tan at the cable station, Nani in Jaipur.
 3. The map: east across the Pacific to the Yucatan for Mum and Dad, then home.
-4. The pier at sunrise: Augustin is waiting. Brij sings Mum the song, and the four of them dance.
+4. The pier at sunrise: Augustin is waiting. Brij sings Mum the song, and the four of them dance. Each has a `dance` animation of six poses (sheets `paintings/*_dance.png`, cut out by `dance_frames` in `tools/art.py`); the script starts them a beat apart, turns them now and then, and has everybody jump together at the end.
 5. The last picture: THE END.
 
 Esc skips a scene at a time. The scenes are driven by `gFinale` (see `finaleShot` in the rooms, `homeward` in `map.scc`, and `party.scc`).
@@ -84,7 +84,7 @@ Esc skips a scene at a time. The scenes are driven by `gFinale` (see `finaleShot
 
 North star: the VGA look of Fate of Atlantis and Last Crusade. Painted backgrounds reduced to 320x200 with per-room palettes and dithering, a flat bordered verb panel, crisp outlined speech text, a travel map with red route lines.
 
-**Sources.** High-resolution art lives in `paintings/`, generated with Magnific from prompts in the idiom "pixel art background for a 1992 LucasArts VGA point-and-click adventure, hand-painted 256-colour style, visible dithering, no people, no text". Edits (night relight, the saloon-style pier sign, the sunrise ending) were done by reference-editing an existing painting, which keeps composition. Each character is one sheet on a flat green key: 4 rows of 6 poses for Brij, 6 for Augustin, 4 for everyone else.
+**Sources.** High-resolution art lives in `paintings/`, generated with Magnific from prompts in the idiom "pixel art background for a 1992 LucasArts VGA point-and-click adventure, hand-painted 256-colour style, visible dithering, no people, no text". Edits (night relight, the saloon-style pier sign, the sunrise ending) were done by reference-editing an existing painting, which keeps composition. Each character is one sheet on a flat green key: 4 rows of 6 poses for Brij, 6 for Augustin, 4 for everyone else. Brij, Augustin, Mum and Dad also have a sheet of six dance poses for the finale.
 
 **Pipeline.** `make art` runs three tools:
 - `tools/font.py` writes the hand-drawn pixel font as `fonts/talk.bmp` (outlined, speech) and `fonts/ui.bmp` (plain, panel and dialogue choices).

@@ -4,6 +4,9 @@
 #include "common.sch"
 #include "verbs.sch"
 
+// the "dance" animation has the same number in all four costumes
+#define DANCE_ANIM 28
+
 room Party {
 
     image = "graphics/rooms/party.bmp";
@@ -11,8 +14,8 @@ room Party {
     boxd = "graphics/rooms/party.box";
     trans = 0;
 
-    // One dancer, one frame: how high off the deck (0 to 6) and which way to face.
-    // Directions: 0 west, 1 east, 2 south, 3 north.
+    // One dancer: how high off the deck, and (if dir is 0 or more) which way to
+    // face. Directions: 0 west, 1 east, 2 south. Facing west mirrors the dance.
     local script pose(int who, int up, int dir) {
         setCurrentActor(who);
         setActorElevation(up);
@@ -21,7 +24,7 @@ room Party {
     }
 
     local script entry() {
-        int beat, step, phase, up, off, a, b, c;
+        int beat, phase, up;
 
         Verbs::showVerbs(0);
         ResRoom::playMusic(0);
@@ -66,51 +69,45 @@ room Party {
                 actorSay(dad, "Then there's only one thing to do.");
                 waitForMessage();
 
-                // the dance: a hop every six frames, a turn every beat
+                // The dance. Each costume has a "dance" animation of six poses
+                // (see costumes/*.scost); they start a beat apart so nobody is in step.
                 ResRoom::playMusic(ResRoom::endingMusic);
-                step = 0;
-                for(beat = 0 ; beat < 72 ; beat++) {
-                    if(beat == 3)
+                // A beat is 24 sixtieths of a second. Each pose is held for about one beat.
+                setCurrentActor(VAR_EGO); setActorAnimSpeed(6);
+                setCurrentActor(mum); setActorAnimSpeed(6);
+                setCurrentActor(dad); setActorAnimSpeed(6);
+                setCurrentActor(augustin); setActorAnimSpeed(6);
+                for(beat = 0 ; beat < 74 ; beat++) {
+                    if(beat == 0) animateActor(VAR_EGO, DANCE_ANIM);
+                    if(beat == 1) animateActor(mum, DANCE_ANIM);
+                    if(beat == 2) animateActor(dad, DANCE_ANIM);
+                    if(beat == 3) animateActor(augustin, DANCE_ANIM);
+                    if(beat == 6)
                         actorSay(0xFF, "The stones have been quiet ever since.");
-                    if(beat == 20)
+                    if(beat == 24)
                         actorSay(0xFF, "The tide comes in as high as it should, and no higher.");
-                    if(beat == 37)
+                    if(beat == 42)
                         actorSay(0xFF, "And at ten past three, the set picks up nothing at all.");
-                    // which way each of them faces on this beat
-                    // (Brij spins all the way round; Mum and Dad turn to each other and away)
-                    a = 2; b = 2; c = 2;
-                    if(step == 0) { a = 1; b = 0; }
-                    if(step == 1) { c = 1; }
-                    if(step == 2) { a = 0; b = 1; }
-                    if(step == 3) { a = 3; c = 0; }
-                    // the last eight beats: everybody faces front and jumps together
-                    if(beat >= 64) { a = 2; b = 2; c = 2; }
-                    for(phase = 0 ; phase < 6 ; phase++) {
-                        up = phase;
-                        if(up > 2) up = 5 - up;
-                        up = up * 4;
-                        off = 8 - up;
-                        if(beat >= 64) off = up;
-                        if(phase == 0) {
-                            pose(VAR_EGO, up, a);
-                            pose(mum, off, b);
-                            pose(dad, up, c);
-                            if(beat >= 64) pose(augustin, up, 2);
-                            else {
-                                if(step == 0) pose(augustin, 0, 0);
-                                if(step == 2) pose(augustin, 0, 1);
-                            }
-                        } else {
+                    // now and then somebody turns round, which mirrors their steps
+                    if(beat == 12) { pose(VAR_EGO, 0, 0); pose(dad, 0, 0); }
+                    if(beat == 24) { pose(mum, 0, 0); pose(augustin, 0, 1); }
+                    if(beat == 36) { pose(VAR_EGO, 0, 1); pose(dad, 0, 1); }
+                    if(beat == 48) { pose(mum, 0, 1); pose(augustin, 0, 0); }
+                    if(beat < 62)
+                        delay(24);
+                    else {
+                        // the last twelve beats: everybody jumps together
+                        for(phase = 0 ; phase < 6 ; phase++) {
+                            up = phase;
+                            if(up > 2) up = 5 - up;
+                            up = up * 4;
                             pose(VAR_EGO, up, -1);
-                            pose(mum, off, -1);
+                            pose(mum, up, -1);
                             pose(dad, up, -1);
-                            if(beat >= 64) pose(augustin, up, -1);
-                            else if(step == 1 || step == 3) pose(augustin, up / 2, -1);
+                            pose(augustin, up, -1);
+                            delay(4);
                         }
-                        breakScript();
                     }
-                    step++;
-                    if(step > 3) step = 0;
                 }
                 waitForMessage();
             } override {
