@@ -1,0 +1,74 @@
+/* BRIJ - actors and costumes */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "actors.sch"
+
+room Actors {
+
+    cost brijCost = "brij.cost";
+    cost augustinCost = "augustin.cost";
+    cost clerkCost = "clerk.cost";
+    cost dadCost = "dad.cost";
+    cost maeveCost = "maeve.cost";
+    cost mumCost = "mum.cost";
+    cost foremanCost = "foreman.cost";
+    cost tanCost = "tan.cost";
+    cost naniCost = "nani.cost";
+    cost hollisterCost = "hollister.cost";
+
+    // Everybody Brij meets is set up the same way. Rooms place their own
+    // people on entry, which is also when the engine works out their size.
+    script setupPerson(int who, int costume, int colour) {
+        setCurrentActor(who);
+        initActor();
+        setActorCostume(costume);
+        setActorWalkSpeed(2, 1);
+        setActorTalkColor(colour);
+        setActorWidth(20);
+        setActorAnimSpeed(4);
+        setObjectClass(who, [ 0x80 + Person ]);
+    }
+
+    script setupActors() {
+        setCurrentActor(brij);
+        initActor();
+        setActorCostume(brijCost);
+        setActorName("Brij");
+        setActorWalkSpeed(2, 1);
+        setActorTalkColor(BRIJ_TALK_COLOR);
+        setActorWidth(24);
+        setActorAnimSpeed(3);
+
+        VAR_EGO = brij;
+
+        setupPerson(augustin, augustinCost, AUGUSTIN_COLOR);
+        setupPerson(clerk, clerkCost, CLERK_COLOR);
+        setupPerson(dad, dadCost, DAD_COLOR);
+        setupPerson(maeve, maeveCost, MAEVE_COLOR);
+        setupPerson(mum, mumCost, MUM_COLOR);
+        setupPerson(foreman, foremanCost, FOREMAN_COLOR);
+        setupPerson(tan, tanCost, TAN_COLOR);
+        setupPerson(nani, naniCost, NANI_COLOR);
+        setupPerson(hollister, hollisterCost, HOLLISTER_COLOR);
+
+        // the three who stand behind a counter are outside the walk boxes
+        // and are clipped by the furniture in front of them
+        setCurrentActor(clerk);
+        setActorIgnoreBoxes();
+        setActorZClip(1);
+        setCurrentActor(maeve);
+        setActorIgnoreBoxes();
+        setActorZClip(1);
+        setCurrentActor(tan);
+        setActorIgnoreBoxes();
+        setActorZClip(1);
+
+        setCurrentActor(VAR_EGO);
+    }
+
+    // Called before every room entry; nothing to load yet.
+    script loadObjects() {
+        return;
+    }
+}

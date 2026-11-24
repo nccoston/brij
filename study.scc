@@ -1,0 +1,291 @@
+/* BRIJ - Dad's study in Washington. The strongroom key is hidden where they met. */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "verbs.sch"
+#include "dialog.sch"
+#include "inventory.sch"
+
+// declared ahead so scripts can name them before they are defined
+room Study {
+    object augustinObj;
+}
+
+room Study {
+
+    image = "graphics/rooms/study.bmp";
+    zplane = { "graphics/rooms/study_mask1.bmp" };
+    boxd = "graphics/rooms/study.box";
+    trans = 0;
+
+    bit beenHere, sawBase;
+
+    // "Where we met": the globe wants a fingertip in the right place.
+    local script pressGlobe() {
+        char* sentence;
+
+        sentence = 0;
+        sentence[0] = "Press Santa Monica.";
+        Dialog::dialogAdd(sentence);
+        sentence = 0;
+        sentence[0] = "Press Washington.";
+        Dialog::dialogAdd(sentence);
+        sentence = 0;
+        sentence[0] = "Press Sligo.";
+        Dialog::dialogAdd(sentence);
+        sentence = 0;
+        sentence[0] = "Press Singapore.";
+        Dialog::dialogAdd(sentence);
+        sentence = 0;
+        sentence[0] = "Leave it be.";
+        Dialog::dialogAdd(sentence);
+        sentence = 0;
+        Dialog::dialogStart(BRIJ_DIM_COLOR, BRIJ_COLOR);
+        do breakScript() while(selectedSentence < 0);
+        Dialog::dialogHide();
+        Dialog::dialogClear(1);
+        Dialog::dialogEnd();
+        switch(selectedSentence) {
+        case 0:
+            egoSay("Home. Nothing. They met a long way from home.");
+            break;
+        case 1:
+            egoSay("Nothing. He was born here. He didn't meet her here.");
+            break;
+        case 2:
+            egoSay("Nothing. That's where I found her, not where he did.");
+            break;
+        case 3:
+            cutscene(2) {
+                egoSay("Singapore. There's a dimple in the paper the size of a fingertip.");
+                waitForMessage();
+                startSound(ResRoom::clickSnd);
+                delay(40);
+                egoSay("The base drops open. One brass key, tagged in Dad's writing.");
+                waitForMessage();
+                egoSay("'For whoever remembers.'");
+                waitForMessage();
+            }
+            gotKey = 1;
+            startSound(ResRoom::pickupSnd);
+            pickupObject(Inventory::key, Inventory);
+            break;
+        }
+    }
+
+    object augustinObj {
+        name = "Augustin";
+        verb(int vrb, int objA, int objB) {
+        case TalkTo:
+            unless(gotKey) {
+                actorSay(augustin, "Where they met, your mother said. So where did they meet? And what in this room knows where that is?");
+                return;
+            }
+            ResRoom::hint(augustin);
+            return;
+        case LookAt:
+            egoSay("Augustin is reading the spines of Dad's books with his head on one side.");
+            return;
+        }
+    }
+
+    object window {
+        x = 40;
+        y = 24;
+        w = 40;
+        h = 64;
+        name = "window";
+        dir = WEST;
+        hs_x = 50;
+        hs_y = 92;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("R Street in the rain. A black car has been parked across the way since I got here.");
+            return;
+        case Open:
+            egoSay("I'd rather the black car didn't hear me.");
+            return;
+        }
+    }
+
+    object globe {
+        x = 88;
+        y = 64;
+        w = 32;
+        h = 48;
+        name = "globe";
+        dir = WEST;
+        hs_x = 26;
+        hs_y = 54;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Dad's globe. He'd spin it at dinner and make us guess where his finger would stop.");
+            waitForMessage();
+            if(gotKey)
+                egoSay("The base is hanging open. It kept its secret twenty-five years.");
+            else
+                egoSay("The brass base is a good deal thicker than a globe needs.");
+            sawBase = 1;
+            return;
+        case Use:
+        case Push:
+        case Open:
+            if(gotKey) {
+                egoSay("It's given up what it had.");
+                return;
+            }
+            pressGlobe();
+            return;
+        case Pull:
+        case PickUp:
+            egoSay("It weighs as much as I do.");
+            return;
+        }
+    }
+
+    object desk {
+        x = 120;
+        y = 48;
+        w = 72;
+        h = 40;
+        name = "desk";
+        dir = NORTH;
+        hs_x = 36;
+        hs_y = 68;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Letters from the Hollister Radio Corporation. The offers go up and the manners go down.");
+            waitForMessage();
+            egoSay("The last one just says: 'We will have the long-wave patents either way.'");
+            return;
+        case Open:
+            egoSay("The drawer's underneath.");
+            return;
+        }
+    }
+
+    object drawer {
+        x = 160;
+        y = 88;
+        w = 24;
+        h = 24;
+        name = "drawer";
+        dir = NORTH;
+        hs_x = 10;
+        hs_y = 30;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+        case Open:
+        case Pull:
+            egoSay("Pipe cleaners, and a steamer ticket stub. Singapore to Penang, March 1911. He kept everything.");
+            return;
+        }
+    }
+
+    object clock {
+        x = 152;
+        y = 24;
+        w = 16;
+        h = 24;
+        name = "clock";
+        dir = NORTH;
+        hs_x = 8;
+        hs_y = 92;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Stopped at ten past three. I'm starting to think the clocks are in on it.");
+            return;
+        case Use:
+        case Open:
+            egoSay("It can stay stopped. It's the only clock I've met that's right once a night.");
+            return;
+        }
+    }
+
+    object bookshelves {
+        x = 200;
+        y = 32;
+        w = 32;
+        h = 72;
+        name = "bookshelves";
+        dir = NORTH;
+        hs_x = 12;
+        hs_y = 82;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Tide tables. Thirty years of them, from every port he ever passed through.");
+            waitForMessage();
+            egoSay("I used to think that was a dull thing to collect.");
+            return;
+        case PickUp:
+            egoSay("I've a notebook full of the ones that matter.");
+            return;
+        }
+    }
+
+    object door {
+        x = 240;
+        y = 24;
+        w = 32;
+        h = 96;
+        name = "door";
+        dir = EAST;
+        hs_x = -4;
+        hs_y = 96;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The hall, the front steps, and Union Station.");
+            return;
+        case Open:
+        case Use:
+        case WalkTo:
+            ResRoom::goRoom(Map);
+            return;
+        }
+    }
+
+    // Autoplay: what a player would do here (see common.sch).
+    local script selfTest() {
+        delay(60);
+        T_SETTLE;
+        doSentence(LookAt, desk, 0, 0);
+        T_SETTLE;
+        doSentence(Use, globe, 0, 0);
+        gPick = 1;
+        T_PICK;
+        T_SETTLE;
+        doSentence(Use, globe, 0, 0);
+        gPick = 3;
+        T_PICK;
+        delay(60);
+        T_SETTLE;
+        dbgPrint("TEST study, key %i{gotKey}");
+        doSentence(WalkTo, door, 0, 0);
+    }
+
+    local script entry() {
+        if(gTest) selfTest();
+        ResRoom::enterPlace();
+        ResRoom::playAmbience(0);
+        ResRoom::playMusic(ResRoom::cityMusic);
+        gPlace = PLACE_WASHINGTON;
+        if(gPath == PATH_TEAM) {
+            actorObject[augustin] = augustinObj;
+            putActorAt(augustin, 216, 128, Study);
+        }
+        putActorAt(VAR_EGO, 236, 118, Study);
+        walkActorTo(VAR_EGO, 170, 126);
+        unless(beenHere) {
+            beenHere = 1;
+            waitForActor(VAR_EGO);
+            egoSay("Dad's study. The house has been shut since spring, and it still smells of pipe.");
+        }
+    }
+}

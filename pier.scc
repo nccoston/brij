@@ -1,0 +1,466 @@
+/* BRIJ - Room 2: Santa Monica pier, outside the shop. Augustin waits here. */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "verbs.sch"
+#include "actors.sch"
+#include "dialog.sch"
+#include "inventory.sch"
+#include "workshop.sch"
+#include "pier.sch"
+#include "augustin_anim.sch"
+
+room Pier {
+
+    image = "graphics/rooms/pier.bmp";
+    zplane = { "graphics/rooms/pier_mask1.bmp" };
+    boxd = "graphics/rooms/pier.box";
+    trans = 0;
+
+    bit beenHere;
+
+    // Brij hands over the telegram; Augustin recognises the words.
+    script showTelegramToAugustin() {
+        cutscene(2) {
+            try {
+                actorFace(augustin, VAR_EGO);
+                actorFace(VAR_EGO, augustin);
+                actorSay(augustin, "Merida. March.");
+                waitForMessage();
+                delay(30);
+                actorSay(augustin, "Stay away from the water.");
+                waitForMessage();
+                actorSay(augustin, "That's the third group, Brij. Every night. I worked it out in June.");
+                waitForMessage();
+                egoSay("The signal is saying what my father said.");
+                waitForMessage();
+                actorSay(augustin, "Or your father was saying what the signal said.");
+                waitForMessage();
+                actorSay(augustin, "Take the wire. Get your antenna up over the roof and listen tonight.");
+                waitForMessage();
+                actorSay(augustin, "And keep the telegram. It's yours.");
+                waitForMessage();
+            } override {
+                if(VAR_OVERRIDE)
+                    actorSay(0xFF, "");
+            }
+        }
+        pickupObject(Inventory::wire, Inventory);
+        gaveTelegram = 1;
+        egoSay("Two hundred feet of copper. That's a real antenna.");
+    }
+
+    // The Fate of Atlantis question: who goes, and how.
+    local script choosePath() {
+        char* sentence;
+
+        cutscene(1) {
+            actorSay(augustin, "One thing before Thursday. How do you mean to do this?");
+            waitForMessage();
+        }
+        sentence = 0;
+        sentence[0] = "Come with me. Two sets of ears are better than one.";
+        Dialog::dialogAdd(sentence);
+        sentence = 0;
+        sentence[0] = "Alone. I'll think my way through it.";
+        Dialog::dialogAdd(sentence);
+        sentence = 0;
+        sentence[0] = "Alone. And I'm done asking nicely.";
+        Dialog::dialogAdd(sentence);
+        sentence = 0;
+        Dialog::dialogStart(BRIJ_DIM_COLOR, BRIJ_COLOR);
+        do breakScript() while(selectedSentence < 0);
+        Dialog::dialogHide();
+        cutscene() {
+            sentence = dialogList[selectedSentence];
+            egoSay("%s{sentence}");
+            waitForMessage();
+            switch(selectedSentence) {
+            case 0:
+                gPath = PATH_TEAM;
+                actorSay(augustin, "I was hoping you would ask. I'll bring the suitcase.");
+                break;
+            case 1:
+                gPath = PATH_WITS;
+                actorSay(augustin, "Then think like a radio man. Every lock is a circuit. Find where it's open.");
+                waitForMessage();
+                actorSay(augustin, "I'll keep the watch here. Come and tell me what you find.");
+                break;
+            case 2:
+                gPath = PATH_FISTS;
+                actorSay(augustin, "Then go carefully, and only lean on what deserves it.");
+                waitForMessage();
+                actorSay(augustin, "I'll keep the watch here. Come and tell me what you find.");
+                break;
+            }
+            waitForMessage();
+        }
+        Dialog::dialogClear(1);
+        Dialog::dialogEnd();
+    }
+
+    local script talkToAugustin() {
+        char* sentence;
+
+        if(actOneDone) {
+            actorFace(augustin, VAR_EGO);
+            ResRoom::hint(augustin);
+            return;
+        }
+
+        cutscene(1) {
+            try {
+                actorFace(augustin, VAR_EGO);
+                unless(metAugustin) {
+                    actorSay(augustin, "You're the radio man from upstairs.");
+                    waitForMessage();
+                    egoSay("Brij. And you're the man who's been on my pier every night this week.");
+                    waitForMessage();
+                    actorSay(augustin, "Augustin Reyes. Guadalajara, by way of Ensenada. I chase noises.");
+                    waitForMessage();
+                    metAugustin = 1;
+                    setObjectName(augustinObj, "Augustin");
+                } else {
+                    actorSay(augustin, "Brij.");
+                    waitForMessage();
+                }
+            } override {
+                if(VAR_OVERRIDE) {
+                    actorSay(0xFF, "");
+                    metAugustin = 1;
+                    setObjectName(augustinObj, "Augustin");
+                }
+            }
+        }
+
+        dialogLoop: while(1) {
+            sentence = 0;
+            unless(askedSignal)
+                sentence[0] = "What are you listening for?";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            if(askedSignal && !askedParents)
+                sentence[0] = "My parents went missing this spring.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            if(askedSignal && !gaveTelegram)
+                sentence[0] = "I need more wire for my antenna.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            if(Workshop::decoded && !actOneDone)
+                sentence[0] = "The signal is a position. In the Yucatan.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            sentence[0] = "I'll leave you to it.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+
+            Dialog::dialogStart(BRIJ_DIM_COLOR, BRIJ_COLOR);
+            do breakScript() while(selectedSentence < 0);
+            Dialog::dialogHide();
+            cutscene() {
+                sentence = dialogList[selectedSentence];
+                egoSay("%s{sentence}");
+                waitForMessage();
+                switch(selectedSentence) {
+                case 0:
+                    actorSay(augustin, "Same thing you are, I think. Ten past three. Four groups, over and over.");
+                    waitForMessage();
+                    actorSay(augustin, "It isn't Morse. It's older than Morse. Somebody is ringing bells at us.");
+                    waitForMessage();
+                    actorSay(augustin, "From the south. A long way south.");
+                    waitForMessage();
+                    askedSignal = 1;
+                    break;
+                case 1:
+                    actorSay(augustin, "I'm sorry. Where?");
+                    waitForMessage();
+                    egoSay("Dad in the Yucatan. Mum in Ireland. The same month.");
+                    waitForMessage();
+                    actorSay(augustin, "The Yucatan.");
+                    waitForMessage();
+                    actorSay(augustin, "That's where the bells are coming from, near enough.");
+                    waitForMessage();
+                    askedParents = 1;
+                    break;
+                case 2:
+                    actorSay(augustin, "Two hundred feet of copper on that spool. It isn't for lending.");
+                    waitForMessage();
+                    actorSay(augustin, "Unless you've got something to show me. Something that says you're in this.");
+                    waitForMessage();
+                    actorSay(augustin, "Not just curious.");
+                    waitForMessage();
+                    askedWire = 1;
+                    break;
+                case 3:
+                    actorSay(augustin, "Then we're going.");
+                    waitForMessage();
+                    actorSay(augustin, "My cousin runs a freighter out of San Pedro. Thursday, at dawn.");
+                    waitForMessage();
+                    egoSay("Thursday.");
+                    waitForMessage();
+                    actorSay(augustin, "Bring the log. And whatever your mother would tell you to bring.");
+                    waitForMessage();
+                    actOneDone = 1;
+                    break;
+                case 4:
+                    actorSay(augustin, "Keep listening.");
+                    break;
+                }
+                waitForMessage();
+            }
+            Dialog::dialogClear(1);
+            if(selectedSentence == 4 || actOneDone) break dialogLoop;
+        }
+        Dialog::dialogEnd();
+
+        if(actOneDone) {
+            choosePath();
+            do breakScript() until(gPath);
+            do breakScript() until(verbsOn);
+            ResRoom::goRoom(EndCard);
+        }
+    }
+
+    object augustinObj {
+        name = "stranger";
+        verb(int vrb, int objA, int objB) {
+        case TalkTo:
+            talkToAugustin();
+            return;
+        case LookAt:
+            unless(metAugustin) {
+                egoSay("A stranger with a suitcase receiver and a spool of wire, listening to the sea.");
+                return;
+            }
+            egoSay("Augustin. He hears the same thing I do, which makes two of us in the whole world.");
+            return;
+        case PickUp:
+        case Push:
+        case Pull:
+            egoSay("He's bigger than he looks.");
+            return;
+        case GivenTo:
+            if(objB == Inventory::telegram) {
+                unless(gaveTelegram) {
+                    showTelegramToAugustin();
+                    return;
+                }
+                actorSay(augustin, "I've read it. Keep it close.");
+                return;
+            }
+            actorSay(augustin, "Hold on to that. You'll need it before I do.");
+            return;
+        }
+    }
+
+    object boardwalk {
+        x = 288;
+        y = 112;
+        w = 32;
+        h = 32;
+        name = "boardwalk to town";
+        dir = EAST;
+        hs_x = 14;
+        hs_y = 22;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The boardwalk, the streetcar, San Pedro harbour, and after that the rest of the world.");
+            return;
+        case WalkTo:
+        case Use:
+            unless(actOneDone) {
+                egoSay("Nothing in town is open at three in the morning. And the signal is here.");
+                return;
+            }
+            ResRoom::goRoom(Map);
+            return;
+        }
+    }
+
+    object moon {
+        x = 208;
+        y = 8;
+        w = 24;
+        h = 24;
+        name = "moon";
+        dir = NORTH;
+        hs_x = -8;
+        hs_y = 120;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Same moon over Merida. Same moon over Sligo. That's about all we're sharing these days.");
+            return;
+        case PickUp:
+            egoSay("Dad promised it to me when I was six. I'm still waiting.");
+            return;
+        }
+    }
+
+    object lampPost {
+        x = 272;
+        y = 16;
+        w = 16;
+        h = 96;
+        name = "lamp post";
+        dir = EAST;
+        hs_x = -20;
+        hs_y = 112;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            if(Workshop::antennaUp)
+                egoSay("City property, and now one end of my antenna. Nobody's complained yet.");
+            else
+                egoSay("The only light on this end of the pier. Augustin picked his spot well.");
+            return;
+        case Push:
+        case Pull:
+            egoSay("It's bolted down. The city thought of that.");
+            return;
+        }
+    }
+
+    object receiver {
+        x = 224;
+        y = 88;
+        w = 48;
+        h = 40;
+        name = "suitcase receiver";
+        dir = EAST;
+        hs_x = -12;
+        hs_y = 36;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("A suitcase receiver. Better than mine, and he knows it.");
+            return;
+        case Use:
+        case PickUp:
+        case Open:
+            egoSay("Not without asking.");
+            return;
+        }
+    }
+
+    object shopDoor {
+        x = 16;
+        y = 64;
+        w = 24;
+        h = 40;
+        name = "shop door";
+        dir = NORTH;
+        hs_x = 10;
+        hs_y = 40;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Home. The shop downstairs, the workshop up.");
+            return;
+        case Open:
+        case Use:
+        case WalkTo:
+            walkActorTo(VAR_EGO, 26, 104);
+            waitForActor(VAR_EGO);
+            startSound(ResRoom::doorSnd);
+            ResRoom::goRoom(Workshop);
+            return;
+        }
+    }
+
+    object sign {
+        x = 88;
+        y = 32;
+        w = 72;
+        h = 32;
+        name = "sign";
+        dir = NORTH;
+        hs_x = 26;
+        hs_y = 82;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Santa Monica Pier. End of the trail, it says underneath. Dad always said it was the start of one.");
+            return;
+        case Push:
+        case Pull:
+            egoSay("The city would have opinions about that.");
+            return;
+        }
+    }
+
+    object ocean {
+        x = 144;
+        y = 72;
+        w = 176;
+        h = 16;
+        name = "Pacific";
+        dir = NORTH;
+        hs_x = 36;
+        hs_y = 42;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Due south, two thousand miles of that, and then the Yucatan.");
+            waitForMessage();
+            egoSay("Dad said stay away from the water. He didn't say which water.");
+            return;
+        case Use:
+        case PickUp:
+            egoSay("I'll need something bigger than a bucket.");
+            return;
+        }
+    }
+
+    // Autoplay: what a player would do here (see common.sch).
+    local script selfTest() {
+        delay(60);
+        T_SETTLE;
+        unless(actOneDone) {
+            doSentence(TalkTo, augustin, 0, 0);
+            gPick = 3;
+            T_PICK;
+            gPick = gTest - 1;
+            T_PICK;
+            return;
+        }
+        dbgPrint("TEST pier");
+        if(gPath == PATH_WITS && knowsTube && !knowsCairn && getObjectOwner(Inventory::tube) != VAR_EGO) {
+            doSentence(WalkTo, shopDoor, 0, 0);
+            return;
+        }
+        if(foundMum && !gotSong && getObjectOwner(Inventory::photo) != VAR_EGO) {
+            doSentence(WalkTo, shopDoor, 0, 0);
+            return;
+        }
+        doSentence(TalkTo, augustin, 0, 0);
+        T_SETTLE;
+        doSentence(WalkTo, boardwalk, 0, 0);
+    }
+
+    local script entry() {
+        if(gTest) selfTest();
+        ResRoom::enterPlace();
+        ResRoom::playMusic(ResRoom::pierMusic);
+        ResRoom::playAmbience(ResRoom::wavesSnd);
+        actorObject[augustin] = augustinObj;
+        putActorAt(augustin, 208, 124, Pier);
+        animateActor(augustin, augustin_anim_listen);
+        if(gPlace != PLACE_HOME) {
+            // back from the map, along the boardwalk
+            gPlace = PLACE_HOME;
+            putActorAt(VAR_EGO, 304, 134, Pier);
+            walkActorTo(VAR_EGO, 262, 132);
+            return;
+        }
+        putActorAt(VAR_EGO, 26, 104, Pier);
+        walkActorTo(VAR_EGO, 72, 120);
+        unless(beenHere) {
+            beenHere = 1;
+            waitForActor(VAR_EGO);
+            egoSay("He's there again. Same spot, same suitcase, same time.");
+        }
+    }
+}

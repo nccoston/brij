@@ -1,0 +1,186 @@
+/* BRIJ - shared declarations.
+ * Interface scaffolding adapted from ScummC's OpenQuest example
+ * (GPL-2.0, Alban Bedel / Gerrit Karius). Game content is original.
+ */
+
+// The nine Fate-of-Atlantis verbs
+verb Give,   Open,   Close;
+verb PickUp, LookAt, TalkTo;
+verb Use,    Push,   Pull;
+
+verb WalkTo, WalkToXY;
+
+// pseudo verbs used as object callbacks
+verb UsedWith;
+verb InventoryObject;
+verb Icon, Preposition, SetBoxes;
+// sent to a person's object when something is given to them (objB is the item)
+verb GivenTo;
+
+bit verbsOn, cursorOn, cursorLoaded;
+int sntcVerb, sntcObjA, sntcObjADesc, sntcObjB, sntcObjBDesc;
+int* invObj;
+
+// The sentence line
+verb SntcLine;
+
+// Inventory slots and arrows
+verb invSlot0 @ 100, invSlot1 @ 101, invSlot2 @ 102, invSlot3 @ 103,
+     invSlot4 @ 104, invSlot5 @ 105, invSlot6 @ 106, invSlot7 @ 107;
+verb invUp, invDown;
+int invOffset;
+#define INVENTORY_COL   4
+#define INVENTORY_LINE  2
+#define INVENTORY_SLOTS (INVENTORY_COL*INVENTORY_LINE)
+
+// Interface colours (fixed palette slots, see tools/gfx.py)
+#define VERB_COLOR       15
+#define VERB_HI_COLOR    6
+#define VERB_DIM_COLOR   11
+#define VERB_BACK_COLOR  13
+#define SNTC_COLOR       9
+
+// Object classes
+class Openable, Pickable, Person;
+
+// Preposition inserted between verb and second object ("to", "with")
+char *sntcPrepo;
+
+// set by a boot parameter to skip title and intro (scummvm -b 1)
+bit skipIntro;
+
+// actor -> object mapping for actors that respond to verbs
+int *actorObject;
+
+// Actors
+actor brij;
+#define BRIJ_COLOR      11
+#define BRIJ_DIM_COLOR  3
+
+actor augustin;
+#define AUGUSTIN_COLOR  9
+#define BRIJ_TALK_COLOR 6
+
+// The rest of the cast, with their speech colours
+actor clerk;
+actor dad;
+actor maeve;
+actor mum;
+actor foreman;
+actor tan;
+actor nani;
+actor hollister;
+#define CLERK_COLOR     7
+#define DAD_COLOR       10
+#define MAEVE_COLOR     12
+#define MUM_COLOR       4
+#define FOREMAN_COLOR   2
+#define TAN_COLOR       1
+#define NANI_COLOR      8
+#define HOLLISTER_COLOR 5
+
+// ---------------------------------------------------------------- story state
+// Which way Brij chose to travel at the end of Act One
+int gPath;
+#define PATH_TEAM  1
+#define PATH_WITS  2
+#define PATH_FISTS 3
+
+// Where Brij is on the travel map
+int gPlace;
+#define PLACE_HOME       0
+#define PLACE_YUCATAN    1
+#define PLACE_IRELAND    2
+#define PLACE_WASHINGTON 3
+#define PLACE_DETROIT    4
+#define PLACE_SINGAPORE  5
+#define PLACE_JAIPUR     6
+#define PLACE_NEWZEALAND 7
+
+bit gotBundle, foundDad, knowsTube, knowsCairn, foundMum;
+bit gotKey, gotCoil, gotBearing, gotSong, builtSet, hollisterGone;
+
+// ------------------------------------------------------------------ autoplay
+// scummvm -b 1PNN brij plays the game by itself on path P from point NN
+// (see main). Every room has a selfTest script that does what a player
+// would; these are the waits they share.
+int gTest, gPick;
+#define T_SETTLE delay(40); do breakScript() while(isScriptRunning(VAR_SENTENCE_SCRIPT) || !cursorOn || !verbsOn || VAR_HAVE_MSG)
+#define T_PICK do breakScript() until(selectedSentence == -1 && numActiveDialog > 0); delay(10); selectedSentence = gPick; breakScript()
+
+// Rooms
+room Title;
+room EndCard;
+room Map;
+room Merida;
+room Cenote;
+room Pub;
+room Cairn;
+room Study;
+room Factory;
+room Cable;
+room Jantar;
+room Cove;
+room Cave;
+room Ending;
+
+// Music and ambience that should keep looping (0 for none)
+int musicSnd, ambienceSnd;
+
+room ResRoom {
+    chset chtest;
+    chset dialogCharset;
+
+    sound titleMusic;
+    sound voyageMusic;
+    sound endingMusic;
+    sound workshopMusic;
+    sound pierMusic;
+    sound yucatanMusic;
+    sound irelandMusic;
+    sound cityMusic;
+    sound singaporeMusic;
+    sound jaipurMusic;
+    sound stormMusic;
+    sound finaleMusic;
+    sound wavesSnd;
+    sound stormSnd;
+    sound dripsSnd;
+    sound pubSnd;
+    sound tuneSnd;
+    sound signalSnd;
+    sound doorSnd;
+    sound pickupSnd;
+    sound wireSnd;
+    sound pencilSnd;
+    sound telegraphSnd;
+    sound whistleSnd;
+    sound fanSnd;
+    sound splashSnd;
+    sound vaultSnd;
+    sound thumpSnd;
+    sound clickSnd;
+    sound cartSnd;
+    sound bellSaSnd;
+    sound bellReSnd;
+    sound bellGaSnd;
+    sound bellPaSnd;
+    sound songSnd;
+
+    script playMusic(int snd);
+    script playAmbience(int snd);
+    script fadeIn();
+    script blackOut();
+    script hint(int who);
+    script enterPlace();
+    script goRoom(int dest);
+
+    script inputHandler(int area, int cmd, int btn);
+    script keyboardHandler(int key);
+    script inventoryHandler(int obj);
+    script showCursor();
+    script hideCursor();
+    script mouseWatch();
+    script defaultAction(int vrb, int objA, int objB);
+    script quit();
+}

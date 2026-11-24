@@ -1,0 +1,235 @@
+/* BRIJ - a cove on the Wellington coast, New Zealand: the last set gets built. */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "verbs.sch"
+#include "dialog.sch"
+#include "inventory.sch"
+
+// declared ahead so scripts can name them before they are defined
+room Cove {
+    object augustinObj;
+}
+
+room Cove {
+
+    image = "graphics/rooms/cove.bmp";
+    zplane = { "graphics/rooms/cove_mask1.bmp" };
+    boxd = "graphics/rooms/cove.box";
+    trans = 0;
+
+    bit beenHere;
+
+    object augustinObj {
+        name = "Augustin";
+        verb(int vrb, int objA, int objB) {
+        case TalkTo:
+            if(builtSet) {
+                actorSay(augustin, "Fifty kilowatts on the band, and close. He is in the cave, Brij. So is the stone.");
+                return;
+            }
+            ResRoom::hint(augustin);
+            return;
+        case LookAt:
+            egoSay("Augustin, a long way from Guadalajara, and grinning into the wind.");
+            return;
+        }
+    }
+
+    object track {
+        x = 0;
+        y = 104;
+        w = 24;
+        h = 24;
+        name = "track up the cliff";
+        dir = WEST;
+        hs_x = 48;
+        hs_y = 12;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The track back up to the road and the Wellington bus.");
+            return;
+        case Use:
+        case WalkTo:
+            ResRoom::goRoom(Map);
+            return;
+        }
+    }
+
+    object shed {
+        x = 0;
+        y = 40;
+        w = 96;
+        h = 40;
+        name = "boat shed";
+        dir = NORTH;
+        hs_x = 70;
+        hs_y = 76;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("A coastwatcher's shed. Nobody's watched this coast from it in years.");
+            return;
+        case Open:
+            egoSay("Nailed shut. Everything worth having is out on the porch.");
+            return;
+        }
+    }
+
+    object radioSet {
+        x = 40;
+        y = 80;
+        w = 24;
+        h = 24;
+        name = "old set";
+        dir = WEST;
+        hs_x = 38;
+        hs_y = 38;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            if(builtSet) {
+                egoSay("Grandpa's coil, Dad's tuning, Mum's bearing. A family set, with a lead running into the cave.");
+                return;
+            }
+            egoSay("A coastwatcher's long-wave set, left under the porch. Sound enough, but there's no coil in it.");
+            waitForMessage();
+            egoSay("Somebody took the heart out.");
+            return;
+        case Use:
+        case Open:
+            if(builtSet) {
+                egoSay("It's tuned and waiting. The other end of that lead is where I need to be.");
+                return;
+            }
+            egoSay("It's a box of valves without a coil. It wants the right heart putting in.");
+            return;
+        case UsedWith:
+            if(objB != Inventory::coil) {
+                egoSay("That's not what this set is missing.");
+                return;
+            }
+            cutscene(2) {
+                egoSay("Grandpa's coil goes in as if the set had been waiting for it.");
+                startSound(ResRoom::wireSnd);
+                waitForMessage();
+                egoSay("Dad's tables for the tuning. Mum's bearing for the lead. Nani's answer in my pocket.");
+                waitForMessage();
+                startSound(ResRoom::tuneSnd);
+                delay(120);
+                startSound(ResRoom::signalSnd);
+                egoSay("There's the stone. Loud enough to rattle the porch.");
+                waitForMessage();
+                egoSay("And there's a carrier sitting right on top of it. Fifty kilowatts, close.");
+                waitForMessage();
+                egoSay("Hollister got here first. He's in the cave.");
+                waitForMessage();
+            }
+            builtSet = 1;
+            setObjectOwner(Inventory::coil, 0);
+            return;
+        }
+    }
+
+    object dinghy {
+        x = 144;
+        y = 96;
+        w = 48;
+        h = 16;
+        name = "dinghy";
+        dir = NORTH;
+        hs_x = 20;
+        hs_y = 20;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Pulled up above the weed line. Which is a yard higher than the weed line ought to be.");
+            return;
+        case Use:
+        case Push:
+            egoSay("Stay away from the water. I'm walking.");
+            return;
+        }
+    }
+
+    object lighthouse {
+        x = 168;
+        y = 56;
+        w = 16;
+        h = 16;
+        name = "lighthouse";
+        dir = NORTH;
+        hs_x = 0;
+        hs_y = 52;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Pencarrow light. It has been telling ships about these rocks since before Mum was born.");
+            return;
+        }
+    }
+
+    object caveMouth {
+        x = 232;
+        y = 72;
+        w = 32;
+        h = 32;
+        name = "cave mouth";
+        dir = EAST;
+        hs_x = 4;
+        hs_y = 36;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("A sea cave. Every seventh wave it breathes out, and the breath has a note in it.");
+            return;
+        case Use:
+        case WalkTo:
+            unless(builtSet) {
+                egoSay("Not yet. Whatever I say to that stone has to reach the other three, and it won't without the set.");
+                return;
+            }
+            ResRoom::goRoom(Cave);
+            return;
+        }
+    }
+
+    // Autoplay: what a player would do here (see common.sch).
+    local script selfTest() {
+        delay(60);
+        T_SETTLE;
+        unless(builtSet) {
+            doSentence(Use, Inventory::coil, 0, radioSet);
+            delay(60);
+            T_SETTLE;
+        }
+        dbgPrint("TEST cove, set %i{builtSet}");
+        doSentence(WalkTo, caveMouth, 0, 0);
+    }
+
+    local script entry() {
+        if(gTest) selfTest();
+        ResRoom::enterPlace();
+        ResRoom::playAmbience(ResRoom::wavesSnd);
+        ResRoom::playMusic(ResRoom::stormMusic);
+        if(gPath == PATH_TEAM) {
+            actorObject[augustin] = augustinObj;
+            putActorAt(augustin, 130, 118, Cove);
+        }
+        if(gPlace == PLACE_NEWZEALAND && beenHere) {
+            // back out of the cave
+            putActorAt(VAR_EGO, 236, 108, Cove);
+            walkActorTo(VAR_EGO, 200, 114);
+            return;
+        }
+        gPlace = PLACE_NEWZEALAND;
+        putActorAt(VAR_EGO, 50, 116, Cove);
+        walkActorTo(VAR_EGO, 96, 118);
+        unless(beenHere) {
+            beenHere = 1;
+            waitForActor(VAR_EGO);
+            egoSay("Forty-one seventeen south. Mum was born twenty miles up this coast and never knew this was here.");
+        }
+    }
+}

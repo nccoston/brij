@@ -1,0 +1,495 @@
+/* BRIJ - the old Detroit Wireless Works, now Hollister property. Grandpa's
+ * coil is in the strongroom; the foreman is in front of it. */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "verbs.sch"
+#include "dialog.sch"
+#include "inventory.sch"
+
+// declared ahead so scripts can name them before they are defined
+room Factory {
+    object foremanObj;
+    object augustinObj;
+}
+
+room Factory {
+
+    image = "graphics/rooms/factory.bmp";
+    zplane = { "graphics/rooms/factory_mask1.bmp" };
+    boxd = "graphics/rooms/factory.box";
+    trans = 0;
+
+    bit beenHere, metForeman, toldFamily, foremanGone, heardRadio;
+
+    // The foreman leaves the floor: a blink of darkness and he's gone.
+    local script foremanLeaves() {
+        ResRoom::blackOut();
+        do breakScript() while(isScriptRunning(ResRoom::blackOut));
+        putActorAt(foreman, 0, 0, 0);
+        foremanGone = 1;
+        ResRoom::fadeIn();
+        do breakScript() while(isScriptRunning(ResRoom::fadeIn));
+        egoSay("Nobody between me and Grandpa's door.");
+    }
+
+    local script openStrongroom() {
+        if(gotCoil) {
+            egoSay("Empty now, apart from thirty years of dust and a smell of shellac.");
+            return;
+        }
+        unless(foremanGone) {
+            actorSay(foreman, "Hey. Nobody goes near that door. Mr. Hollister's orders.");
+            return;
+        }
+        unless(gotKey) {
+            egoSay("Locked. A keyhole the size of my thumb, and three locksmiths' worth of scratches round it.");
+            waitForMessage();
+            egoSay("Dad hid the key in the study in Washington.");
+            return;
+        }
+        cutscene(2) {
+            egoSay("Stamped Detroit Wireless Works, 1909. Same as the door.");
+            waitForMessage();
+            startSound(ResRoom::vaultSnd);
+            delay(120);
+            egoSay("Grandpa's door. It only ever wanted the family.");
+            waitForMessage();
+            egoSay("And there it is on the middle shelf, under a dust sheet. The long-wave coil.");
+            waitForMessage();
+        }
+        gotCoil = 1;
+        startSound(ResRoom::pickupSnd);
+        pickupObject(Inventory::coil, Inventory);
+        setObjectOwner(Inventory::key, 0);
+        if(gotSong && gotBearing)
+            egoSay("The coil, the bearing and the song. Next stop, the bottom of the world.");
+    }
+
+    local script talkToForeman() {
+        char* sentence;
+
+        cutscene(1) {
+            actorFace(foreman, VAR_EGO);
+            unless(metForeman) {
+                actorSay(foreman, "Works is closed to visitors. Hollister Radio property.");
+                waitForMessage();
+                egoSay("It used to be Detroit Wireless.");
+                waitForMessage();
+                actorSay(foreman, "Used to be a lot of things. I wound coils on this floor for the old man for twenty years.");
+                waitForMessage();
+                actorSay(foreman, "Now I stand in front of a strongroom nobody's got the key to.");
+                waitForMessage();
+                metForeman = 1;
+            } else if(gotCoil) {
+                actorSay(foreman, "Somebody opened the old man's door. I didn't see a thing. I was elsewhere.");
+                waitForMessage();
+            } else {
+                actorSay(foreman, "Still closed, kid.");
+                waitForMessage();
+            }
+        }
+
+        dialogLoop: while(1) {
+            sentence = 0;
+            unless(toldFamily)
+                sentence[0] = "The old man was my grandfather.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            sentence[0] = "What's in the strongroom?";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            if(gPath == PATH_WITS && !gotCoil)
+                sentence[0] = "When do you get a break?";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            if(gPath == PATH_FISTS && !gotCoil)
+                sentence[0] = "That hand truck looks overloaded.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            sentence[0] = "Take it easy.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+
+            Dialog::dialogStart(BRIJ_DIM_COLOR, BRIJ_COLOR);
+            do breakScript() while(selectedSentence < 0);
+            Dialog::dialogHide();
+            cutscene() {
+                sentence = dialogList[selectedSentence];
+                egoSay("%s{sentence}");
+                waitForMessage();
+                switch(selectedSentence) {
+                case 0:
+                    actorSay(foreman, "Then you've got his chin. And I've still got Mr. Hollister's orders. Nobody near that door.");
+                    waitForMessage();
+                    actorSay(foreman, "I like you, kid. I like my pension more.");
+                    toldFamily = 1;
+                    break;
+                case 1:
+                    actorSay(foreman, "The old man's long-wave gear. Mr. Hollister's had three locksmiths at it.");
+                    waitForMessage();
+                    actorSay(foreman, "The old man built that door himself. It laughed at 'em.");
+                    break;
+                case 2:
+                    actorSay(foreman, "Lunch whistle. Whistle blows, I walk. That's the union, and no Hollister born can change it.");
+                    waitForMessage();
+                    actorSay(foreman, "But it don't blow till noon, and that clock says eleven-forty.");
+                    break;
+                case 3:
+                    actorSay(foreman, "Don't lean on it. Brake's shot. One shove and it's through the far wall.");
+                    waitForMessage();
+                    actorSay(foreman, "I been asking for a new one since Hoover.");
+                    break;
+                case 4:
+                    actorSay(foreman, "Easy's all I got left.");
+                    break;
+                }
+                waitForMessage();
+            }
+            Dialog::dialogClear(1);
+            if(selectedSentence == 4) break dialogLoop;
+        }
+        Dialog::dialogEnd();
+    }
+
+    object foremanObj {
+        name = "foreman";
+        verb(int vrb, int objA, int objB) {
+        case TalkTo:
+            talkToForeman();
+            return;
+        case LookAt:
+            egoSay("Thirty years on this floor, and a pencil stub behind his ear that's been there for most of them.");
+            return;
+        case Push:
+        case Pull:
+            egoSay("He's built like the strongroom. I'd need a better idea.");
+            return;
+        case GivenTo:
+            if(objB == Inventory::key) {
+                actorSay(foreman, "Put that away. If I don't see it, I don't have to tell nobody about it.");
+                return;
+            }
+            actorSay(foreman, "Can't take nothing from visitors. Company rule.");
+            return;
+        }
+    }
+
+    // Team path: Augustin does a very good insurance inspector.
+    object augustinObj {
+        name = "Augustin";
+        verb(int vrb, int objA, int objB) {
+        case TalkTo:
+            if(gotCoil || foremanGone) {
+                ResRoom::hint(augustin);
+                return;
+            }
+            unless(metForeman) {
+                actorSay(augustin, "Go and say good morning to the man. I want to hear how he talks.");
+                return;
+            }
+            cutscene(2) {
+                actorSay(augustin, "A man who loves his pension. I know exactly who frightens such a man.");
+                waitForMessage();
+                actorSay(augustin, "Good morning! Reyes, Hartford Mutual. The fire policy on this building lapses at noon.");
+                waitForMessage();
+                actorSay(augustin, "Unless I see the extinguisher certificates. All of them. Since 1929.");
+                waitForMessage();
+                actorSay(foreman, "Aw, for the love of... They're in the yard office. In a box. Under another box.");
+                waitForMessage();
+                actorSay(foreman, "Don't touch nothing.");
+                waitForMessage();
+            }
+            foremanLeaves();
+            return;
+        case LookAt:
+            egoSay("Augustin has found a clipboard somewhere. That's never a good sign for somebody.");
+            return;
+        }
+    }
+
+    object freightDoor {
+        x = 16;
+        y = 32;
+        w = 32;
+        h = 72;
+        name = "freight door";
+        dir = WEST;
+        hs_x = 42;
+        hs_y = 78;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The yard, the streetcar, and Michigan Central.");
+            return;
+        case Open:
+        case Use:
+        case WalkTo:
+            ResRoom::goRoom(Map);
+            return;
+        }
+    }
+
+    object bench {
+        x = 64;
+        y = 80;
+        w = 64;
+        h = 16;
+        name = "winding bench";
+        dir = NORTH;
+        hs_x = 30;
+        hs_y = 28;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Coil winders. Grandpa stood me on a crate at this bench when I was five and let me turn the handle.");
+            return;
+        case Use:
+            egoSay("No wire on the spindles. Nobody's wound a coil here in years.");
+            return;
+        }
+    }
+
+    object radio {
+        x = 80;
+        y = 64;
+        w = 24;
+        h = 16;
+        name = "radio";
+        dir = NORTH;
+        hs_x = 12;
+        hs_y = 44;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("A Hollister Model 6. Loud, cheap, and deaf below five hundred kilocycles.");
+            return;
+        case Use:
+        case Open:
+            cutscene(2) {
+                startSound(ResRoom::tuneSnd);
+                delay(90);
+                egoSay("'...Charles Hollister, speaking to you from Detroit...'");
+                waitForMessage();
+                egoSay("'Soon, friends, one station will speak to every home on Earth at the same instant.'");
+                waitForMessage();
+                egoSay("'All it wants is the right transmitter. And we have found four.'");
+                waitForMessage();
+                egoSay("He thinks they're his.");
+                waitForMessage();
+            }
+            heardRadio = 1;
+            return;
+        }
+    }
+
+    object whistleCord {
+        x = 120;
+        y = 24;
+        w = 8;
+        h = 40;
+        name = "whistle cord";
+        dir = NORTH;
+        hs_x = 2;
+        hs_y = 82;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The cord for the steam whistle. Noon, lunch. Five, home. It runs the whole works.");
+            return;
+        case Use:
+        case Pull:
+            if(foremanGone || gotCoil) {
+                egoSay("Once is lunch. Twice is a fire.");
+                return;
+            }
+            if(gPath != PATH_WITS) {
+                egoSay("Blow the lunch whistle twenty minutes early? Clever. Not how I said I'd do this, though.");
+                return;
+            }
+            cutscene(2) {
+                egoSay("It's noon somewhere.");
+                waitForMessage();
+                startSound(ResRoom::whistleSnd);
+                delay(150);
+                actorSay(foreman, "That's lunch.");
+                waitForMessage();
+                actorSay(foreman, "Clock's slow again. Whistle's the whistle. Don't touch nothing, kid.");
+                waitForMessage();
+            }
+            foremanLeaves();
+            return;
+        }
+    }
+
+    object timeClock {
+        x = 128;
+        y = 48;
+        w = 16;
+        h = 24;
+        name = "time clock";
+        dir = NORTH;
+        hs_x = 8;
+        hs_y = 60;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Eleven-forty. One card in the rack. Twenty minutes to the lunch whistle.");
+            return;
+        case Use:
+            egoSay("I don't work here. Grandpa did, and he never punched it once.");
+            return;
+        }
+    }
+
+    object strongroom {
+        x = 160;
+        y = 48;
+        w = 40;
+        h = 48;
+        name = "strongroom";
+        class = { Openable };
+        dir = NORTH;
+        hs_x = 20;
+        hs_y = 58;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Grandpa's strongroom. He built the door himself, and it's had three locksmiths at it.");
+            return;
+        case Open:
+        case Use:
+            openStrongroom();
+            return;
+        case UsedWith:
+            if(objB == Inventory::key) {
+                openStrongroom();
+                return;
+            }
+            egoSay("That won't open Grandpa's door.");
+            return;
+        case Push:
+        case Pull:
+            egoSay("Three locksmiths, and I'm going to shoulder it?");
+            return;
+        }
+    }
+
+    object handTruck {
+        x = 208;
+        y = 64;
+        w = 32;
+        h = 40;
+        name = "hand truck";
+        dir = EAST;
+        hs_x = -6;
+        hs_y = 44;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("A hand truck stacked with crates of Model 6 chassis, pointed down the slope of the floor.");
+            return;
+        case Use:
+        case Push:
+            if(foremanGone || gotCoil) {
+                egoSay("It's done its work.");
+                return;
+            }
+            if(gPath != PATH_FISTS) {
+                egoSay("A quarter of a ton of radio on wheels with no brake. I'd rather not find out.");
+                return;
+            }
+            cutscene(2) {
+                egoSay("One shove.");
+                waitForMessage();
+                startSound(ResRoom::cartSnd);
+                delay(150);
+                actorSay(foreman, "The truck! I told 'em! I TOLD 'em about that brake!");
+                waitForMessage();
+                actorSay(foreman, "That's forty chassis in the yard! Don't touch nothing!");
+                waitForMessage();
+            }
+            foremanLeaves();
+            return;
+        case Pull:
+            egoSay("It only wants to go one way.");
+            return;
+        }
+    }
+
+    object crates {
+        x = 240;
+        y = 48;
+        w = 48;
+        h = 56;
+        name = "crates";
+        dir = EAST;
+        hs_x = -8;
+        hs_y = 62;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("HOLLISTER RADIO, ONE VOICE IN EVERY HOME. He's had the slogan printed before he's got the voice.");
+            return;
+        case Open:
+        case PickUp:
+            egoSay("I've mended enough Model 6s to know I don't want one.");
+            return;
+        }
+    }
+
+    // Autoplay: what a player would do here (see common.sch).
+    local script selfTest() {
+        delay(60);
+        T_SETTLE;
+        unless(gotCoil) {
+            doSentence(TalkTo, foreman, 0, 0);
+            gPick = 0;
+            T_PICK;
+            gPick = 4;
+            T_PICK;
+            T_SETTLE;
+            doSentence(Open, strongroom, 0, 0);
+            T_SETTLE;
+            if(gPath == PATH_TEAM)
+                doSentence(TalkTo, augustin, 0, 0);
+            if(gPath == PATH_WITS)
+                doSentence(Pull, whistleCord, 0, 0);
+            if(gPath == PATH_FISTS)
+                doSentence(Push, handTruck, 0, 0);
+            delay(120);
+            T_SETTLE;
+            delay(150);
+            T_SETTLE;
+            dbgPrint("TEST factory, foreman gone %i{foremanGone}");
+            doSentence(Use, Inventory::key, 0, strongroom);
+            delay(60);
+            T_SETTLE;
+            dbgPrint("TEST factory, coil %i{gotCoil}");
+        }
+        doSentence(WalkTo, freightDoor, 0, 0);
+    }
+
+    local script entry() {
+        if(gTest) selfTest();
+        ResRoom::enterPlace();
+        ResRoom::playAmbience(0);
+        ResRoom::playMusic(ResRoom::cityMusic);
+        gPlace = PLACE_DETROIT;
+        // he is always back at his post when Brij comes in
+        foremanGone = 0;
+        actorObject[foreman] = foremanObj;
+        putActorAt(foreman, 150, 106, Factory);
+        if(gPath == PATH_TEAM) {
+            actorObject[augustin] = augustinObj;
+            putActorAt(augustin, 74, 112, Factory);
+        }
+        putActorAt(VAR_EGO, 58, 110, Factory);
+        walkActorTo(VAR_EGO, 122, 120);
+        unless(beenHere) {
+            beenHere = 1;
+            waitForActor(VAR_EGO);
+            egoSay("Grandpa's works. They've painted HOLLISTER over the name on the wall, and you can still read it underneath.");
+        }
+    }
+}

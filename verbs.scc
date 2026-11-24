@@ -1,0 +1,176 @@
+/* BRIJ - the verb panel, laid out like Fate of Atlantis:
+ *
+ *   Give     Open     Close
+ *   Pick up  Look at  Talk to
+ *   Use      Push     Pull
+ *
+ * Adapted from ScummC's OpenQuest example (GPL-2.0).
+ */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "verbs.sch"
+
+verb backgroundVerb;
+
+room Verbs {
+
+    object background {
+        states = {
+            { 0, 0, "graphics/verbs/panel.bmp" }
+        };
+    }
+
+    // Shared styling for one panel verb (call after initVerb + setVerbName)
+    script placeVerb(int vrb, int x, int y, int key) {
+        setCurrentVerb(vrb);
+        setVerbXY(x, y);
+        setVerbBackColor(VERB_BACK_COLOR);
+        setVerbColor(VERB_COLOR);
+        setVerbHiColor(VERB_HI_COLOR);
+        setVerbDimColor(VERB_DIM_COLOR);
+        verbCenter();
+        setVerbOn();
+        setVerbKey(key);
+    }
+
+    script setupVerbs() {
+        int l, c, vrb;
+
+        // panel text uses the plain interface font
+        initCharset(ResRoom::dialogCharset);
+
+        setCurrentVerb(backgroundVerb);
+        initVerb();
+        setVerbObject(background, Verbs);
+        setVerbXY(0, 144);
+
+        sntcVerb = WalkTo;
+
+        setCurrentVerb(SntcLine);
+        initVerb();
+        setVerbName("%v{sntcVerb} %n{sntcObjADesc} %s{sntcPrepo} %n{sntcObjBDesc}");
+        setVerbXY(160, 144);
+        setVerbBackColor(0);
+        setVerbColor(SNTC_COLOR);
+        verbCenter();
+
+        setCurrentVerb(WalkTo);
+        initVerb();
+        setVerbName("Walk to");
+        setVerbKey('w');
+
+        setCurrentVerb(Give);
+        initVerb();
+        setVerbName("Give");
+        placeVerb(Give, 24, 156, 'g');
+        setCurrentVerb(Open);
+        initVerb();
+        setVerbName("Open");
+        placeVerb(Open, 72, 156, 'o');
+        setCurrentVerb(Close);
+        initVerb();
+        setVerbName("Close");
+        placeVerb(Close, 120, 156, 'c');
+        setCurrentVerb(PickUp);
+        initVerb();
+        setVerbName("Pick up");
+        placeVerb(PickUp, 24, 172, 'p');
+        setCurrentVerb(LookAt);
+        initVerb();
+        setVerbName("Look at");
+        placeVerb(LookAt, 72, 172, 'l');
+        setCurrentVerb(TalkTo);
+        initVerb();
+        setVerbName("Talk to");
+        placeVerb(TalkTo, 120, 172, 't');
+        setCurrentVerb(Use);
+        initVerb();
+        setVerbName("Use");
+        placeVerb(Use, 24, 188, 'u');
+        setCurrentVerb(Push);
+        initVerb();
+        setVerbName("Push");
+        placeVerb(Push, 72, 188, 's');
+        setCurrentVerb(Pull);
+        initVerb();
+        setVerbName("Pull");
+        placeVerb(Pull, 120, 188, 'y');
+
+        setCurrentVerb(invUp);
+        initVerb();
+        setVerbName("\x03");
+        setVerbXY(148, 160);
+        setVerbBackColor(VERB_BACK_COLOR);
+        setVerbColor(VERB_COLOR);
+        setVerbHiColor(VERB_HI_COLOR);
+        setVerbDimColor(VERB_DIM_COLOR);
+
+        setCurrentVerb(invDown);
+        initVerb();
+        setVerbName("\x02");
+        setVerbXY(148, 184);
+        setVerbBackColor(VERB_BACK_COLOR);
+        setVerbColor(VERB_COLOR);
+        setVerbHiColor(VERB_HI_COLOR);
+        setVerbDimColor(VERB_DIM_COLOR);
+
+        for(l = 0, vrb = invSlot0 ; l < INVENTORY_LINE ; l++)
+            for(c = 0 ; c < INVENTORY_COL ; c++, vrb++) {
+                setCurrentVerb(vrb);
+                initVerb();
+                setVerbXY(160 + c*40, 152 + l*24);
+                setVerbBackColor(14);
+                setVerbOn();
+            }
+        dimInt(invObj, 8);
+
+        saveVerbs(Give, Pull, 2);
+        saveVerbs(invSlot0, invSlot0 + 7, 3);
+
+        initCharset(ResRoom::chtest);
+    }
+
+    script showVerbs(int show) {
+        if(!!show == verbsOn) return;
+
+        if(show) {
+            setCurrentVerb(backgroundVerb);
+            setVerbOn();
+            redrawVerb();
+
+            restoreVerbs(Give, Pull, 2);
+            restoreVerbs(invSlot0, invSlot0 + 7, 3);
+
+            ResRoom::inventoryHandler(0);
+
+            setCurrentVerb(SntcLine);
+            setVerbOn();
+            redrawVerb();
+            setCurrentVerb(invUp);
+            setVerbOn();
+            redrawVerb();
+            setCurrentVerb(invDown);
+            setVerbOn();
+            redrawVerb();
+        } else {
+            saveVerbs(Give, Pull, 2);
+            saveVerbs(invSlot0, invSlot0 + 7, 3);
+
+            setCurrentVerb(SntcLine);
+            setVerbOff();
+            redrawVerb();
+            setCurrentVerb(invUp);
+            setVerbOff();
+            redrawVerb();
+            setCurrentVerb(invDown);
+            setVerbOff();
+            redrawVerb();
+            setCurrentVerb(backgroundVerb);
+            setVerbOff();
+            redrawVerb();
+        }
+
+        verbsOn = !!show;
+    }
+}
