@@ -21,7 +21,7 @@ room Inventory {
             waitForMessage();
             egoSay("FOUND IT STOP NOT WHAT WE THOUGHT STOP");
             waitForMessage();
-            egoSay("TELL YOUR MOTHER STAY AWAY FROM THE WATER STOP DAD");
+            egoSay("STAY AWAY FROM THE WATER STOP LOVE MUM AND DAD");
             return;
         case Preposition:
             if(vrb == Give)
@@ -264,6 +264,27 @@ room Inventory {
             egoSay("Nani's handwriting. Sa, Ga, Re, Pa, Ga, Sa.");
             waitForMessage();
             egoSay("Sa is home, she said. Re is one step up, Ga is the next, and Pa is as far as the song goes.");
+            return;
+        case Preposition:
+            if(vrb == Give)
+                sntcPrepo[0] = "to";
+            else
+                sntcPrepo[0] = "with";
+            return;
+        }
+    }
+
+    object fieldbook {
+        name = "Mum's field book";
+        states = {
+            { 0, 0, "graphics/inventory/fieldbook.bmp" }
+        };
+        state = 1;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+        case Open:
+            ResRoom::fieldBook();
             return;
         case Preposition:
             if(vrb == Give)

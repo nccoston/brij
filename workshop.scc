@@ -186,11 +186,11 @@ room Workshop {
         case LookAt:
             egoSay("Dad's map. Two pins.");
             waitForMessage();
-            egoSay("Merida, where his last wire came from.");
+            egoSay("Sligo, where Mum posted their last letter.");
             waitForMessage();
-            egoSay("And Sligo, where Mum posted her last letter.");
+            egoSay("And Merida, where Dad sent their last wire, a month later.");
             waitForMessage();
-            egoSay("They both went quiet in the same month.");
+            egoSay("Nothing from either of them since.");
             return;
         case PickUp:
         case Pull:
@@ -228,7 +228,7 @@ room Workshop {
                 egoSay("It's in my pocket.");
                 return;
             }
-            unless(foundMum) {
+            unless(foundNotes) {
                 egoSay("It stays on the wall until they're both back.");
                 return;
             }
@@ -358,9 +358,9 @@ room Workshop {
                     delay(40);
                     egoSay("Santa Monica. October, 1936.");
                     waitForMessage();
-                    egoSay("Six months since Dad's last wire from the Yucatan.");
+                    egoSay("Mum and Dad went to Ireland last winter, and then on to the Yucatan.");
                     waitForMessage();
-                    egoSay("Seven since Mum's last letter, postmarked Sligo.");
+                    egoSay("Seven months since Mum's last letter. Six since Dad's last wire.");
                     waitForMessage();
                     egoSay("And every night at ten past three, the set picks up something that shouldn't exist.");
                     waitForMessage();

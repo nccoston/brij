@@ -6,17 +6,18 @@ and runs in stock [ScummVM](https://www.scummvm.org/). The look and structure
 honour *Indiana Jones and the Fate of Atlantis*; the story, characters, and art
 are original.
 
-Brij runs a radio repair shop on the Santa Monica pier in 1936. Both his parents
-are missing, one last seen in the Yucatan, one in Ireland, and every night at
-ten past three his set picks up a signal that shouldn't exist.
+Brij runs a radio repair shop on the Santa Monica pier in 1936. His parents went
+to Ireland and then the Yucatan, and have not been heard from since. Every night
+at ten past three his set picks up a signal that shouldn't exist.
 
 The signal leads from the pier to a telegraph office in Merida, a cenote in the
-Yucatan, a pub in Sligo, a dolmen at Carrowmore, a study in Washington, a
+Yucatan where Mum and Dad are, a pub in Sligo, the camp they left at Carrowmore,
+a study in Washington, a
 factory in Detroit, a cable station in Singapore, the Jantar Mantar in Jaipur
 and a sea cave in New Zealand. As in Fate of Atlantis, the player chooses one
 of three ways through the middle of the game: Team, Wits or Fists.
 
-It is a complete short adventure: 16 rooms, 10 characters, about an hour of play.
+It is a complete short adventure: 17 rooms, 10 characters, about an hour of play.
 
 See `design.md` for the story, puzzles, art direction, and technical notes.
 

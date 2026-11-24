@@ -283,6 +283,32 @@ room Jantar {
         }
     }
 
+    // The finale: the song is heard here too (see cave.scc).
+    local script finaleShot() {
+        Verbs::showVerbs(0);
+        ResRoom::playAmbience(0);
+        actorObject[nani] = naniObj;
+        putActorAt(nani, 120, 102, Jantar);
+        ResRoom::fadeIn();
+        cutscene(1) {
+            try {
+                delay(30);
+                startSound(ResRoom::songSnd);
+                delay(150);
+                actorSay(nani, "There. Somebody in this family can hold a tune at last.");
+                waitForMessage();
+                actorSay(nani, "The sea asked, and you answered. Now we may all sleep.");
+                waitForMessage();
+                delay(30);
+            } override {
+                if(VAR_OVERRIDE)
+                    actorSay(0xFF, "");
+            }
+        }
+        gFinale = 5;
+        ResRoom::goRoom(Map);
+    }
+
     // Autoplay: what a player would do here (see common.sch).
     local script selfTest() {
         delay(60);
@@ -299,6 +325,10 @@ room Jantar {
     }
 
     local script entry() {
+        if(gFinale) {
+            finaleShot();
+            return;
+        }
         if(gTest) selfTest();
         ResRoom::enterPlace();
         ResRoom::playAmbience(0);

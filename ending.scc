@@ -1,4 +1,4 @@
-/* BRIJ - the last picture: everybody home, on the pier at sunrise. */
+/* BRIJ - the last picture: everybody at the rail, watching the sun come up. */
 
 #include <scummVars6.s>
 #include "common.sch"
@@ -24,23 +24,7 @@ room Ending {
         done = 0;
         VAR_VERB_SCRIPT = again;
 
-        // a few lines over the sunrise, in nobody's voice
-        printBegin();
-        printAt(160, 6);
-        printColor(1);
-        printCenter();
-        printEnd();
         delay(120);
-        actorSay(0xFF, "Santa Monica. November, 1936.");
-        waitForMessage();
-        actorSay(0xFF, "The stones have been quiet ever since.");
-        waitForMessage();
-        actorSay(0xFF, "The tide comes in as high as it should, and no higher.");
-        waitForMessage();
-        actorSay(0xFF, "Augustin still comes by at ten past three. These nights he brings coffee.");
-        waitForMessage();
-        actorSay(0xFF, "And the set picks up nothing at all.");
-        waitForMessage();
         done = 1;
         if(gTest) dbgPrint("TEST complete, path %i{gPath}");
     }

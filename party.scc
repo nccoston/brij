@@ -1,0 +1,128 @@
+/* BRIJ - the finale: everybody home on the pier at sunrise, and a dance. */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "verbs.sch"
+
+room Party {
+
+    image = "graphics/rooms/party.bmp";
+    zplane = { "graphics/rooms/party_mask1.bmp" };
+    boxd = "graphics/rooms/party.box";
+    trans = 0;
+
+    // One dancer, one frame: how high off the deck (0 to 6) and which way to face.
+    // Directions: 0 west, 1 east, 2 south, 3 north.
+    local script pose(int who, int up, int dir) {
+        setCurrentActor(who);
+        setActorElevation(up);
+        if(dir >= 0)
+            animateActor(who, 248 + dir);
+    }
+
+    local script entry() {
+        int beat, step, phase, up, off, a, b, c;
+
+        Verbs::showVerbs(0);
+        ResRoom::playMusic(0);
+        ResRoom::playAmbience(ResRoom::wavesSnd);
+        putActorAt(mum, 118, 130, Party);
+        putActorAt(VAR_EGO, 150, 128, Party);
+        putActorAt(dad, 184, 130, Party);
+        putActorAt(augustin, 244, 128, Party);
+        animateActor(mum, 249);
+        animateActor(VAR_EGO, 249);
+        animateActor(dad, 249);
+        animateActor(augustin, 248);
+        ResRoom::fadeIn();
+        printBegin();
+        printAt(160, 6);
+        printColor(1);
+        printCenter();
+        printEnd();
+
+        cutscene(1) {
+            try {
+                delay(60);
+                actorSay(0xFF, "Santa Monica. November, 1936.");
+                waitForMessage();
+                actorSay(augustin, "Ten past three this morning. I listened for an hour.");
+                waitForMessage();
+                actorSay(augustin, "Nothing. Not one bell. It was beautiful.");
+                waitForMessage();
+                actorSay(dad, "So you're the man with two hundred feet of wire.");
+                waitForMessage();
+                actorSay(mum, "You'll stay for breakfast, Augustin. It won't be beans.");
+                waitForMessage();
+                animateActor(VAR_EGO, 248);
+                animateActor(mum, 249);
+                egoSay("Mum. I can hold the tune. Listen.");
+                waitForMessage();
+                ResRoom::playAmbience(0);
+                startSound(ResRoom::songSnd);
+                delay(260);
+                actorSay(mum, "That's it. That's my mother's song.");
+                waitForMessage();
+                actorSay(dad, "Then there's only one thing to do.");
+                waitForMessage();
+
+                // the dance: a hop every six frames, a turn every beat
+                ResRoom::playMusic(ResRoom::endingMusic);
+                step = 0;
+                for(beat = 0 ; beat < 72 ; beat++) {
+                    if(beat == 3)
+                        actorSay(0xFF, "The stones have been quiet ever since.");
+                    if(beat == 20)
+                        actorSay(0xFF, "The tide comes in as high as it should, and no higher.");
+                    if(beat == 37)
+                        actorSay(0xFF, "And at ten past three, the set picks up nothing at all.");
+                    // which way each of them faces on this beat
+                    // (Brij spins all the way round; Mum and Dad turn to each other and away)
+                    a = 2; b = 2; c = 2;
+                    if(step == 0) { a = 1; b = 0; }
+                    if(step == 1) { c = 1; }
+                    if(step == 2) { a = 0; b = 1; }
+                    if(step == 3) { a = 3; c = 0; }
+                    // the last eight beats: everybody faces front and jumps together
+                    if(beat >= 64) { a = 2; b = 2; c = 2; }
+                    for(phase = 0 ; phase < 6 ; phase++) {
+                        up = phase;
+                        if(up > 2) up = 5 - up;
+                        up = up * 4;
+                        off = 8 - up;
+                        if(beat >= 64) off = up;
+                        if(phase == 0) {
+                            pose(VAR_EGO, up, a);
+                            pose(mum, off, b);
+                            pose(dad, up, c);
+                            if(beat >= 64) pose(augustin, up, 2);
+                            else {
+                                if(step == 0) pose(augustin, 0, 0);
+                                if(step == 2) pose(augustin, 0, 1);
+                            }
+                        } else {
+                            pose(VAR_EGO, up, -1);
+                            pose(mum, off, -1);
+                            pose(dad, up, -1);
+                            if(beat >= 64) pose(augustin, up, -1);
+                            else if(step == 1 || step == 3) pose(augustin, up / 2, -1);
+                        }
+                        breakScript();
+                    }
+                    step++;
+                    if(step > 3) step = 0;
+                }
+                waitForMessage();
+            } override {
+                if(VAR_OVERRIDE)
+                    actorSay(0xFF, "");
+            }
+        }
+        pose(VAR_EGO, 0, -1);
+        pose(mum, 0, -1);
+        pose(dad, 0, -1);
+        pose(augustin, 0, -1);
+        gFinale = 7;
+        ResRoom::goRoom(Ending);
+    }
+}

@@ -154,17 +154,85 @@ room Map {
         unless(gotBearing) obj = singapore;
         unless(gotCoil) obj = detroit;
         unless(gotKey) obj = washington;
-        unless(foundMum) obj = ireland;
-        unless(foundDad) obj = yucatan;
+        unless(foundNotes) obj = ireland;
+        unless(foundParents) obj = yucatan;
         if(gPath == PATH_WITS && knowsTube && !knowsCairn && getObjectOwner(Inventory::tube) != VAR_EGO)
             obj = home;
-        if(foundMum && !gotSong && getObjectOwner(Inventory::photo) != VAR_EGO)
+        if(foundNotes && !gotSong && getObjectOwner(Inventory::photo) != VAR_EGO)
             obj = home;
         dbgPrint("TEST map, from place %i{gPlace}");
         travel(obj);
     }
 
+    // The finale: from New Zealand to the Yucatan for Mum and Dad, then home.
+    local script homeward() {
+        int i, n, x, y;
+
+        Verbs::showVerbs(0);
+        travelling = 1;
+        setObjectState(home, 1);
+        setObjectState(yucatan, 1);
+        setObjectState(ireland, 1);
+        setObjectState(washington, 1);
+        setObjectState(detroit, 1);
+        setObjectState(singapore, 1);
+        setObjectState(jaipur, 1);
+        setObjectState(newzealand, 1);
+        ResRoom::playAmbience(0);
+        ResRoom::playMusic(ResRoom::voyageMusic);
+        ResRoom::fadeIn();
+        printBegin();
+        printAt(160, 132);
+        printColor(1);
+        printCenter();
+        printEnd();
+        cutscene(1) {
+            try {
+                delay(40);
+                actorSay(0xFF, "First to the Yucatan, for Mum and Dad.");
+                // east across the Pacific: off the right-hand edge of the map and back on at the left
+                n = 6;
+                for(i = 1 ; i <= n ; i++) {
+                    x = 303 + (319 - 303) * i / n;
+                    y = 120 + (116 - 120) * i / n;
+                    drawBox(x, y, x + 1, y + 1, 5);
+                    breakScript();
+                    breakScript();
+                }
+                n = 24;
+                for(i = 0 ; i < n ; i++) {
+                    x = 72 * i / n;
+                    y = 116 + (62 - 116) * i / n;
+                    drawBox(x, y, x + 1, y + 1, 5);
+                    breakScript();
+                    breakScript();
+                }
+                waitForMessage();
+                actorSay(0xFF, "Then home.");
+                n = 20;
+                for(i = 1 ; i < n ; i++) {
+                    x = 72 + (44 - 72) * i / n;
+                    y = 62 + (50 - 62) * i / n;
+                    drawBox(x, y, x + 1, y + 1, 5);
+                    breakScript();
+                    breakScript();
+                }
+                waitForMessage();
+                delay(40);
+            } override {
+                if(VAR_OVERRIDE)
+                    actorSay(0xFF, "");
+            }
+        }
+        gFinale = 6;
+        ResRoom::goRoom(Party);
+    }
+
     local script entry() {
+        if(gFinale) {
+            homeward();
+            return;
+        }
         ResRoom::fadeIn();
         Verbs::showVerbs(0);
         ResRoom::playAmbience(0);
@@ -173,9 +241,9 @@ room Map {
 
         setObjectState(home, 1);
         setObjectState(yucatan, 1);
-        if(foundDad)
+        if(foundParents)
             setObjectState(ireland, 1);
-        if(foundMum) {
+        if(foundNotes) {
             setObjectState(washington, 1);
             setObjectState(detroit, 1);
             setObjectState(singapore, 1);

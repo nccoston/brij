@@ -17,7 +17,7 @@ SCC_FLAGS = -V 6 -I $(SCUMMC)/include -I . -R .
 
 SRCS = common.scc verbs.scc dialog.scc actors.scc inventory.scc workshop.scc pier.scc \
        map.scc merida.scc cenote.scc pub.scc cairn.scc study.scc factory.scc cable.scc \
-       jantar.scc cove.scc cave.scc ending.scc
+       jantar.scc cove.scc cave.scc party.scc ending.scc
 OBJS = $(SRCS:.scc=.roobj)
 CHARS = vera-gui.char talk.char ui.char
 SOUNS = title_mystery.soun voyage_theme.soun ending_theme.soun workshop_night.soun \

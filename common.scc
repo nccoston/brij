@@ -142,6 +142,36 @@ room ResRoom {
         ResRoom::fadeIn();
     }
 
+    // Brij reads the list at the back of Mum's field book. It tells him which
+    // of the three things he still has to fetch.
+    script fieldBook() {
+        egoSay("Mum's field book. The last page is a list. 'Three things to answer the fourth stone.'");
+        waitForMessage();
+        if(gotBearing)
+            egoSay("One, the bearing of the fourth stone. I have that.");
+        else
+            egoSay("'One. The bearing of the fourth stone. We logged it in Singapore in 1911. Mr. Tan keeps the station now. Give him my letter.'");
+        waitForMessage();
+        if(gotSong)
+            egoSay("Two, the answer. I have Nani's song.");
+        else {
+            egoSay("'Two. The answer. It is a song, and only my mother can hold the tune. She sits at the Jantar Mantar in Jaipur most afternoons.'");
+            waitForMessage();
+            egoSay("'She won't sing for a stranger. Take her the Singapore photograph from the workshop wall. She took it.'");
+        }
+        waitForMessage();
+        if(gotCoil)
+            egoSay("Three, Grandpa's long-wave coil. I have it.");
+        else {
+            egoSay("'Three. Grandpa's long-wave coil. Nothing else will carry the answer to all four stones at once.'");
+            waitForMessage();
+            egoSay("'It is in the strongroom at the works in Detroit. The key is hidden in the study in Washington.'");
+            waitForMessage();
+            egoSay("'Where we met, your father says, and he won't say another word.'");
+        }
+        waitForMessage();
+    }
+
     // What to do next, said by whoever is asked: Augustin when you talk to
     // him, Brij when he reads his own signal log.
     script hint(int who) {
@@ -152,20 +182,20 @@ room ResRoom {
             actorSay(who, "Merida first. The telegraph office is still holding the mail nobody collected.");
             return;
         }
-        unless(foundDad) {
+        unless(foundParents) {
             actorSay(who, "The map in the bundle says twenty kilometres east of Merida. A cross by a cenote.");
             return;
         }
         unless(knowsCairn) {
-            actorSay(who, "Sligo. The last letter was posted on the quay. Somebody in that pub knows where she went.");
+            actorSay(who, "Sligo. Mum's field book is at their old camp. Somebody in the pub on the quay knows where that is.");
             return;
         }
-        unless(foundMum) {
-            actorSay(who, "Carrowmore, up the hill road from the pub. The big dolmen.");
+        unless(foundNotes) {
+            actorSay(who, "Carrowmore, up the hill road from the pub. The field book is under the flat stone by the tent.");
             return;
         }
         unless(gotKey) {
-            actorSay(who, "The strongroom key is hidden in the study in Washington. Where they met, she said.");
+            actorSay(who, "The strongroom key is hidden in the study in Washington. Where they met, the field book says.");
             return;
         }
         unless(gotCoil) {
@@ -675,10 +705,11 @@ room ResRoom {
         }
         gPath = path;
         if(where >= 12 || where == 10) { gotBundle = 1; pickupObject(Inventory::bundle, Inventory); }
-        if(where >= 13 || where == 10) { foundDad = 1; pickupObject(Inventory::notebook, Inventory); }
+        if(where >= 13 || where == 10) { foundParents = 1; pickupObject(Inventory::notebook, Inventory); }
         if(where >= 14 || where == 10) knowsCairn = 1;
         if(where >= 15 || where == 10) {
-            foundMum = 1;
+            foundNotes = 1;
+            pickupObject(Inventory::fieldbook, Inventory);
             pickupObject(Inventory::letter, Inventory);
             pickupObject(Inventory::photo, Inventory);
         }
@@ -702,6 +733,8 @@ room ResRoom {
         case 19: startRoom(Cove); break;
         case 20: startRoom(Cave); break;
         case 21: startRoom(Ending); break;
+        case 22: gFinale = 1; startRoom(Cenote); break;
+        case 23: gFinale = 6; startRoom(Party); break;
         default: startRoom(Map); break;
         }
     }

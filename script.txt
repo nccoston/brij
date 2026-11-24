@@ -1,6 +1,6 @@
 BRIJ AND THE LONG WAVE: every line of text in the game
 
-684 lines, about 6857 words.
+716 lines, about 7271 words.
 
 HOW TO EDIT
   Change the words after the speaker's name. Leave the [ID] at the start of the line alone.
@@ -58,9 +58,9 @@ THE WORKSHOP, Santa Monica
 
   -- Look at: map --
  [WRK-029] BRIJ: Dad's map. Two pins.
- [WRK-030] BRIJ: Merida, where his last wire came from.
- [WRK-031] BRIJ: And Sligo, where Mum posted her last letter.
- [WRK-032] BRIJ: They both went quiet in the same month.
+ [WRK-030] BRIJ: Sligo, where Mum posted their last letter.
+ [WRK-031] BRIJ: And Merida, where Dad sent their last wire, a month later.
+ [WRK-032] BRIJ: Nothing from either of them since.
 
   -- Pick up / Pull: map --
  [WRK-033] BRIJ: I need it on the wall.
@@ -93,8 +93,8 @@ THE WORKSHOP, Santa Monica
 
   -- arriving --
  [WRK-050] BRIJ: Santa Monica. October, 1936.
- [WRK-051] BRIJ: Six months since Dad's last wire from the Yucatan.
- [WRK-052] BRIJ: Seven since Mum's last letter, postmarked Sligo.
+ [WRK-051] BRIJ: Mum and Dad went to Ireland last winter, and then on to the Yucatan.
+ [WRK-052] BRIJ: Seven months since Mum's last letter. Six since Dad's last wire.
  [WRK-053] BRIJ: And every night at ten past three, the set picks up something that shouldn't exist.
 
   -- names of things you can point at --
@@ -147,7 +147,7 @@ THE PIER, Santa Monica
  [PIER-030] AUGUSTIN: It isn't Morse. It sounds like bells.
  [PIER-031] AUGUSTIN: From the south. A long way south.
  [PIER-032] AUGUSTIN: I'm sorry. Where?
- [PIER-033] BRIJ: Dad in the Yucatan. Mum in Ireland. The same month.
+ [PIER-033] BRIJ: A letter from Sligo in February. A wire from the Yucatan in March. Then nothing.
  [PIER-034] AUGUSTIN: The Yucatan.
  [PIER-035] AUGUSTIN: That's where the bells are coming from, near enough.
  [PIER-036] AUGUSTIN: Two hundred feet of copper on that spool. It isn't for lending.
@@ -230,6 +230,10 @@ THE PIER, Santa Monica
 ==============================================================================
 THE TRAVEL MAP
 ==============================================================================
+
+  -- scene: homeward --
+*[MAP-009] NARRATOR: First to the Yucatan, for Mum and Dad.
+ [MAP-010] NARRATOR: Then home.
 
   -- names of things you can point at --
  [MAP-001] THING: Santa Monica
@@ -384,91 +388,144 @@ THE CENOTE: Dad
 ==============================================================================
 
   -- scene: reunion --
- [CEN-001] BRIJ: Dad.
- [CEN-002] DAD: Brij? Brij. You came down that ladder like your mother. Feet first, arguing.
- [CEN-003] BRIJ: Six months. One telegram. Stay away from the water.
- [CEN-004] DAD: It was all I had time for. The line went dead while I was still keying, and it never came back.
- [CEN-005] DAD: Listen. That stone rings every night at ten past three. Like a bell, by itself.
- [CEN-006] DAD: And when it rings with nobody answering, the water in here comes up. A hand's width a night.
- [CEN-007] DAD: So I answer it. Every night, with the set on that crate. I've been damping it since March.
- [CEN-008] BRIJ: The signal on my set. The four groups.
- [CEN-009] DAD: That's me. The stone only rings four ways, so I count on it. Our position, then the old knock code from when you were small.
- [CEN-010] DAD: Then the part I can't read. That one's the stone's own. It isn't a message, Brij. It's a question.
- [CEN-011] AUGUSTIN: Augustin Reyes, senor. I've listened to you count for five months. You have a very steady hand.
- [CEN-012] DAD: Somebody was listening. I'll be damned.
- [CEN-013] DAD: There are four of these stones, and they ring to each other through the sea. Your mother went after the second.
- [CEN-014] DAD: Sligo. Carrowmore. Not a word since February. Take my notebook and find her.
- [CEN-015] DAD: I can't leave. If I miss one night, the water reaches the town.
- [CEN-016] BRIJ: Ireland, then. I'll tell her he's all right.
+ [CEN-001] BRIJ: Mum? Dad!
+ [CEN-002] MUM: Brij! Oh, look at you. You've been soldering with the window shut again, I can smell it from here.
+ [CEN-003] DAD: You came down that ladder like your mother. Feet first, arguing.
+ [CEN-004] BRIJ: Six months. One telegram. Stay away from the water.
+ [CEN-005] DAD: It was all we had time for. The line went dead while I was still keying, and it never came back.
+ [CEN-006] MUM: And I couldn't write, love. Hollister's men read the post.
+ [CEN-007] DAD: Listen. That stone rings every night at ten past three. Like a bell, by itself.
+ [CEN-008] DAD: And when it rings with nobody answering, the water in here comes up. A hand's width a night.
+ [CEN-009] MUM: So we answer it. Every night, with the set on that crate. One of us listens and one of us keys. It takes two.
+ [CEN-010] BRIJ: The signal on my set. The four groups.
+ [CEN-011] DAD: That's us. The stone only rings four ways, so we count on it. Our position, then the old knock code from when you were small.
+ [CEN-012] MUM: Then the part we can't read. That one is the stone's own. It isn't a message, Brij. It's a question.
+ [CEN-013] AUGUSTIN: Augustin Reyes. I've listened to you count for five months. You have very steady hands.
+ [CEN-014] DAD: Somebody was listening. I'll be damned.
+ [CEN-015] MUM: And you've brought a friend, Brij. Good. You never used to.
+ [CEN-016] MUM: There are four of these stones, and they ring to each other through the sea. We found the second one first, at Carrowmore, above Sligo.
+ [CEN-017] MUM: The third is under the sea off Singapore. The cable ship fouled it in 1911.
+ [CEN-018] DAD: That's how we met. Two clerks on a night shift, listening to a telegraph cable ring like a bell.
+ [CEN-019] MUM: The fourth is the one that matters. It asks, and the other three repeat. Answer the fourth and they all go quiet.
+ [CEN-020] MUM: I had the answer nearly worked out. It's all in my field book, and my field book is in Ireland.
+ [CEN-021] DAD: We left Carrowmore in the dark, with Hollister's men on the hill road. Then this stone started ringing, and we've been here ever since.
+ [CEN-022] MUM: It's in a biscuit tin, under the flat stone at the door of our tent. Maeve at Brennan's pub in Sligo knows where we camped.
+ [CEN-023] MUM: She won't tell a stranger. I asked her not to.
+ [CEN-024] DAD: We can't leave, Brij. If we miss one night, the water reaches the town. Take my notebook, you'll want the tuning tables.
+ [CEN-025] BRIJ: Ireland, then. I'll find the field book.
 
   -- scene: talkToDad --
- [CEN-017] DAD: Still here. So's the stone.
- [CEN-018] BRIJ (choice): Who cut the telegraph line?
- [CEN-019] BRIJ (choice): What happens if nobody answers the stone?
- [CEN-020] BRIJ (choice): Come home with me.
- [CEN-021] BRIJ (choice): I found Mum.
- [CEN-022] BRIJ (choice): I'll be back.
- [CEN-023] DAD: A man named Hollister. Detroit. He bought your grandfather's works out from under us in '33.
- [CEN-024] DAD: His people were in Merida in March asking about 'the transmitter.' He thinks somebody left a broadcasting station switched on.
- [CEN-025] DAD: He wants the microphone.
- [CEN-026] DAD: The water keeps coming. Here it's a cenote. In Sligo it's a whole bay.
- [CEN-027] DAD: Stay away from the water, I said. I meant all of it.
- [CEN-028] DAD: When all four are quiet. Not before.
- [CEN-029] DAD: Is the shop all right? Did you fix the Zenith for Mrs. Abernathy?
- [CEN-030] BRIJ: In April.
- [CEN-031] DAD: Good. Good.
- [CEN-032] DAD: Of course you did. Is she all right? Is she eating?
- [CEN-033] BRIJ: She's sitting on a bell in a field in Sligo, and she called you insufferable.
- [CEN-034] DAD: She's fine, then.
- [CEN-035] DAD: I know you will. You got the ears from her side.
+ [CEN-026] DAD: Still here. So's the stone.
+ [CEN-027] BRIJ (choice): Who cut the telegraph line?
+ [CEN-028] BRIJ (choice): What happens if nobody answers the stone?
+ [CEN-029] BRIJ (choice): Come home with me.
+ [CEN-030] BRIJ (choice): Where did you hide the strongroom key?
+ [CEN-031] BRIJ (choice): I'll be back.
+ [CEN-032] DAD: A man named Hollister. Detroit. He bought your grandfather's works out from under us in '33.
+ [CEN-033] DAD: His people were in Merida in March asking about 'the transmitter.' He thinks somebody left a broadcasting station switched on.
+ [CEN-034] DAD: He wants the microphone.
+ [CEN-035] DAD: The water keeps coming. Here it's a cenote. In Sligo it's a whole bay.
+ [CEN-036] DAD: Stay away from the water, we said. We meant all of it.
+ [CEN-037] DAD: When all four are quiet. Not before.
+ [CEN-038] DAD: Is the shop all right? Did you fix the Zenith for Mrs. Abernathy?
+ [CEN-039] BRIJ: In April.
+ [CEN-040] DAD: Good. Good.
+ [CEN-041] DAD: In the study, in Washington. Where we met.
+ [CEN-042] BRIJ: That's all you're going to say?
+ [CEN-043] DAD: That's all. You'll work it out.
+ [CEN-044] MUM: Insufferable man.
+ [CEN-045] DAD: I know you will. You got the ears from your mother's side.
+
+  -- scene: talkToMum --
+ [CEN-046] MUM: Come here a minute, love.
+ [CEN-047] BRIJ (choice): I found your field book.
+ [CEN-048] BRIJ (choice): Where is your field book?
+ [CEN-049] BRIJ (choice): Who is Hollister?
+ [CEN-050] BRIJ (choice): Are you all right down here?
+ [CEN-051] BRIJ (choice): I'll be back.
+ [CEN-052] MUM: Good. Read me the last page, so I know you can read my writing.
+ [CEN-053] MUM: That's all of it. And then south, to where I was born.
+ [CEN-054] MUM: At Carrowmore, above Sligo. In a biscuit tin, under the flat stone at the door of our tent.
+ [CEN-055] MUM: Ask Maeve at Brennan's pub, on the quay. She knows the way up.
+ [CEN-056] MUM: A man who has never listened to anything in his life, and owns four radio stations.
+ [CEN-057] MUM: He thinks the stones are a transmitter. He means to drive them at power and talk to the whole world at once.
+ [CEN-058] MUM: Ring them that hard and every harbour on Earth is under water by morning.
+ [CEN-059] MUM: I grew up on a sheep station. A wet cave doesn't bother me.
+ [CEN-060] MUM: Your father does the cooking. It's beans. It's been beans since March.
+ [CEN-061] MUM: Wear your scarf.
 
   -- Look at: Dad --
- [CEN-037] BRIJ: He's thinner and very brown, and he needs a haircut. But he's all right.
+ [CEN-063] BRIJ: He's thinner and very brown, and he needs a haircut. But he's all right.
 
   -- Push / Pull: Dad --
- [CEN-038] BRIJ: He won't budge until the stones are quiet.
+ [CEN-064] BRIJ: He won't budge until the stones are quiet.
 
   -- Give something to: Dad --
- [CEN-039] DAD: You kept it. I'd have written more if they'd left me the line.
- [CEN-040] DAD: Bills and a seed catalogue. Keep them. The map on the back got you here.
- [CEN-041] DAD: You hang on to that. You're the one who's travelling.
+ [CEN-065] DAD: You kept it. I'd have written more if they'd left me the line.
+ [CEN-066] DAD: Bills and a seed catalogue. Keep them. The map on the back got you here.
+ [CEN-067] DAD: Her handwriting. I never could read it. You always could.
+ [CEN-068] DAD: You worked it out. I knew you would.
+ [CEN-069] DAD: Your grandfather wound that by hand. Mind the terminals.
+ [CEN-070] DAD: You hang on to that. You're the one who's travelling.
+
+  -- Look at: Mum --
+ [CEN-072] BRIJ: She has a pencil behind her ear and cave dust in her hair. She looks well.
+
+  -- Push / Pull: Mum --
+ [CEN-073] BRIJ: She's not leaving until the stones are quiet.
+
+  -- Give something to: Mum --
+ [CEN-074] MUM: His handwriting has got smaller. He does that when he's worried. Keep it, you'll need his tuning tables.
+ [CEN-075] MUM: 'Stay away from the water.' Your father never did waste words in a telegram.
+ [CEN-076] MUM: You found it. You keep it, love. Everything you need is on the last page.
+ [CEN-077] MUM: That's for Mr. Tan. Don't let it get wet.
+ [CEN-078] MUM: Look at the hat on me. That's for your Nani, not for me. Off you go.
+ [CEN-079] MUM: That's it. That's the one. Don't sing it to me, I'll only spoil it. Take it south.
+ [CEN-080] MUM: You keep that, love. You're the one who's travelling.
 
   -- Look at: Augustin --
- [CEN-043] BRIJ: Augustin is listening to the water drip.
+ [CEN-082] BRIJ: Augustin is listening to the water drip.
 
   -- Look at: rope ladder --
- [CEN-045] BRIJ: The rope ladder back up to the jungle. Forty feet of it.
+ [CEN-084] BRIJ: The rope ladder back up to the jungle. Forty feet of it.
 
   -- Look at: camp --
- [CEN-047] BRIJ: Dad's camp. A hammock and a lantern, and a lot of empty bean tins.
+ [CEN-086] BRIJ: Mum and Dad's camp. A hammock and a lantern, and a lot of empty bean tins.
 
   -- Look at: set on the crate --
- [CEN-049] BRIJ: Dad's field set, wired to a bar he's clamped to the stone. That's the transmitter I've been hearing in Santa Monica.
+ [CEN-088] BRIJ: Their field set, wired to a bar clamped to the stone. That's the transmitter I've been hearing in Santa Monica.
 
   -- Use: set on the crate --
- [CEN-050] BRIJ: It's the only thing keeping the water down. I'm not touching it.
+ [CEN-089] BRIJ: It's the only thing keeping the water down. I'm not touching it.
 
   -- Look at: water --
- [CEN-052] BRIJ: Deep blue water. There's a line on the rock a yard above it, where the water has been.
+ [CEN-091] BRIJ: Deep blue water. There's a line on the rock a yard above it, where the water has been.
 
   -- Use / Pick up: water --
- [CEN-053] BRIJ: Dad said to stay away from the water.
+ [CEN-092] BRIJ: They said to stay away from the water.
 
   -- Look at: bell-stone --
- [CEN-055] BRIJ: Taller than Dad, carved all over, with four bronze bars let into the face.
- [CEN-056] BRIJ: Dad says it's older than the Maya. They found it here.
+ [CEN-094] BRIJ: Taller than Dad, carved all over, with four bronze bars let into the face.
+ [CEN-095] BRIJ: Dad says it's older than the Maya.
 
   -- Use / Push: bell-stone --
- [CEN-057] BRIJ: Dad is keeping it quiet. I shouldn't ring it.
+ [CEN-096] BRIJ: Mum and Dad are keeping it quiet. I shouldn't ring it.
+
+  -- scene: finaleShot --
+ [CEN-097] DAD: Listen. Something is answering it.
+ [CEN-098] MUM: That's my mother's song. Brij found the tune.
+ [CEN-099] DAD: And the water's going down. Look at the line on the rock.
+ [CEN-100] MUM: Then pack the kettle. We're going home.
 
   -- names of things you can point at --
- [CEN-036] THING: Dad
- [CEN-042] THING: Augustin
- [CEN-044] THING: rope ladder
- [CEN-046] THING: camp
- [CEN-048] THING: set on the crate
- [CEN-051] THING: water
- [CEN-054] THING: bell-stone
+ [CEN-062] THING: Dad
+ [CEN-071] THING: Mum
+ [CEN-081] THING: Augustin
+ [CEN-083] THING: rope ladder
+ [CEN-085] THING: camp
+ [CEN-087] THING: set on the crate
+ [CEN-090] THING: water
+ [CEN-093] THING: bell-stone
 
 
 ==============================================================================
@@ -476,8 +533,8 @@ SLIGO: Brennan's pub
 ==============================================================================
 
   -- scene: trusted --
- [PUB-002] MAEVE: Your mother's at Carrowmore, lad. Up the hill road, the big dolmen with the cap on it.
- [PUB-003] MAEVE: She's been camped there since the big tide. I send up bread on Fridays.
+ [PUB-002] MAEVE: They camped at Carrowmore, lad. Up the hill road, the big dolmen with the cap on it.
+ [PUB-003] MAEVE: They left the night of the big tide, in a great hurry. The tent's still there. I go up on Fridays to see nobody's been at it.
  [PUB-004] MAEVE: Go at dusk, and go quietly. The Detroit gentlemen take their walks in the mornings.
 
   -- scene: leave --
@@ -487,12 +544,12 @@ SLIGO: Brennan's pub
 
   -- scene: talkToMaeve --
  [PUB-008] MAEVE: We're closed. We're always closed, it saves argument.
- [PUB-009] BRIJ: I'm looking for a woman from New Zealand. She was writing from Sligo in February.
+ [PUB-009] BRIJ: A woman from New Zealand and a man from Washington camped near here last winter. I need to find their camp.
  [PUB-010] MAEVE: Are you, now. So were two gentlemen from Detroit with very clean boots.
- [PUB-011] MAEVE: I told them what I'll tell you. Never heard of her.
+ [PUB-011] MAEVE: I told them what I'll tell you. Never heard of them.
  [PUB-012] MAEVE: Carrowmore, lad. At dusk.
  [PUB-013] MAEVE: Still closed.
- [PUB-014] BRIJ (choice): She's my mother.
+ [PUB-014] BRIJ (choice): They're my mother and father.
  [PUB-015] BRIJ (choice): What happened to your wireless?
  [PUB-016] BRIJ (choice): What would change your mind?
  [PUB-017] BRIJ (choice): Roll up your sleeve.
@@ -521,7 +578,7 @@ SLIGO: Brennan's pub
  [PUB-035] MAEVE: Keep it. I've a houseful of things people have left.
 
   -- Talk to: Augustin --
- [PUB-037] AUGUSTIN: You talk to her first. It's your mother we are looking for.
+ [PUB-037] AUGUSTIN: You talk to her first. It's your mother's camp we are looking for.
  [PUB-038] AUGUSTIN: Senora. Forgive me. Dublin, station 2RN. The first night of January, 1926.
  [PUB-039] AUGUSTIN: A woman sang The Coolin, at ten o'clock.
  [PUB-040] MAEVE: How would you know that?
@@ -567,8 +624,12 @@ SLIGO: Brennan's pub
   -- Look at: window --
  [PUB-066] BRIJ: Sligo Bay. The tide is a yard higher up the quay wall than the weed line.
 
+  -- scene: finaleShot --
+ [PUB-067] MAEVE: Now who is playing that on my wireless?
+ [PUB-068] MAEVE: And the tide is dropping off the quay wall. Well, well.
+
   -- arriving --
- [PUB-067] BRIJ: Brennan's, on the quay. Mum's last letter was posted fifty yards from this door.
+ [PUB-069] BRIJ: Brennan's, on the quay. Mum's last letter was posted fifty yards from this door.
 
   -- names of things you can point at --
  [PUB-001] THING: Maeve
@@ -585,99 +646,63 @@ SLIGO: Brennan's pub
 CARROWMORE: Mum
 ==============================================================================
 
-  -- scene: threeThings --
- [CAIRN-001] MUM: One, the bearing. You have it. Mr. Tan always did keep good books.
- [CAIRN-002] MUM: One. The bearing of the fourth stone. We logged it that night in Singapore. Mr. Tan keeps the station now. Give him my letter.
- [CAIRN-003] MUM: Two, the answer. You have it, and you can hold the tune, which is more than I ever could.
- [CAIRN-004] MUM: Two. The answer. Your Nani, in Jaipur. She sits at the Jantar Mantar most afternoons.
- [CAIRN-005] MUM: She won't sing for a stranger, so take her the Singapore photograph from the workshop wall. She took it.
- [CAIRN-006] MUM: Three, your grandfather's coil. You have it. He'd be unbearable about that.
- [CAIRN-007] MUM: Three. Your grandfather's long-wave coil. Nothing else will carry the answer to all four stones at once.
- [CAIRN-008] MUM: It's in the strongroom at the works in Detroit. Your father hid the key in the study in Washington.
-*[CAIRN-009] MUM: 'Where we met,' he said, and winked, and wouldn't say another word. Insufferable man.
-
-  -- scene: reunion --
- [CAIRN-010] BRIJ: Mum.
- [CAIRN-011] MUM: Brij! Oh, look at you. You've been soldering with the window shut again, I can smell it from here.
- [CAIRN-012] BRIJ: Dad's alive. He's in a cenote in the Yucatan, sitting on a bell.
- [CAIRN-013] MUM: Of course he is. And I'm in a field in Sligo, sitting on another one.
- [CAIRN-014] MUM: I couldn't write, love. Hollister's men read the post in this county. They read mine, anyway.
- [CAIRN-015] MUM: And you've brought a friend. Good. You never used to.
- [CAIRN-016] MUM: Now listen. There are four stones. Your father has one and I have one.
- [CAIRN-017] MUM: The third is under the sea off Singapore. The cable ship fouled it in 1911.
- [CAIRN-018] MUM: That's how we met. Two clerks on a night shift, listening to a telegraph cable ring like a bell.
- [CAIRN-019] MUM: The fourth is the one that matters. It asks, and the other three repeat. Answer the fourth and they all go quiet.
- [CAIRN-020] BRIJ: The fourth group.
-*[CAIRN-021] MUM: A question. And the answer is a song. My mother sang it to me, and hers to her, and I never once held the tune.
- [CAIRN-022] MUM: Three things, Brij.
- [CAIRN-023] BRIJ: Singapore, Jaipur, Washington, Detroit.
- [CAIRN-024] MUM: And then south, to where I was born. Go on, now.
- [CAIRN-025] BRIJ: A letter for Mr. Tan, in Singapore.
-
-  -- scene: talkToMum --
- [CAIRN-026] MUM: Still here, love. So is the stone.
- [CAIRN-027] BRIJ (choice): Tell me the three things again.
- [CAIRN-028] BRIJ (choice): Who is Hollister?
- [CAIRN-029] BRIJ (choice): Are you safe up here?
- [CAIRN-030] BRIJ (choice): I'll be back.
- [CAIRN-031] MUM: A man who has never listened to anything in his life, and owns four radio stations.
- [CAIRN-032] MUM: He thinks the stones are a transmitter. He means to drive them at power and talk to the whole world at once.
- [CAIRN-033] MUM: Ring them that hard and every harbour on Earth is under water by morning.
- [CAIRN-034] MUM: I grew up on a sheep station. A wet field doesn't bother me.
- [CAIRN-035] MUM: Maeve sends up bread on Fridays. Don't tell her I said it's very good.
- [CAIRN-036] MUM: Wear your scarf.
-
-  -- Look at: Mum --
- [CAIRN-038] BRIJ: She's muddy to the knees and she has a pencil behind her ear. She looks well.
-
-  -- Push / Pull: Mum --
- [CAIRN-039] BRIJ: She's not leaving until the stone is quiet.
-
-  -- Give something to: Mum --
- [CAIRN-040] MUM: His handwriting's got smaller. He does that when he's worried. Keep it, you'll need his tuning tables.
- [CAIRN-041] MUM: 'Stay away from the water.' He never did waste words in a telegram.
- [CAIRN-042] MUM: Look at the hat on me. That's for your Nani, not for me. Off you go.
- [CAIRN-043] MUM: That's it. That's the one. Don't sing it to me, I'll only spoil it. Take it south.
- [CAIRN-044] MUM: You keep that, love. You're the one who's travelling.
+  -- scene: findBook --
+ [CAIRN-001] BRIJ: It lifts. And there's the biscuit tin, just where she said.
+ [CAIRN-002] BRIJ: Mum's field book. And a letter, addressed to Mr. Tan in Singapore.
+ [CAIRN-003] BRIJ: Singapore, Jaipur, Washington, Detroit.
+ [CAIRN-004] BRIJ: And then south, to where Mum was born.
+ [CAIRN-005] AUGUSTIN: Your mother makes very good lists.
 
   -- Look at: Augustin --
- [CAIRN-046] BRIJ: Augustin is holding his hat on in the wind.
+ [CAIRN-007] BRIJ: Augustin is holding his hat on in the wind.
 
   -- Look at: path down the hill --
-*[CAIRN-048] BRIJ: The hill road, back down to the quay and Maeve's.
+*[CAIRN-009] BRIJ: The hill road, back down to the quay and Maeve's.
 
   -- Look at: tent --
- [CAIRN-050] BRIJ: Mum's tent. Army surplus, patched with sailcloth.
+ [CAIRN-011] BRIJ: Mum and Dad's tent. Army surplus, patched with sailcloth. It has stood empty since March.
 
   -- Open / Use: tent --
- [CAIRN-051] BRIJ: I don't go through Mum's things.
+ [CAIRN-012] BRIJ: Two bedrolls and a kettle. I have what I came for.
+ [CAIRN-013] BRIJ: Two bedrolls and a kettle. Mum said the tin is outside, under the flat stone at the door.
+
+  -- Look at: flat stone --
+ [CAIRN-015] BRIJ: The flat stone at the tent door. The tin under it is empty now.
+ [CAIRN-016] BRIJ: A flat stone at the door of the tent. The grass round it has been cut with a knife.
+
+  -- Open / Use / Push / Pull / Pick up: flat stone --
+ [CAIRN-017] BRIJ: There's nothing else under it.
 
   -- Look at: camp table --
- [CAIRN-053] BRIJ: Mum's field set, like Dad's. There's a tide table with every night since February ticked off.
+ [CAIRN-019] BRIJ: Their first field set. The battery is flat. There's a tide table with every night ticked off, up to the middle of March.
 
   -- Use / Pick up: camp table --
- [CAIRN-054] BRIJ: That set keeps the stone quiet. I'm not touching it.
+ [CAIRN-020] BRIJ: The battery is flat, and I can't stay here every night to work it.
 
   -- Look at: dolmen --
- [CAIRN-056] BRIJ: A dolmen, five thousand years old. It was built like a roof over the bell-stone.
+ [CAIRN-022] BRIJ: A dolmen, five thousand years old. It was built like a roof over the bell-stone.
 
   -- Push / Pull: dolmen --
- [CAIRN-057] BRIJ: It has been standing for five thousand years. I can't move it.
+ [CAIRN-023] BRIJ: It has been standing for five thousand years. I can't move it.
 
   -- Look at: bell-stone --
- [CAIRN-059] BRIJ: The same carving as Dad's stone, and the same four bronze bars.
+ [CAIRN-025] BRIJ: The same carving as the stone in the cenote, and the same four bronze bars.
+ [CAIRN-026] BRIJ: Nobody has answered this one since March. That's why the bay is over the quay wall.
 
   -- Use / Push: bell-stone --
- [CAIRN-060] BRIJ: Mum is keeping it quiet. I shouldn't ring it.
+ [CAIRN-027] BRIJ: Ringing it would only make things worse.
+
+  -- arriving --
+ [CAIRN-028] BRIJ: Their camp. The tent is still standing, and nobody is home.
 
   -- names of things you can point at --
- [CAIRN-037] THING: Mum
- [CAIRN-045] THING: Augustin
- [CAIRN-047] THING: path down the hill
- [CAIRN-049] THING: tent
- [CAIRN-052] THING: camp table
- [CAIRN-055] THING: dolmen
- [CAIRN-058] THING: bell-stone
+ [CAIRN-006] THING: Augustin
+ [CAIRN-008] THING: path down the hill
+ [CAIRN-010] THING: tent
+ [CAIRN-014] THING: flat stone
+ [CAIRN-018] THING: camp table
+ [CAIRN-021] THING: dolmen
+ [CAIRN-024] THING: bell-stone
 
 
 ==============================================================================
@@ -698,7 +723,7 @@ WASHINGTON: Dad's study
  [STUDY-011] BRIJ: 'For whoever remembers.'
 
   -- Talk to: Augustin --
- [STUDY-013] AUGUSTIN: Where they met, your mother said. So where did they meet? And what in this room knows where that is?
+ [STUDY-013] AUGUSTIN: Where they met, your mother wrote. So where did they meet? And what in this room knows where that is?
 
   -- Look at: Augustin --
  [STUDY-014] BRIJ: Augustin is reading the spines of Dad's books with his head on one side.
@@ -994,8 +1019,12 @@ SINGAPORE: the cable station
  [SING-062] BRIJ: Every telegraph cable in the eastern seas. Somebody has pencilled four small bells on it, years ago.
  [SING-063] BRIJ: One off Yucatan. One off Ireland. One right here. And one where the paper runs out, far to the south.
 
+  -- scene: finaleShot --
+ [SING-064] MR. TAN: The needle has stopped. Twenty-five years it has swung, and now it has stopped.
+ [SING-065] MR. TAN: Well done, Brij.
+
   -- arriving --
- [SING-064] BRIJ: The cable station. Twenty-five years ago two night clerks sat at that desk and heard the sea ring.
+ [SING-066] BRIJ: The cable station. Twenty-five years ago two night clerks sat at that desk and heard the sea ring.
 
   -- names of things you can point at --
  [SING-023] THING: Mr. Tan
@@ -1083,8 +1112,12 @@ JAIPUR: the Jantar Mantar
   -- Look at: way out --
  [JAI-050] BRIJ: The way out to the street.
 
+  -- scene: finaleShot --
+ [JAI-051] NANI: There. Somebody in this family can hold a tune at last.
+ [JAI-052] NANI: The sea asked, and you answered. Now we may all sleep.
+
   -- arriving --
- [JAI-051] BRIJ: The Jantar Mantar. An observatory, two hundred years old. Nani comes here most afternoons.
+ [JAI-053] BRIJ: The Jantar Mantar. An observatory, two hundred years old. Nani comes here most afternoons.
 
   -- names of things you can point at --
  [JAI-031] THING: Nani
@@ -1169,121 +1202,125 @@ NEW ZEALAND: the sea cave
  [CAVE-003] BRIJ: And the water's going down. Look at the rock. A hand's width already.
  [CAVE-004] AUGUSTIN: Listen.
  [CAVE-005] AUGUSTIN: Nothing. I have not heard nothing since May. It is beautiful.
- [CAVE-006] BRIJ: Somewhere in the Yucatan, Dad is taking off his headphones.
- [CAVE-007] BRIJ: And in a field in Sligo, Mum is getting up off a cold stone.
- [CAVE-008] BRIJ: Time to go home.
+ [CAVE-006] BRIJ: They'll be hearing that everywhere.
 
   -- scene: strike --
- [CAVE-009] BRIJ: He has the gain turned all the way up. One note should do it.
- [CAVE-010] HOLLISTER: AAAGH!
- [CAVE-011] HOLLISTER: My ears! Turn it off! Get me out of this hole!
- [CAVE-012] BRIJ: That's what it sounds like, Mr. Hollister.
- [CAVE-013] HOLLISTER: Hands off the stone, son. My engineer has his thumb on fifty kilowatts.
- [CAVE-014] BRIJ: No. That's not how she sang it. From the top.
- [CAVE-015] BRIJ: The song starts at home. Sa. The longest bar.
+ [CAVE-007] BRIJ: He has the gain turned all the way up. One note should do it.
+ [CAVE-008] HOLLISTER: AAAGH!
+ [CAVE-009] HOLLISTER: My ears! Turn it off! Get me out of this hole!
+ [CAVE-010] BRIJ: That's what it sounds like, Mr. Hollister.
+ [CAVE-011] HOLLISTER: Hands off the stone, son. My engineer has his thumb on fifty kilowatts.
+ [CAVE-012] BRIJ: No. That's not how she sang it. From the top.
+ [CAVE-013] BRIJ: The song starts at home. Sa. The longest bar.
 
   -- scene: talkToHollister --
- [CAVE-016] HOLLISTER: Make it quick. I go on the air at dawn.
- [CAVE-017] BRIJ (choice): Drive that stone and the sea comes up. Everywhere.
- [CAVE-018] BRIJ (choice): You don't know what the fourth group says.
- [CAVE-019] BRIJ (choice): Have you ever actually listened to it?
- [CAVE-020] BRIJ (choice): We're not finished.
- [CAVE-021] HOLLISTER: The sea is not my department.
- [CAVE-022] HOLLISTER: It's a carrier wave. It says whatever I tell it to say.
- [CAVE-023] BRIJ: It's a question. And you're about to answer it by shouting.
- [CAVE-024] HOLLISTER: I've read the reports.
- [CAVE-025] BRIJ: Reports. You've got headphones round your neck and a stone that's rung every night for five thousand years.
- [CAVE-026] HOLLISTER: Fine. Thirty seconds, to see what I've bought. Then you leave.
- [CAVE-027] HOLLISTER: Gain all the way up. Well? It's not doing anything.
- [CAVE-028] HOLLISTER: We were finished before you walked in.
+ [CAVE-014] HOLLISTER: Make it quick. I go on the air at dawn.
+ [CAVE-015] BRIJ (choice): Drive that stone and the sea comes up. Everywhere.
+ [CAVE-016] BRIJ (choice): You don't know what the fourth group says.
+ [CAVE-017] BRIJ (choice): Have you ever actually listened to it?
+ [CAVE-018] BRIJ (choice): We're not finished.
+ [CAVE-019] HOLLISTER: The sea is not my department.
+ [CAVE-020] HOLLISTER: It's a carrier wave. It says whatever I tell it to say.
+ [CAVE-021] BRIJ: It's a question. And you're about to answer it by shouting.
+ [CAVE-022] HOLLISTER: I've read the reports.
+ [CAVE-023] BRIJ: Reports. You've got headphones round your neck and a stone that's rung every night for five thousand years.
+ [CAVE-024] HOLLISTER: Fine. Thirty seconds, to see what I've bought. Then you leave.
+ [CAVE-025] HOLLISTER: Gain all the way up. Well? It's not doing anything.
+ [CAVE-026] HOLLISTER: We were finished before you walked in.
 
   -- scene: confrontation --
- [CAVE-029] HOLLISTER: That's far enough. You're the radio repairman. The grandson.
- [CAVE-030] BRIJ: And you're the man who cuts telegraph lines.
- [CAVE-031] HOLLISTER: I'm the man who is going to speak to every wireless set on Earth at the same instant, son.
- [CAVE-032] HOLLISTER: Your family has sat on the greatest transmitter ever built for twenty-five years and used it to play pat-a-cake.
- [CAVE-033] HOLLISTER: One more step toward that stone and my engineer puts fifty kilowatts through it.
+ [CAVE-027] HOLLISTER: That's far enough. You're the radio repairman. The grandson.
+ [CAVE-028] BRIJ: And you're the man who cuts telegraph lines.
+ [CAVE-029] HOLLISTER: I'm the man who is going to speak to every wireless set on Earth at the same instant, son.
+ [CAVE-030] HOLLISTER: Your family has sat on the greatest transmitter ever built for twenty-five years and used it to play pat-a-cake.
+ [CAVE-031] HOLLISTER: One more step toward that stone and my engineer puts fifty kilowatts through it.
 
   -- Look at: Hollister --
- [CAVE-035] BRIJ: He has his headphones on, with the gain turned all the way up.
- [CAVE-036] BRIJ: Hollister. He's wearing an expensive overcoat, and headphones round his neck.
+ [CAVE-033] BRIJ: He has his headphones on, with the gain turned all the way up.
+ [CAVE-034] BRIJ: Hollister. He's wearing an expensive overcoat, and headphones round his neck.
 
   -- Push: Hollister --
- [CAVE-037] BRIJ: He's bigger than me. And that's not how I said I'd do this.
- [CAVE-038] BRIJ: You said one more step. Here's two.
- [CAVE-039] BRIJ: Stay away from the water, Mr. Hollister.
- [CAVE-040] HOLLISTER: I can't swim in these shoes!
- [CAVE-041] HOLLISTER: Get me out! Pull the plug on the whole damn thing and get me OUT!
+ [CAVE-035] BRIJ: He's bigger than me. And that's not how I said I'd do this.
+ [CAVE-036] BRIJ: You said one more step. Here's two.
+ [CAVE-037] BRIJ: Stay away from the water, Mr. Hollister.
+ [CAVE-038] HOLLISTER: I can't swim in these shoes!
+ [CAVE-039] HOLLISTER: Get me out! Pull the plug on the whole damn thing and get me OUT!
 
   -- Pull: Hollister --
- [CAVE-042] BRIJ: I can't pull him anywhere.
+ [CAVE-040] BRIJ: I can't pull him anywhere.
 
   -- Give something to: Hollister --
- [CAVE-043] HOLLISTER: I don't want your souvenirs. I own the factory they came from.
+ [CAVE-041] HOLLISTER: I don't want your souvenirs. I own the factory they came from.
 
   -- Talk to: Augustin --
- [CAVE-045] AUGUSTIN: Keep him talking. I am going back to the set.
- [CAVE-046] BRIJ: Tell me about the transmitter, Mr. Hollister. Fifty kilowatts, was it?
- [CAVE-047] HOLLISTER: Fifty thousand watts, crystal controlled, the finest rig ever to leave Detroit. It cost me...
- [CAVE-048] HOLLISTER: What in blazes? The meters! Who's on my carrier?
- [CAVE-049] HOLLISTER: It's melted. Fifty thousand dollars of transmitter, and it has MELTED.
- [CAVE-050] HOLLISTER: Get the truck. Get the truck!
- [CAVE-051] AUGUSTIN: I turned your grandfather's coil all the way up, on his frequency.
+ [CAVE-043] AUGUSTIN: Keep him talking. I am going back to the set.
+ [CAVE-044] BRIJ: Tell me about the transmitter, Mr. Hollister. Fifty kilowatts, was it?
+ [CAVE-045] HOLLISTER: Fifty thousand watts, crystal controlled, the finest rig ever to leave Detroit. It cost me...
+ [CAVE-046] HOLLISTER: What in blazes? The meters! Who's on my carrier?
+ [CAVE-047] HOLLISTER: It's melted. Fifty thousand dollars of transmitter, and it has MELTED.
+ [CAVE-048] HOLLISTER: Get the truck. Get the truck!
+ [CAVE-049] AUGUSTIN: I turned your grandfather's coil all the way up, on his frequency.
 
   -- Look at: Augustin --
- [CAVE-052] BRIJ: Augustin keeps looking at the lead that runs back to the set.
+ [CAVE-050] BRIJ: Augustin keeps looking at the lead that runs back to the set.
 
   -- Look at: cave mouth --
- [CAVE-054] BRIJ: The way out to the cove.
+ [CAVE-052] BRIJ: The way out to the cove.
 
   -- Look at: fourth stone --
- [CAVE-056] BRIJ: The fourth stone. It's bigger than the others.
- [CAVE-057] BRIJ: Four bronze bars, the longest on the left. The longest rings lowest.
+ [CAVE-054] BRIJ: The fourth stone. It's bigger than the others.
+ [CAVE-055] BRIJ: Four bronze bars, the longest on the left. The longest rings lowest.
 
   -- Use / Push: fourth stone --
- [CAVE-058] BRIJ: The bars are what ring.
+ [CAVE-056] BRIJ: The bars are what ring.
 
   -- Look at: first bar --
- [CAVE-060] BRIJ: The longest bar. It'll ring the lowest of the four.
+ [CAVE-058] BRIJ: The longest bar. It'll ring the lowest of the four.
 
   -- Look at: second bar --
- [CAVE-062] BRIJ: The second bar, a hand shorter than the first. One step up.
+ [CAVE-060] BRIJ: The second bar, a hand shorter than the first. One step up.
 
   -- Look at: third bar --
- [CAVE-064] BRIJ: The third bar. Shorter again.
+ [CAVE-062] BRIJ: The third bar. Shorter again.
 
   -- Look at: fourth bar --
- [CAVE-066] BRIJ: The shortest bar. The highest note this stone has.
+ [CAVE-064] BRIJ: The shortest bar. The highest note this stone has.
 
   -- Look at: tunnel --
- [CAVE-068] BRIJ: Cables and bootprints. A long way off, somebody is shouting at a truck.
- [CAVE-069] BRIJ: Hollister's cables run off down there to a generator truck. I can hear it idling.
+ [CAVE-066] BRIJ: Cables and bootprints. A long way off, somebody is shouting at a truck.
+ [CAVE-067] BRIJ: Hollister's cables run off down there to a generator truck. I can hear it idling.
 
   -- Use / Walk to: tunnel --
- [CAVE-070] BRIJ: That only goes to Hollister's generator.
+ [CAVE-068] BRIJ: That only goes to Hollister's generator.
 
   -- names of things you can point at --
- [CAVE-034] THING: Hollister
- [CAVE-044] THING: Augustin
- [CAVE-053] THING: cave mouth
- [CAVE-055] THING: fourth stone
- [CAVE-059] THING: first bar
- [CAVE-061] THING: second bar
- [CAVE-063] THING: third bar
- [CAVE-065] THING: fourth bar
- [CAVE-067] THING: tunnel
+ [CAVE-032] THING: Hollister
+ [CAVE-042] THING: Augustin
+ [CAVE-051] THING: cave mouth
+ [CAVE-053] THING: fourth stone
+ [CAVE-057] THING: first bar
+ [CAVE-059] THING: second bar
+ [CAVE-061] THING: third bar
+ [CAVE-063] THING: fourth bar
+ [CAVE-065] THING: tunnel
 
 
 ==============================================================================
-THE ENDING
+THE FINALE: home on the pier
 ==============================================================================
 
   -- arriving --
- [END-001] NARRATOR: Santa Monica. November, 1936.
- [END-002] NARRATOR: The stones have been quiet ever since.
- [END-003] NARRATOR: The tide comes in as high as it should, and no higher.
- [END-004] NARRATOR: Augustin still comes by at ten past three. These nights he brings coffee.
- [END-005] NARRATOR: And the set picks up nothing at all.
+ [PARTY-001] NARRATOR: Santa Monica. November, 1936.
+ [PARTY-002] AUGUSTIN: Ten past three this morning. I listened for an hour.
+ [PARTY-003] AUGUSTIN: Nothing. Not one bell. It was beautiful.
+ [PARTY-004] DAD: So you're the man with two hundred feet of wire.
+ [PARTY-005] MUM: You'll stay for breakfast, Augustin. It won't be beans.
+ [PARTY-006] BRIJ: Mum. I can hold the tune. Listen.
+ [PARTY-007] MUM: That's it. That's my mother's song.
+ [PARTY-008] DAD: Then there's only one thing to do.
+ [PARTY-009] NARRATOR: The stones have been quiet ever since.
+ [PARTY-010] NARRATOR: The tide comes in as high as it should, and no higher.
+ [PARTY-011] NARRATOR: And at ten past three, the set picks up nothing at all.
 
 
 ==============================================================================
@@ -1293,7 +1330,7 @@ THINGS IN BRIJ'S POCKETS
   -- Look at: telegram --
  [INV-002] BRIJ: WESTERN UNION. MERIDA, YUCATAN. 14 MARCH 1936.
  [INV-003] BRIJ: FOUND IT STOP NOT WHAT WE THOUGHT STOP
- [INV-004] BRIJ: TELL YOUR MOTHER STAY AWAY FROM THE WATER STOP DAD
+ [INV-004] BRIJ: STAY AWAY FROM THE WATER STOP LOVE MUM AND DAD
 
   -- Look at: spool of wire --
  [INV-006] BRIJ: Two hundred feet of copper wire. Enough for a real antenna.
@@ -1348,46 +1385,59 @@ THINGS IN BRIJ'S POCKETS
  [INV-027] THING: pencil
  [INV-029] THING: spare tube
  [INV-031] THING: song sheet
+ [INV-034] THING: Mum's field book
 
 
 ==============================================================================
 HINTS, AND WHAT BRIJ SAYS WHEN NOTHING SPECIAL HAPPENS
 ==============================================================================
 
+  -- scene: fieldBook --
+ [GEN-001] BRIJ: Mum's field book. The last page is a list. 'Three things to answer the fourth stone.'
+ [GEN-002] BRIJ: One, the bearing of the fourth stone. I have that.
+ [GEN-003] BRIJ: 'One. The bearing of the fourth stone. We logged it in Singapore in 1911. Mr. Tan keeps the station now. Give him my letter.'
+ [GEN-004] BRIJ: Two, the answer. I have Nani's song.
+ [GEN-005] BRIJ: 'Two. The answer. It is a song, and only my mother can hold the tune. She sits at the Jantar Mantar in Jaipur most afternoons.'
+ [GEN-006] BRIJ: 'She won't sing for a stranger. Take her the Singapore photograph from the workshop wall. She took it.'
+ [GEN-007] BRIJ: Three, Grandpa's long-wave coil. I have it.
+ [GEN-008] BRIJ: 'Three. Grandpa's long-wave coil. Nothing else will carry the answer to all four stones at once.'
+ [GEN-009] BRIJ: 'It is in the strongroom at the works in Detroit. The key is hidden in the study in Washington.'
+*[GEN-010] BRIJ: 'Where we met, your father says, and he won't say another word.'
+
   -- scene: hint --
- [GEN-001] HINT (Brij or Augustin): Merida first. The telegraph office is still holding the mail nobody collected.
- [GEN-002] HINT (Brij or Augustin): The map in the bundle says twenty kilometres east of Merida. A cross by a cenote.
- [GEN-003] HINT (Brij or Augustin): Sligo. The last letter was posted on the quay. Somebody in that pub knows where she went.
- [GEN-004] HINT (Brij or Augustin): Carrowmore, up the hill road from the pub. The big dolmen.
- [GEN-005] HINT (Brij or Augustin): The strongroom key is hidden in the study in Washington. Where they met, she said.
- [GEN-006] HINT (Brij or Augustin): The long-wave coil is in the strongroom at the old works in Detroit. The key fits that door.
- [GEN-007] HINT (Brij or Augustin): The bearing of the fourth stone is in the 1911 log at the cable station in Singapore.
- [GEN-008] HINT (Brij or Augustin): Jaipur. Nani sits at the Jantar Mantar, and she has the answer to the fourth group.
- [GEN-009] HINT (Brij or Augustin): Nani won't sing for a stranger. The Singapore photograph on the workshop wall is the introduction.
- [GEN-010] HINT (Brij or Augustin): New Zealand. The coil goes into the old set at the cove.
- [GEN-011] HINT (Brij or Augustin): Sa, Ga, Re, Pa, Ga, Sa. The longest bar is Sa.
+ [GEN-011] HINT (Brij or Augustin): Merida first. The telegraph office is still holding the mail nobody collected.
+ [GEN-012] HINT (Brij or Augustin): The map in the bundle says twenty kilometres east of Merida. A cross by a cenote.
+ [GEN-013] HINT (Brij or Augustin): Sligo. Mum's field book is at their old camp. Somebody in the pub on the quay knows where that is.
+ [GEN-014] HINT (Brij or Augustin): Carrowmore, up the hill road from the pub. The field book is under the flat stone by the tent.
+ [GEN-015] HINT (Brij or Augustin): The strongroom key is hidden in the study in Washington. Where they met, the field book says.
+ [GEN-016] HINT (Brij or Augustin): The long-wave coil is in the strongroom at the old works in Detroit. The key fits that door.
+ [GEN-017] HINT (Brij or Augustin): The bearing of the fourth stone is in the 1911 log at the cable station in Singapore.
+ [GEN-018] HINT (Brij or Augustin): Jaipur. Nani sits at the Jantar Mantar, and she has the answer to the fourth group.
+ [GEN-019] HINT (Brij or Augustin): Nani won't sing for a stranger. The Singapore photograph on the workshop wall is the introduction.
+ [GEN-020] HINT (Brij or Augustin): New Zealand. The coil goes into the old set at the cove.
+ [GEN-021] HINT (Brij or Augustin): Sa, Ga, Re, Pa, Ga, Sa. The longest bar is Sa.
 
   -- scene: defaultAction --
- [GEN-012] BRIJ: I don't think they'd appreciate that.
- [GEN-013] BRIJ: I don't need that.
- [GEN-014] BRIJ: I can't use a person.
- [GEN-015] BRIJ: That wouldn't help either of us.
- [GEN-016] BRIJ: That doesn't work.
- [GEN-017] BRIJ: I don't know how to use that.
- [GEN-018] BRIJ: I'd rather hold on to it.
- [GEN-019] BRIJ: I can't give that away.
- [GEN-020] BRIJ: Someone I haven't met yet.
- [GEN-021] BRIJ: Nothing special about it.
- [GEN-022] BRIJ: I'm not going to shove anybody.
- [GEN-023] BRIJ: It won't budge.
- [GEN-024] BRIJ: I'm not going to drag anybody.
- [GEN-025] BRIJ: It won't move.
- [GEN-026] BRIJ: People don't open.
- [GEN-027] BRIJ: That doesn't open.
- [GEN-028] BRIJ: It's already open.
- [GEN-029] BRIJ: People don't close.
- [GEN-030] BRIJ: That doesn't close.
- [GEN-031] BRIJ: It's already closed.
- [GEN-032] BRIJ: They don't seem to be listening.
- [GEN-033] BRIJ: It doesn't answer.
- [GEN-034] BRIJ: No.
+ [GEN-022] BRIJ: I don't think they'd appreciate that.
+ [GEN-023] BRIJ: I don't need that.
+ [GEN-024] BRIJ: I can't use a person.
+ [GEN-025] BRIJ: That wouldn't help either of us.
+ [GEN-026] BRIJ: That doesn't work.
+ [GEN-027] BRIJ: I don't know how to use that.
+ [GEN-028] BRIJ: I'd rather hold on to it.
+ [GEN-029] BRIJ: I can't give that away.
+ [GEN-030] BRIJ: Someone I haven't met yet.
+ [GEN-031] BRIJ: Nothing special about it.
+ [GEN-032] BRIJ: I'm not going to shove anybody.
+ [GEN-033] BRIJ: It won't budge.
+ [GEN-034] BRIJ: I'm not going to drag anybody.
+ [GEN-035] BRIJ: It won't move.
+ [GEN-036] BRIJ: People don't open.
+ [GEN-037] BRIJ: That doesn't open.
+ [GEN-038] BRIJ: It's already open.
+ [GEN-039] BRIJ: People don't close.
+ [GEN-040] BRIJ: That doesn't close.
+ [GEN-041] BRIJ: It's already closed.
+ [GEN-042] BRIJ: They don't seem to be listening.
+ [GEN-043] BRIJ: It doesn't answer.
+ [GEN-044] BRIJ: No.

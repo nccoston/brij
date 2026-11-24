@@ -480,7 +480,7 @@ room Merida {
         }
         doSentence(WalkTo, doorway, 0, 0);
         gPick = 0;
-        if(foundDad) gPick = 1;
+        if(foundParents) gPick = 1;
         T_PICK;
     }
 

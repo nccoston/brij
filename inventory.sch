@@ -13,4 +13,5 @@ room Inventory {
     object pencil;
     object tube;
     object song;
+    object fieldbook;
 }

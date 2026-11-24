@@ -27,9 +27,9 @@ room Pub {
         knowsCairn = 1;
         setObjectName(maeveObj, "Maeve");
         cutscene(2) {
-            actorSay(maeve, "Your mother's at Carrowmore, lad. Up the hill road, the big dolmen with the cap on it.");
+            actorSay(maeve, "They camped at Carrowmore, lad. Up the hill road, the big dolmen with the cap on it.");
             waitForMessage();
-            actorSay(maeve, "She's been camped there since the big tide. I send up bread on Fridays.");
+            actorSay(maeve, "They left the night of the big tide, in a great hurry. The tent's still there. I go up on Fridays to see nobody's been at it.");
             waitForMessage();
             actorSay(maeve, "Go at dusk, and go quietly. The Detroit gentlemen take their walks in the mornings.");
             waitForMessage();
@@ -72,11 +72,11 @@ room Pub {
             unless(metMaeve) {
                 actorSay(maeve, "We're closed. We're always closed, it saves argument.");
                 waitForMessage();
-                egoSay("I'm looking for a woman from New Zealand. She was writing from Sligo in February.");
+                egoSay("A woman from New Zealand and a man from Washington camped near here last winter. I need to find their camp.");
                 waitForMessage();
                 actorSay(maeve, "Are you, now. So were two gentlemen from Detroit with very clean boots.");
                 waitForMessage();
-                actorSay(maeve, "I told them what I'll tell you. Never heard of her.");
+                actorSay(maeve, "I told them what I'll tell you. Never heard of them.");
                 waitForMessage();
                 metMaeve = 1;
             } else if(knowsCairn) {
@@ -92,7 +92,7 @@ room Pub {
         dialogLoop: while(1) {
             sentence = 0;
             unless(knowsCairn || toldSon)
-                sentence[0] = "She's my mother.";
+                sentence[0] = "They're my mother and father.";
             Dialog::dialogAdd(sentence);
             sentence = 0;
             sentence[0] = "What happened to your wireless?";
@@ -201,7 +201,7 @@ room Pub {
                 return;
             }
             unless(toldSon) {
-                actorSay(augustin, "You talk to her first. It's your mother we are looking for.");
+                actorSay(augustin, "You talk to her first. It's your mother's camp we are looking for.");
                 return;
             }
             cutscene(2) {
@@ -359,6 +359,32 @@ room Pub {
         }
     }
 
+    // The finale: the song is heard here too (see cave.scc).
+    local script finaleShot() {
+        Verbs::showVerbs(0);
+        ResRoom::playAmbience(0);
+        actorObject[maeve] = maeveObj;
+        putActorAt(maeve, 150, 100, Pub);
+        ResRoom::fadeIn();
+        cutscene(1) {
+            try {
+                delay(30);
+                startSound(ResRoom::songSnd);
+                delay(150);
+                actorSay(maeve, "Now who is playing that on my wireless?");
+                waitForMessage();
+                actorSay(maeve, "And the tide is dropping off the quay wall. Well, well.");
+                waitForMessage();
+                delay(30);
+            } override {
+                if(VAR_OVERRIDE)
+                    actorSay(0xFF, "");
+            }
+        }
+        gFinale = 3;
+        ResRoom::goRoom(Cable);
+    }
+
     // Autoplay: what a player would do here (see common.sch).
     local script selfTest() {
         delay(60);
@@ -395,11 +421,15 @@ room Pub {
         doSentence(WalkTo, door, 0, 0);
         unless(knowsCairn) return;
         gPick = 0;
-        if(foundMum) gPick = 1;
+        if(foundNotes) gPick = 1;
         T_PICK;
     }
 
     local script entry() {
+        if(gFinale) {
+            finaleShot();
+            return;
+        }
         if(gTest) selfTest();
         ResRoom::enterPlace();
         ResRoom::playAmbience(ResRoom::pubSnd);

@@ -97,7 +97,7 @@ int gPlace;
 #define PLACE_JAIPUR     6
 #define PLACE_NEWZEALAND 7
 
-bit gotBundle, foundDad, knowsTube, knowsCairn, foundMum;
+bit gotBundle, foundParents, knowsTube, knowsCairn, foundNotes;
 bit gotKey, gotCoil, gotBearing, gotSong, builtSet, hollisterGone;
 
 // ------------------------------------------------------------------ autoplay
@@ -105,6 +105,10 @@ bit gotKey, gotCoil, gotBearing, gotSong, builtSet, hollisterGone;
 // (see main). Every room has a selfTest script that does what a player
 // would; these are the waits they share.
 int gTest, gPick;
+
+// The finale: 0 while the game is being played, then counts up through the
+// closing scenes (see cave.scc, and finaleShot in the rooms it visits).
+int gFinale;
 #define T_SETTLE delay(40); do breakScript() while(isScriptRunning(VAR_SENTENCE_SCRIPT) || !cursorOn || !verbsOn || VAR_HAVE_MSG)
 #define T_PICK do breakScript() until(selectedSentence == -1 && numActiveDialog > 0); delay(10); selectedSentence = gPick; breakScript()
 
@@ -122,6 +126,7 @@ room Cable;
 room Jantar;
 room Cove;
 room Cave;
+room Party;
 room Ending;
 
 // Music and ambience that should keep looping (0 for none)
@@ -172,6 +177,7 @@ room ResRoom {
     script fadeIn();
     script blackOut();
     script hint(int who);
+    script fieldBook();
     script enterPlace();
     script goRoom(int dest);
 

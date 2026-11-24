@@ -78,7 +78,7 @@ room Study {
         verb(int vrb, int objA, int objB) {
         case TalkTo:
             unless(gotKey) {
-                actorSay(augustin, "Where they met, your mother said. So where did they meet? And what in this room knows where that is?");
+                actorSay(augustin, "Where they met, your mother wrote. So where did they meet? And what in this room knows where that is?");
                 return;
             }
             ResRoom::hint(augustin);

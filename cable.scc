@@ -356,6 +356,32 @@ room Cable {
         }
     }
 
+    // The finale: the song is heard here too (see cave.scc).
+    local script finaleShot() {
+        Verbs::showVerbs(0);
+        ResRoom::playAmbience(0);
+        actorObject[tan] = tanObj;
+        putActorAt(tan, 178, 102, Cable);
+        ResRoom::fadeIn();
+        cutscene(1) {
+            try {
+                delay(30);
+                startSound(ResRoom::songSnd);
+                delay(150);
+                actorSay(tan, "The needle has stopped. Twenty-five years it has swung, and now it has stopped.");
+                waitForMessage();
+                actorSay(tan, "Well done, Brij.");
+                waitForMessage();
+                delay(30);
+            } override {
+                if(VAR_OVERRIDE)
+                    actorSay(0xFF, "");
+            }
+        }
+        gFinale = 4;
+        ResRoom::goRoom(Jantar);
+    }
+
     // Autoplay: what a player would do here (see common.sch).
     local script selfTest() {
         delay(60);
@@ -381,6 +407,10 @@ room Cable {
     }
 
     local script entry() {
+        if(gFinale) {
+            finaleShot();
+            return;
+        }
         if(gTest) selfTest();
         ResRoom::enterPlace();
         ResRoom::playAmbience(0);

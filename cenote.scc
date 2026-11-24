@@ -1,4 +1,4 @@
-/* BRIJ - the cenote east of Merida: Dad, and the first of the bell-stones. */
+/* BRIJ - the cenote east of Merida: Mum and Dad, and the first of the bell-stones. */
 
 #include <scummVars6.s>
 #include "common.sch"
@@ -9,6 +9,7 @@
 // declared ahead so scripts can name them before they are defined
 room Cenote {
     object dadObj;
+    object mumObj;
     object augustinObj;
 }
 
@@ -22,50 +23,69 @@ room Cenote {
     local script reunion() {
         cutscene(2) {
             try {
-                walkActorTo(VAR_EGO, 172, 114);
+                walkActorTo(VAR_EGO, 152, 114);
                 waitForActor(VAR_EGO);
+                actorFace(mum, VAR_EGO);
                 actorFace(dad, VAR_EGO);
-                egoSay("Dad.");
+                egoSay("Mum? Dad!");
                 waitForMessage();
-                actorSay(dad, "Brij? Brij. You came down that ladder like your mother. Feet first, arguing.");
+                actorSay(mum, "Brij! Oh, look at you. You've been soldering with the window shut again, I can smell it from here.");
+                waitForMessage();
+                actorSay(dad, "You came down that ladder like your mother. Feet first, arguing.");
                 waitForMessage();
                 egoSay("Six months. One telegram. Stay away from the water.");
                 waitForMessage();
-                actorSay(dad, "It was all I had time for. The line went dead while I was still keying, and it never came back.");
+                actorSay(dad, "It was all we had time for. The line went dead while I was still keying, and it never came back.");
+                waitForMessage();
+                actorSay(mum, "And I couldn't write, love. Hollister's men read the post.");
                 waitForMessage();
                 actorSay(dad, "Listen. That stone rings every night at ten past three. Like a bell, by itself.");
                 waitForMessage();
                 actorSay(dad, "And when it rings with nobody answering, the water in here comes up. A hand's width a night.");
                 waitForMessage();
-                actorSay(dad, "So I answer it. Every night, with the set on that crate. I've been damping it since March.");
+                actorSay(mum, "So we answer it. Every night, with the set on that crate. One of us listens and one of us keys. It takes two.");
                 waitForMessage();
                 egoSay("The signal on my set. The four groups.");
                 waitForMessage();
-                actorSay(dad, "That's me. The stone only rings four ways, so I count on it. Our position, then the old knock code from when you were small.");
+                actorSay(dad, "That's us. The stone only rings four ways, so we count on it. Our position, then the old knock code from when you were small.");
                 waitForMessage();
-                actorSay(dad, "Then the part I can't read. That one's the stone's own. It isn't a message, Brij. It's a question.");
+                actorSay(mum, "Then the part we can't read. That one is the stone's own. It isn't a message, Brij. It's a question.");
                 waitForMessage();
                 if(gPath == PATH_TEAM) {
-                    actorSay(augustin, "Augustin Reyes, senor. I've listened to you count for five months. You have a very steady hand.");
+                    actorSay(augustin, "Augustin Reyes. I've listened to you count for five months. You have very steady hands.");
                     waitForMessage();
                     actorSay(dad, "Somebody was listening. I'll be damned.");
                     waitForMessage();
+                    actorSay(mum, "And you've brought a friend, Brij. Good. You never used to.");
+                    waitForMessage();
                 }
-                actorSay(dad, "There are four of these stones, and they ring to each other through the sea. Your mother went after the second.");
+                actorSay(mum, "There are four of these stones, and they ring to each other through the sea. We found the second one first, at Carrowmore, above Sligo.");
                 waitForMessage();
-                actorSay(dad, "Sligo. Carrowmore. Not a word since February. Take my notebook and find her.");
+                actorSay(mum, "The third is under the sea off Singapore. The cable ship fouled it in 1911.");
                 waitForMessage();
-                actorSay(dad, "I can't leave. If I miss one night, the water reaches the town.");
+                actorSay(dad, "That's how we met. Two clerks on a night shift, listening to a telegraph cable ring like a bell.");
+                waitForMessage();
+                actorSay(mum, "The fourth is the one that matters. It asks, and the other three repeat. Answer the fourth and they all go quiet.");
+                waitForMessage();
+                actorSay(mum, "I had the answer nearly worked out. It's all in my field book, and my field book is in Ireland.");
+                waitForMessage();
+                actorSay(dad, "We left Carrowmore in the dark, with Hollister's men on the hill road. Then this stone started ringing, and we've been here ever since.");
+                waitForMessage();
+                actorSay(mum, "It's in a biscuit tin, under the flat stone at the door of our tent. Maeve at Brennan's pub in Sligo knows where we camped.");
+                waitForMessage();
+                actorSay(mum, "She won't tell a stranger. I asked her not to.");
+                waitForMessage();
+                actorSay(dad, "We can't leave, Brij. If we miss one night, the water reaches the town. Take my notebook, you'll want the tuning tables.");
                 waitForMessage();
             } override {
                 if(VAR_OVERRIDE)
                     actorSay(0xFF, "");
             }
         }
-        foundDad = 1;
+        foundParents = 1;
         startSound(ResRoom::pickupSnd);
         pickupObject(Inventory::notebook, Inventory);
-        egoSay("Ireland, then. I'll tell her he's all right.");
+        egoSay("Ireland, then. I'll find the field book.");
     }
 
     local script talkToDad() {
@@ -87,8 +107,8 @@ room Cenote {
             sentence[0] = "Come home with me.";
             Dialog::dialogAdd(sentence);
             sentence = 0;
-            if(foundMum)
-                sentence[0] = "I found Mum.";
+            if(foundNotes && !gotKey)
+                sentence[0] = "Where did you hide the strongroom key?";
             Dialog::dialogAdd(sentence);
             sentence = 0;
             sentence[0] = "I'll be back.";
@@ -113,7 +133,7 @@ room Cenote {
                 case 1:
                     actorSay(dad, "The water keeps coming. Here it's a cenote. In Sligo it's a whole bay.");
                     waitForMessage();
-                    actorSay(dad, "Stay away from the water, I said. I meant all of it.");
+                    actorSay(dad, "Stay away from the water, we said. We meant all of it.");
                     break;
                 case 2:
                     actorSay(dad, "When all four are quiet. Not before.");
@@ -125,20 +145,93 @@ room Cenote {
                     actorSay(dad, "Good. Good.");
                     break;
                 case 3:
-                    actorSay(dad, "Of course you did. Is she all right? Is she eating?");
+                    actorSay(dad, "In the study, in Washington. Where we met.");
                     waitForMessage();
-                    egoSay("She's sitting on a bell in a field in Sligo, and she called you insufferable.");
+                    egoSay("That's all you're going to say?");
                     waitForMessage();
-                    actorSay(dad, "She's fine, then.");
+                    actorSay(dad, "That's all. You'll work it out.");
+                    waitForMessage();
+                    actorSay(mum, "Insufferable man.");
                     break;
                 case 4:
-                    actorSay(dad, "I know you will. You got the ears from her side.");
+                    actorSay(dad, "I know you will. You got the ears from your mother's side.");
                     break;
                 }
                 waitForMessage();
             }
             Dialog::dialogClear(1);
             if(selectedSentence == 4) break dialogLoop;
+        }
+        Dialog::dialogEnd();
+    }
+
+    local script talkToMum() {
+        char* sentence;
+
+        cutscene(1) {
+            actorFace(mum, VAR_EGO);
+            actorSay(mum, "Come here a minute, love.");
+            waitForMessage();
+        }
+        dialogLoop: while(1) {
+            sentence = 0;
+            if(foundNotes)
+                sentence[0] = "I found your field book.";
+            else
+                sentence[0] = "Where is your field book?";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            sentence[0] = "Who is Hollister?";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            sentence[0] = "Are you all right down here?";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            sentence[0] = "I'll be back.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+
+            Dialog::dialogStart(BRIJ_DIM_COLOR, BRIJ_COLOR);
+            do breakScript() while(selectedSentence < 0);
+            Dialog::dialogHide();
+            cutscene() {
+                sentence = dialogList[selectedSentence];
+                egoSay("%s{sentence}");
+                waitForMessage();
+                switch(selectedSentence) {
+                case 0:
+                    if(foundNotes) {
+                        actorSay(mum, "Good. Read me the last page, so I know you can read my writing.");
+                        waitForMessage();
+                        ResRoom::fieldBook();
+                        do breakScript() while(isScriptRunning(ResRoom::fieldBook));
+                        actorSay(mum, "That's all of it. And then south, to where I was born.");
+                    } else {
+                        actorSay(mum, "At Carrowmore, above Sligo. In a biscuit tin, under the flat stone at the door of our tent.");
+                        waitForMessage();
+                        actorSay(mum, "Ask Maeve at Brennan's pub, on the quay. She knows the way up.");
+                    }
+                    break;
+                case 1:
+                    actorSay(mum, "A man who has never listened to anything in his life, and owns four radio stations.");
+                    waitForMessage();
+                    actorSay(mum, "He thinks the stones are a transmitter. He means to drive them at power and talk to the whole world at once.");
+                    waitForMessage();
+                    actorSay(mum, "Ring them that hard and every harbour on Earth is under water by morning.");
+                    break;
+                case 2:
+                    actorSay(mum, "I grew up on a sheep station. A wet cave doesn't bother me.");
+                    waitForMessage();
+                    actorSay(mum, "Your father does the cooking. It's beans. It's been beans since March.");
+                    break;
+                case 3:
+                    actorSay(mum, "Wear your scarf.");
+                    break;
+                }
+                waitForMessage();
+            }
+            Dialog::dialogClear(1);
+            if(selectedSentence == 3) break dialogLoop;
         }
         Dialog::dialogEnd();
     }
@@ -165,7 +258,62 @@ room Cenote {
                 actorSay(dad, "Bills and a seed catalogue. Keep them. The map on the back got you here.");
                 return;
             }
+            if(objB == Inventory::fieldbook) {
+                actorSay(dad, "Her handwriting. I never could read it. You always could.");
+                return;
+            }
+            if(objB == Inventory::key) {
+                actorSay(dad, "You worked it out. I knew you would.");
+                return;
+            }
+            if(objB == Inventory::coil) {
+                actorSay(dad, "Your grandfather wound that by hand. Mind the terminals.");
+                return;
+            }
             actorSay(dad, "You hang on to that. You're the one who's travelling.");
+            return;
+        }
+    }
+
+    object mumObj {
+        name = "Mum";
+        verb(int vrb, int objA, int objB) {
+        case TalkTo:
+            talkToMum();
+            return;
+        case LookAt:
+            egoSay("She has a pencil behind her ear and cave dust in her hair. She looks well.");
+            return;
+        case Push:
+        case Pull:
+            egoSay("She's not leaving until the stones are quiet.");
+            return;
+        case GivenTo:
+            if(objB == Inventory::notebook) {
+                actorSay(mum, "His handwriting has got smaller. He does that when he's worried. Keep it, you'll need his tuning tables.");
+                return;
+            }
+            if(objB == Inventory::telegram) {
+                actorSay(mum, "'Stay away from the water.' Your father never did waste words in a telegram.");
+                return;
+            }
+            if(objB == Inventory::fieldbook) {
+                actorSay(mum, "You found it. You keep it, love. Everything you need is on the last page.");
+                return;
+            }
+            if(objB == Inventory::letter) {
+                actorSay(mum, "That's for Mr. Tan. Don't let it get wet.");
+                return;
+            }
+            if(objB == Inventory::photo) {
+                actorSay(mum, "Look at the hat on me. That's for your Nani, not for me. Off you go.");
+                return;
+            }
+            if(objB == Inventory::song) {
+                actorSay(mum, "That's it. That's the one. Don't sing it to me, I'll only spoil it. Take it south.");
+                return;
+            }
+            actorSay(mum, "You keep that, love. You're the one who's travelling.");
             return;
         }
     }
@@ -215,7 +363,7 @@ room Cenote {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Dad's camp. A hammock and a lantern, and a lot of empty bean tins.");
+            egoSay("Mum and Dad's camp. A hammock and a lantern, and a lot of empty bean tins.");
             return;
         }
     }
@@ -232,7 +380,7 @@ room Cenote {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Dad's field set, wired to a bar he's clamped to the stone. That's the transmitter I've been hearing in Santa Monica.");
+            egoSay("Their field set, wired to a bar clamped to the stone. That's the transmitter I've been hearing in Santa Monica.");
             return;
         case Use:
             egoSay("It's the only thing keeping the water down. I'm not touching it.");
@@ -256,7 +404,7 @@ room Cenote {
             return;
         case Use:
         case PickUp:
-            egoSay("Dad said to stay away from the water.");
+            egoSay("They said to stay away from the water.");
             return;
         }
     }
@@ -275,24 +423,62 @@ room Cenote {
         case LookAt:
             egoSay("Taller than Dad, carved all over, with four bronze bars let into the face.");
             waitForMessage();
-            egoSay("Dad says it's older than the Maya. They found it here.");
+            egoSay("Dad says it's older than the Maya.");
             return;
         case Use:
         case Push:
-            egoSay("Dad is keeping it quiet. I shouldn't ring it.");
+            egoSay("Mum and Dad are keeping it quiet. I shouldn't ring it.");
             return;
         }
+    }
+
+    // The finale: the song is heard here too (see cave.scc).
+    local script finaleShot() {
+        Verbs::showVerbs(0);
+        ResRoom::playAmbience(0);
+        actorObject[dad] = dadObj;
+        putActorAt(dad, 214, 114, Cenote);
+        actorObject[mum] = mumObj;
+        putActorAt(mum, 190, 113, Cenote);
+        ResRoom::fadeIn();
+        cutscene(1) {
+            try {
+                delay(30);
+                startSound(ResRoom::songSnd);
+                delay(150);
+                actorSay(dad, "Listen. Something is answering it.");
+                waitForMessage();
+                actorSay(mum, "That's my mother's song. Brij found the tune.");
+                waitForMessage();
+                actorSay(dad, "And the water's going down. Look at the line on the rock.");
+                waitForMessage();
+                actorSay(mum, "Then pack the kettle. We're going home.");
+                waitForMessage();
+                delay(30);
+            } override {
+                if(VAR_OVERRIDE)
+                    actorSay(0xFF, "");
+            }
+        }
+        gFinale = 2;
+        ResRoom::goRoom(Pub);
     }
 
     // Autoplay: what a player would do here (see common.sch).
     local script selfTest() {
         delay(60);
         T_SETTLE;
-        dbgPrint("TEST cenote, dad %i{foundDad}");
+        dbgPrint("TEST cenote, parents %i{foundParents} notes %i{foundNotes}");
         doSentence(TalkTo, dad, 0, 0);
         gPick = 0;
         T_PICK;
         gPick = 4;
+        T_PICK;
+        T_SETTLE;
+        doSentence(TalkTo, mum, 0, 0);
+        gPick = 0;
+        T_PICK;
+        gPick = 3;
         T_PICK;
         T_SETTLE;
         doSentence(LookAt, stone, 0, 0);
@@ -301,20 +487,26 @@ room Cenote {
     }
 
     local script entry() {
+        if(gFinale) {
+            finaleShot();
+            return;
+        }
         if(gTest) selfTest();
         ResRoom::enterPlace();
         ResRoom::playAmbience(ResRoom::dripsSnd);
         ResRoom::playMusic(ResRoom::yucatanMusic);
         gPlace = PLACE_YUCATAN;
         actorObject[dad] = dadObj;
-        putActorAt(dad, 208, 114, Cenote);
+        putActorAt(dad, 214, 114, Cenote);
+        actorObject[mum] = mumObj;
+        putActorAt(mum, 190, 113, Cenote);
         if(gPath == PATH_TEAM) {
             actorObject[augustin] = augustinObj;
             putActorAt(augustin, 96, 114, Cenote);
             actorFace(augustin, dad);
         }
         putActorAt(VAR_EGO, 60, 110, Cenote);
-        unless(foundDad) {
+        unless(foundParents) {
             reunion();
             return;
         }

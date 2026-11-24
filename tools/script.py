@@ -31,6 +31,7 @@ FILES = [
     ("jantar.scc", "JAI", "JAIPUR: the Jantar Mantar"),
     ("cove.scc", "COVE", "NEW ZEALAND: the cove"),
     ("cave.scc", "CAVE", "NEW ZEALAND: the sea cave"),
+    ("party.scc", "PARTY", "THE FINALE: home on the pier"),
     ("ending.scc", "END", "THE ENDING"),
     ("inventory.scc", "INV", "THINGS IN BRIJ'S POCKETS"),
     ("common.scc", "GEN", "HINTS, AND WHAT BRIJ SAYS WHEN NOTHING SPECIAL HAPPENS"),

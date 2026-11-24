@@ -117,15 +117,15 @@
 },
 "WRK-030": {
 "file": "workshop.scc",
-"text": "Merida, where his last wire came from."
+"text": "Sligo, where Mum posted their last letter."
 },
 "WRK-031": {
 "file": "workshop.scc",
-"text": "And Sligo, where Mum posted her last letter."
+"text": "And Merida, where Dad sent their last wire, a month later."
 },
 "WRK-032": {
 "file": "workshop.scc",
-"text": "They both went quiet in the same month."
+"text": "Nothing from either of them since."
 },
 "WRK-033": {
 "file": "workshop.scc",
@@ -201,11 +201,11 @@
 },
 "WRK-051": {
 "file": "workshop.scc",
-"text": "Six months since Dad's last wire from the Yucatan."
+"text": "Mum and Dad went to Ireland last winter, and then on to the Yucatan."
 },
 "WRK-052": {
 "file": "workshop.scc",
-"text": "Seven since Mum's last letter, postmarked Sligo."
+"text": "Seven months since Mum's last letter. Six since Dad's last wire."
 },
 "WRK-053": {
 "file": "workshop.scc",
@@ -341,7 +341,7 @@
 },
 "PIER-033": {
 "file": "pier.scc",
-"text": "Dad in the Yucatan. Mum in Ireland. The same month."
+"text": "A letter from Sligo in February. A wire from the Yucatan in March. Then nothing."
 },
 "PIER-034": {
 "file": "pier.scc",
@@ -530,6 +530,14 @@
 "MAP-008": {
 "file": "map.scc",
 "text": "New Zealand"
+},
+"MAP-009": {
+"file": "map.scc",
+"text": "First to the Yucatan, for Mum and Dad."
+},
+"MAP-010": {
+"file": "map.scc",
+"text": "Then home."
 },
 "MER-001": {
 "file": "merida.scc",
@@ -861,231 +869,403 @@
 },
 "CEN-001": {
 "file": "cenote.scc",
-"text": "Dad."
+"text": "Mum? Dad!"
 },
 "CEN-002": {
 "file": "cenote.scc",
-"text": "Brij? Brij. You came down that ladder like your mother. Feet first, arguing."
+"text": "Brij! Oh, look at you. You've been soldering with the window shut again, I can smell it from here."
 },
 "CEN-003": {
 "file": "cenote.scc",
-"text": "Six months. One telegram. Stay away from the water."
+"text": "You came down that ladder like your mother. Feet first, arguing."
 },
 "CEN-004": {
 "file": "cenote.scc",
-"text": "It was all I had time for. The line went dead while I was still keying, and it never came back."
+"text": "Six months. One telegram. Stay away from the water."
 },
 "CEN-005": {
 "file": "cenote.scc",
-"text": "Listen. That stone rings every night at ten past three. Like a bell, by itself."
+"text": "It was all we had time for. The line went dead while I was still keying, and it never came back."
 },
 "CEN-006": {
 "file": "cenote.scc",
-"text": "And when it rings with nobody answering, the water in here comes up. A hand's width a night."
+"text": "And I couldn't write, love. Hollister's men read the post."
 },
 "CEN-007": {
 "file": "cenote.scc",
-"text": "So I answer it. Every night, with the set on that crate. I've been damping it since March."
+"text": "Listen. That stone rings every night at ten past three. Like a bell, by itself."
 },
 "CEN-008": {
 "file": "cenote.scc",
-"text": "The signal on my set. The four groups."
+"text": "And when it rings with nobody answering, the water in here comes up. A hand's width a night."
 },
 "CEN-009": {
 "file": "cenote.scc",
-"text": "That's me. The stone only rings four ways, so I count on it. Our position, then the old knock code from when you were small."
+"text": "So we answer it. Every night, with the set on that crate. One of us listens and one of us keys. It takes two."
 },
 "CEN-010": {
 "file": "cenote.scc",
-"text": "Then the part I can't read. That one's the stone's own. It isn't a message, Brij. It's a question."
+"text": "The signal on my set. The four groups."
 },
 "CEN-011": {
 "file": "cenote.scc",
-"text": "Augustin Reyes, senor. I've listened to you count for five months. You have a very steady hand."
+"text": "That's us. The stone only rings four ways, so we count on it. Our position, then the old knock code from when you were small."
 },
 "CEN-012": {
 "file": "cenote.scc",
-"text": "Somebody was listening. I'll be damned."
+"text": "Then the part we can't read. That one is the stone's own. It isn't a message, Brij. It's a question."
 },
 "CEN-013": {
 "file": "cenote.scc",
-"text": "There are four of these stones, and they ring to each other through the sea. Your mother went after the second."
+"text": "Augustin Reyes. I've listened to you count for five months. You have very steady hands."
 },
 "CEN-014": {
 "file": "cenote.scc",
-"text": "Sligo. Carrowmore. Not a word since February. Take my notebook and find her."
+"text": "Somebody was listening. I'll be damned."
 },
 "CEN-015": {
 "file": "cenote.scc",
-"text": "I can't leave. If I miss one night, the water reaches the town."
+"text": "And you've brought a friend, Brij. Good. You never used to."
 },
 "CEN-016": {
 "file": "cenote.scc",
-"text": "Ireland, then. I'll tell her he's all right."
+"text": "There are four of these stones, and they ring to each other through the sea. We found the second one first, at Carrowmore, above Sligo."
 },
 "CEN-017": {
 "file": "cenote.scc",
-"text": "Still here. So's the stone."
+"text": "The third is under the sea off Singapore. The cable ship fouled it in 1911."
 },
 "CEN-018": {
 "file": "cenote.scc",
-"text": "Who cut the telegraph line?"
+"text": "That's how we met. Two clerks on a night shift, listening to a telegraph cable ring like a bell."
 },
 "CEN-019": {
 "file": "cenote.scc",
-"text": "What happens if nobody answers the stone?"
+"text": "The fourth is the one that matters. It asks, and the other three repeat. Answer the fourth and they all go quiet."
 },
 "CEN-020": {
 "file": "cenote.scc",
-"text": "Come home with me."
+"text": "I had the answer nearly worked out. It's all in my field book, and my field book is in Ireland."
 },
 "CEN-021": {
 "file": "cenote.scc",
-"text": "I found Mum."
+"text": "We left Carrowmore in the dark, with Hollister's men on the hill road. Then this stone started ringing, and we've been here ever since."
 },
 "CEN-022": {
 "file": "cenote.scc",
-"text": "I'll be back."
+"text": "It's in a biscuit tin, under the flat stone at the door of our tent. Maeve at Brennan's pub in Sligo knows where we camped."
 },
 "CEN-023": {
 "file": "cenote.scc",
-"text": "A man named Hollister. Detroit. He bought your grandfather's works out from under us in '33."
+"text": "She won't tell a stranger. I asked her not to."
 },
 "CEN-024": {
 "file": "cenote.scc",
-"text": "His people were in Merida in March asking about 'the transmitter.' He thinks somebody left a broadcasting station switched on."
+"text": "We can't leave, Brij. If we miss one night, the water reaches the town. Take my notebook, you'll want the tuning tables."
 },
 "CEN-025": {
 "file": "cenote.scc",
-"text": "He wants the microphone."
+"text": "Ireland, then. I'll find the field book."
 },
 "CEN-026": {
 "file": "cenote.scc",
-"text": "The water keeps coming. Here it's a cenote. In Sligo it's a whole bay."
+"text": "Still here. So's the stone."
 },
 "CEN-027": {
 "file": "cenote.scc",
-"text": "Stay away from the water, I said. I meant all of it."
+"text": "Who cut the telegraph line?"
 },
 "CEN-028": {
 "file": "cenote.scc",
-"text": "When all four are quiet. Not before."
+"text": "What happens if nobody answers the stone?"
 },
 "CEN-029": {
 "file": "cenote.scc",
-"text": "Is the shop all right? Did you fix the Zenith for Mrs. Abernathy?"
+"text": "Come home with me."
 },
 "CEN-030": {
 "file": "cenote.scc",
-"text": "In April."
+"text": "Where did you hide the strongroom key?"
 },
 "CEN-031": {
 "file": "cenote.scc",
-"text": "Good. Good."
+"text": "I'll be back."
 },
 "CEN-032": {
 "file": "cenote.scc",
-"text": "Of course you did. Is she all right? Is she eating?"
+"text": "A man named Hollister. Detroit. He bought your grandfather's works out from under us in '33."
 },
 "CEN-033": {
 "file": "cenote.scc",
-"text": "She's sitting on a bell in a field in Sligo, and she called you insufferable."
+"text": "His people were in Merida in March asking about 'the transmitter.' He thinks somebody left a broadcasting station switched on."
 },
 "CEN-034": {
 "file": "cenote.scc",
-"text": "She's fine, then."
+"text": "He wants the microphone."
 },
 "CEN-035": {
 "file": "cenote.scc",
-"text": "I know you will. You got the ears from her side."
+"text": "The water keeps coming. Here it's a cenote. In Sligo it's a whole bay."
 },
 "CEN-036": {
 "file": "cenote.scc",
-"text": "Dad"
+"text": "Stay away from the water, we said. We meant all of it."
 },
 "CEN-037": {
 "file": "cenote.scc",
-"text": "He's thinner and very brown, and he needs a haircut. But he's all right."
+"text": "When all four are quiet. Not before."
 },
 "CEN-038": {
 "file": "cenote.scc",
-"text": "He won't budge until the stones are quiet."
+"text": "Is the shop all right? Did you fix the Zenith for Mrs. Abernathy?"
 },
 "CEN-039": {
 "file": "cenote.scc",
-"text": "You kept it. I'd have written more if they'd left me the line."
+"text": "In April."
 },
 "CEN-040": {
 "file": "cenote.scc",
-"text": "Bills and a seed catalogue. Keep them. The map on the back got you here."
+"text": "Good. Good."
 },
 "CEN-041": {
 "file": "cenote.scc",
-"text": "You hang on to that. You're the one who's travelling."
+"text": "In the study, in Washington. Where we met."
 },
 "CEN-042": {
 "file": "cenote.scc",
-"text": "Augustin"
+"text": "That's all you're going to say?"
 },
 "CEN-043": {
 "file": "cenote.scc",
-"text": "Augustin is listening to the water drip."
+"text": "That's all. You'll work it out."
 },
 "CEN-044": {
 "file": "cenote.scc",
-"text": "rope ladder"
+"text": "Insufferable man."
 },
 "CEN-045": {
 "file": "cenote.scc",
-"text": "The rope ladder back up to the jungle. Forty feet of it."
+"text": "I know you will. You got the ears from your mother's side."
 },
 "CEN-046": {
 "file": "cenote.scc",
-"text": "camp"
+"text": "Come here a minute, love."
 },
 "CEN-047": {
 "file": "cenote.scc",
-"text": "Dad's camp. A hammock and a lantern, and a lot of empty bean tins."
+"text": "I found your field book."
 },
 "CEN-048": {
 "file": "cenote.scc",
-"text": "set on the crate"
+"text": "Where is your field book?"
 },
 "CEN-049": {
 "file": "cenote.scc",
-"text": "Dad's field set, wired to a bar he's clamped to the stone. That's the transmitter I've been hearing in Santa Monica."
+"text": "Who is Hollister?"
 },
 "CEN-050": {
 "file": "cenote.scc",
-"text": "It's the only thing keeping the water down. I'm not touching it."
+"text": "Are you all right down here?"
 },
 "CEN-051": {
 "file": "cenote.scc",
-"text": "water"
+"text": "I'll be back."
 },
 "CEN-052": {
 "file": "cenote.scc",
-"text": "Deep blue water. There's a line on the rock a yard above it, where the water has been."
+"text": "Good. Read me the last page, so I know you can read my writing."
 },
 "CEN-053": {
 "file": "cenote.scc",
-"text": "Dad said to stay away from the water."
+"text": "That's all of it. And then south, to where I was born."
 },
 "CEN-054": {
 "file": "cenote.scc",
-"text": "bell-stone"
+"text": "At Carrowmore, above Sligo. In a biscuit tin, under the flat stone at the door of our tent."
 },
 "CEN-055": {
 "file": "cenote.scc",
-"text": "Taller than Dad, carved all over, with four bronze bars let into the face."
+"text": "Ask Maeve at Brennan's pub, on the quay. She knows the way up."
 },
 "CEN-056": {
 "file": "cenote.scc",
-"text": "Dad says it's older than the Maya. They found it here."
+"text": "A man who has never listened to anything in his life, and owns four radio stations."
 },
 "CEN-057": {
 "file": "cenote.scc",
-"text": "Dad is keeping it quiet. I shouldn't ring it."
+"text": "He thinks the stones are a transmitter. He means to drive them at power and talk to the whole world at once."
+},
+"CEN-058": {
+"file": "cenote.scc",
+"text": "Ring them that hard and every harbour on Earth is under water by morning."
+},
+"CEN-059": {
+"file": "cenote.scc",
+"text": "I grew up on a sheep station. A wet cave doesn't bother me."
+},
+"CEN-060": {
+"file": "cenote.scc",
+"text": "Your father does the cooking. It's beans. It's been beans since March."
+},
+"CEN-061": {
+"file": "cenote.scc",
+"text": "Wear your scarf."
+},
+"CEN-062": {
+"file": "cenote.scc",
+"text": "Dad"
+},
+"CEN-063": {
+"file": "cenote.scc",
+"text": "He's thinner and very brown, and he needs a haircut. But he's all right."
+},
+"CEN-064": {
+"file": "cenote.scc",
+"text": "He won't budge until the stones are quiet."
+},
+"CEN-065": {
+"file": "cenote.scc",
+"text": "You kept it. I'd have written more if they'd left me the line."
+},
+"CEN-066": {
+"file": "cenote.scc",
+"text": "Bills and a seed catalogue. Keep them. The map on the back got you here."
+},
+"CEN-067": {
+"file": "cenote.scc",
+"text": "Her handwriting. I never could read it. You always could."
+},
+"CEN-068": {
+"file": "cenote.scc",
+"text": "You worked it out. I knew you would."
+},
+"CEN-069": {
+"file": "cenote.scc",
+"text": "Your grandfather wound that by hand. Mind the terminals."
+},
+"CEN-070": {
+"file": "cenote.scc",
+"text": "You hang on to that. You're the one who's travelling."
+},
+"CEN-071": {
+"file": "cenote.scc",
+"text": "Mum"
+},
+"CEN-072": {
+"file": "cenote.scc",
+"text": "She has a pencil behind her ear and cave dust in her hair. She looks well."
+},
+"CEN-073": {
+"file": "cenote.scc",
+"text": "She's not leaving until the stones are quiet."
+},
+"CEN-074": {
+"file": "cenote.scc",
+"text": "His handwriting has got smaller. He does that when he's worried. Keep it, you'll need his tuning tables."
+},
+"CEN-075": {
+"file": "cenote.scc",
+"text": "'Stay away from the water.' Your father never did waste words in a telegram."
+},
+"CEN-076": {
+"file": "cenote.scc",
+"text": "You found it. You keep it, love. Everything you need is on the last page."
+},
+"CEN-077": {
+"file": "cenote.scc",
+"text": "That's for Mr. Tan. Don't let it get wet."
+},
+"CEN-078": {
+"file": "cenote.scc",
+"text": "Look at the hat on me. That's for your Nani, not for me. Off you go."
+},
+"CEN-079": {
+"file": "cenote.scc",
+"text": "That's it. That's the one. Don't sing it to me, I'll only spoil it. Take it south."
+},
+"CEN-080": {
+"file": "cenote.scc",
+"text": "You keep that, love. You're the one who's travelling."
+},
+"CEN-081": {
+"file": "cenote.scc",
+"text": "Augustin"
+},
+"CEN-082": {
+"file": "cenote.scc",
+"text": "Augustin is listening to the water drip."
+},
+"CEN-083": {
+"file": "cenote.scc",
+"text": "rope ladder"
+},
+"CEN-084": {
+"file": "cenote.scc",
+"text": "The rope ladder back up to the jungle. Forty feet of it."
+},
+"CEN-085": {
+"file": "cenote.scc",
+"text": "camp"
+},
+"CEN-086": {
+"file": "cenote.scc",
+"text": "Mum and Dad's camp. A hammock and a lantern, and a lot of empty bean tins."
+},
+"CEN-087": {
+"file": "cenote.scc",
+"text": "set on the crate"
+},
+"CEN-088": {
+"file": "cenote.scc",
+"text": "Their field set, wired to a bar clamped to the stone. That's the transmitter I've been hearing in Santa Monica."
+},
+"CEN-089": {
+"file": "cenote.scc",
+"text": "It's the only thing keeping the water down. I'm not touching it."
+},
+"CEN-090": {
+"file": "cenote.scc",
+"text": "water"
+},
+"CEN-091": {
+"file": "cenote.scc",
+"text": "Deep blue water. There's a line on the rock a yard above it, where the water has been."
+},
+"CEN-092": {
+"file": "cenote.scc",
+"text": "They said to stay away from the water."
+},
+"CEN-093": {
+"file": "cenote.scc",
+"text": "bell-stone"
+},
+"CEN-094": {
+"file": "cenote.scc",
+"text": "Taller than Dad, carved all over, with four bronze bars let into the face."
+},
+"CEN-095": {
+"file": "cenote.scc",
+"text": "Dad says it's older than the Maya."
+},
+"CEN-096": {
+"file": "cenote.scc",
+"text": "Mum and Dad are keeping it quiet. I shouldn't ring it."
+},
+"CEN-097": {
+"file": "cenote.scc",
+"text": "Listen. Something is answering it."
+},
+"CEN-098": {
+"file": "cenote.scc",
+"text": "That's my mother's song. Brij found the tune."
+},
+"CEN-099": {
+"file": "cenote.scc",
+"text": "And the water's going down. Look at the line on the rock."
+},
+"CEN-100": {
+"file": "cenote.scc",
+"text": "Then pack the kettle. We're going home."
 },
 "PUB-001": {
 "file": "pub.scc",
@@ -1093,11 +1273,11 @@
 },
 "PUB-002": {
 "file": "pub.scc",
-"text": "Your mother's at Carrowmore, lad. Up the hill road, the big dolmen with the cap on it."
+"text": "They camped at Carrowmore, lad. Up the hill road, the big dolmen with the cap on it."
 },
 "PUB-003": {
 "file": "pub.scc",
-"text": "She's been camped there since the big tide. I send up bread on Fridays."
+"text": "They left the night of the big tide, in a great hurry. The tent's still there. I go up on Fridays to see nobody's been at it."
 },
 "PUB-004": {
 "file": "pub.scc",
@@ -1121,7 +1301,7 @@
 },
 "PUB-009": {
 "file": "pub.scc",
-"text": "I'm looking for a woman from New Zealand. She was writing from Sligo in February."
+"text": "A woman from New Zealand and a man from Washington camped near here last winter. I need to find their camp."
 },
 "PUB-010": {
 "file": "pub.scc",
@@ -1129,7 +1309,7 @@
 },
 "PUB-011": {
 "file": "pub.scc",
-"text": "I told them what I'll tell you. Never heard of her."
+"text": "I told them what I'll tell you. Never heard of them."
 },
 "PUB-012": {
 "file": "pub.scc",
@@ -1141,7 +1321,7 @@
 },
 "PUB-014": {
 "file": "pub.scc",
-"text": "She's my mother."
+"text": "They're my mother and father."
 },
 "PUB-015": {
 "file": "pub.scc",
@@ -1233,7 +1413,7 @@
 },
 "PUB-037": {
 "file": "pub.scc",
-"text": "You talk to her first. It's your mother we are looking for."
+"text": "You talk to her first. It's your mother's camp we are looking for."
 },
 "PUB-038": {
 "file": "pub.scc",
@@ -1353,247 +1533,127 @@
 },
 "PUB-067": {
 "file": "pub.scc",
+"text": "Now who is playing that on my wireless?"
+},
+"PUB-068": {
+"file": "pub.scc",
+"text": "And the tide is dropping off the quay wall. Well, well."
+},
+"PUB-069": {
+"file": "pub.scc",
 "text": "Brennan's, on the quay. Mum's last letter was posted fifty yards from this door."
 },
 "CAIRN-001": {
 "file": "cairn.scc",
-"text": "One, the bearing. You have it. Mr. Tan always did keep good books."
+"text": "It lifts. And there's the biscuit tin, just where she said."
 },
 "CAIRN-002": {
 "file": "cairn.scc",
-"text": "One. The bearing of the fourth stone. We logged it that night in Singapore. Mr. Tan keeps the station now. Give him my letter."
+"text": "Mum's field book. And a letter, addressed to Mr. Tan in Singapore."
 },
 "CAIRN-003": {
 "file": "cairn.scc",
-"text": "Two, the answer. You have it, and you can hold the tune, which is more than I ever could."
+"text": "Singapore, Jaipur, Washington, Detroit."
 },
 "CAIRN-004": {
 "file": "cairn.scc",
-"text": "Two. The answer. Your Nani, in Jaipur. She sits at the Jantar Mantar most afternoons."
+"text": "And then south, to where Mum was born."
 },
 "CAIRN-005": {
 "file": "cairn.scc",
-"text": "She won't sing for a stranger, so take her the Singapore photograph from the workshop wall. She took it."
+"text": "Your mother makes very good lists."
 },
 "CAIRN-006": {
 "file": "cairn.scc",
-"text": "Three, your grandfather's coil. You have it. He'd be unbearable about that."
+"text": "Augustin"
 },
 "CAIRN-007": {
 "file": "cairn.scc",
-"text": "Three. Your grandfather's long-wave coil. Nothing else will carry the answer to all four stones at once."
+"text": "Augustin is holding his hat on in the wind."
 },
 "CAIRN-008": {
 "file": "cairn.scc",
-"text": "It's in the strongroom at the works in Detroit. Your father hid the key in the study in Washington."
+"text": "path down the hill"
 },
 "CAIRN-009": {
 "file": "cairn.scc",
-"text": "'Where we met,' he said, and winked, and wouldn't say another word. Insufferable man."
+"text": "The hill road, back down to the quay and Maeve's."
 },
 "CAIRN-010": {
 "file": "cairn.scc",
-"text": "Mum."
+"text": "tent"
 },
 "CAIRN-011": {
 "file": "cairn.scc",
-"text": "Brij! Oh, look at you. You've been soldering with the window shut again, I can smell it from here."
+"text": "Mum and Dad's tent. Army surplus, patched with sailcloth. It has stood empty since March."
 },
 "CAIRN-012": {
 "file": "cairn.scc",
-"text": "Dad's alive. He's in a cenote in the Yucatan, sitting on a bell."
+"text": "Two bedrolls and a kettle. I have what I came for."
 },
 "CAIRN-013": {
 "file": "cairn.scc",
-"text": "Of course he is. And I'm in a field in Sligo, sitting on another one."
+"text": "Two bedrolls and a kettle. Mum said the tin is outside, under the flat stone at the door."
 },
 "CAIRN-014": {
 "file": "cairn.scc",
-"text": "I couldn't write, love. Hollister's men read the post in this county. They read mine, anyway."
+"text": "flat stone"
 },
 "CAIRN-015": {
 "file": "cairn.scc",
-"text": "And you've brought a friend. Good. You never used to."
+"text": "The flat stone at the tent door. The tin under it is empty now."
 },
 "CAIRN-016": {
 "file": "cairn.scc",
-"text": "Now listen. There are four stones. Your father has one and I have one."
+"text": "A flat stone at the door of the tent. The grass round it has been cut with a knife."
 },
 "CAIRN-017": {
 "file": "cairn.scc",
-"text": "The third is under the sea off Singapore. The cable ship fouled it in 1911."
+"text": "There's nothing else under it."
 },
 "CAIRN-018": {
 "file": "cairn.scc",
-"text": "That's how we met. Two clerks on a night shift, listening to a telegraph cable ring like a bell."
+"text": "camp table"
 },
 "CAIRN-019": {
 "file": "cairn.scc",
-"text": "The fourth is the one that matters. It asks, and the other three repeat. Answer the fourth and they all go quiet."
+"text": "Their first field set. The battery is flat. There's a tide table with every night ticked off, up to the middle of March."
 },
 "CAIRN-020": {
 "file": "cairn.scc",
-"text": "The fourth group."
+"text": "The battery is flat, and I can't stay here every night to work it."
 },
 "CAIRN-021": {
 "file": "cairn.scc",
-"text": "A question. And the answer is a song. My mother sang it to me, and hers to her, and I never once held the tune."
+"text": "dolmen"
 },
 "CAIRN-022": {
 "file": "cairn.scc",
-"text": "Three things, Brij."
+"text": "A dolmen, five thousand years old. It was built like a roof over the bell-stone."
 },
 "CAIRN-023": {
 "file": "cairn.scc",
-"text": "Singapore, Jaipur, Washington, Detroit."
+"text": "It has been standing for five thousand years. I can't move it."
 },
 "CAIRN-024": {
 "file": "cairn.scc",
-"text": "And then south, to where I was born. Go on, now."
+"text": "bell-stone"
 },
 "CAIRN-025": {
 "file": "cairn.scc",
-"text": "A letter for Mr. Tan, in Singapore."
+"text": "The same carving as the stone in the cenote, and the same four bronze bars."
 },
 "CAIRN-026": {
 "file": "cairn.scc",
-"text": "Still here, love. So is the stone."
+"text": "Nobody has answered this one since March. That's why the bay is over the quay wall."
 },
 "CAIRN-027": {
 "file": "cairn.scc",
-"text": "Tell me the three things again."
+"text": "Ringing it would only make things worse."
 },
 "CAIRN-028": {
 "file": "cairn.scc",
-"text": "Who is Hollister?"
-},
-"CAIRN-029": {
-"file": "cairn.scc",
-"text": "Are you safe up here?"
-},
-"CAIRN-030": {
-"file": "cairn.scc",
-"text": "I'll be back."
-},
-"CAIRN-031": {
-"file": "cairn.scc",
-"text": "A man who has never listened to anything in his life, and owns four radio stations."
-},
-"CAIRN-032": {
-"file": "cairn.scc",
-"text": "He thinks the stones are a transmitter. He means to drive them at power and talk to the whole world at once."
-},
-"CAIRN-033": {
-"file": "cairn.scc",
-"text": "Ring them that hard and every harbour on Earth is under water by morning."
-},
-"CAIRN-034": {
-"file": "cairn.scc",
-"text": "I grew up on a sheep station. A wet field doesn't bother me."
-},
-"CAIRN-035": {
-"file": "cairn.scc",
-"text": "Maeve sends up bread on Fridays. Don't tell her I said it's very good."
-},
-"CAIRN-036": {
-"file": "cairn.scc",
-"text": "Wear your scarf."
-},
-"CAIRN-037": {
-"file": "cairn.scc",
-"text": "Mum"
-},
-"CAIRN-038": {
-"file": "cairn.scc",
-"text": "She's muddy to the knees and she has a pencil behind her ear. She looks well."
-},
-"CAIRN-039": {
-"file": "cairn.scc",
-"text": "She's not leaving until the stone is quiet."
-},
-"CAIRN-040": {
-"file": "cairn.scc",
-"text": "His handwriting's got smaller. He does that when he's worried. Keep it, you'll need his tuning tables."
-},
-"CAIRN-041": {
-"file": "cairn.scc",
-"text": "'Stay away from the water.' He never did waste words in a telegram."
-},
-"CAIRN-042": {
-"file": "cairn.scc",
-"text": "Look at the hat on me. That's for your Nani, not for me. Off you go."
-},
-"CAIRN-043": {
-"file": "cairn.scc",
-"text": "That's it. That's the one. Don't sing it to me, I'll only spoil it. Take it south."
-},
-"CAIRN-044": {
-"file": "cairn.scc",
-"text": "You keep that, love. You're the one who's travelling."
-},
-"CAIRN-045": {
-"file": "cairn.scc",
-"text": "Augustin"
-},
-"CAIRN-046": {
-"file": "cairn.scc",
-"text": "Augustin is holding his hat on in the wind."
-},
-"CAIRN-047": {
-"file": "cairn.scc",
-"text": "path down the hill"
-},
-"CAIRN-048": {
-"file": "cairn.scc",
-"text": "The hill road, back down to the quay and Maeve's."
-},
-"CAIRN-049": {
-"file": "cairn.scc",
-"text": "tent"
-},
-"CAIRN-050": {
-"file": "cairn.scc",
-"text": "Mum's tent. Army surplus, patched with sailcloth."
-},
-"CAIRN-051": {
-"file": "cairn.scc",
-"text": "I don't go through Mum's things."
-},
-"CAIRN-052": {
-"file": "cairn.scc",
-"text": "camp table"
-},
-"CAIRN-053": {
-"file": "cairn.scc",
-"text": "Mum's field set, like Dad's. There's a tide table with every night since February ticked off."
-},
-"CAIRN-054": {
-"file": "cairn.scc",
-"text": "That set keeps the stone quiet. I'm not touching it."
-},
-"CAIRN-055": {
-"file": "cairn.scc",
-"text": "dolmen"
-},
-"CAIRN-056": {
-"file": "cairn.scc",
-"text": "A dolmen, five thousand years old. It was built like a roof over the bell-stone."
-},
-"CAIRN-057": {
-"file": "cairn.scc",
-"text": "It has been standing for five thousand years. I can't move it."
-},
-"CAIRN-058": {
-"file": "cairn.scc",
-"text": "bell-stone"
-},
-"CAIRN-059": {
-"file": "cairn.scc",
-"text": "The same carving as Dad's stone, and the same four bronze bars."
-},
-"CAIRN-060": {
-"file": "cairn.scc",
-"text": "Mum is keeping it quiet. I shouldn't ring it."
+"text": "Their camp. The tent is still standing, and nobody is home."
 },
 "STUDY-001": {
 "file": "study.scc",
@@ -1645,7 +1705,7 @@
 },
 "STUDY-013": {
 "file": "study.scc",
-"text": "Where they met, your mother said. So where did they meet? And what in this room knows where that is?"
+"text": "Where they met, your mother wrote. So where did they meet? And what in this room knows where that is?"
 },
 "STUDY-014": {
 "file": "study.scc",
@@ -2321,6 +2381,14 @@
 },
 "SING-064": {
 "file": "cable.scc",
+"text": "The needle has stopped. Twenty-five years it has swung, and now it has stopped."
+},
+"SING-065": {
+"file": "cable.scc",
+"text": "Well done, Brij."
+},
+"SING-066": {
+"file": "cable.scc",
 "text": "The cable station. Twenty-five years ago two night clerks sat at that desk and heard the sea ring."
 },
 "JAI-001": {
@@ -2525,6 +2593,14 @@
 },
 "JAI-051": {
 "file": "jantar.scc",
+"text": "There. Somebody in this family can hold a tune at last."
+},
+"JAI-052": {
+"file": "jantar.scc",
+"text": "The sea asked, and you answered. Now we may all sleep."
+},
+"JAI-053": {
+"file": "jantar.scc",
 "text": "The Jantar Mantar. An observatory, two hundred years old. Nani comes here most afternoons."
 },
 "COVE-001": {
@@ -2665,283 +2741,299 @@
 },
 "CAVE-006": {
 "file": "cave.scc",
-"text": "Somewhere in the Yucatan, Dad is taking off his headphones."
+"text": "They'll be hearing that everywhere."
 },
 "CAVE-007": {
 "file": "cave.scc",
-"text": "And in a field in Sligo, Mum is getting up off a cold stone."
+"text": "He has the gain turned all the way up. One note should do it."
 },
 "CAVE-008": {
 "file": "cave.scc",
-"text": "Time to go home."
+"text": "AAAGH!"
 },
 "CAVE-009": {
 "file": "cave.scc",
-"text": "He has the gain turned all the way up. One note should do it."
+"text": "My ears! Turn it off! Get me out of this hole!"
 },
 "CAVE-010": {
 "file": "cave.scc",
-"text": "AAAGH!"
+"text": "That's what it sounds like, Mr. Hollister."
 },
 "CAVE-011": {
 "file": "cave.scc",
-"text": "My ears! Turn it off! Get me out of this hole!"
+"text": "Hands off the stone, son. My engineer has his thumb on fifty kilowatts."
 },
 "CAVE-012": {
 "file": "cave.scc",
-"text": "That's what it sounds like, Mr. Hollister."
+"text": "No. That's not how she sang it. From the top."
 },
 "CAVE-013": {
 "file": "cave.scc",
-"text": "Hands off the stone, son. My engineer has his thumb on fifty kilowatts."
+"text": "The song starts at home. Sa. The longest bar."
 },
 "CAVE-014": {
 "file": "cave.scc",
-"text": "No. That's not how she sang it. From the top."
+"text": "Make it quick. I go on the air at dawn."
 },
 "CAVE-015": {
 "file": "cave.scc",
-"text": "The song starts at home. Sa. The longest bar."
+"text": "Drive that stone and the sea comes up. Everywhere."
 },
 "CAVE-016": {
 "file": "cave.scc",
-"text": "Make it quick. I go on the air at dawn."
+"text": "You don't know what the fourth group says."
 },
 "CAVE-017": {
 "file": "cave.scc",
-"text": "Drive that stone and the sea comes up. Everywhere."
+"text": "Have you ever actually listened to it?"
 },
 "CAVE-018": {
 "file": "cave.scc",
-"text": "You don't know what the fourth group says."
+"text": "We're not finished."
 },
 "CAVE-019": {
 "file": "cave.scc",
-"text": "Have you ever actually listened to it?"
+"text": "The sea is not my department."
 },
 "CAVE-020": {
 "file": "cave.scc",
-"text": "We're not finished."
+"text": "It's a carrier wave. It says whatever I tell it to say."
 },
 "CAVE-021": {
 "file": "cave.scc",
-"text": "The sea is not my department."
+"text": "It's a question. And you're about to answer it by shouting."
 },
 "CAVE-022": {
 "file": "cave.scc",
-"text": "It's a carrier wave. It says whatever I tell it to say."
+"text": "I've read the reports."
 },
 "CAVE-023": {
 "file": "cave.scc",
-"text": "It's a question. And you're about to answer it by shouting."
+"text": "Reports. You've got headphones round your neck and a stone that's rung every night for five thousand years."
 },
 "CAVE-024": {
 "file": "cave.scc",
-"text": "I've read the reports."
+"text": "Fine. Thirty seconds, to see what I've bought. Then you leave."
 },
 "CAVE-025": {
 "file": "cave.scc",
-"text": "Reports. You've got headphones round your neck and a stone that's rung every night for five thousand years."
+"text": "Gain all the way up. Well? It's not doing anything."
 },
 "CAVE-026": {
 "file": "cave.scc",
-"text": "Fine. Thirty seconds, to see what I've bought. Then you leave."
+"text": "We were finished before you walked in."
 },
 "CAVE-027": {
 "file": "cave.scc",
-"text": "Gain all the way up. Well? It's not doing anything."
+"text": "That's far enough. You're the radio repairman. The grandson."
 },
 "CAVE-028": {
 "file": "cave.scc",
-"text": "We were finished before you walked in."
+"text": "And you're the man who cuts telegraph lines."
 },
 "CAVE-029": {
 "file": "cave.scc",
-"text": "That's far enough. You're the radio repairman. The grandson."
+"text": "I'm the man who is going to speak to every wireless set on Earth at the same instant, son."
 },
 "CAVE-030": {
 "file": "cave.scc",
-"text": "And you're the man who cuts telegraph lines."
+"text": "Your family has sat on the greatest transmitter ever built for twenty-five years and used it to play pat-a-cake."
 },
 "CAVE-031": {
 "file": "cave.scc",
-"text": "I'm the man who is going to speak to every wireless set on Earth at the same instant, son."
+"text": "One more step toward that stone and my engineer puts fifty kilowatts through it."
 },
 "CAVE-032": {
 "file": "cave.scc",
-"text": "Your family has sat on the greatest transmitter ever built for twenty-five years and used it to play pat-a-cake."
+"text": "Hollister"
 },
 "CAVE-033": {
 "file": "cave.scc",
-"text": "One more step toward that stone and my engineer puts fifty kilowatts through it."
+"text": "He has his headphones on, with the gain turned all the way up."
 },
 "CAVE-034": {
 "file": "cave.scc",
-"text": "Hollister"
+"text": "Hollister. He's wearing an expensive overcoat, and headphones round his neck."
 },
 "CAVE-035": {
 "file": "cave.scc",
-"text": "He has his headphones on, with the gain turned all the way up."
+"text": "He's bigger than me. And that's not how I said I'd do this."
 },
 "CAVE-036": {
 "file": "cave.scc",
-"text": "Hollister. He's wearing an expensive overcoat, and headphones round his neck."
+"text": "You said one more step. Here's two."
 },
 "CAVE-037": {
 "file": "cave.scc",
-"text": "He's bigger than me. And that's not how I said I'd do this."
+"text": "Stay away from the water, Mr. Hollister."
 },
 "CAVE-038": {
 "file": "cave.scc",
-"text": "You said one more step. Here's two."
+"text": "I can't swim in these shoes!"
 },
 "CAVE-039": {
 "file": "cave.scc",
-"text": "Stay away from the water, Mr. Hollister."
+"text": "Get me out! Pull the plug on the whole damn thing and get me OUT!"
 },
 "CAVE-040": {
 "file": "cave.scc",
-"text": "I can't swim in these shoes!"
+"text": "I can't pull him anywhere."
 },
 "CAVE-041": {
 "file": "cave.scc",
-"text": "Get me out! Pull the plug on the whole damn thing and get me OUT!"
+"text": "I don't want your souvenirs. I own the factory they came from."
 },
 "CAVE-042": {
 "file": "cave.scc",
-"text": "I can't pull him anywhere."
+"text": "Augustin"
 },
 "CAVE-043": {
 "file": "cave.scc",
-"text": "I don't want your souvenirs. I own the factory they came from."
+"text": "Keep him talking. I am going back to the set."
 },
 "CAVE-044": {
 "file": "cave.scc",
-"text": "Augustin"
+"text": "Tell me about the transmitter, Mr. Hollister. Fifty kilowatts, was it?"
 },
 "CAVE-045": {
 "file": "cave.scc",
-"text": "Keep him talking. I am going back to the set."
+"text": "Fifty thousand watts, crystal controlled, the finest rig ever to leave Detroit. It cost me..."
 },
 "CAVE-046": {
 "file": "cave.scc",
-"text": "Tell me about the transmitter, Mr. Hollister. Fifty kilowatts, was it?"
+"text": "What in blazes? The meters! Who's on my carrier?"
 },
 "CAVE-047": {
 "file": "cave.scc",
-"text": "Fifty thousand watts, crystal controlled, the finest rig ever to leave Detroit. It cost me..."
+"text": "It's melted. Fifty thousand dollars of transmitter, and it has MELTED."
 },
 "CAVE-048": {
 "file": "cave.scc",
-"text": "What in blazes? The meters! Who's on my carrier?"
+"text": "Get the truck. Get the truck!"
 },
 "CAVE-049": {
 "file": "cave.scc",
-"text": "It's melted. Fifty thousand dollars of transmitter, and it has MELTED."
+"text": "I turned your grandfather's coil all the way up, on his frequency."
 },
 "CAVE-050": {
 "file": "cave.scc",
-"text": "Get the truck. Get the truck!"
+"text": "Augustin keeps looking at the lead that runs back to the set."
 },
 "CAVE-051": {
 "file": "cave.scc",
-"text": "I turned your grandfather's coil all the way up, on his frequency."
+"text": "cave mouth"
 },
 "CAVE-052": {
 "file": "cave.scc",
-"text": "Augustin keeps looking at the lead that runs back to the set."
+"text": "The way out to the cove."
 },
 "CAVE-053": {
 "file": "cave.scc",
-"text": "cave mouth"
+"text": "fourth stone"
 },
 "CAVE-054": {
 "file": "cave.scc",
-"text": "The way out to the cove."
+"text": "The fourth stone. It's bigger than the others."
 },
 "CAVE-055": {
 "file": "cave.scc",
-"text": "fourth stone"
+"text": "Four bronze bars, the longest on the left. The longest rings lowest."
 },
 "CAVE-056": {
 "file": "cave.scc",
-"text": "The fourth stone. It's bigger than the others."
+"text": "The bars are what ring."
 },
 "CAVE-057": {
 "file": "cave.scc",
-"text": "Four bronze bars, the longest on the left. The longest rings lowest."
+"text": "first bar"
 },
 "CAVE-058": {
 "file": "cave.scc",
-"text": "The bars are what ring."
+"text": "The longest bar. It'll ring the lowest of the four."
 },
 "CAVE-059": {
 "file": "cave.scc",
-"text": "first bar"
+"text": "second bar"
 },
 "CAVE-060": {
 "file": "cave.scc",
-"text": "The longest bar. It'll ring the lowest of the four."
+"text": "The second bar, a hand shorter than the first. One step up."
 },
 "CAVE-061": {
 "file": "cave.scc",
-"text": "second bar"
+"text": "third bar"
 },
 "CAVE-062": {
 "file": "cave.scc",
-"text": "The second bar, a hand shorter than the first. One step up."
+"text": "The third bar. Shorter again."
 },
 "CAVE-063": {
 "file": "cave.scc",
-"text": "third bar"
+"text": "fourth bar"
 },
 "CAVE-064": {
 "file": "cave.scc",
-"text": "The third bar. Shorter again."
+"text": "The shortest bar. The highest note this stone has."
 },
 "CAVE-065": {
 "file": "cave.scc",
-"text": "fourth bar"
+"text": "tunnel"
 },
 "CAVE-066": {
 "file": "cave.scc",
-"text": "The shortest bar. The highest note this stone has."
+"text": "Cables and bootprints. A long way off, somebody is shouting at a truck."
 },
 "CAVE-067": {
 "file": "cave.scc",
-"text": "tunnel"
+"text": "Hollister's cables run off down there to a generator truck. I can hear it idling."
 },
 "CAVE-068": {
 "file": "cave.scc",
-"text": "Cables and bootprints. A long way off, somebody is shouting at a truck."
-},
-"CAVE-069": {
-"file": "cave.scc",
-"text": "Hollister's cables run off down there to a generator truck. I can hear it idling."
-},
-"CAVE-070": {
-"file": "cave.scc",
 "text": "That only goes to Hollister's generator."
 },
-"END-001": {
-"file": "ending.scc",
+"PARTY-001": {
+"file": "party.scc",
 "text": "Santa Monica. November, 1936."
 },
-"END-002": {
-"file": "ending.scc",
+"PARTY-002": {
+"file": "party.scc",
+"text": "Ten past three this morning. I listened for an hour."
+},
+"PARTY-003": {
+"file": "party.scc",
+"text": "Nothing. Not one bell. It was beautiful."
+},
+"PARTY-004": {
+"file": "party.scc",
+"text": "So you're the man with two hundred feet of wire."
+},
+"PARTY-005": {
+"file": "party.scc",
+"text": "You'll stay for breakfast, Augustin. It won't be beans."
+},
+"PARTY-006": {
+"file": "party.scc",
+"text": "Mum. I can hold the tune. Listen."
+},
+"PARTY-007": {
+"file": "party.scc",
+"text": "That's it. That's my mother's song."
+},
+"PARTY-008": {
+"file": "party.scc",
+"text": "Then there's only one thing to do."
+},
+"PARTY-009": {
+"file": "party.scc",
 "text": "The stones have been quiet ever since."
 },
-"END-003": {
-"file": "ending.scc",
+"PARTY-010": {
+"file": "party.scc",
 "text": "The tide comes in as high as it should, and no higher."
 },
-"END-004": {
-"file": "ending.scc",
-"text": "Augustin still comes by at ten past three. These nights he brings coffee."
-},
-"END-005": {
-"file": "ending.scc",
-"text": "And the set picks up nothing at all."
+"PARTY-011": {
+"file": "party.scc",
+"text": "And at ten past three, the set picks up nothing at all."
 },
 "INV-001": {
 "file": "inventory.scc",
@@ -2957,7 +3049,7 @@
 },
 "INV-004": {
 "file": "inventory.scc",
-"text": "TELL YOUR MOTHER STAY AWAY FROM THE WATER STOP DAD"
+"text": "STAY AWAY FROM THE WATER STOP LOVE MUM AND DAD"
 },
 "INV-005": {
 "file": "inventory.scc",
@@ -3075,139 +3167,183 @@
 "file": "inventory.scc",
 "text": "Sa is home, she said. Re is one step up, Ga is the next, and Pa is as far as the song goes."
 },
+"INV-034": {
+"file": "inventory.scc",
+"text": "Mum's field book"
+},
 "GEN-001": {
 "file": "common.scc",
-"text": "Merida first. The telegraph office is still holding the mail nobody collected."
+"text": "Mum's field book. The last page is a list. 'Three things to answer the fourth stone.'"
 },
 "GEN-002": {
 "file": "common.scc",
-"text": "The map in the bundle says twenty kilometres east of Merida. A cross by a cenote."
+"text": "One, the bearing of the fourth stone. I have that."
 },
 "GEN-003": {
 "file": "common.scc",
-"text": "Sligo. The last letter was posted on the quay. Somebody in that pub knows where she went."
+"text": "'One. The bearing of the fourth stone. We logged it in Singapore in 1911. Mr. Tan keeps the station now. Give him my letter.'"
 },
 "GEN-004": {
 "file": "common.scc",
-"text": "Carrowmore, up the hill road from the pub. The big dolmen."
+"text": "Two, the answer. I have Nani's song."
 },
 "GEN-005": {
 "file": "common.scc",
-"text": "The strongroom key is hidden in the study in Washington. Where they met, she said."
+"text": "'Two. The answer. It is a song, and only my mother can hold the tune. She sits at the Jantar Mantar in Jaipur most afternoons.'"
 },
 "GEN-006": {
 "file": "common.scc",
-"text": "The long-wave coil is in the strongroom at the old works in Detroit. The key fits that door."
+"text": "'She won't sing for a stranger. Take her the Singapore photograph from the workshop wall. She took it.'"
 },
 "GEN-007": {
 "file": "common.scc",
-"text": "The bearing of the fourth stone is in the 1911 log at the cable station in Singapore."
+"text": "Three, Grandpa's long-wave coil. I have it."
 },
 "GEN-008": {
 "file": "common.scc",
-"text": "Jaipur. Nani sits at the Jantar Mantar, and she has the answer to the fourth group."
+"text": "'Three. Grandpa's long-wave coil. Nothing else will carry the answer to all four stones at once.'"
 },
 "GEN-009": {
 "file": "common.scc",
-"text": "Nani won't sing for a stranger. The Singapore photograph on the workshop wall is the introduction."
+"text": "'It is in the strongroom at the works in Detroit. The key is hidden in the study in Washington.'"
 },
 "GEN-010": {
 "file": "common.scc",
-"text": "New Zealand. The coil goes into the old set at the cove."
+"text": "'Where we met, your father says, and he won't say another word.'"
 },
 "GEN-011": {
 "file": "common.scc",
-"text": "Sa, Ga, Re, Pa, Ga, Sa. The longest bar is Sa."
+"text": "Merida first. The telegraph office is still holding the mail nobody collected."
 },
 "GEN-012": {
 "file": "common.scc",
-"text": "I don't think they'd appreciate that."
+"text": "The map in the bundle says twenty kilometres east of Merida. A cross by a cenote."
 },
 "GEN-013": {
 "file": "common.scc",
-"text": "I don't need that."
+"text": "Sligo. Mum's field book is at their old camp. Somebody in the pub on the quay knows where that is."
 },
 "GEN-014": {
 "file": "common.scc",
-"text": "I can't use a person."
+"text": "Carrowmore, up the hill road from the pub. The field book is under the flat stone by the tent."
 },
 "GEN-015": {
 "file": "common.scc",
-"text": "That wouldn't help either of us."
+"text": "The strongroom key is hidden in the study in Washington. Where they met, the field book says."
 },
 "GEN-016": {
 "file": "common.scc",
-"text": "That doesn't work."
+"text": "The long-wave coil is in the strongroom at the old works in Detroit. The key fits that door."
 },
 "GEN-017": {
 "file": "common.scc",
-"text": "I don't know how to use that."
+"text": "The bearing of the fourth stone is in the 1911 log at the cable station in Singapore."
 },
 "GEN-018": {
 "file": "common.scc",
-"text": "I'd rather hold on to it."
+"text": "Jaipur. Nani sits at the Jantar Mantar, and she has the answer to the fourth group."
 },
 "GEN-019": {
 "file": "common.scc",
-"text": "I can't give that away."
+"text": "Nani won't sing for a stranger. The Singapore photograph on the workshop wall is the introduction."
 },
 "GEN-020": {
 "file": "common.scc",
-"text": "Someone I haven't met yet."
+"text": "New Zealand. The coil goes into the old set at the cove."
 },
 "GEN-021": {
 "file": "common.scc",
-"text": "Nothing special about it."
+"text": "Sa, Ga, Re, Pa, Ga, Sa. The longest bar is Sa."
 },
 "GEN-022": {
 "file": "common.scc",
-"text": "I'm not going to shove anybody."
+"text": "I don't think they'd appreciate that."
 },
 "GEN-023": {
 "file": "common.scc",
-"text": "It won't budge."
+"text": "I don't need that."
 },
 "GEN-024": {
 "file": "common.scc",
-"text": "I'm not going to drag anybody."
+"text": "I can't use a person."
 },
 "GEN-025": {
 "file": "common.scc",
-"text": "It won't move."
+"text": "That wouldn't help either of us."
 },
 "GEN-026": {
 "file": "common.scc",
-"text": "People don't open."
+"text": "That doesn't work."
 },
 "GEN-027": {
 "file": "common.scc",
-"text": "That doesn't open."
+"text": "I don't know how to use that."
 },
 "GEN-028": {
 "file": "common.scc",
-"text": "It's already open."
+"text": "I'd rather hold on to it."
 },
 "GEN-029": {
 "file": "common.scc",
-"text": "People don't close."
+"text": "I can't give that away."
 },
 "GEN-030": {
 "file": "common.scc",
-"text": "That doesn't close."
+"text": "Someone I haven't met yet."
 },
 "GEN-031": {
 "file": "common.scc",
-"text": "It's already closed."
+"text": "Nothing special about it."
 },
 "GEN-032": {
 "file": "common.scc",
-"text": "They don't seem to be listening."
+"text": "I'm not going to shove anybody."
 },
 "GEN-033": {
 "file": "common.scc",
-"text": "It doesn't answer."
+"text": "It won't budge."
 },
 "GEN-034": {
+"file": "common.scc",
+"text": "I'm not going to drag anybody."
+},
+"GEN-035": {
+"file": "common.scc",
+"text": "It won't move."
+},
+"GEN-036": {
+"file": "common.scc",
+"text": "People don't open."
+},
+"GEN-037": {
+"file": "common.scc",
+"text": "That doesn't open."
+},
+"GEN-038": {
+"file": "common.scc",
+"text": "It's already open."
+},
+"GEN-039": {
+"file": "common.scc",
+"text": "People don't close."
+},
+"GEN-040": {
+"file": "common.scc",
+"text": "That doesn't close."
+},
+"GEN-041": {
+"file": "common.scc",
+"text": "It's already closed."
+},
+"GEN-042": {
+"file": "common.scc",
+"text": "They don't seem to be listening."
+},
+"GEN-043": {
+"file": "common.scc",
+"text": "It doesn't answer."
+},
+"GEN-044": {
 "file": "common.scc",
 "text": "No."
 }

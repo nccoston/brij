@@ -39,14 +39,17 @@ room Cave {
 
     // The answer goes out, and comes back.
     local script finale() {
-        cutscene(2) {
+        cutscene(1) {
             delay(90);
             ResRoom::playMusic(0);
             startSound(ResRoom::songSnd);
             egoSay("It's singing it back.");
             waitForMessage();
-            delay(240);
-            startSound(ResRoom::finaleMusic);
+            delay(180);
+            setShakeOn();
+            ResRoom::playMusic(ResRoom::finaleMusic);
+            delay(90);
+            setShakeOff();
             egoSay("All four of them. I can feel it through my boots.");
             waitForMessage();
             egoSay("And the water's going down. Look at the rock. A hand's width already.");
@@ -58,15 +61,12 @@ room Cave {
                 actorSay(augustin, "Nothing. I have not heard nothing since May. It is beautiful.");
                 waitForMessage();
             }
-            egoSay("Somewhere in the Yucatan, Dad is taking off his headphones.");
-            waitForMessage();
-            egoSay("And in a field in Sligo, Mum is getting up off a cold stone.");
-            waitForMessage();
-            egoSay("Time to go home.");
+            egoSay("They'll be hearing that everywhere.");
             waitForMessage();
         }
         ResRoom::playAmbience(0);
-        ResRoom::goRoom(Ending);
+        gFinale = 1;
+        ResRoom::goRoom(Cenote);
     }
 
     // One bar struck. n is 1 to 4, longest bar first.

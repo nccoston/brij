@@ -175,7 +175,7 @@ room Pier {
                 case 1:
                     actorSay(augustin, "I'm sorry. Where?");
                     waitForMessage();
-                    egoSay("Dad in the Yucatan. Mum in Ireland. The same month.");
+                    egoSay("A letter from Sligo in February. A wire from the Yucatan in March. Then nothing.");
                     waitForMessage();
                     actorSay(augustin, "The Yucatan.");
                     waitForMessage();
@@ -431,7 +431,7 @@ room Pier {
             doSentence(WalkTo, shopDoor, 0, 0);
             return;
         }
-        if(foundMum && !gotSong && getObjectOwner(Inventory::photo) != VAR_EGO) {
+        if(foundNotes && !gotSong && getObjectOwner(Inventory::photo) != VAR_EGO) {
             doSentence(WalkTo, shopDoor, 0, 0);
             return;
         }

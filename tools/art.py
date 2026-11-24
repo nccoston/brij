@@ -354,7 +354,10 @@ anim talkStop = {
 };
 """
 
-def build_npc(name):
+# People who stand in the same room have to share that room's 31 local colours.
+SHARED = [("dad", "mum")]
+
+def npc_frames(name):
     height, faces_left = CAST[name]
     rows = decode(os.path.join(P, name + "_sheet.png"))
     grid, mask = find_figures(rows)
@@ -366,16 +369,30 @@ def build_npc(name):
     side_talk = shrink(rows, mask, g[1], scale, SPRITE_W, SPRITE_H, flip=faces_left)
     front = shrink(rows, mask, g[2], scale, SPRITE_W, SPRITE_H)
     front_talk = shrink(rows, mask, g[3], scale, SPRITE_W, SPRITE_H)
-    frames = {
+    return {
         "stand_E": side,
         "stand_S": front,
         "talk_E_00": graft_head(side, side_talk, rows=head),
         "talk_S_00": graft_head(front, front_talk, rows=head),
     }
-    pal, canvases = quantise_frames(frames)
-    with open(os.path.join(ROOT, "costumes", name + ".scost"), "w") as f:
-        f.write(SCOST % {"name": name})
-    return write_costume_frames(name, pal, canvases), canvases
+
+def build_cast():
+    """Costume frames for everyone in CAST. Returns {name: (bmp palette, {frame: Canvas})}."""
+    groups = [list(g) for g in SHARED]
+    groups += [[n] for n in CAST if not any(n in g for g in groups)]
+    out = {}
+    for group in groups:
+        frames = {}
+        for name in group:
+            for k, f in npc_frames(name).items():
+                frames[name + "/" + k] = f
+        pal, canvases = quantise_frames(frames)
+        for name in group:
+            mine = {k.split("/")[1]: cv for k, cv in canvases.items() if k.startswith(name + "/")}
+            with open(os.path.join(ROOT, "costumes", name + ".scost"), "w") as f:
+                f.write(SCOST % {"name": name})
+            out[name] = (write_costume_frames(name, pal, mine), mine)
+    return out
 
 ICON_W, ICON_H = 40, 24
 ICON_SHEETS = (
@@ -397,6 +414,9 @@ def build_icons():
             f = shrink(rows, mask, box, scale, ICON_W, ICON_H, anchor="centre")
             pad = (ICON_H - int(bh * scale)) // 2          # centre vertically
             frames[name] = f[pad:] + [[None] * ICON_W for _ in range(pad)]
+    # Mum's field book is Dad's notebook with a green cover
+    frames["fieldbook"] = [[p and (p[1] * 7 // 10, min(255, p[0] * 9 // 10), p[2] * 9 // 10) for p in line]
+                           for line in frames["notebook"]]
     return quantise_frames(frames, 31)
 
 # --------------------------------------------------------------------------
@@ -492,6 +512,15 @@ def post_map(cv, pal):
     t = label("WHERE TO?", pal)
     cv.blit(t, 8, 128, transparent=0)
 
+def post_cairn(cv, pal):
+    """The flat stone at the tent door, where Mum hid the biscuit tin."""
+    top, side, dark = (room_colour(pal, c) for c in ((148, 150, 140), (104, 108, 100), (58, 64, 56)))
+    for y, (x0, x1) in enumerate([(67, 76), (65, 78), (65, 79), (66, 78)]):
+        for x in range(x0, x1 + 1):
+            cv.px(x, 105 + y, top if y < 2 else side)
+    for x in range(67, 78):
+        cv.px(x, 109, dark)
+
 def post_ending(cv, pal):
     t = label("CLICK TO PLAY AGAIN", pal)
     cv.blit(t, (cv.w - t.w) // 2, 132, transparent=0)
@@ -503,6 +532,10 @@ ROOMS = {
     "endcard":  dict(painting="endcard_text.png", post=post_endcard),
     "map":      dict(painting="map.png", post=post_map, objects=obj_map),
     "ending":   dict(painting="ending.png", post=post_ending),
+    "party":    dict(painting="pier_dawn.png", npc="dad", boxes=[
+        {"name": "deck", "pts": [(40, 114), (304, 114), (304, 138), (40, 138)], "slot": 0},
+    ], slots=[(175, 108, 255, 142)],
+        stand=[("mum", 118, 130), ("brijE", 150, 128), ("npc", 184, 130), ("augustin", 244, 128)]),
     "workshop": dict(painting="workshop_night.png", objects=obj_workshop, boxes=[
         {"name": "back",  "pts": [(96, 110), (268, 110), (268, 120), (96, 120)]},
         {"name": "front", "pts": [(86, 120), (244, 120), (244, 140), (86, 140)]},
@@ -519,14 +552,14 @@ ROOMS = {
     ], slots=[(200, 108, 255, 140)], stand=[("npc", 152, 102), ("brij", 150, 124), ("augustin", 232, 126)]),
     "cenote":   dict(painting="cenote.png", npc="dad", boxes=[
         {"name": "ledge", "pts": [(52, 106), (226, 106), (226, 117), (52, 117)]},
-    ], stand=[("npc", 208, 114), ("brijE", 176, 115), ("augustin", 96, 114)]),
+    ], stand=[("npc", 214, 114), ("mum", 190, 113), ("brijE", 152, 115), ("augustin", 96, 114)]),
     "pub":      dict(painting="pub.png", npc="maeve", mask=[(108, 71, 200, 108)], boxes=[
         {"name": "back",  "pts": [(88, 108), (270, 108), (270, 118), (88, 118)]},
         {"name": "front", "pts": [(92, 118), (268, 118), (268, 140), (92, 140)]},
     ], stand=[("npc", 150, 100), ("brij", 152, 124), ("augustin", 226, 124)]),
-    "cairn":    dict(painting="cairn.png", npc="mum", boxes=[
+    "cairn":    dict(painting="cairn.png", post=post_cairn, boxes=[
         {"name": "grass", "pts": [(56, 104), (252, 104), (240, 122), (100, 122)], "slot": 0},
-    ], slots=[(118, 104, 150, 122)], stand=[("npc", 150, 106), ("brijE", 128, 108), ("augustin", 214, 110)]),
+    ], slots=[(118, 104, 150, 122)], stand=[("brijE", 128, 108), ("augustin", 214, 110)]),
     "study":    dict(painting="study.png", boxes=[
         {"name": "back",  "pts": [(86, 110), (242, 110), (242, 120), (86, 120)]},
         {"name": "front", "pts": [(86, 120), (262, 120), (262, 138), (86, 138)]},
@@ -625,7 +658,7 @@ def main():
 
     brij_pal, brij = build_brij()
     aug_pal, aug = build_augustin()
-    cast = {name: build_npc(name) for name in CAST}
+    cast = build_cast()
     icon_pal, icons = build_icons()
 
     fixed = base_palette()
@@ -669,6 +702,10 @@ def main():
         if npc:
             sprites["npc"] = (cast[npc][1]["stand_S"], NPC_BASE)
             sprites["npcE"] = (cast[npc][1]["stand_E"], NPC_BASE)
+            for group in SHARED:
+                if npc in group:
+                    for other in group:
+                        sprites[other] = (cast[other][1]["stand_S"], NPC_BASE)
         full = Canvas(320, 200, 0)
         full.blit(cv, 0, 0)
         if "boxes" in room:
@@ -703,7 +740,7 @@ def main():
                     if v:
                         sheet.d[(k // 2) * SPRITE_H + y][((k % 2) * 4 + j) * SPRITE_W + x] = base + v - 1
     write_png(os.path.join(ROOT, "preview_cast.png"), sheet, rgb + [(0, 0, 0)] * (256 - len(rgb)), scale=3)
-    isheet = Canvas(ICON_W * 4, ICON_H * 3, 13)
+    isheet = Canvas(ICON_W * 4, ICON_H * 4, 13)
     for k, (name, cv) in enumerate(icons.items()):
         for y in range(ICON_H):
             for x in range(ICON_W):
