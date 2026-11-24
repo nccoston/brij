@@ -395,7 +395,7 @@ THE CENOTE: Dad
  [CEN-009] DAD: That's me. The stone only rings four ways, so I count on it. Our position, then the old knock code from when you were small.
  [CEN-010] DAD: Then the part I can't read. That one's the stone's own. It isn't a message, Brij. It's a question.
  [CEN-011] AUGUSTIN: Augustin Reyes, senor. I've listened to you count for five months. You have a very steady hand.
- [CEN-012] DAD: Somebody was listening. Well, how about that.
+ [CEN-012] DAD: Somebody was listening. I'll be damned.
  [CEN-013] DAD: There are four of these stones, and they ring to each other through the sea. Your mother went after the second.
  [CEN-014] DAD: Sligo. Carrowmore. Not a word since February. Take my notebook and find her.
  [CEN-015] DAD: I can't leave. If I miss one night, the water reaches the town.
@@ -1213,7 +1213,7 @@ NEW ZEALAND: the sea cave
  [CAVE-038] BRIJ: You said one more step. Here's two.
  [CAVE-039] BRIJ: Stay away from the water, Mr. Hollister.
  [CAVE-040] HOLLISTER: I can't swim in these shoes!
- [CAVE-041] HOLLISTER: Get me out! Pull the plug on the whole thing and get me OUT!
+ [CAVE-041] HOLLISTER: Get me out! Pull the plug on the whole damn thing and get me OUT!
 
   -- Pull: Hollister --
  [CAVE-042] BRIJ: I can't pull him anywhere.

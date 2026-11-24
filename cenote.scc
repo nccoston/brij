@@ -48,7 +48,7 @@ room Cenote {
                 if(gPath == PATH_TEAM) {
                     actorSay(augustin, "Augustin Reyes, senor. I've listened to you count for five months. You have a very steady hand.");
                     waitForMessage();
-                    actorSay(dad, "Somebody was listening. Well, how about that.");
+                    actorSay(dad, "Somebody was listening. I'll be damned.");
                     waitForMessage();
                 }
                 actorSay(dad, "There are four of these stones, and they ring to each other through the sea. Your mother went after the second.");
