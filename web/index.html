@@ -133,7 +133,7 @@
     <div id="meter"><div id="fill"></div></div>
     <p id="status"></p>
     <p id="about">
-      An original adventure. It runs on <a href="https://www.scummvm.org/" target="_blank" rel="noopener">ScummVM</a>,
+      An original adventure by <a href="/">Nick Coston</a>. It runs on <a href="https://www.scummvm.org/" target="_blank" rel="noopener">ScummVM</a>,
       which is free software
       (<a href="doc/COPYING" target="_blank" rel="noopener">licence</a>,
       <a href="https://github.com/scummvm/scummvm/tree/v2026.3.0" target="_blank" rel="noopener">source code</a>).
@@ -141,6 +141,11 @@
   </div>
 
   <script>
+    // Everything here is addressed relative to this folder, so the address
+    // must end in a slash: /brij/ works, /brij would look in the wrong place.
+    if (!/\/$|\.html$/.test(location.pathname))
+      location.replace(location.pathname + "/" + location.search + location.hash);
+
     // What ScummVM is asked to run. "brij" is the entry in scummvm.ini.
     // Anything after a # in the address is added between the two (handy for testing:
     // #-b 1109 -d 0 --talkspeed=255 plays the game by itself).
@@ -171,10 +176,22 @@
     // Files downloaded ahead of time, kept here until ScummVM asks for them.
     // ScummVM fetches its own files with fetch(); the wrapper below hands over
     // the copy we already have, so nothing is downloaded twice.
+    //
+    // ScummVM also asks for its data at /data/..., from the top of the domain.
+    // The wrapper turns that into data/... beside this page, so the game works
+    // from any folder of a website, not only from the top.
     var stash = {};
     var realFetch = window.fetch.bind(window);
-    function pathOf(url) { return new URL(url, location.href).pathname; }
+    function pathOf(url) { return new URL(url, document.baseURI).pathname; }
+    function beside(url) {
+      var u = new URL(url, document.baseURI);
+      if (u.origin === location.origin && u.pathname.indexOf("/data/") === 0)
+        return new URL(u.pathname.slice(1), document.baseURI).href;
+      return null;
+    }
     window.fetch = function (input, init) {
+      var moved = beside(typeof input === "string" ? input : input.url);
+      if (moved) input = moved;
       var path = pathOf(typeof input === "string" ? input : input.url);
       var kept = stash[path];
       if (kept) {

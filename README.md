@@ -60,9 +60,12 @@ WebAssembly with only the SCUMM v0-v6 engine, plus the same `tentacle.000` and
   compiled engine from `~/scumm/deps/scummvm-src/build-emscripten`, the game
   data, a `scummvm.ini`, and the `index.json` listings ScummVM uses to read
   folders over HTTP.
-- To host it, serve `web/` as a static site with no build step (on Render:
-  Static Site, publish directory `web`). It must sit at the root of its
-  domain, because ScummVM asks for `/data/...`.
+- To host it, serve `web/` as a static site with no build step. It works from
+  any folder of a site: ScummVM asks for `/data/...`, and the start page
+  redirects those requests to `data/...` beside itself.
+- It is published at nick-coston.com/brij/. `sh tools/site.sh` copies `web/`
+  into that site's repo (`~/Documents/GitHub/nick-coston/brij/`); commit and
+  push there to update it.
 - To try it on this Mac: `python3 -m http.server 8765 --directory web`, then
   open `http://localhost:8765`.
 
