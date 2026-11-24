@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<!--
+  Brij and the Long Wave: the browser edition.
+
+  The game itself is the same pair of data files the desktop version uses.
+  It runs here inside ScummVM compiled to WebAssembly (scummvm.js / scummvm.wasm).
+  ScummVM is free software under the GNU GPL; its licence is in doc/COPYING and
+  its source code is at https://github.com/scummvm/scummvm (tag __SCUMMVM_TAG__).
+
+  This file is made from web-src/index.html by tools/web.sh. Edit that one.
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Brij and the Long Wave</title>
+  <meta name="description" content="A point-and-click adventure. October 1936: Brij follows a radio signal across the world to find Mum and Dad.">
+  <link rel="icon" type="image/png" href="icon.png">
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #000;
+      color: #d8c9a3;
+      font: 16px/1.5 Georgia, "Times New Roman", serif;
+      overflow: hidden;
+    }
+
+    /* The canvas must not have any border or padding, or mouse positions will be wrong. */
+    #canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      border: 0;
+      display: block;
+      background: #000;
+      outline: none;
+    }
+
+    #start {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 16px;
+      box-sizing: border-box;
+      background: #05090f;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    #start.loading { cursor: progress; }
+    #start.gone { display: none; }
+
+    #poster {
+      width: min(100%, 960px, 150vh);
+      height: auto;
+      aspect-ratio: 320 / 120;
+      flex-shrink: 0;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      border: 2px solid #2b3a4f;
+      display: block;
+    }
+
+    #go {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      color: #e0a033;
+    }
+
+    #start.loading #go { visibility: hidden; }
+
+    #how {
+      max-width: 40em;
+      margin: 0;
+      color: #b9ab88;
+    }
+
+    #meter {
+      width: min(100%, 420px);
+      height: 10px;
+      border: 2px solid #2b3a4f;
+      background: #0b121c;
+      visibility: hidden;
+    }
+
+    #meter div {
+      width: 0;
+      height: 100%;
+      background: #e0a033;
+    }
+
+    #start.loading #meter { visibility: visible; }
+
+    #status {
+      min-height: 1.5em;
+      margin: 0;
+      color: #e0a033;
+    }
+
+    #status.error { color: #ff8a6a; }
+
+    #about {
+      margin: 0;
+      font-size: 13px;
+      color: #6f7f96;
+    }
+
+    #about a { color: #8fa3bf; }
+  </style>
+</head>
+
+<body>
+  <canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
+
+  <div id="start">
+    <img id="poster" src="title.png" width="320" height="120" alt="Brij and the Long Wave">
+    <p id="go">Click to load the game</p>
+    <p id="how">
+      Click on the picture to walk and look around. The words at the bottom are things Brij can do.
+      A right click does the most likely thing. Esc skips a scene.
+      It plays best on a computer with a mouse.
+    </p>
+    <div id="meter"><div id="fill"></div></div>
+    <p id="status"></p>
+    <p id="about">
+      An original adventure. It runs on <a href="https://www.scummvm.org/" target="_blank" rel="noopener">ScummVM</a>,
+      which is free software
+      (<a href="doc/COPYING" target="_blank" rel="noopener">licence</a>,
+      <a href="https://github.com/scummvm/scummvm/tree/__SCUMMVM_TAG__" target="_blank" rel="noopener">source code</a>).
+    </p>
+  </div>
+
+  <script>
+    // What ScummVM is asked to run. "brij" is the entry in scummvm.ini.
+    var GAME_ARGS = ["--subtitles", "--talkspeed=170", "brij"];
+
+    // The big files, fetched up front so there is a progress bar instead of a black screen.
+    // Sizes are filled in by tools/web.sh.
+    var BIG_FILES = __BIG_FILES__;
+
+    var startEl = document.getElementById("start");
+    var statusEl = document.getElementById("status");
+    var fillEl = document.getElementById("fill");
+    var canvas = document.getElementById("canvas");
+    var begun = false;
+
+    function say(text, isError) {
+      statusEl.textContent = text;
+      statusEl.classList.toggle("error", !!isError);
+    }
+
+    function fail(err) {
+      console.error(err);
+      startEl.classList.remove("loading");
+      say("The game could not load. Reload the page to try again.", true);
+    }
+
+    // Files downloaded ahead of time, kept here until ScummVM asks for them.
+    // ScummVM fetches its own files with fetch(); the wrapper below hands over
+    // the copy we already have, so nothing is downloaded twice.
+    var stash = {};
+    var realFetch = window.fetch.bind(window);
+    function pathOf(url) { return new URL(url, location.href).pathname; }
+    window.fetch = function (input, init) {
+      var path = pathOf(typeof input === "string" ? input : input.url);
+      var kept = stash[path];
+      if (kept) {
+        delete stash[path];
+        return Promise.resolve(new Response(kept.bytes, { status: 200, headers: { "Content-Type": kept.type } }));
+      }
+      return realFetch(input, init);
+    };
+
+    // Download one file into the stash, reporting how many bytes have arrived so far.
+    async function pull(url, onBytes) {
+      var response = await realFetch(url);
+      if (!response.ok) throw new Error(url + ": " + response.status);
+      var type = url.slice(-5) === ".wasm" ? "application/wasm" : "application/octet-stream";
+      var bytes;
+      if (response.body) {
+        var reader = response.body.getReader();
+        var parts = [], got = 0;
+        for (;;) {
+          var chunk = await reader.read();
+          if (chunk.done) break;
+          parts.push(chunk.value);
+          got += chunk.value.length;
+          onBytes(got);
+        }
+        bytes = new Uint8Array(got);
+        var at = 0;
+        parts.forEach(function (part) { bytes.set(part, at); at += part.length; });
+      } else {
+        bytes = new Uint8Array(await response.arrayBuffer());
+      }
+      stash[pathOf(url)] = { bytes: bytes, type: type };
+    }
+
+    async function begin() {
+      if (begun) return;
+      begun = true;
+      startEl.classList.add("loading");
+      say("Loading the game...");
+      try {
+        var total = 0, done = {};
+        BIG_FILES.forEach(function (f) { total += f.size; done[f.url] = 0; });
+        await Promise.all(BIG_FILES.map(function (f) {
+          return pull(f.url, function (got) {
+            done[f.url] = Math.min(got, f.size);
+            var sum = 0;
+            for (var k in done) sum += done[k];
+            var pct = Math.floor(100 * sum / total);
+            fillEl.style.width = pct + "%";
+            say("Loading the game... " + pct + "%");
+          });
+        }));
+        fillEl.style.width = "100%";
+        say("Starting...");
+        // ScummVM asks for MIDI devices as it starts, which makes some browsers show a
+        // permission box. This game has no MIDI music, so take the question away.
+        try { delete Navigator.prototype.requestMIDIAccess; } catch (e) {}
+        var script = document.createElement("script");
+        script.src = "scummvm.js";
+        script.onerror = function () { fail(new Error("scummvm.js did not load")); };
+        document.body.appendChild(script);
+      } catch (err) {
+        fail(err);
+      }
+    }
+
+    function reveal() {
+      startEl.classList.add("gone");
+      canvas.focus();
+      // ScummVM in the browser only gets the picture's shape right after a resize, so nudge it.
+      [100, 600, 1500, 3000].forEach(function (ms) {
+        setTimeout(function () { window.dispatchEvent(new Event("resize")); }, ms);
+      });
+    }
+
+    var Module = {
+      preRun: [function () {
+        GAME_ARGS.forEach(function (a) { Module["arguments"].push(a); });
+      }],
+      postRun: [],
+      print: function () { console.log(Array.prototype.slice.call(arguments).join(" ")); },
+      printErr: function () { console.error(Array.prototype.slice.call(arguments).join(" ")); },
+      canvas: canvas,
+      setStatus: function (text) { if (text) console.log(text); },
+      onRuntimeInitialized: function () { setTimeout(reveal, 400); },
+      onAbort: function (what) { fail(new Error("ScummVM stopped: " + what)); startEl.classList.remove("gone"); }
+    };
+
+    canvas.addEventListener("webglcontextlost", function (e) {
+      e.preventDefault();
+      alert("The picture was lost. Please reload the page.");
+    }, false);
+
+    startEl.addEventListener("click", function (e) {
+      if (e.target.closest("a")) return;
+      begin();
+    });
+  </script>
+</body>
+
+</html>

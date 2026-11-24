@@ -111,5 +111,6 @@ Boot parameters (`scummvm -b N brij`):
 - [x] M2: Act I script.
 - [x] M3: FoA look and sound.
 - [x] M4: the whole game. Path choice, travel map, ten more locations, eight more characters, the song puzzle, the ending. Autoplay test of all three paths.
-- [ ] M5: browser edition. Build ScummVM's WebAssembly port with only the SCUMM engine, bundle the same `tentacle.000/.001`, host as a static site.
+- [x] M5: browser edition. ScummVM's WebAssembly port with only the SCUMM engine, the same `tentacle.000/.001`, and our own start page, packed into `web/` by `tools/web.sh` (see README).
+- [ ] Host `web/` as a static site.
 - [ ] Polish: more walk frames, animated set pieces, an ear-check of the sound mix.

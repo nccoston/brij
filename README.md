@@ -32,6 +32,7 @@ See `design.md` for the story, puzzles, art direction, and technical notes.
 - `tools/audio.py`  mp3 to 8-bit VOC
 - `tools/gfx.py`    shared helpers: palette contract, BMP/PNG/box writers, verb panel
 - `Makefile`        `make art` rebuilds assets, `make tentacle` builds the game
+- `web-src/`, `tools/web.sh`, `web/`  the browser edition (see below)
 
 ## Building
 
@@ -45,7 +46,45 @@ workshop without the intro; the full table is in `design.md`). Adding 1000
 makes the game play itself: `-b 1109`, `-b 1209` and `-b 1309` run the Team,
 Wits and Fists paths from the end of Act I to the ending.
 
+## Browser edition
+
+`web/` is the whole game as a static website: open `index.html` from any web
+server and it plays in the browser. It is ScummVM itself compiled to
+WebAssembly with only the SCUMM v0-v6 engine, plus the same `tentacle.000` and
+`tentacle.001` the desktop version uses.
+
+- `web-src/index.html` is our start page (title picture, how to play, loading
+  bar). It starts ScummVM straight into the game.
+- `sh tools/web.sh` rebuilds `web/` after `make tentacle`. It copies the
+  compiled engine from `~/scumm/deps/scummvm-src/build-emscripten`, the game
+  data, a `scummvm.ini`, and the `index.json` listings ScummVM uses to read
+  folders over HTTP.
+- To host it, serve `web/` as a static site with no build step (on Render:
+  Static Site, publish directory `web`). It must sit at the root of its
+  domain, because ScummVM asks for `/data/...`.
+- To try it on this Mac: `python3 -m http.server 8765 --directory web`, then
+  open `http://localhost:8765`.
+
+The engine was built from ScummVM `v2026.3.0` with its own script:
+
+    cd ~/scumm/deps/scummvm-src
+    PATH=~/scumm/brij/tools/bin:$PATH ./dists/emscripten/build.sh build \
+        --disable-all-engines --enable-engine=scumm
+
+That script downloads Emscripten SDK 4.0.10 into `dists/emscripten/` (on macOS,
+fetch and unpack the SDK tarball by hand first, since the script uses `wget`).
+`tools/bin` holds two small stand-ins macOS lacks: `nproc`, and a
+`pkg-config` that reads the SDK's `.pc` files.
+
+Adding `#-b 1109 -d 0` to the address runs the Team autoplay in the browser;
+`TEST` lines appear in the browser console.
+
 ## Licensing
+
+ScummVM is free software under the GNU GPL (version 3 or later). The copy in
+`web/` is unmodified ScummVM 2026.3.0; its licence is in `web/doc/COPYING` and
+its source is at https://github.com/scummvm/scummvm/tree/v2026.3.0.
+
 
 The interface scaffolding in `common.scc`, `verbs.scc`, and `dialog.scc` is
 adapted from ScummC's OpenQuest example (GPL-2.0, Alban Bedel and Gerrit

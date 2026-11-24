@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""A very small stand-in for pkg-config, enough for ScummVM's configure script.
+
+macOS has no pkg-config and this Mac has no Homebrew. ScummVM's web build asks
+pkg-config about the libraries that ship inside the Emscripten SDK (SDL3 and a
+few others). Those are described by tiny .pc files, which this script reads.
+
+Supports: --version, --exists, --modversion, --cflags, --libs, --static,
+--static-libs, --variable=NAME, and module names with optional version tests
+(which are accepted but not checked).
+"""
+import os, re, sys
+
+def search_dirs():
+    dirs = []
+    for var in ("PKG_CONFIG_PATH", "PKG_CONFIG_LIBDIR"):
+        dirs += [d for d in os.environ.get(var, "").split(os.pathsep) if d]
+    return dirs
+
+def load(name):
+    for d in search_dirs():
+        path = os.path.join(d, name + ".pc")
+        if os.path.isfile(path):
+            break
+    else:
+        return None
+    variables, fields = {"pcfiledir": os.path.dirname(path)}, {}
+    def expand(s):
+        return re.sub(r"\$\{(\w+)\}", lambda m: variables.get(m.group(1), ""), s)
+    for raw in open(path):
+        line = raw.split("#", 1)[0].strip()
+        if not line:
+            continue
+        m = re.match(r"([\w.]+)\s*:\s*(.*)$", line)
+        if m:
+            fields[m.group(1).lower()] = expand(m.group(2))
+            continue
+        m = re.match(r"(\w+)\s*=\s*(.*)$", line)
+        if m:
+            variables[m.group(1)] = expand(m.group(2))
+    fields["_vars"] = variables
+    return fields
+
+def requires(fields, key):
+    names = []
+    for part in re.split(r"[,\s]+", fields.get(key, "")):
+        if part and not re.match(r"^[<>=!]", part) and not re.match(r"^\d", part):
+            names.append(part)
+    return names
+
+def collect(names, static, seen, out):
+    for n in names:
+        if n in seen:
+            continue
+        seen.add(n)
+        f = load(n)
+        if f is None:
+            return False
+        out.append(f)
+        deps = requires(f, "requires")
+        if static:
+            deps += requires(f, "requires.private")
+        if not collect(deps, static, seen, out):
+            return False
+    return True
+
+def main():
+    flags, words = set(), []
+    variable = None
+    for a in sys.argv[1:]:
+        if a.startswith("--variable="):
+            variable = a.split("=", 1)[1]
+        elif a.startswith("--"):
+            flags.add(a.split("=", 1)[0])
+        else:
+            words += a.split()
+    if "--version" in flags and not words:
+        print("0.29.2")
+        return 0
+    # drop version tests such as: unity > 3.8.1
+    names, skip = [], False
+    for w in words:
+        if skip:
+            skip = False
+        elif re.match(r"^[<>=!]+$", w):
+            skip = True
+        else:
+            names.append(w)
+    if not names:
+        return 1
+    static = "--static" in flags or "--static-libs" in flags
+    found = []
+    if not collect(names, static, set(), found):
+        return 1
+    if "--exists" in flags:
+        return 0
+    if variable:
+        print(found[0]["_vars"].get(variable, ""))
+        return 0
+    if "--modversion" in flags:
+        print(found[0].get("version", ""))
+        return 0
+    out = []
+    if "--cflags" in flags:
+        out += [f.get("cflags", "") for f in found]
+    if "--libs" in flags or "--static-libs" in flags:
+        out += [f.get("libs", "") for f in found]
+        if static:
+            out += [f.get("libs.private", "") for f in found]
+    print(" ".join(s for s in out if s))
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

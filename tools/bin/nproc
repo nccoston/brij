@@ -1,0 +1,3 @@
+#!/bin/sh
+# macOS has no nproc; ScummVM's web build script asks for it.
+sysctl -n hw.ncpu
