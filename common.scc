@@ -145,6 +145,9 @@ room ResRoom {
     // What to do next, said by whoever is asked: Augustin when you talk to
     // him, Brij when he reads his own signal log.
     script hint(int who) {
+        // Augustin turns to whoever asked him
+        if(who == augustin)
+            actorFace(augustin, VAR_EGO);
         unless(gotBundle) {
             actorSay(who, "Merida first. The telegraph office is still holding the mail nobody collected.");
             return;

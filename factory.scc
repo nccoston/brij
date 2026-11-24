@@ -483,6 +483,7 @@ room Factory {
         if(gPath == PATH_TEAM) {
             actorObject[augustin] = augustinObj;
             putActorAt(augustin, 74, 112, Factory);
+            actorFace(augustin, foreman);
         }
         putActorAt(VAR_EGO, 58, 110, Factory);
         walkActorTo(VAR_EGO, 122, 120);

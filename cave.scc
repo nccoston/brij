@@ -31,6 +31,7 @@ room Cave {
         if(augustinOut) {
             augustinOut = 0;
             putActorAt(augustin, 126, 120, Cave);
+            actorFace(augustin, VAR_EGO);
         }
         ResRoom::fadeIn();
         do breakScript() while(isScriptRunning(ResRoom::fadeIn));
@@ -513,6 +514,10 @@ room Cave {
         if(gPath == PATH_TEAM) {
             actorObject[augustin] = augustinObj;
             putActorAt(augustin, 126, 120, Cave);
+            if(hollisterGone)
+                actorFace(augustin, stoneTop);
+            else
+                actorFace(augustin, hollister);
         }
         putActorAt(VAR_EGO, 114, 118, Cave);
         unless(beenHere) {

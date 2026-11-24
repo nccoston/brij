@@ -76,7 +76,7 @@ fetch and unpack the SDK tarball by hand first, since the script uses `wget`).
 `tools/bin` holds two small stand-ins macOS lacks: `nproc`, and a
 `pkg-config` that reads the SDK's `.pc` files.
 
-Adding `#-b 1109 -d 0` to the address runs the Team autoplay in the browser;
+Adding `#-b 1109 -d 0 --talkspeed=255` to the address runs the Team autoplay in the browser;
 `TEST` lines appear in the browser console.
 
 ## Licensing

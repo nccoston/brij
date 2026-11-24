@@ -309,6 +309,7 @@ room Jantar {
         if(gPath == PATH_TEAM) {
             actorObject[augustin] = augustinObj;
             putActorAt(augustin, 200, 108, Jantar);
+            actorFace(augustin, nani);
         }
         putActorAt(VAR_EGO, 264, 102, Jantar);
         walkActorTo(VAR_EGO, 170, 106);

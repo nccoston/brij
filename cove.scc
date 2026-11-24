@@ -216,6 +216,7 @@ room Cove {
         if(gPath == PATH_TEAM) {
             actorObject[augustin] = augustinObj;
             putActorAt(augustin, 130, 118, Cove);
+            actorFace(augustin, caveMouth);
         }
         if(gPlace == PLACE_NEWZEALAND && beenHere) {
             // back out of the cave

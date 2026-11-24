@@ -410,6 +410,7 @@ room Pub {
         if(gPath == PATH_TEAM) {
             actorObject[augustin] = augustinObj;
             putActorAt(augustin, 226, 124, Pub);
+            actorFace(augustin, maeve);
         }
         putActorAt(VAR_EGO, 252, 114, Pub);
         walkActorTo(VAR_EGO, 200, 122);

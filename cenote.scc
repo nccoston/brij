@@ -311,6 +311,7 @@ room Cenote {
         if(gPath == PATH_TEAM) {
             actorObject[augustin] = augustinObj;
             putActorAt(augustin, 96, 114, Cenote);
+            actorFace(augustin, dad);
         }
         putActorAt(VAR_EGO, 60, 110, Cenote);
         unless(foundDad) {

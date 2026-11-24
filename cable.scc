@@ -391,6 +391,7 @@ room Cable {
         if(gPath == PATH_TEAM) {
             actorObject[augustin] = augustinObj;
             putActorAt(augustin, 228, 124, Cable);
+            actorFace(augustin, tan);
         }
         putActorAt(VAR_EGO, 70, 112, Cable);
         walkActorTo(VAR_EGO, 120, 122);

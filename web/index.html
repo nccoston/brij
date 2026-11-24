@@ -142,11 +142,14 @@
 
   <script>
     // What ScummVM is asked to run. "brij" is the entry in scummvm.ini.
-    var GAME_ARGS = ["--subtitles", "--talkspeed=170", "brij"];
+    // Anything after a # in the address is added between the two (handy for testing:
+    // #-b 1109 -d 0 --talkspeed=255 plays the game by itself).
+    var GAME_OPTIONS = ["--subtitles", "--talkspeed=170"];
+    var GAME_TARGET = "brij";
 
     // The big files, fetched up front so there is a progress bar instead of a black screen.
     // Sizes are filled in by tools/web.sh.
-    var BIG_FILES = [{url:"scummvm.wasm",size:13170283},{url:"data/games/brij/tentacle.001",size:18809999}];
+    var BIG_FILES = [{url:"scummvm.wasm",size:13170283},{url:"data/games/brij/tentacle.001",size:18810107}];
 
     var startEl = document.getElementById("start");
     var statusEl = document.getElementById("status");
@@ -249,7 +252,9 @@
 
     var Module = {
       preRun: [function () {
-        GAME_ARGS.forEach(function (a) { Module["arguments"].push(a); });
+        var args = Module["arguments"];
+        args.unshift.apply(args, GAME_OPTIONS);
+        args.push(GAME_TARGET);
       }],
       postRun: [],
       print: function () { console.log(Array.prototype.slice.call(arguments).join(" ")); },

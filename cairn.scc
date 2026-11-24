@@ -336,6 +336,7 @@ room Cairn {
         if(gPath == PATH_TEAM) {
             actorObject[augustin] = augustinObj;
             putActorAt(augustin, 214, 110, Cairn);
+            actorFace(augustin, mum);
         }
         putActorAt(VAR_EGO, 66, 108, Cairn);
         unless(foundMum) {

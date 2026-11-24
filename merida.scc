@@ -496,6 +496,7 @@ room Merida {
         if(gPath == PATH_TEAM) {
             actorObject[augustin] = augustinObj;
             putActorAt(augustin, 232, 126, Merida);
+            actorFace(augustin, clerk);
         }
         putActorAt(VAR_EGO, 76, 112, Merida);
         walkActorTo(VAR_EGO, 112, 122);
