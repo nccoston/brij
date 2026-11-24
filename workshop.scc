@@ -16,43 +16,7 @@ room Workshop {
     boxd = "graphics/rooms/workshop.box";
     trans = 0;
 
-    bit initedGame;
-
-    local script entry() {
-        ResRoom::playAmbience(0);
-        ResRoom::playMusic(ResRoom::workshopMusic);
-        unless(initedGame) {
-            initedGame = 1;
-            Verbs::setupVerbs();
-            Actors::setupActors();
-            putActorAt(VAR_EGO, 180, 128, Workshop);
-            if(skipIntro) {
-                Verbs::showVerbs(1);
-                return;
-            }
-            cutscene(2) {
-                try {
-                    delay(40);
-                    egoSay("Santa Monica. October, 1936.");
-                    waitForMessage();
-                    egoSay("Six months since Dad's last wire from the Yucatan.");
-                    waitForMessage();
-                    egoSay("Seven since Mum's last letter, postmarked Sligo.");
-                    waitForMessage();
-                    egoSay("And every night at ten past three, the set picks up something that shouldn't exist.");
-                    waitForMessage();
-                } override {
-                    if(VAR_OVERRIDE)
-                        actorSay(0xFF, "");
-                }
-            }
-            Verbs::showVerbs(1);
-            return;
-        }
-        // coming back in from the pier
-        putActorAt(VAR_EGO, 258, 116, Workshop);
-        walkActorTo(VAR_EGO, 232, 126);
-    }
+    bit tookPhoto, tookTube;
 
     object radio {
         x = 168;
@@ -244,15 +208,35 @@ room Workshop {
         dir = NORTH;
         hs_x = 12;
         hs_y = 86;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/workshop/nophoto.bmp" }
+        };
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
+            if(tookPhoto) {
+                egoSay("A pale rectangle where the photograph was. It'll be back.");
+                return;
+            }
             egoSay("Mum and Dad on the Singapore waterfront, 1911. The year they met.");
             waitForMessage();
             egoSay("She's laughing at something he said. They look like they already know a secret.");
             return;
         case PickUp:
-            egoSay("It stays on the wall until they're both back.");
+            if(tookPhoto) {
+                egoSay("It's in my pocket.");
+                return;
+            }
+            unless(foundMum) {
+                egoSay("It stays on the wall until they're both back.");
+                return;
+            }
+            tookPhoto = 1;
+            startSound(ResRoom::pickupSnd);
+            pickupObject(Inventory::photo, Inventory);
+            setObjectState(photo, 1);
+            egoSay("Nani took this picture. Time it went travelling.");
             return;
         }
     }
@@ -273,6 +257,13 @@ room Workshop {
             return;
         case Open:
         case PickUp:
+            if(knowsTube && gPath == PATH_WITS && !tookTube) {
+                tookTube = 1;
+                startSound(ResRoom::pickupSnd);
+                pickupObject(Inventory::tube, Inventory);
+                egoSay("One type 80 rectifier, new in the carton. Maeve's wireless is about to have a good day.");
+                return;
+            }
             egoSay("She'd know. She always knows.");
             return;
         }
@@ -325,12 +316,64 @@ room Workshop {
             walkActorTo(VAR_EGO, 258, 116);
             waitForActor(VAR_EGO);
             startSound(ResRoom::doorSnd);
-            screenEffect(0x0083);
-            startRoom(Pier);
+            ResRoom::goRoom(Pier);
             return;
         case Close:
             egoSay("It is closed.");
             return;
         }
+    }
+
+    // Autoplay: what a player would do here (see common.sch).
+    local script selfTest() {
+        delay(60);
+        T_SETTLE;
+        unless(Pier::actOneDone) return;
+        dbgPrint("TEST workshop");
+        doSentence(PickUp, shelf, 0, 0);
+        T_SETTLE;
+        doSentence(PickUp, photo, 0, 0);
+        T_SETTLE;
+        doSentence(LookAt, Inventory::log, 0, 0);
+        T_SETTLE;
+        doSentence(WalkTo, door, 0, 0);
+    }
+
+    local script entry() {
+        if(gTest) selfTest();
+        ResRoom::fadeIn();
+        ResRoom::playAmbience(0);
+        ResRoom::playMusic(ResRoom::workshopMusic);
+        unless(initedGame) {
+            initedGame = 1;
+            Verbs::setupVerbs();
+            Actors::setupActors();
+            putActorAt(VAR_EGO, 180, 128, Workshop);
+            if(skipIntro) {
+                Verbs::showVerbs(1);
+                return;
+            }
+            cutscene(2) {
+                try {
+                    delay(40);
+                    egoSay("Santa Monica. October, 1936.");
+                    waitForMessage();
+                    egoSay("Six months since Dad's last wire from the Yucatan.");
+                    waitForMessage();
+                    egoSay("Seven since Mum's last letter, postmarked Sligo.");
+                    waitForMessage();
+                    egoSay("And every night at ten past three, the set picks up something that shouldn't exist.");
+                    waitForMessage();
+                } override {
+                    if(VAR_OVERRIDE)
+                        actorSay(0xFF, "");
+                }
+            }
+            Verbs::showVerbs(1);
+            return;
+        }
+        // coming back in from the pier
+        putActorAt(VAR_EGO, 258, 116, Workshop);
+        walkActorTo(VAR_EGO, 232, 126);
     }
 }

@@ -1,0 +1,508 @@
+/* BRIJ - Merida, Yucatan: the telegraph office that has been holding Dad's
+ * mail since March. Three ways to get it out of the clerk. */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "verbs.sch"
+#include "dialog.sch"
+#include "inventory.sch"
+
+// declared ahead so scripts can name them before they are defined
+room Merida {
+    object clerkObj;
+    object augustinObj;
+}
+
+room Merida {
+
+    image = "graphics/rooms/merida.bmp";
+    zplane = { "graphics/rooms/merida_mask1.bmp" };
+    boxd = "graphics/rooms/merida.box";
+    trans = 0;
+
+    bit beenHere, metClerk, knowsRule, clerkBusy, fanBlown;
+
+    local script leave() {
+        char* sentence;
+
+        unless(gotBundle) {
+            ResRoom::goRoom(Map);
+            return;
+        }
+        sentence = 0;
+        sentence[0] = "East, to the cenote.";
+        Dialog::dialogAdd(sentence);
+        sentence = 0;
+        sentence[0] = "Back to the harbour.";
+        Dialog::dialogAdd(sentence);
+        sentence = 0;
+        sentence[0] = "Not yet.";
+        Dialog::dialogAdd(sentence);
+        sentence = 0;
+        Dialog::dialogStart(BRIJ_DIM_COLOR, BRIJ_COLOR);
+        do breakScript() while(selectedSentence < 0);
+        Dialog::dialogHide();
+        Dialog::dialogClear(1);
+        Dialog::dialogEnd();
+        if(selectedSentence == 0)
+            ResRoom::goRoom(Cenote);
+        if(selectedSentence == 1)
+            ResRoom::goRoom(Map);
+    }
+
+    // Whichever way it happens, this is Brij getting the mail.
+    local script takeBundle() {
+        gotBundle = 1;
+        startSound(ResRoom::pickupSnd);
+        pickupObject(Inventory::bundle, Inventory);
+        egoSay("Dad's mail. And on top, a telegraph form with a pencil map on the back.");
+        waitForMessage();
+        egoSay("Twenty kilometres east. A cross by a cenote.");
+    }
+
+    // Wits: the clerk turns his back to hunt through the pigeonholes.
+    local script clerkSearch() {
+        clerkBusy = 1;
+        actorSay(clerk, "Ramirez... Rendon... Requena...");
+        delay(360);
+        unless(clerkBusy) return;
+        actorSay(clerk, "Rey... Reyes, Baltasar. No.");
+        delay(360);
+        unless(clerkBusy) return;
+        clerkBusy = 0;
+        actorSay(clerk, "Nothing for an Augustin Reyes, senor.");
+    }
+
+    local script talkToClerk() {
+        char* sentence;
+
+        cutscene(1) {
+            unless(metClerk) {
+                actorSay(clerk, "Buenas tardes. Telegrams, money orders, and the mail for the eastern road.");
+                waitForMessage();
+                egoSay("I'm looking for mail held for an American engineer. He wired from here in March.");
+                waitForMessage();
+                actorSay(clerk, "El ingeniero. Yes. Six months of it in that pigeonhole, and nobody to sign.");
+                waitForMessage();
+                metClerk = 1;
+            } else if(fanBlown) {
+                actorSay(clerk, "You. I am still finding money orders in the rafters.");
+                waitForMessage();
+            } else {
+                actorSay(clerk, "Senor.");
+                waitForMessage();
+            }
+        }
+
+        dialogLoop: while(1) {
+            sentence = 0;
+            unless(gotBundle || knowsRule)
+                sentence[0] = "He's my father. I'll sign for it.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            sentence[0] = "When did you last see him?";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            if(gPath == PATH_WITS && knowsRule && !gotBundle)
+                sentence[0] = "Is there anything for a Reyes? Augustin Reyes?";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            if(gPath == PATH_FISTS && knowsRule && !gotBundle)
+                sentence[0] = "That fan is barely turning.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            sentence[0] = "Thank you.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+
+            Dialog::dialogStart(BRIJ_DIM_COLOR, BRIJ_COLOR);
+            do breakScript() while(selectedSentence < 0);
+            Dialog::dialogHide();
+            cutscene() {
+                sentence = dialogList[selectedSentence];
+                egoSay("%s{sentence}");
+                waitForMessage();
+                switch(selectedSentence) {
+                case 0:
+                    actorSay(clerk, "Then you have my sympathy, and not his mail.");
+                    waitForMessage();
+                    actorSay(clerk, "The regulation is clear. To the addressee, or on written authority from the family, by wire.");
+                    waitForMessage();
+                    egoSay("By wire. From where?");
+                    waitForMessage();
+                    actorSay(clerk, "From wherever the family is. It must arrive on that sounder, and I must copy it with my own hand.");
+                    knowsRule = 1;
+                    break;
+                case 1:
+                    actorSay(clerk, "March. He sent one telegram, bought every dry cell in the shop across the street, and took the eastern road.");
+                    waitForMessage();
+                    actorSay(clerk, "He said he would be back for his mail on Friday. He did not say which Friday.");
+                    break;
+                case 2:
+                    actorSay(clerk, "Reyes. Reyes. One moment, I will look.");
+                    break;
+                case 3:
+                    actorSay(clerk, "And so it will stay. One more pull of that chain and it scatters every form in the office.");
+                    waitForMessage();
+                    actorSay(clerk, "Do not touch it.");
+                    break;
+                case 4:
+                    actorSay(clerk, "A sus ordenes.");
+                    break;
+                }
+                waitForMessage();
+            }
+            Dialog::dialogClear(1);
+            if(selectedSentence == 2 || selectedSentence == 4) break dialogLoop;
+        }
+        Dialog::dialogEnd();
+        if(selectedSentence == 2)
+            clerkSearch();
+    }
+
+    object clerkObj {
+        name = "clerk";
+        verb(int vrb, int objA, int objB) {
+        case TalkTo:
+            talkToClerk();
+            return;
+        case LookAt:
+            egoSay("Sleeve garters, green eyeshade, and a rule for everything. He's kept Dad's mail safe for six months, I'll give him that.");
+            return;
+        case Push:
+        case Pull:
+            egoSay("There's a counter between us, and he likes it that way.");
+            return;
+        case GivenTo:
+            if(objB == Inventory::telegram) {
+                actorSay(clerk, "I sent this one myself. It proves he was here. It does not prove you are his.");
+                return;
+            }
+            actorSay(clerk, "The office does not accept gifts, senor.");
+            return;
+        }
+    }
+
+    // Team path: Augustin and the clerk are the same kind of man.
+    object augustinObj {
+        name = "Augustin";
+        verb(int vrb, int objA, int objB) {
+        case TalkTo:
+            if(gotBundle) {
+                ResRoom::hint(augustin);
+                return;
+            }
+            unless(knowsRule) {
+                actorSay(augustin, "Ask the man his rule first. A clerk loves a rule the way you and I love a schematic.");
+                return;
+            }
+            cutscene(2) {
+                actorSay(augustin, "By wire, from the family. Leave this one to me.");
+                waitForMessage();
+                actorSay(augustin, "Compadre. That receiver on your shelf. It hasn't spoken since the rains, no?");
+                waitForMessage();
+                actorSay(clerk, "Since April. The valves. Mexico City says six months.");
+                waitForMessage();
+                actorSay(augustin, "I carry a matched pair in my suitcase. They are yours tonight.");
+                waitForMessage();
+                actorSay(augustin, "If the regulation can find a way to see the son of the addressee standing in front of it.");
+                waitForMessage();
+                delay(40);
+                actorSay(clerk, "The regulation says by wire, from the family. It does not say which end of the wire the family must stand at.");
+                waitForMessage();
+                actorSay(clerk, "Sign here. Both of you.");
+                waitForMessage();
+            }
+            takeBundle();
+            return;
+        case LookAt:
+            egoSay("Augustin, reading the tariff board as if it were poetry.");
+            return;
+        }
+    }
+
+    object doorway {
+        x = 32;
+        y = 16;
+        w = 40;
+        h = 88;
+        name = "street door";
+        dir = WEST;
+        hs_x = 44;
+        hs_y = 96;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Calle 60, white with sun. The eastern road starts at the end of it.");
+            return;
+        case Open:
+        case Use:
+        case WalkTo:
+            leave();
+            return;
+        }
+    }
+
+    object fan {
+        x = 96;
+        y = 0;
+        w = 96;
+        h = 16;
+        name = "ceiling fan";
+        dir = NORTH;
+        hs_x = 60;
+        hs_y = 120;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("One speed, and that one's 'thinking about it.' The chain has a second notch nobody dares use.");
+            return;
+        case Use:
+        case Push:
+        case Pull:
+            egoSay("I can't reach the blades. The chain hangs lower.");
+            return;
+        }
+    }
+
+    object chain {
+        x = 160;
+        y = 16;
+        w = 8;
+        h = 24;
+        name = "fan chain";
+        dir = NORTH;
+        hs_x = 0;
+        hs_y = 104;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The pull chain for the fan. Two notches. The second one has a paper tag: NO.");
+            return;
+        case Use:
+        case Pull:
+            if(gotBundle) {
+                egoSay("Once was enough.");
+                return;
+            }
+            if(gPath != PATH_FISTS) {
+                egoSay("Second speed would empty every pigeonhole in the place. There's a gentler way to do this.");
+                return;
+            }
+            cutscene(2) {
+                egoSay("Second notch.");
+                waitForMessage();
+                startSound(ResRoom::fanSnd);
+                delay(90);
+                actorSay(clerk, "No! Senor! The forms!");
+                waitForMessage();
+                actorSay(clerk, "Madre de Dios, the money orders!");
+                waitForMessage();
+                egoSay("One arm through the grille. One pigeonhole, six months deep.");
+                waitForMessage();
+                actorSay(clerk, "I will be filing until Christmas!");
+                waitForMessage();
+            }
+            fanBlown = 1;
+            takeBundle();
+            return;
+        }
+    }
+
+    object clock {
+        x = 144;
+        y = 16;
+        w = 16;
+        h = 24;
+        name = "clock";
+        dir = NORTH;
+        hs_x = 4;
+        hs_y = 104;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Ten past three. It's four in the afternoon.");
+            return;
+        }
+    }
+
+    object pigeonholes {
+        x = 104;
+        y = 40;
+        w = 88;
+        h = 16;
+        name = "pigeonholes";
+        dir = NORTH;
+        hs_x = 30;
+        hs_y = 80;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            if(gotBundle)
+                egoSay("One of them is empty now.");
+            else
+                egoSay("Held mail. One pigeonhole is stuffed so full the string has given up.");
+            return;
+        case PickUp:
+        case Use:
+            egoSay("Behind the grille, behind the counter, behind the clerk.");
+            return;
+        }
+    }
+
+    object grille {
+        x = 136;
+        y = 56;
+        w = 40;
+        h = 24;
+        name = "grille";
+        dir = NORTH;
+        hs_x = 16;
+        hs_y = 64;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Brass bars, wide enough for a telegram form. Or an arm, if the clerk were looking the other way.");
+            return;
+        case Open:
+        case Pull:
+            egoSay("It's there to say no. It says it well.");
+            return;
+        }
+    }
+
+    object telegraphKey {
+        x = 176;
+        y = 64;
+        w = 32;
+        h = 16;
+        name = "telegraph key";
+        dir = NORTH;
+        hs_x = 14;
+        hs_y = 56;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The public key and sounder, on my side of the grille. Whatever comes down the line clatters out right there.");
+            waitForMessage();
+            egoSay("And whatever's keyed on it goes round the office loop and clatters out there too.");
+            return;
+        case Use:
+        case Push:
+            if(gotBundle) {
+                egoSay("I've sent enough telegrams for one day.");
+                return;
+            }
+            if(gPath != PATH_WITS) {
+                egoSay("Forge a wire in front of a federal clerk? I'd sooner find another way.");
+                return;
+            }
+            unless(knowsRule) {
+                egoSay("I've got nothing to send. Yet.");
+                return;
+            }
+            unless(clerkBusy) {
+                egoSay("He's looking straight at it. And at me. I need his back turned.");
+                return;
+            }
+            clerkBusy = 0;
+            cutscene(2) {
+                startSound(ResRoom::telegraphSnd);
+                egoSay("SANTA MONICA CALIF STOP RELEASE ALL HELD MAIL TO BEARER STOP FAMILY STOP");
+                waitForMessage();
+                delay(30);
+                actorSay(clerk, "The sounder! One moment, senor, one moment.");
+                waitForMessage();
+                actorSay(clerk, "Santa Monica... release all... to bearer. Family.");
+                waitForMessage();
+                actorSay(clerk, "It is most irregular for the authority to arrive at the very moment it is wanted.");
+                waitForMessage();
+                actorSay(clerk, "But it arrived on the sounder, and I copied it with my own hand. Sign here.");
+                waitForMessage();
+            }
+            takeBundle();
+            return;
+        }
+    }
+
+    object shutters {
+        x = 248;
+        y = 16;
+        w = 48;
+        h = 80;
+        name = "shutters";
+        dir = EAST;
+        hs_x = -8;
+        hs_y = 100;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Closed against the heat. The light gets in anyway, in stripes.");
+            return;
+        case Open:
+            egoSay("It's a hundred degrees out there. The shutters are the only thing in here doing their job.");
+            return;
+        }
+    }
+
+    // Autoplay: what a player would do here (see common.sch).
+    local script selfTest() {
+        delay(60);
+        T_SETTLE;
+        unless(gotBundle) {
+            doSentence(TalkTo, clerk, 0, 0);
+            gPick = 0;
+            T_PICK;
+            if(gPath == PATH_TEAM) {
+                gPick = 4;
+                T_PICK;
+                T_SETTLE;
+                doSentence(TalkTo, augustin, 0, 0);
+            }
+            if(gPath == PATH_WITS) {
+                gPick = 2;
+                T_PICK;
+                delay(150);
+                doSentence(Use, telegraphKey, 0, 0);
+            }
+            if(gPath == PATH_FISTS) {
+                gPick = 3;
+                T_PICK;
+                gPick = 4;
+                T_PICK;
+                T_SETTLE;
+                doSentence(Pull, chain, 0, 0);
+            }
+            delay(120);
+            T_SETTLE;
+            dbgPrint("TEST merida, bundle %i{gotBundle}");
+            unless(gotBundle) return;
+        }
+        doSentence(WalkTo, doorway, 0, 0);
+        gPick = 0;
+        if(foundDad) gPick = 1;
+        T_PICK;
+    }
+
+    local script entry() {
+        if(gTest) selfTest();
+        ResRoom::enterPlace();
+        ResRoom::playAmbience(0);
+        ResRoom::playMusic(ResRoom::yucatanMusic);
+        gPlace = PLACE_YUCATAN;
+        clerkBusy = 0;
+        actorObject[clerk] = clerkObj;
+        putActorAt(clerk, 152, 102, Merida);
+        if(gPath == PATH_TEAM) {
+            actorObject[augustin] = augustinObj;
+            putActorAt(augustin, 232, 126, Merida);
+        }
+        putActorAt(VAR_EGO, 76, 112, Merida);
+        walkActorTo(VAR_EGO, 112, 122);
+        unless(beenHere) {
+            beenHere = 1;
+            waitForActor(VAR_EGO);
+            egoSay("Oficina de Telegrafos, Merida. Dad's last wire went out over that counter.");
+        }
+    }
+}

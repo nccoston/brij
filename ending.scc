@@ -1,0 +1,47 @@
+/* BRIJ - the last picture: everybody home, on the pier at sunrise. */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "verbs.sch"
+
+room Ending {
+
+    image = "graphics/rooms/ending.bmp";
+
+    bit done;
+
+    script again(int area, int cmd, int btn) {
+        if(area == 4) return;
+        unless(done) return;
+        restartGame();
+    }
+
+    local script entry() {
+        ResRoom::fadeIn();
+        Verbs::showVerbs(0);
+        ResRoom::playAmbience(ResRoom::wavesSnd);
+        ResRoom::playMusic(ResRoom::endingMusic);
+        done = 0;
+        VAR_VERB_SCRIPT = again;
+
+        // a few lines over the sunrise, in nobody's voice
+        printBegin();
+        printAt(160, 6);
+        printColor(1);
+        printCenter();
+        printEnd();
+        delay(120);
+        actorSay(0xFF, "Santa Monica. November, 1936.");
+        waitForMessage();
+        actorSay(0xFF, "The stones have been quiet ever since.");
+        waitForMessage();
+        actorSay(0xFF, "Mum says the tide is exactly as high as it ought to be. Dad says that's the dullest sentence he ever loved.");
+        waitForMessage();
+        actorSay(0xFF, "Augustin still comes by at ten past three. These nights he brings coffee.");
+        waitForMessage();
+        actorSay(0xFF, "And the set picks up nothing at all.");
+        waitForMessage();
+        done = 1;
+        if(gTest) dbgPrint("TEST complete, path %i{gPath}");
+    }
+}

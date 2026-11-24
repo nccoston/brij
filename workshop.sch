@@ -1,7 +1,7 @@
 /* BRIJ - room 1 declarations */
 
 room Workshop {
-    bit heardSignal, antennaUp, decoded;
+    bit initedGame, heardSignal, antennaUp, decoded;
     object door;
     object radio;
 }

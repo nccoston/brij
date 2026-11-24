@@ -1,0 +1,190 @@
+/* BRIJ - the travel map. Pins appear as Brij learns where to go; clicking
+ * one draws the red route and takes him there. */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "verbs.sch"
+#include "pier.sch"
+#include "inventory.sch"
+
+room Map {
+
+    image = "graphics/rooms/map.bmp";
+    trans = 0;
+
+    bit travelling;
+
+    object home {
+        x = 8;
+        y = 40;
+        name = "Santa Monica";
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/map/home.bmp" }
+        };
+    }
+
+    object detroit {
+        x = 48;
+        y = 28;
+        name = "Detroit";
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/map/detroit.bmp" }
+        };
+    }
+
+    object washington {
+        x = 80;
+        y = 44;
+        name = "Washington";
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/map/washington.bmp" }
+        };
+    }
+
+    object yucatan {
+        x = 8;
+        y = 56;
+        name = "Yucatan";
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/map/yucatan.bmp" }
+        };
+    }
+
+    object ireland {
+        x = 144;
+        y = 26;
+        name = "Ireland";
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/map/ireland.bmp" }
+        };
+    }
+
+    object jaipur {
+        x = 216;
+        y = 54;
+        name = "Jaipur";
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/map/jaipur.bmp" }
+        };
+    }
+
+    object singapore {
+        x = 240;
+        y = 74;
+        name = "Singapore";
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/map/singapore.bmp" }
+        };
+    }
+
+    object newzealand {
+        x = 216;
+        y = 114;
+        name = "New Zealand";
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/map/newzealand.bmp" }
+        };
+    }
+
+    // Draw the red route from where Brij is to a pin, then go there.
+    script travel(int obj) {
+        int dest, fx, fy, tx, ty, n, i, x, y;
+
+        travelling = 1;
+        switch(gPlace) {
+        case PLACE_YUCATAN:    fx = 72;  fy = 62;  break;
+        case PLACE_IRELAND:    fx = 146; fy = 32;  break;
+        case PLACE_WASHINGTON: fx = 85;  fy = 47;  break;
+        case PLACE_DETROIT:    fx = 78;  fy = 41;  break;
+        case PLACE_SINGAPORE:  fx = 248; fy = 80;  break;
+        case PLACE_JAIPUR:     fx = 220; fy = 60;  break;
+        case PLACE_NEWZEALAND: fx = 303; fy = 120; break;
+        default:               fx = 44;  fy = 50;  break;
+        }
+
+        dest = Pier; tx = 44; ty = 50;
+        if(obj == yucatan)    { dest = Merida;  tx = 72;  ty = 62; }
+        if(obj == ireland)    { dest = Pub;     tx = 146; ty = 32; }
+        if(obj == washington) { dest = Study;   tx = 85;  ty = 47; }
+        if(obj == detroit)    { dest = Factory; tx = 78;  ty = 41; }
+        if(obj == singapore)  { dest = Cable;   tx = 248; ty = 80; }
+        if(obj == jaipur)     { dest = Jantar;  tx = 220; ty = 60; }
+        if(obj == newzealand) { dest = Cove;    tx = 303; ty = 120; }
+
+        // the red line, a dash at a time
+        n = (abs(tx - fx) + abs(ty - fy)) / 4;
+        for(i = 1 ; i < n ; i++) {
+            x = fx + (tx - fx) * i / n;
+            y = fy + (ty - fy) * i / n;
+            drawBox(x, y, x + 1, y + 1, 5);
+            breakScript();
+            breakScript();
+        }
+        delay(30);
+        travelling = 0;
+        ResRoom::goRoom(dest);
+    }
+
+    // A click on the map: if it's on a known place, go.
+    script choose(int area, int cmd, int btn) {
+        int obj;
+
+        if(area == 4) return;
+        if(travelling) return;
+        obj = getObjectAt(VAR_VIRT_MOUSE_X, VAR_VIRT_MOUSE_Y);
+        unless(obj) return;
+        unless(getObjectState(obj)) return;
+        travel(obj);
+    }
+
+    // Autoplay: go wherever the story needs next.
+    local script autoplay() {
+        int obj;
+        delay(90);
+        obj = newzealand;
+        unless(gotSong) obj = jaipur;
+        unless(gotBearing) obj = singapore;
+        unless(gotCoil) obj = detroit;
+        unless(gotKey) obj = washington;
+        unless(foundMum) obj = ireland;
+        unless(foundDad) obj = yucatan;
+        if(gPath == PATH_WITS && knowsTube && !knowsCairn && getObjectOwner(Inventory::tube) != VAR_EGO)
+            obj = home;
+        if(foundMum && !gotSong && getObjectOwner(Inventory::photo) != VAR_EGO)
+            obj = home;
+        dbgPrint("TEST map, from place %i{gPlace}");
+        travel(obj);
+    }
+
+    local script entry() {
+        ResRoom::fadeIn();
+        Verbs::showVerbs(0);
+        ResRoom::playAmbience(0);
+        ResRoom::playMusic(ResRoom::voyageMusic);
+        travelling = 0;
+
+        setObjectState(home, 1);
+        setObjectState(yucatan, 1);
+        if(foundDad)
+            setObjectState(ireland, 1);
+        if(foundMum) {
+            setObjectState(washington, 1);
+            setObjectState(detroit, 1);
+            setObjectState(singapore, 1);
+            setObjectState(jaipur, 1);
+        }
+        if(gotSong && gotCoil && gotBearing)
+            setObjectState(newzealand, 1);
+
+        VAR_VERB_SCRIPT = choose;
+        if(gTest) autoplay();
+    }
+}

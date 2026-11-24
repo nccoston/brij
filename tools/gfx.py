@@ -4,8 +4,9 @@
 Palette contract, identical in every room:
     0        black
     1-15     interface colours (verbs, sentence line, panel beige, talk colours)
-    16-175   the room's own 160 colours, chosen from its painting
-    176-191  inventory icon colours
+    16-127   the room's own 112 colours, chosen from its painting
+    128-159  inventory icon colours
+    160-191  the costume of whoever lives in this room (one local character)
     192-223  Augustin's costume
     224-255  Brij's costume
 """
@@ -14,15 +15,16 @@ import os, struct, zlib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 G = os.path.join(ROOT, "graphics")
 
-ROOM_FIRST, ROOM_LAST = 16, 175
-ICON_BASE = 176
-NPC_BASE = 192
+ROOM_FIRST, ROOM_LAST = 16, 127
+ICON_BASE = 128
+NPC_BASE = 160
+AUG_BASE = 192
 EGO_BASE = 224
 
 UI = {
-    1: (255, 255, 255), 2: (210, 210, 210), 3: (140, 140, 140), 4: (70, 70, 70),
-    5: (210, 50, 40), 6: (252, 232, 84), 7: (70, 170, 80), 8: (60, 100, 210),
-    9: (84, 212, 220), 10: (235, 130, 45), 11: (248, 236, 200), 12: (255, 245, 150),
+    1: (255, 255, 255), 2: (200, 204, 212), 3: (140, 140, 140), 4: (240, 160, 200),
+    5: (236, 84, 64), 6: (252, 232, 84), 7: (124, 214, 124), 8: (190, 156, 244),
+    9: (84, 212, 220), 10: (244, 164, 84), 11: (248, 236, 200), 12: (255, 245, 150),
     13: (106, 90, 62), 14: (50, 40, 26), 15: (200, 188, 152),   # verb panel fill, cell border, verb text
 }
 PANEL, PANEL_DARK, PANEL_TEXT = 13, 14, 15

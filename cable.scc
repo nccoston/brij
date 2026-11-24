@@ -1,0 +1,403 @@
+/* BRIJ - the cable station at Singapore, where it all started in 1911. */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "verbs.sch"
+#include "dialog.sch"
+#include "inventory.sch"
+
+// declared ahead so scripts can name them before they are defined
+room Cable {
+    object tanObj;
+    object augustinObj;
+}
+
+room Cable {
+
+    image = "graphics/rooms/cable.bmp";
+    zplane = { "graphics/rooms/cable_mask1.bmp" };
+    boxd = "graphics/rooms/cable.box";
+    trans = 0;
+
+    bit beenHere, metTan, letterGiven;
+
+    local script giveLetter() {
+        cutscene(2) {
+            actorSay(tan, "'This is our Brij.'");
+            waitForMessage();
+            actorSay(tan, "Yes. You have her way of standing in a doorway.");
+            waitForMessage();
+            actorSay(tan, "I trained your mother on the siphon recorder. And your father to make tea, with less success.");
+            waitForMessage();
+            actorSay(tan, "The night of the fourteenth of March, 1911. The only entry in forty years I made in red ink.");
+            waitForMessage();
+            delay(60);
+            actorSay(tan, "The page is gone. Cut out.");
+            waitForMessage();
+            actorSay(tan, "A gentleman from an American radio firm examined the logs in the spring. I left him alone for four minutes.");
+            waitForMessage();
+            actorSay(tan, "I am so very sorry.");
+            waitForMessage();
+        }
+        letterGiven = 1;
+        setObjectOwner(Inventory::letter, 0);
+        egoSay("He left the ledger open on the desk.");
+    }
+
+    local script talkToTan() {
+        char* sentence;
+
+        cutscene(1) {
+            unless(metTan) {
+                actorSay(tan, "Eastern Extension Telegraph, Singapore station. We are not open to the public, I'm afraid.");
+                waitForMessage();
+                metTan = 1;
+            } else if(gotBearing) {
+                actorSay(tan, "Red ink always did press through. Go well, Brij.");
+                waitForMessage();
+            } else {
+                actorSay(tan, "Yes?");
+                waitForMessage();
+            }
+        }
+
+        dialogLoop: while(1) {
+            sentence = 0;
+            unless(letterGiven)
+                sentence[0] = "I need to see the log for March 1911.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            if(letterGiven)
+                sentence[0] = "What happened that night?";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            if(letterGiven && !gotBearing)
+                sentence[0] = "Is there any other record?";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            sentence[0] = "Thank you, Mr. Tan.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+
+            Dialog::dialogStart(BRIJ_DIM_COLOR, BRIJ_COLOR);
+            do breakScript() while(selectedSentence < 0);
+            Dialog::dialogHide();
+            cutscene() {
+                sentence = dialogList[selectedSentence];
+                egoSay("%s{sentence}");
+                waitForMessage();
+                switch(selectedSentence) {
+                case 0:
+                    actorSay(tan, "The logs are company property. I could not show them to a stranger.");
+                    waitForMessage();
+                    actorSay(tan, "If someone I knew were to vouch for you in writing, that would be a different afternoon.");
+                    break;
+                case 1:
+                    actorSay(tan, "The cable rang. Like a temple bell, through eight thousand miles of copper.");
+                    waitForMessage();
+                    actorSay(tan, "Your mother wrote down the bearing. Your father wrote down your mother's name.");
+                    waitForMessage();
+                    actorSay(tan, "I have always thought he made the better record.");
+                    break;
+                case 2:
+                    actorSay(tan, "None. One copy, one ledger. I wrote it myself, and I was so excited I nearly put the nib through the paper.");
+                    break;
+                case 3:
+                    actorSay(tan, "Mind the step on the veranda.");
+                    break;
+                }
+                waitForMessage();
+            }
+            Dialog::dialogClear(1);
+            if(selectedSentence == 3) break dialogLoop;
+        }
+        Dialog::dialogEnd();
+    }
+
+    object tanObj {
+        name = "Mr. Tan";
+        verb(int vrb, int objA, int objB) {
+        case TalkTo:
+            talkToTan();
+            return;
+        case LookAt:
+            egoSay("White linen, steel spectacles, and forty years of other people's telegrams behind them.");
+            return;
+        case Push:
+        case Pull:
+            egoSay("Certainly not.");
+            return;
+        case GivenTo:
+            if(objB == Inventory::letter) {
+                giveLetter();
+                return;
+            }
+            if(objB == Inventory::photo) {
+                actorSay(tan, "The waterfront, 1911. I was standing just out of the picture, holding your grandmother's parasol.");
+                return;
+            }
+            actorSay(tan, "You are very kind, but no.");
+            return;
+        }
+    }
+
+    object augustinObj {
+        name = "Augustin";
+        verb(int vrb, int objA, int objB) {
+        case TalkTo:
+            if(letterGiven && !gotBearing) {
+                actorSay(augustin, "He pressed hard, he says. A hard pen leaves a message on the next page too. You only need something soft to ask it with.");
+                return;
+            }
+            ResRoom::hint(augustin);
+            return;
+        case LookAt:
+            egoSay("Augustin has his ear an inch from the galvanometer. He'd move in here if they'd let him.");
+            return;
+        }
+    }
+
+    object veranda {
+        x = 16;
+        y = 16;
+        w = 48;
+        h = 88;
+        name = "veranda door";
+        dir = WEST;
+        hs_x = 56;
+        hs_y = 96;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Palms, the cable tanks, and the harbour.");
+            return;
+        case Open:
+        case Use:
+        case WalkTo:
+            ResRoom::goRoom(Map);
+            return;
+        }
+    }
+
+    object galvanometer {
+        x = 112;
+        y = 56;
+        w = 16;
+        h = 24;
+        name = "galvanometer";
+        dir = NORTH;
+        hs_x = 8;
+        hs_y = 60;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("A mirror galvanometer. A spot of light on a scale, twitching with every word between here and London.");
+            return;
+        case Use:
+            egoSay("It isn't mine to touch. And it's busy.");
+            return;
+        }
+    }
+
+    object pencilJar {
+        x = 128;
+        y = 64;
+        w = 16;
+        h = 16;
+        name = "pencil";
+        class = { Pickable };
+        dir = NORTH;
+        hs_x = 8;
+        hs_y = 52;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Company pencils. Soft ones, for writing fast on cheap paper.");
+            return;
+        case Preposition:
+            if(vrb == Give)
+                sntcPrepo[0] = "to";
+            else
+                sntcPrepo[0] = "with";
+            return;
+        case InventoryObject:
+            return Inventory::pencil;
+        }
+    }
+
+    object ledger {
+        x = 144;
+        y = 72;
+        w = 24;
+        h = 8;
+        name = "ledger";
+        dir = NORTH;
+        hs_x = 10;
+        hs_y = 44;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            unless(letterGiven) {
+                egoSay("The station log. Mr. Tan's hand comes down on it before mine gets there.");
+                return;
+            }
+            if(gotBearing) {
+                egoSay("Forty-one seventeen south, one seventy-four forty-nine east. In grey pencil over a red ghost.");
+                return;
+            }
+            egoSay("March 1911. The page for the fourteenth is cut out clean, with a razor.");
+            waitForMessage();
+            egoSay("But whoever wrote it leaned on the pen. The next page is full of dents.");
+            return;
+        case Open:
+        case Use:
+        case PickUp:
+            unless(letterGiven) {
+                egoSay("Mr. Tan's hand comes down on it before mine gets there.");
+                return;
+            }
+            egoSay("The page I want is gone. The one underneath remembers it, if I had something to rub over it.");
+            return;
+        case UsedWith:
+            unless(letterGiven) {
+                egoSay("Mr. Tan would have my hand off at the wrist.");
+                return;
+            }
+            if(objB != Inventory::pencil) {
+                egoSay("That won't bring a missing page back.");
+                return;
+            }
+            if(gotBearing) {
+                egoSay("I have it already.");
+                return;
+            }
+            cutscene(2) {
+                egoSay("Flat of the lead, light as I can.");
+                waitForMessage();
+                startSound(ResRoom::pencilSnd);
+                delay(120);
+                egoSay("There. White on grey. '03:10. Bell heard on cable.'");
+                waitForMessage();
+                egoSay("'Bearing taken: 41 17 south, 174 49 east.'");
+                waitForMessage();
+                egoSay("And two sets of initials. I know both of them.");
+                waitForMessage();
+                actorSay(tan, "Red ink always did press through.");
+                waitForMessage();
+            }
+            gotBearing = 1;
+            if(gotSong && gotCoil)
+                egoSay("The bearing, the song and the coil. Next stop, the bottom of the world.");
+            else
+                egoSay("New Zealand. Twenty miles down the coast from where Mum was born.");
+            return;
+        }
+    }
+
+    object shelves {
+        x = 136;
+        y = 16;
+        w = 80;
+        h = 40;
+        name = "ledgers";
+        dir = NORTH;
+        hs_x = 0;
+        hs_y = 100;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Forty years of station logs. Every message that ever crossed the Bay of Bengal, by date.");
+            return;
+        case PickUp:
+        case Open:
+            egoSay("They're behind Mr. Tan, and so is his opinion of people who touch them.");
+            return;
+        }
+    }
+
+    object beads {
+        x = 232;
+        y = 24;
+        w = 32;
+        h = 80;
+        name = "bead curtain";
+        dir = EAST;
+        hs_x = 4;
+        hs_y = 88;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The instrument room. I can hear the siphon recorder scratching away in there.");
+            return;
+        case Open:
+        case Use:
+        case WalkTo:
+            egoSay("Staff only. I've pushed my luck far enough.");
+            return;
+        }
+    }
+
+    object chart {
+        x = 272;
+        y = 24;
+        w = 48;
+        h = 48;
+        name = "cable chart";
+        dir = EAST;
+        hs_x = -14;
+        hs_y = 92;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Every telegraph cable in the eastern seas. Somebody has pencilled four small bells on it, years ago.");
+            waitForMessage();
+            egoSay("One off Yucatan. One off Ireland. One right here. And one where the paper runs out, far to the south.");
+            return;
+        }
+    }
+
+    // Autoplay: what a player would do here (see common.sch).
+    local script selfTest() {
+        delay(60);
+        T_SETTLE;
+        unless(gotBearing) {
+            doSentence(TalkTo, tan, 0, 0);
+            gPick = 0;
+            T_PICK;
+            gPick = 3;
+            T_PICK;
+            T_SETTLE;
+            doSentence(Give, Inventory::letter, 0, tan);
+            delay(60);
+            T_SETTLE;
+            doSentence(PickUp, pencilJar, 0, 0);
+            T_SETTLE;
+            doSentence(Use, Inventory::pencil, 0, ledger);
+            delay(60);
+            T_SETTLE;
+            dbgPrint("TEST cable, bearing %i{gotBearing}");
+        }
+        doSentence(WalkTo, veranda, 0, 0);
+    }
+
+    local script entry() {
+        if(gTest) selfTest();
+        ResRoom::enterPlace();
+        ResRoom::playAmbience(0);
+        ResRoom::playMusic(ResRoom::singaporeMusic);
+        gPlace = PLACE_SINGAPORE;
+        actorObject[tan] = tanObj;
+        putActorAt(tan, 178, 102, Cable);
+        if(gPath == PATH_TEAM) {
+            actorObject[augustin] = augustinObj;
+            putActorAt(augustin, 228, 124, Cable);
+        }
+        putActorAt(VAR_EGO, 70, 112, Cable);
+        walkActorTo(VAR_EGO, 120, 122);
+        unless(beenHere) {
+            beenHere = 1;
+            waitForActor(VAR_EGO);
+            egoSay("The cable station. Twenty-five years ago two night clerks sat at that desk and heard the sea ring.");
+        }
+    }
+}

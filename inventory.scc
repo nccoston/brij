@@ -1,11 +1,10 @@
 /* BRIJ - inventory items. Each object here is the "in your pocket" version
- * of something picked up in a room. */
+ * of something picked up in a room. Giving an item to somebody is handled
+ * by that person (the GivenTo verb on their object). */
 
 #include <scummVars6.s>
 #include "common.sch"
 #include "inventory.sch"
-#include "pier.sch"
-#include "workshop.sch"
 
 room Inventory {
 
@@ -23,21 +22,12 @@ room Inventory {
             egoSay("FOUND IT STOP NOT WHAT WE THOUGHT STOP");
             waitForMessage();
             egoSay("TELL YOUR MOTHER STAY AWAY FROM THE WATER STOP DAD");
-            waitForMessage();
-            egoSay("Six months, and that's still the last thing he said to me.");
             return;
         case Preposition:
             if(vrb == Give)
                 sntcPrepo[0] = "to";
             else
                 sntcPrepo[0] = "with";
-            return;
-        case Give:
-            if(objB == augustin) {
-                Pier::showTelegramToAugustin();
-                return;
-            }
-            egoSay("I'm not handing that to just anyone.");
             return;
         }
     }
@@ -59,16 +49,10 @@ room Inventory {
             else
                 sntcPrepo[0] = "with";
             return;
-        case Give:
-            if(objB == augustin) {
-                egoSay("He just gave it to me. That'd be rude.");
-                return;
-            }
-            egoSay("I need this.");
-            return;
         }
     }
 
+    // The log doubles as Brij's notes to himself: reading it says what's next.
     object log {
         name = "signal log";
         states = {
@@ -78,9 +62,15 @@ room Inventory {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Twenty forty-one north. Eighty-nine oh-seven west.");
+            unless(gPath) {
+                egoSay("Twenty forty-one north. Eighty-nine oh-seven west.");
+                waitForMessage();
+                egoSay("Then STAY AWAY FROM THE WATER, then a fourth group I don't have the alphabet for yet.");
+                return;
+            }
+            egoSay("My notes. Under the four groups I've written what comes next.");
             waitForMessage();
-            egoSay("Then STAY AWAY FROM THE WATER, then a fourth group I don't have the alphabet for yet.");
+            ResRoom::hint(VAR_EGO);
             return;
         case Preposition:
             if(vrb == Give)
@@ -88,12 +78,198 @@ room Inventory {
             else
                 sntcPrepo[0] = "with";
             return;
-        case Give:
-            if(objB == augustin) {
-                egoSay("Better to tell him than hand it over.");
-                return;
-            }
-            egoSay("Nobody else would know what it meant.");
+        }
+    }
+
+    object bundle {
+        name = "bundle of mail";
+        states = {
+            { 0, 0, "graphics/inventory/bundle.bmp" }
+        };
+        state = 1;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+        case Open:
+            egoSay("Six months of Dad's mail, tied with string. Bills, a seed catalogue, three letters from me.");
+            waitForMessage();
+            egoSay("And a telegraph form with a pencil map on the back. Twenty kilometres east. A cross by a cenote.");
+            return;
+        case Preposition:
+            if(vrb == Give)
+                sntcPrepo[0] = "to";
+            else
+                sntcPrepo[0] = "with";
+            return;
+        }
+    }
+
+    object notebook {
+        name = "Dad's notebook";
+        states = {
+            { 0, 0, "graphics/inventory/notebook.bmp" }
+        };
+        state = 1;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+        case Open:
+            egoSay("Rubbings of the bell-stone, tide tables, and Dad's handwriting getting smaller as the pages run out.");
+            waitForMessage();
+            egoSay("Four stones. Yucatan. Sligo. Two more, south and east. They ring to each other through the sea.");
+            waitForMessage();
+            egoSay("He's called it the Long Wave.");
+            return;
+        case Preposition:
+            if(vrb == Give)
+                sntcPrepo[0] = "to";
+            else
+                sntcPrepo[0] = "with";
+            return;
+        }
+    }
+
+    object letter {
+        name = "letter of introduction";
+        states = {
+            { 0, 0, "graphics/inventory/letter.bmp" }
+        };
+        state = 1;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+        case Open:
+            egoSay("Mum's handwriting. 'Dear Mr. Tan. This is our Brij. Please show him the night of the fourteenth.'");
+            return;
+        case Preposition:
+            if(vrb == Give)
+                sntcPrepo[0] = "to";
+            else
+                sntcPrepo[0] = "with";
+            return;
+        }
+    }
+
+    object photo {
+        name = "photograph";
+        states = {
+            { 0, 0, "graphics/inventory/photo.bmp" }
+        };
+        state = 1;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Mum and Dad on the Singapore waterfront, 1911.");
+            waitForMessage();
+            egoSay("On the back, in Nani's hand: 'My daughter, laughing at an American.'");
+            return;
+        case Preposition:
+            if(vrb == Give)
+                sntcPrepo[0] = "to";
+            else
+                sntcPrepo[0] = "with";
+            return;
+        }
+    }
+
+    object key {
+        name = "strongroom key";
+        states = {
+            { 0, 0, "graphics/inventory/key.bmp" }
+        };
+        state = 1;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Brass, heavy, stamped DETROIT WIRELESS WORKS 1909. The tag says 'For whoever remembers.'");
+            return;
+        case Preposition:
+            if(vrb == Give)
+                sntcPrepo[0] = "to";
+            else
+                sntcPrepo[0] = "with";
+            return;
+        }
+    }
+
+    object coil {
+        name = "long-wave coil";
+        states = {
+            { 0, 0, "graphics/inventory/coil.bmp" }
+        };
+        state = 1;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Grandpa's long-wave coil. Wound by hand in 1909, big as a hatbox, and it still smells of shellac.");
+            return;
+        case Preposition:
+            if(vrb == Give)
+                sntcPrepo[0] = "to";
+            else
+                sntcPrepo[0] = "with";
+            return;
+        }
+    }
+
+    object pencil {
+        name = "pencil";
+        states = {
+            { 0, 0, "graphics/inventory/pencil.bmp" }
+        };
+        state = 1;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("A cable clerk's pencil. Soft as butter.");
+            return;
+        case Preposition:
+            if(vrb == Give)
+                sntcPrepo[0] = "to";
+            else
+                sntcPrepo[0] = "with";
+            return;
+        }
+    }
+
+    object tube {
+        name = "spare tube";
+        states = {
+            { 0, 0, "graphics/inventory/tube.bmp" }
+        };
+        state = 1;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("A type 80 rectifier off my own shelf. Still in its carton.");
+            return;
+        case Preposition:
+            if(vrb == Give)
+                sntcPrepo[0] = "to";
+            else
+                sntcPrepo[0] = "with";
+            return;
+        }
+    }
+
+    object song {
+        name = "song sheet";
+        states = {
+            { 0, 0, "graphics/inventory/song.bmp" }
+        };
+        state = 1;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Nani's handwriting. Sa, Ga, Re, Pa, Ga, Sa.");
+            waitForMessage();
+            egoSay("Sa is home, she said. Re is one step up, Ga is the next, and Pa is as far as the song goes.");
+            return;
+        case Preposition:
+            if(vrb == Give)
+                sntcPrepo[0] = "to";
+            else
+                sntcPrepo[0] = "with";
             return;
         }
     }

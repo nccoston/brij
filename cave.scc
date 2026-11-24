@@ -1,0 +1,525 @@
+/* BRIJ - the sea cave: the fourth stone, Hollister, and six notes. */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "verbs.sch"
+#include "dialog.sch"
+#include "inventory.sch"
+
+// declared ahead so scripts can name them before they are defined
+room Cave {
+    object hollisterObj;
+    object augustinObj;
+}
+
+room Cave {
+
+    image = "graphics/rooms/cave.bmp";
+    zplane = { "graphics/rooms/cave_mask1.bmp" };
+    boxd = "graphics/rooms/cave.box";
+    trans = 0;
+
+    bit beenHere, listening, augustinOut;
+    int step;
+
+    // Hollister leaves the cave: a blink of darkness and he's gone.
+    local script hollisterLeaves() {
+        ResRoom::blackOut();
+        do breakScript() while(isScriptRunning(ResRoom::blackOut));
+        putActorAt(hollister, 0, 0, 0);
+        hollisterGone = 1;
+        if(augustinOut) {
+            augustinOut = 0;
+            putActorAt(augustin, 126, 120, Cave);
+        }
+        ResRoom::fadeIn();
+        do breakScript() while(isScriptRunning(ResRoom::fadeIn));
+    }
+
+    // The answer goes out, and comes back.
+    local script finale() {
+        cutscene(2) {
+            delay(90);
+            ResRoom::playMusic(0);
+            startSound(ResRoom::songSnd);
+            egoSay("It's singing it back.");
+            waitForMessage();
+            delay(240);
+            startSound(ResRoom::finaleMusic);
+            egoSay("All four of them. I can feel it through my boots.");
+            waitForMessage();
+            egoSay("And the water's going down. Look at the rock. A hand's width already.");
+            waitForMessage();
+            if(gPath == PATH_TEAM) {
+                actorSay(augustin, "Listen.");
+                waitForMessage();
+                delay(60);
+                actorSay(augustin, "Nothing. I have not heard nothing since May. It is beautiful.");
+                waitForMessage();
+            }
+            egoSay("Somewhere in the Yucatan, Dad is taking off his headphones.");
+            waitForMessage();
+            egoSay("And in a field in Sligo, Mum is getting up off a cold stone and saying something rude about it.");
+            waitForMessage();
+            egoSay("Time to go home.");
+            waitForMessage();
+        }
+        ResRoom::playAmbience(0);
+        ResRoom::goRoom(Ending);
+    }
+
+    // One bar struck. n is 1 to 4, longest bar first.
+    local script strike(int n) {
+        int want;
+
+        unless(hollisterGone) {
+            if(listening) {
+                // Wits: he has his headphones on, turned all the way up
+                cutscene(2) {
+                    egoSay("Thirty seconds, he said. This will only take one.");
+                    waitForMessage();
+                    startSound(ResRoom::bellPaSnd);
+                    delay(30);
+                    actorSay(hollister, "AAAGH!");
+                    waitForMessage();
+                    actorSay(hollister, "My ears! Turn it off! Get me out of this hole!");
+                    waitForMessage();
+                    egoSay("That's what it sounds like when you actually listen, Mr. Hollister.");
+                    waitForMessage();
+                }
+                hollisterLeaves();
+                return;
+            }
+            actorSay(hollister, "Hands off the stone, son. My engineer has his thumb on fifty kilowatts.");
+            return;
+        }
+
+        switch(n) {
+        case 1: startSound(ResRoom::bellSaSnd); break;
+        case 2: startSound(ResRoom::bellReSnd); break;
+        case 3: startSound(ResRoom::bellGaSnd); break;
+        case 4: startSound(ResRoom::bellPaSnd); break;
+        }
+
+        switch(step) {
+        case 0: want = 1; break;
+        case 1: want = 3; break;
+        case 2: want = 2; break;
+        case 3: want = 4; break;
+        case 4: want = 3; break;
+        default: want = 1; break;
+        }
+
+        if(n == want) {
+            step++;
+            if(step == 6) {
+                step = 0;
+                finale();
+            }
+            return;
+        }
+        if(step > 0) {
+            delay(40);
+            egoSay("No. That's not how she sang it. From the top.");
+        } else if(n != 1) {
+            delay(40);
+            egoSay("The song starts at home. Sa. The longest bar.");
+        }
+        step = 0;
+        if(n == 1) step = 1;
+    }
+
+    local script talkToHollister() {
+        char* sentence;
+
+        cutscene(1) {
+            actorSay(hollister, "Make it quick. I go on the air at dawn.");
+            waitForMessage();
+        }
+        dialogLoop: while(1) {
+            sentence = 0;
+            sentence[0] = "Drive that stone and the sea comes up. Everywhere.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            sentence[0] = "You don't know what the fourth group says.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            if(gPath == PATH_WITS && !listening)
+                sentence[0] = "Have you ever actually listened to it?";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            sentence[0] = "We're not finished.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+
+            Dialog::dialogStart(BRIJ_DIM_COLOR, BRIJ_COLOR);
+            do breakScript() while(selectedSentence < 0);
+            Dialog::dialogHide();
+            cutscene() {
+                sentence = dialogList[selectedSentence];
+                egoSay("%s{sentence}");
+                waitForMessage();
+                switch(selectedSentence) {
+                case 0:
+                    actorSay(hollister, "The sea is not my department.");
+                    break;
+                case 1:
+                    actorSay(hollister, "It's a carrier wave. It says whatever I tell it to say.");
+                    waitForMessage();
+                    egoSay("It's a question. And you're about to answer it by shouting.");
+                    break;
+                case 2:
+                    actorSay(hollister, "I've read the reports.");
+                    waitForMessage();
+                    egoSay("Reports. You've got headphones round your neck and a stone that's rung every night for five thousand years.");
+                    waitForMessage();
+                    actorSay(hollister, "Fine. Thirty seconds, to see what I've bought. Then you leave.");
+                    waitForMessage();
+                    actorSay(hollister, "Gain all the way up. Well? It's not doing anything.");
+                    listening = 1;
+                    break;
+                case 3:
+                    actorSay(hollister, "We were finished before you walked in.");
+                    break;
+                }
+                waitForMessage();
+            }
+            Dialog::dialogClear(1);
+            if(selectedSentence >= 2) break dialogLoop;
+        }
+        Dialog::dialogEnd();
+    }
+
+    local script confrontation() {
+        cutscene(2) {
+            try {
+                walkActorTo(VAR_EGO, 150, 120);
+                waitForActor(VAR_EGO);
+                actorFace(hollister, VAR_EGO);
+                actorSay(hollister, "That's far enough. You're the radio repairman. The grandson.");
+                waitForMessage();
+                egoSay("And you're the man who cuts telegraph lines.");
+                waitForMessage();
+                actorSay(hollister, "I'm the man who is going to speak to every wireless set on Earth at the same instant, son.");
+                waitForMessage();
+                actorSay(hollister, "Your family has sat on the greatest transmitter ever built for twenty-five years and used it to play pat-a-cake.");
+                waitForMessage();
+                actorSay(hollister, "One more step toward that stone and my engineer puts fifty kilowatts through it.");
+                waitForMessage();
+            } override {
+                if(VAR_OVERRIDE)
+                    actorSay(0xFF, "");
+            }
+        }
+    }
+
+    object hollisterObj {
+        name = "Hollister";
+        verb(int vrb, int objA, int objB) {
+        case TalkTo:
+            talkToHollister();
+            return;
+        case LookAt:
+            if(listening)
+                egoSay("Headphones on, gain all the way up, waiting to be impressed.");
+            else
+                egoSay("A two-hundred-dollar overcoat in a sea cave, and headphones round his neck he's never once put on.");
+            return;
+        case Push:
+            if(gPath != PATH_FISTS) {
+                egoSay("He has twenty pounds on me and an engineer on a switch. That's not how I said I'd do this.");
+                return;
+            }
+            cutscene(2) {
+                egoSay("You said one more step. Here's two.");
+                waitForMessage();
+                startSound(ResRoom::thumpSnd);
+                delay(30);
+                startSound(ResRoom::splashSnd);
+                delay(60);
+                egoSay("Stay away from the water, Mr. Hollister.");
+                waitForMessage();
+                actorSay(hollister, "I can't swim in these shoes!");
+                waitForMessage();
+                actorSay(hollister, "Get me out! Pull the plug on the whole damn thing and get me OUT!");
+                waitForMessage();
+            }
+            hollisterLeaves();
+            return;
+        case Pull:
+            egoSay("Away from the stone is the right idea. Pulling's the wrong direction.");
+            return;
+        case GivenTo:
+            actorSay(hollister, "I don't want your souvenirs. I own the factory they came from.");
+            return;
+        }
+    }
+
+    // Team path: while Brij keeps Hollister talking, Augustin goes back to the set.
+    object augustinObj {
+        name = "Augustin";
+        verb(int vrb, int objA, int objB) {
+        case TalkTo:
+            if(hollisterGone) {
+                ResRoom::hint(augustin);
+                return;
+            }
+            cutscene(2) {
+                actorSay(augustin, "Keep him talking. I am going back to the set.");
+                waitForMessage();
+                ResRoom::blackOut();
+                do breakScript() while(isScriptRunning(ResRoom::blackOut));
+                putActorAt(augustin, 0, 0, 0);
+                augustinOut = 1;
+                ResRoom::fadeIn();
+                do breakScript() while(isScriptRunning(ResRoom::fadeIn));
+                egoSay("Tell me about the transmitter, Mr. Hollister. Fifty kilowatts, was it?");
+                waitForMessage();
+                actorSay(hollister, "Fifty thousand watts, crystal controlled, the finest rig ever to leave Detroit. It cost me...");
+                waitForMessage();
+                startSound(ResRoom::signalSnd);
+                delay(60);
+                actorSay(hollister, "What in blazes? The meters! Who's on my carrier?");
+                waitForMessage();
+                startSound(ResRoom::thumpSnd);
+                delay(40);
+                actorSay(hollister, "It's melted. Fifty thousand dollars of transmitter, and it has MELTED.");
+                waitForMessage();
+                actorSay(hollister, "Get the truck. Get the truck!");
+                waitForMessage();
+            }
+            hollisterLeaves();
+            do breakScript() while(isScriptRunning(hollisterLeaves));
+            actorSay(augustin, "Your grandfather's coil. It sings very loud when you ask it rudely.");
+            return;
+        case LookAt:
+            egoSay("Augustin has his eye on the lead that runs back to the set, and a look I've learned to trust.");
+            return;
+        }
+    }
+
+    object caveMouth {
+        x = 24;
+        y = 32;
+        w = 48;
+        h = 64;
+        name = "cave mouth";
+        dir = WEST;
+        hs_x = 90;
+        hs_y = 86;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Daylight, the cove, and the lead back to the family set.");
+            return;
+        case Use:
+        case WalkTo:
+            ResRoom::goRoom(Cove);
+            return;
+        }
+    }
+
+    object stoneTop {
+        x = 136;
+        y = 24;
+        w = 72;
+        h = 16;
+        name = "fourth stone";
+        dir = NORTH;
+        hs_x = 30;
+        hs_y = 96;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The fourth stone. Bigger than the others, and it has never been damped by anybody.");
+            waitForMessage();
+            egoSay("Four bronze bars, the longest on the left. The longest rings lowest.");
+            return;
+        case Use:
+        case Push:
+            egoSay("The bars are what ring.");
+            return;
+        }
+    }
+
+    object bar1 {
+        x = 152;
+        y = 40;
+        w = 8;
+        h = 48;
+        name = "first bar";
+        dir = NORTH;
+        hs_x = 4;
+        hs_y = 80;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The longest bar. It'll ring the lowest of the four.");
+            return;
+        case Use:
+        case Push:
+        case Pull:
+            strike(1);
+            return;
+        }
+    }
+
+    object bar2 {
+        x = 160;
+        y = 40;
+        w = 8;
+        h = 48;
+        name = "second bar";
+        dir = NORTH;
+        hs_x = 4;
+        hs_y = 80;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The second bar, a hand shorter than the first. One step up.");
+            return;
+        case Use:
+        case Push:
+        case Pull:
+            strike(2);
+            return;
+        }
+    }
+
+    object bar3 {
+        x = 168;
+        y = 40;
+        w = 8;
+        h = 48;
+        name = "third bar";
+        dir = NORTH;
+        hs_x = 4;
+        hs_y = 80;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The third bar. Shorter again.");
+            return;
+        case Use:
+        case Push:
+        case Pull:
+            strike(3);
+            return;
+        }
+    }
+
+    object bar4 {
+        x = 176;
+        y = 40;
+        w = 8;
+        h = 48;
+        name = "fourth bar";
+        dir = NORTH;
+        hs_x = 4;
+        hs_y = 80;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The shortest bar. The highest note this stone has.");
+            return;
+        case Use:
+        case Push:
+        case Pull:
+            strike(4);
+            return;
+        }
+    }
+
+    object tunnel {
+        x = 232;
+        y = 40;
+        w = 40;
+        h = 48;
+        name = "tunnel";
+        dir = EAST;
+        hs_x = 4;
+        hs_y = 80;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            if(hollisterGone)
+                egoSay("Cables, bootprints, and a long way off, somebody swearing at a truck.");
+            else
+                egoSay("Hollister's cables run off down there to a generator truck. I can hear it idling.");
+            return;
+        case Use:
+        case WalkTo:
+            egoSay("Nothing down there but Hollister's bill for the generator.");
+            return;
+        }
+    }
+
+    // Autoplay: what a player would do here (see common.sch).
+    local script selfTest() {
+        delay(60);
+        T_SETTLE;
+        unless(hollisterGone) {
+            doSentence(Use, bar1, 0, 0);
+            T_SETTLE;
+            if(gPath == PATH_TEAM)
+                doSentence(TalkTo, augustin, 0, 0);
+            if(gPath == PATH_WITS) {
+                doSentence(TalkTo, hollister, 0, 0);
+                gPick = 2;
+                T_PICK;
+                T_SETTLE;
+                doSentence(Use, bar4, 0, 0);
+            }
+            if(gPath == PATH_FISTS)
+                doSentence(Push, hollister, 0, 0);
+            delay(120);
+            T_SETTLE;
+            delay(150);
+            T_SETTLE;
+        }
+        dbgPrint("TEST cave, hollister gone %i{hollisterGone}");
+        // one wrong note first, then the song
+        doSentence(Use, bar1, 0, 0);
+        T_SETTLE;
+        doSentence(Use, bar2, 0, 0);
+        T_SETTLE;
+        doSentence(Use, bar1, 0, 0);
+        T_SETTLE;
+        doSentence(Use, bar3, 0, 0);
+        T_SETTLE;
+        doSentence(Use, bar2, 0, 0);
+        T_SETTLE;
+        doSentence(Use, bar4, 0, 0);
+        T_SETTLE;
+        doSentence(Use, bar3, 0, 0);
+        T_SETTLE;
+        dbgPrint("TEST cave, five notes in, step %i{step}");
+        doSentence(Use, bar1, 0, 0);
+    }
+
+    local script entry() {
+        if(gTest) selfTest();
+        ResRoom::enterPlace();
+        ResRoom::playAmbience(ResRoom::dripsSnd);
+        ResRoom::playMusic(ResRoom::stormMusic);
+        gPlace = PLACE_NEWZEALAND;
+        step = 0;
+        listening = 0;
+        augustinOut = 0;
+        unless(hollisterGone) {
+            actorObject[hollister] = hollisterObj;
+            putActorAt(hollister, 236, 120, Cave);
+        }
+        if(gPath == PATH_TEAM) {
+            actorObject[augustin] = augustinObj;
+            putActorAt(augustin, 126, 120, Cave);
+        }
+        putActorAt(VAR_EGO, 114, 118, Cave);
+        unless(beenHere) {
+            beenHere = 1;
+            confrontation();
+            return;
+        }
+        walkActorTo(VAR_EGO, 150, 120);
+    }
+}

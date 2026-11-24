@@ -19,19 +19,6 @@ room Pier {
 
     bit beenHere;
 
-    local script entry() {
-        ResRoom::playMusic(ResRoom::pierMusic);
-        ResRoom::playAmbience(ResRoom::wavesSnd);
-        putActorAt(VAR_EGO, 26, 104, Pier);
-        walkActorTo(VAR_EGO, 72, 120);
-        animateActor(augustin, augustin_anim_listen);
-        unless(beenHere) {
-            beenHere = 1;
-            waitForActor(VAR_EGO);
-            egoSay("He's there again. Same spot, same suitcase, same time.");
-        }
-    }
-
     // Brij hands over the telegram; Augustin recognises the words.
     script showTelegramToAugustin() {
         cutscene(2) {
@@ -63,8 +50,63 @@ room Pier {
         egoSay("Two hundred feet of copper. That's a real antenna.");
     }
 
+    // The Fate of Atlantis question: who goes, and how.
+    local script choosePath() {
+        char* sentence;
+
+        cutscene(1) {
+            actorSay(augustin, "One thing before Thursday. How do you mean to do this?");
+            waitForMessage();
+        }
+        sentence = 0;
+        sentence[0] = "Come with me. Two sets of ears are better than one.";
+        Dialog::dialogAdd(sentence);
+        sentence = 0;
+        sentence[0] = "Alone. I'll think my way through it.";
+        Dialog::dialogAdd(sentence);
+        sentence = 0;
+        sentence[0] = "Alone. And I'm done asking nicely.";
+        Dialog::dialogAdd(sentence);
+        sentence = 0;
+        Dialog::dialogStart(BRIJ_DIM_COLOR, BRIJ_COLOR);
+        do breakScript() while(selectedSentence < 0);
+        Dialog::dialogHide();
+        cutscene() {
+            sentence = dialogList[selectedSentence];
+            egoSay("%s{sentence}");
+            waitForMessage();
+            switch(selectedSentence) {
+            case 0:
+                gPath = PATH_TEAM;
+                actorSay(augustin, "I was hoping you would ask. I'll bring the suitcase.");
+                break;
+            case 1:
+                gPath = PATH_WITS;
+                actorSay(augustin, "Then think like a radio man. Every lock is a circuit. Find where it's open.");
+                waitForMessage();
+                actorSay(augustin, "I'll keep the watch here. Come and tell me what you find.");
+                break;
+            case 2:
+                gPath = PATH_FISTS;
+                actorSay(augustin, "Then go carefully, and only lean on what deserves it.");
+                waitForMessage();
+                actorSay(augustin, "I'll keep the watch here. Come and tell me what you find.");
+                break;
+            }
+            waitForMessage();
+        }
+        Dialog::dialogClear(1);
+        Dialog::dialogEnd();
+    }
+
     local script talkToAugustin() {
         char* sentence;
+
+        if(actOneDone) {
+            actorFace(augustin, VAR_EGO);
+            ResRoom::hint(augustin);
+            return;
+        }
 
         cutscene(1) {
             try {
@@ -173,11 +215,10 @@ room Pier {
         Dialog::dialogEnd();
 
         if(actOneDone) {
-            cutscene(2) {
-                delay(30);
-                screenEffect(0x8686);
-            }
-            startRoom(EndCard);
+            choosePath();
+            do breakScript() until(gPath);
+            do breakScript() until(verbsOn);
+            ResRoom::goRoom(EndCard);
         }
     }
 
@@ -198,6 +239,42 @@ room Pier {
         case Push:
         case Pull:
             egoSay("He's bigger than he looks.");
+            return;
+        case GivenTo:
+            if(objB == Inventory::telegram) {
+                unless(gaveTelegram) {
+                    showTelegramToAugustin();
+                    return;
+                }
+                actorSay(augustin, "I've read it. Keep it close.");
+                return;
+            }
+            actorSay(augustin, "Hold on to that. You'll need it before I do.");
+            return;
+        }
+    }
+
+    object boardwalk {
+        x = 288;
+        y = 112;
+        w = 32;
+        h = 32;
+        name = "boardwalk to town";
+        dir = EAST;
+        hs_x = 14;
+        hs_y = 22;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The boardwalk, the streetcar, San Pedro harbour, and after that the rest of the world.");
+            return;
+        case WalkTo:
+        case Use:
+            unless(actOneDone) {
+                egoSay("Nothing in town is open at three in the morning. And the signal is here.");
+                return;
+            }
+            ResRoom::goRoom(Map);
             return;
         }
     }
@@ -288,16 +365,15 @@ room Pier {
             walkActorTo(VAR_EGO, 26, 104);
             waitForActor(VAR_EGO);
             startSound(ResRoom::doorSnd);
-            screenEffect(0x0083);
-            startRoom(Workshop);
+            ResRoom::goRoom(Workshop);
             return;
         }
     }
 
     object sign {
-        x = 96;
+        x = 88;
         y = 32;
-        w = 48;
+        w = 72;
         h = 32;
         name = "sign";
         dir = NORTH;
@@ -306,7 +382,7 @@ room Pier {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Santa Monica Pier. Population: two fewer than it should be.");
+            egoSay("Santa Monica Pier. End of the trail, it says underneath. Dad always said it was the start of one.");
             return;
         case Push:
         case Pull:
@@ -335,6 +411,56 @@ room Pier {
         case PickUp:
             egoSay("I'll need something bigger than a bucket.");
             return;
+        }
+    }
+
+    // Autoplay: what a player would do here (see common.sch).
+    local script selfTest() {
+        delay(60);
+        T_SETTLE;
+        unless(actOneDone) {
+            doSentence(TalkTo, augustin, 0, 0);
+            gPick = 3;
+            T_PICK;
+            gPick = gTest - 1;
+            T_PICK;
+            return;
+        }
+        dbgPrint("TEST pier");
+        if(gPath == PATH_WITS && knowsTube && !knowsCairn && getObjectOwner(Inventory::tube) != VAR_EGO) {
+            doSentence(WalkTo, shopDoor, 0, 0);
+            return;
+        }
+        if(foundMum && !gotSong && getObjectOwner(Inventory::photo) != VAR_EGO) {
+            doSentence(WalkTo, shopDoor, 0, 0);
+            return;
+        }
+        doSentence(TalkTo, augustin, 0, 0);
+        T_SETTLE;
+        doSentence(WalkTo, boardwalk, 0, 0);
+    }
+
+    local script entry() {
+        if(gTest) selfTest();
+        ResRoom::enterPlace();
+        ResRoom::playMusic(ResRoom::pierMusic);
+        ResRoom::playAmbience(ResRoom::wavesSnd);
+        actorObject[augustin] = augustinObj;
+        putActorAt(augustin, 208, 124, Pier);
+        animateActor(augustin, augustin_anim_listen);
+        if(gPlace != PLACE_HOME) {
+            // back from the map, along the boardwalk
+            gPlace = PLACE_HOME;
+            putActorAt(VAR_EGO, 304, 134, Pier);
+            walkActorTo(VAR_EGO, 262, 132);
+            return;
+        }
+        putActorAt(VAR_EGO, 26, 104, Pier);
+        walkActorTo(VAR_EGO, 72, 120);
+        unless(beenHere) {
+            beenHere = 1;
+            waitForActor(VAR_EGO);
+            egoSay("He's there again. Same spot, same suitcase, same time.");
         }
     }
 }

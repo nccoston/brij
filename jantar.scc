@@ -1,0 +1,321 @@
+/* BRIJ - the Jantar Mantar at Jaipur. Nani, and the answer. */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "verbs.sch"
+#include "dialog.sch"
+#include "inventory.sch"
+
+// declared ahead so scripts can name them before they are defined
+room Jantar {
+    object naniObj;
+    object augustinObj;
+}
+
+room Jantar {
+
+    image = "graphics/rooms/jantar.bmp";
+    zplane = { "graphics/rooms/jantar_mask1.bmp" };
+    boxd = "graphics/rooms/jantar.box";
+    trans = 0;
+
+    bit beenHere, metNani;
+
+    local script sing() {
+        startSound(ResRoom::songSnd);
+        actorSay(nani, "Sa... Ga... Re... Pa... Ga... Sa.");
+        delay(270);
+    }
+
+    local script givePhoto() {
+        cutscene(2) {
+            try {
+                actorFace(nani, VAR_EGO);
+                actorSay(nani, "I took this.");
+                waitForMessage();
+                actorSay(nani, "Singapore, 1911. Your father had just said something foolish, and she was laughing at him.");
+                waitForMessage();
+                actorSay(nani, "She is still laughing at him, I hope?");
+                waitForMessage();
+                egoSay("She is, Nani.");
+                waitForMessage();
+                actorSay(nani, "Then come here, beta. Let me look at you.");
+                waitForMessage();
+                actorSay(nani, "Hm. Too thin. Her ears, his chin. You will do.");
+                waitForMessage();
+                egoSay("Mum says there's a song. One she could never hold.");
+                waitForMessage();
+                actorSay(nani, "That girl could not hold a tune in a bucket. And it is not a lullaby, whatever she told you.");
+                waitForMessage();
+                actorSay(nani, "My grandmother called it the answer. When the sea asks, she said, you answer. Then you may sleep.");
+                waitForMessage();
+                ResRoom::playMusic(0);
+                delay(40);
+                sing();
+                do breakScript() while(isScriptRunning(sing));
+                waitForMessage();
+                actorSay(nani, "Six notes. Sa is home. Re is one step from home, Ga is the next.");
+                waitForMessage();
+                actorSay(nani, "And Pa is as far from home as this song ever goes. Then it comes back. That is the whole of it.");
+                waitForMessage();
+                actorSay(nani, "I have written it down for you, because you are your mother's child.");
+                waitForMessage();
+            } override {
+                if(VAR_OVERRIDE) {
+                    if(isScriptRunning(sing)) stopScript(sing);
+                    stopSound(ResRoom::songSnd);
+                    actorSay(0xFF, "");
+                }
+            }
+        }
+        ResRoom::playMusic(ResRoom::jaipurMusic);
+        gotSong = 1;
+        startSound(ResRoom::pickupSnd);
+        pickupObject(Inventory::song, Inventory);
+        if(gotCoil && gotBearing)
+            egoSay("The song, the coil and the bearing. Next stop, the bottom of the world.");
+        else
+            egoSay("Sa, Ga, Re, Pa, Ga, Sa. An answer, in six notes.");
+    }
+
+    local script talkToNani() {
+        char* sentence;
+
+        cutscene(1) {
+            actorFace(nani, VAR_EGO);
+            unless(metNani) {
+                egoSay("Namaste. Nani?");
+                waitForMessage();
+                actorSay(nani, "Every month some young man comes and tells me he is somebody's grandson.");
+                waitForMessage();
+                actorSay(nani, "Last month it was a tax inspector.");
+                waitForMessage();
+                actorSay(nani, "Show me something that cannot lie.");
+                waitForMessage();
+                metNani = 1;
+            } else if(gotSong) {
+                actorSay(nani, "Beta.");
+                waitForMessage();
+            } else {
+                actorSay(nani, "Something that cannot lie. I am old, I can wait.");
+                waitForMessage();
+            }
+        }
+        unless(gotSong) {
+            Verbs::showVerbs(1);
+            return;
+        }
+
+        dialogLoop: while(1) {
+            sentence = 0;
+            sentence[0] = "Sing it once more, Nani.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            sentence[0] = "Where does the song come from?";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            sentence[0] = "Come to Santa Monica.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            sentence[0] = "I have to go south.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+
+            Dialog::dialogStart(BRIJ_DIM_COLOR, BRIJ_COLOR);
+            do breakScript() while(selectedSentence < 0);
+            Dialog::dialogHide();
+            cutscene() {
+                sentence = dialogList[selectedSentence];
+                egoSay("%s{sentence}");
+                waitForMessage();
+                switch(selectedSentence) {
+                case 0:
+                    sing();
+                    do breakScript() while(isScriptRunning(sing));
+                    waitForMessage();
+                    actorSay(nani, "Home, away, and home again.");
+                    break;
+                case 1:
+                    actorSay(nani, "From my grandmother, and hers. We were pearl traders once, before we were sensible.");
+                    waitForMessage();
+                    actorSay(nani, "A family that lives by the sea learns to be polite to it.");
+                    break;
+                case 2:
+                    actorSay(nani, "When there is a wedding or a baby. Not before.");
+                    break;
+                case 3:
+                    actorSay(nani, "Go, go. And eat something on the way.");
+                    break;
+                }
+                waitForMessage();
+            }
+            Dialog::dialogClear(1);
+            if(selectedSentence == 3) break dialogLoop;
+        }
+        Dialog::dialogEnd();
+    }
+
+    object naniObj {
+        name = "Nani";
+        verb(int vrb, int objA, int objB) {
+        case TalkTo:
+            talkToNani();
+            return;
+        case LookAt:
+            egoSay("Small, straight-backed, and looking at me exactly the way Mum does when I say the set is nearly fixed.");
+            return;
+        case Push:
+        case Pull:
+            egoSay("I would not survive it.");
+            return;
+        case GivenTo:
+            if(objB == Inventory::photo) {
+                if(gotSong) {
+                    actorSay(nani, "Keep it on your wall. I have the one in my head.");
+                    return;
+                }
+                givePhoto();
+                return;
+            }
+            if(objB == Inventory::letter) {
+                actorSay(nani, "My daughter's handwriting. But it is addressed to a Mr. Tan, and I am not a Mr. Tan.");
+                return;
+            }
+            if(objB == Inventory::telegram) {
+                actorSay(nani, "Anybody can send a telegram. The tax inspector had three.");
+                return;
+            }
+            actorSay(nani, "What would I do with that? Put it away.");
+            return;
+        }
+    }
+
+    object augustinObj {
+        name = "Augustin";
+        verb(int vrb, int objA, int objB) {
+        case TalkTo:
+            ResRoom::hint(augustin);
+            return;
+        case LookAt:
+            egoSay("Augustin is pacing out the shadow of the sundial and checking it against his watch.");
+            return;
+        }
+    }
+
+    object sundial {
+        x = 184;
+        y = 16;
+        w = 96;
+        h = 64;
+        name = "great sundial";
+        dir = NORTH;
+        hs_x = 30;
+        hs_y = 86;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The biggest sundial in the world. They say it's good to two seconds.");
+            waitForMessage();
+            egoSay("Its shadow says a quarter to five. Nothing in Jaipur says ten past three, and I like the place for it.");
+            return;
+        case Use:
+            egoSay("It's in use. The sun's using it.");
+            return;
+        }
+    }
+
+    object bowl {
+        x = 0;
+        y = 40;
+        w = 64;
+        h = 48;
+        name = "marble bowl";
+        dir = WEST;
+        hs_x = 72;
+        hs_y = 62;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("A marble bowl the size of a bandstand, ruled like graph paper. A map of the sky you can walk around in.");
+            return;
+        }
+    }
+
+    object harmonium {
+        x = 96;
+        y = 80;
+        w = 32;
+        h = 16;
+        name = "harmonium";
+        dir = WEST;
+        hs_x = 46;
+        hs_y = 24;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Nani's harmonium, on the bench beside her. The bellows are patched with a sari border.");
+            return;
+        case Use:
+        case PickUp:
+            egoSay("Not without being asked. And she hasn't asked.");
+            return;
+        }
+    }
+
+    object street {
+        x = 288;
+        y = 80;
+        w = 32;
+        h = 24;
+        name = "way out";
+        dir = EAST;
+        hs_x = -22;
+        hs_y = 22;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The street, the bazaar, and the station.");
+            return;
+        case Use:
+        case WalkTo:
+            ResRoom::goRoom(Map);
+            return;
+        }
+    }
+
+    // Autoplay: what a player would do here (see common.sch).
+    local script selfTest() {
+        delay(60);
+        T_SETTLE;
+        unless(gotSong) {
+            doSentence(TalkTo, nani, 0, 0);
+            T_SETTLE;
+            doSentence(Give, Inventory::photo, 0, nani);
+            delay(60);
+            T_SETTLE;
+            dbgPrint("TEST jantar, song %i{gotSong}");
+        }
+        doSentence(WalkTo, street, 0, 0);
+    }
+
+    local script entry() {
+        if(gTest) selfTest();
+        ResRoom::enterPlace();
+        ResRoom::playAmbience(0);
+        ResRoom::playMusic(ResRoom::jaipurMusic);
+        gPlace = PLACE_JAIPUR;
+        actorObject[nani] = naniObj;
+        putActorAt(nani, 120, 102, Jantar);
+        if(gPath == PATH_TEAM) {
+            actorObject[augustin] = augustinObj;
+            putActorAt(augustin, 200, 108, Jantar);
+        }
+        putActorAt(VAR_EGO, 264, 102, Jantar);
+        walkActorTo(VAR_EGO, 170, 106);
+        unless(beenHere) {
+            beenHere = 1;
+            waitForActor(VAR_EGO);
+            egoSay("The Jantar Mantar. A whole garden of instruments for listening to the sky. No wonder she likes it here.");
+        }
+    }
+}

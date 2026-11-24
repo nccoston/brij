@@ -1,0 +1,422 @@
+/* BRIJ - Brennan's, on the quay at Sligo. Maeve knows where Mum went and
+ * has no intention of telling a stranger. Three ways to stop being one. */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "verbs.sch"
+#include "dialog.sch"
+#include "inventory.sch"
+
+// declared ahead so scripts can name them before they are defined
+room Pub {
+    object maeveObj;
+    object augustinObj;
+}
+
+room Pub {
+
+    image = "graphics/rooms/pub.bmp";
+    zplane = { "graphics/rooms/pub_mask1.bmp" };
+    boxd = "graphics/rooms/pub.box";
+    trans = 0;
+
+    bit beenHere, metMaeve, toldSon, heardTerms;
+
+    // Maeve decides Brij is who he says he is.
+    local script trusted() {
+        knowsCairn = 1;
+        setObjectName(maeveObj, "Maeve");
+        cutscene(2) {
+            actorSay(maeve, "Your mother's at Carrowmore, lad. Up the hill road, the big dolmen with the cap on it.");
+            waitForMessage();
+            actorSay(maeve, "She's been camped there since the big tide. I send up bread on Fridays.");
+            waitForMessage();
+            actorSay(maeve, "Go at dusk, and go quietly. The Detroit gentlemen take their walks in the mornings.");
+            waitForMessage();
+        }
+    }
+
+    local script leave() {
+        char* sentence;
+
+        unless(knowsCairn) {
+            ResRoom::goRoom(Map);
+            return;
+        }
+        sentence = 0;
+        sentence[0] = "Up the hill, to Carrowmore.";
+        Dialog::dialogAdd(sentence);
+        sentence = 0;
+        sentence[0] = "Down to the quay.";
+        Dialog::dialogAdd(sentence);
+        sentence = 0;
+        sentence[0] = "Not yet.";
+        Dialog::dialogAdd(sentence);
+        sentence = 0;
+        Dialog::dialogStart(BRIJ_DIM_COLOR, BRIJ_COLOR);
+        do breakScript() while(selectedSentence < 0);
+        Dialog::dialogHide();
+        Dialog::dialogClear(1);
+        Dialog::dialogEnd();
+        if(selectedSentence == 0)
+            ResRoom::goRoom(Cairn);
+        if(selectedSentence == 1)
+            ResRoom::goRoom(Map);
+    }
+
+    local script talkToMaeve() {
+        char* sentence;
+        int wrestled;
+
+        cutscene(1) {
+            unless(metMaeve) {
+                actorSay(maeve, "We're closed. We're always closed, it saves argument.");
+                waitForMessage();
+                egoSay("I'm looking for a woman from New Zealand. She was writing from Sligo in February.");
+                waitForMessage();
+                actorSay(maeve, "Are you, now. So were two gentlemen from Detroit with very clean boots.");
+                waitForMessage();
+                actorSay(maeve, "I told them what I'll tell you. Never heard of her.");
+                waitForMessage();
+                metMaeve = 1;
+            } else if(knowsCairn) {
+                actorSay(maeve, "Carrowmore, lad. At dusk.");
+                waitForMessage();
+            } else {
+                actorSay(maeve, "Still closed.");
+                waitForMessage();
+            }
+        }
+
+        wrestled = 0;
+        dialogLoop: while(1) {
+            sentence = 0;
+            unless(knowsCairn || toldSon)
+                sentence[0] = "She's my mother.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            sentence[0] = "What happened to your wireless?";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            if(gPath == PATH_FISTS && toldSon && !knowsCairn && !heardTerms)
+                sentence[0] = "What would change your mind?";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            if(gPath == PATH_FISTS && heardTerms && !knowsCairn)
+                sentence[0] = "Roll up your sleeve.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            sentence[0] = "I'll let you get on.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+
+            Dialog::dialogStart(BRIJ_DIM_COLOR, BRIJ_COLOR);
+            do breakScript() while(selectedSentence < 0);
+            Dialog::dialogHide();
+            cutscene() {
+                sentence = dialogList[selectedSentence];
+                egoSay("%s{sentence}");
+                waitForMessage();
+                switch(selectedSentence) {
+                case 0:
+                    actorSay(maeve, "And I'm the Queen of Connacht. Every man who comes asking is somebody's son.");
+                    waitForMessage();
+                    actorSay(maeve, "I'd want more than your word for it.");
+                    toldSon = 1;
+                    break;
+                case 1:
+                    actorSay(maeve, "Died the night of the big tide in February, and the nearest man who can mend it is in Dublin.");
+                    waitForMessage();
+                    actorSay(maeve, "First winter in ten years without a note of music in this house.");
+                    break;
+                case 2:
+                    actorSay(maeve, "I'll tell you what I told the Detroit gentlemen.");
+                    waitForMessage();
+                    actorSay(maeve, "Put my arm down on that bar and I'll tell you anything you like. Nobody has since 1922.");
+                    heardTerms = 1;
+                    break;
+                case 3:
+                    actorSay(maeve, "Ah, now. Elbow on the wood. On three.");
+                    waitForMessage();
+                    delay(60);
+                    egoSay("Radio men have wrists. It's all the coil winding.");
+                    waitForMessage();
+                    delay(40);
+                    startSound(ResRoom::thumpSnd);
+                    delay(30);
+                    actorSay(maeve, "Well. There's only one woman ever did that to me, and she had your grip.");
+                    wrestled = 1;
+                    break;
+                case 4:
+                    actorSay(maeve, "Mind the step.");
+                    break;
+                }
+                waitForMessage();
+            }
+            Dialog::dialogClear(1);
+            if(selectedSentence == 4 || wrestled) break dialogLoop;
+        }
+        Dialog::dialogEnd();
+        if(wrestled)
+            trusted();
+    }
+
+    object maeveObj {
+        name = "landlady";
+        verb(int vrb, int objA, int objB) {
+        case TalkTo:
+            talkToMaeve();
+            return;
+        case LookAt:
+            egoSay("Forearms like a blacksmith and a look that has ended fights before they started.");
+            return;
+        case Push:
+        case Pull:
+            if(gPath == PATH_FISTS)
+                egoSay("Not like that. If it comes to it, I'll do it by her rules.");
+            else
+                egoSay("I like my teeth where they are.");
+            return;
+        case GivenTo:
+            if(objB == Inventory::tube) {
+                actorSay(maeve, "Don't hand it to me, I'd only put it in the stew. The set's on the end of the bar.");
+                return;
+            }
+            if(objB == Inventory::notebook) {
+                actorSay(maeve, "Scribbles and tide tables. I've seen the like, mind. A woman sat in that corner all January filling one.");
+                return;
+            }
+            actorSay(maeve, "Keep it. I've a houseful of things people have left.");
+            return;
+        }
+    }
+
+    // Team path: Augustin has heard her before, from very far away.
+    object augustinObj {
+        name = "Augustin";
+        verb(int vrb, int objA, int objB) {
+        case TalkTo:
+            if(knowsCairn) {
+                ResRoom::hint(augustin);
+                return;
+            }
+            unless(toldSon) {
+                actorSay(augustin, "Talk to her first. I am only a foreigner with a suitcase.");
+                return;
+            }
+            cutscene(2) {
+                actorSay(augustin, "Senora. Forgive me. Dublin, station 2RN. The first night of January, 1926.");
+                waitForMessage();
+                actorSay(augustin, "A woman sang The Coolin, at ten o'clock.");
+                waitForMessage();
+                actorSay(maeve, "How would you know that?");
+                waitForMessage();
+                actorSay(augustin, "Because I heard it. In Guadalajara, on a crystal set, with a bedspring for an antenna.");
+                waitForMessage();
+                actorSay(augustin, "The sky does that, some nights. Once. You sang it very well.");
+                waitForMessage();
+                delay(40);
+                actorSay(maeve, "That was my one night on the wireless. Eleven listeners in Dublin, they told me.");
+                waitForMessage();
+                actorSay(maeve, "And one in Mexico. Sit down, the pair of you.");
+                waitForMessage();
+            }
+            trusted();
+            return;
+        case LookAt:
+            egoSay("Augustin is looking at the landlady as if he's trying to place a tune.");
+            return;
+        }
+    }
+
+    object fireplace {
+        x = 40;
+        y = 48;
+        w = 48;
+        h = 48;
+        name = "fire";
+        dir = WEST;
+        hs_x = 56;
+        hs_y = 64;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Turf, not coal. It smells like a wet garden on fire, and I could stand here all night.");
+            return;
+        case Use:
+        case PickUp:
+            egoSay("I'm warm enough from the outside.");
+            return;
+        }
+    }
+
+    object shelves {
+        x = 144;
+        y = 32;
+        w = 56;
+        h = 24;
+        name = "bottles";
+        dir = NORTH;
+        hs_x = 30;
+        hs_y = 84;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Whiskey, stout, and one dusty bottle of something from New Zealand. Somebody brought that a long way.");
+            return;
+        case PickUp:
+            egoSay("They're behind the bar, and so is she.");
+            return;
+        }
+    }
+
+    object wireless {
+        x = 200;
+        y = 56;
+        w = 24;
+        h = 24;
+        name = "wireless";
+        dir = NORTH;
+        hs_x = 10;
+        hs_y = 56;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            if(knowsCairn && gPath == PATH_WITS) {
+                egoSay("Athlone, clear as a bell. That's the only kind of bell I want to hear tonight.");
+                return;
+            }
+            egoSay("A Marconi table set, dark as a coal scuttle. The rectifier's gone milky.");
+            waitForMessage();
+            egoSay("That's a type 80. I have a carton of those on the shelf at home.");
+            knowsTube = 1;
+            return;
+        case Use:
+        case Open:
+            egoSay("Dead. It wants a new rectifier, not a thump.");
+            return;
+        case UsedWith:
+            if(objB != Inventory::tube) {
+                egoSay("That won't mend a wireless.");
+                return;
+            }
+            cutscene(2) {
+                egoSay("Old tube out. New tube in. Give it a minute to warm.");
+                waitForMessage();
+                startSound(ResRoom::tuneSnd);
+                delay(120);
+                egoSay("There. Athlone.");
+                waitForMessage();
+                actorSay(maeve, "That's the first music in this house since February.");
+                waitForMessage();
+                actorSay(maeve, "It went the once before, you know. A woman from New Zealand mended it. Same valve.");
+                waitForMessage();
+                actorSay(maeve, "Same face on her while she did it.");
+                waitForMessage();
+            }
+            setObjectOwner(Inventory::tube, 0);
+            trusted();
+            return;
+        }
+    }
+
+    object door {
+        x = 248;
+        y = 32;
+        w = 24;
+        h = 80;
+        name = "door";
+        dir = EAST;
+        hs_x = 4;
+        hs_y = 82;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The quay one way, the hill road the other.");
+            return;
+        case Open:
+        case Use:
+        case WalkTo:
+            leave();
+            return;
+        }
+    }
+
+    object window {
+        x = 280;
+        y = 16;
+        w = 40;
+        h = 64;
+        name = "window";
+        dir = EAST;
+        hs_x = -14;
+        hs_y = 104;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Sligo Bay, going grey. The tide's a yard higher on the quay wall than the weed says it ought to be.");
+            return;
+        }
+    }
+
+    // Autoplay: what a player would do here (see common.sch).
+    local script selfTest() {
+        delay(60);
+        T_SETTLE;
+        unless(knowsCairn) {
+            doSentence(TalkTo, maeve, 0, 0);
+            gPick = 0;
+            T_PICK;
+            if(gPath == PATH_TEAM) {
+                gPick = 4;
+                T_PICK;
+                T_SETTLE;
+                doSentence(TalkTo, augustin, 0, 0);
+            }
+            if(gPath == PATH_WITS) {
+                gPick = 4;
+                T_PICK;
+                T_SETTLE;
+                if(getObjectOwner(Inventory::tube) == VAR_EGO)
+                    doSentence(Use, Inventory::tube, 0, wireless);
+                else
+                    doSentence(LookAt, wireless, 0, 0);
+            }
+            if(gPath == PATH_FISTS) {
+                gPick = 2;
+                T_PICK;
+                gPick = 3;
+                T_PICK;
+            }
+            delay(120);
+            T_SETTLE;
+            dbgPrint("TEST pub, cairn %i{knowsCairn} tube %i{knowsTube}");
+        }
+        doSentence(WalkTo, door, 0, 0);
+        unless(knowsCairn) return;
+        gPick = 0;
+        if(foundMum) gPick = 1;
+        T_PICK;
+    }
+
+    local script entry() {
+        if(gTest) selfTest();
+        ResRoom::enterPlace();
+        ResRoom::playAmbience(ResRoom::pubSnd);
+        ResRoom::playMusic(ResRoom::irelandMusic);
+        gPlace = PLACE_IRELAND;
+        actorObject[maeve] = maeveObj;
+        putActorAt(maeve, 150, 100, Pub);
+        if(gPath == PATH_TEAM) {
+            actorObject[augustin] = augustinObj;
+            putActorAt(augustin, 226, 124, Pub);
+        }
+        putActorAt(VAR_EGO, 252, 114, Pub);
+        walkActorTo(VAR_EGO, 200, 122);
+        unless(beenHere) {
+            beenHere = 1;
+            waitForActor(VAR_EGO);
+            egoSay("Brennan's, on the quay. Mum's last letter was posted fifty yards from this door.");
+        }
+    }
+}

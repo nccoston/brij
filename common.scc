@@ -10,17 +10,18 @@
 #include "verbs.sch"
 #include "actors.sch"
 #include "workshop.sch"
+#include "pier.sch"
 
 room Title {
     image = "graphics/rooms/title.bmp";
 
     script proceed(int area, int cmd, int btn) {
         VAR_VERB_SCRIPT = ResRoom::inputHandler;
-        screenEffect(0x8787);
-        startRoom(Workshop);
+        ResRoom::goRoom(Workshop);
     }
 
     local script entry() {
+        ResRoom::fadeIn();
         ResRoom::playAmbience(0);
         ResRoom::playMusic(ResRoom::titleMusic);
         VAR_VERB_SCRIPT = proceed;
@@ -30,18 +31,24 @@ room Title {
 room EndCard {
     image = "graphics/rooms/endcard.bmp";
 
-    script restart(int area, int cmd, int btn) {
+    script proceed(int area, int cmd, int btn) {
         if(area == 4) return;
         stopSound(ResRoom::finaleMusic);
-        restartGame();
+        ResRoom::goRoom(Map);
     }
 
     local script entry() {
+        ResRoom::fadeIn();
         Verbs::showVerbs(0);
         ResRoom::playAmbience(0);
         ResRoom::playMusic(0);
         startSound(ResRoom::finaleMusic);
-        VAR_VERB_SCRIPT = restart;
+        VAR_VERB_SCRIPT = proceed;
+        if(gTest) {
+            delay(120);
+            dbgPrint("TEST endcard, path %i{gPath}");
+            ResRoom::goRoom(Map);
+        }
     }
 }
 
@@ -53,17 +60,41 @@ room ResRoom {
     chset dialogCharset = "ui.char";
 
     // Music and effects, generated with ElevenLabs and converted by tools/audio.py
-    sound titleMusic = "title_theme.soun";
+    sound titleMusic = "title_mystery.soun";
+    sound voyageMusic = "voyage_theme.soun";
+    sound endingMusic = "ending_theme.soun";
     sound workshopMusic = "workshop_night.soun";
     sound pierMusic = "pier_nocturne.soun";
+    sound yucatanMusic = "yucatan.soun";
+    sound irelandMusic = "ireland.soun";
+    sound cityMusic = "cities.soun";
+    sound singaporeMusic = "singapore.soun";
+    sound jaipurMusic = "jaipur.soun";
+    sound stormMusic = "storm_music.soun";
     sound finaleMusic = "finale.soun";
     sound wavesSnd = "waves.soun";
+    sound stormSnd = "storm.soun";
+    sound dripsSnd = "drips.soun";
+    sound pubSnd = "pubfire.soun";
     sound tuneSnd = "radio_tune.soun";
     sound signalSnd = "signal.soun";
     sound doorSnd = "door.soun";
     sound pickupSnd = "pickup.soun";
     sound wireSnd = "wire.soun";
     sound pencilSnd = "pencil.soun";
+    sound telegraphSnd = "telegraph.soun";
+    sound whistleSnd = "whistle.soun";
+    sound fanSnd = "fan.soun";
+    sound splashSnd = "splash.soun";
+    sound vaultSnd = "vault.soun";
+    sound thumpSnd = "thump.soun";
+    sound clickSnd = "click.soun";
+    sound cartSnd = "cart.soun";
+    sound bellSaSnd = "bell_sa.soun";
+    sound bellReSnd = "bell_re.soun";
+    sound bellGaSnd = "bell_ga.soun";
+    sound bellPaSnd = "bell_pa.soun";
+    sound songSnd = "song.soun";
 
     // Switch the looping music; 0 stops it.
     script playMusic(int snd) {
@@ -79,6 +110,95 @@ room ResRoom {
         if(ambienceSnd) stopSound(ambienceSnd);
         ambienceSnd = snd;
         if(snd) startSound(snd);
+    }
+
+    // Palette fade from black. Every room's entry script calls this first;
+    // the palette is black before the first frame is drawn.
+    script fadeIn() {
+        int i;
+        for(i = 0 ; i < 255 ; i += 24) {
+            setRoomRGBIntensity(i, i, i, 0, 255);
+            breakScript();
+        }
+        setRoomRGBIntensity(255, 255, 255, 0, 255);
+    }
+
+    // Fade to black and stay there. Wait for it with
+    //   do breakScript() while(isScriptRunning(ResRoom::blackOut));
+    script blackOut() {
+        int i;
+        if(isScriptRunning(fadeIn)) stopScript(fadeIn);
+        for(i = 231 ; i > 0 ; i -= 24) {
+            setRoomRGBIntensity(i, i, i, 0, 255);
+            breakScript();
+        }
+        setRoomRGBIntensity(0, 0, 0, 0, 255);
+    }
+
+    // What every playable room does first: fade in, verbs on, normal input.
+    script enterPlace() {
+        VAR_VERB_SCRIPT = inputHandler;
+        Verbs::showVerbs(1);
+        ResRoom::fadeIn();
+    }
+
+    // What to do next, said by whoever is asked: Augustin when you talk to
+    // him, Brij when he reads his own signal log.
+    script hint(int who) {
+        unless(gotBundle) {
+            actorSay(who, "Merida first. The telegraph office is still holding the mail nobody collected.");
+            return;
+        }
+        unless(foundDad) {
+            actorSay(who, "The map in the bundle says twenty kilometres east of Merida. A cross by a cenote.");
+            return;
+        }
+        unless(knowsCairn) {
+            actorSay(who, "Sligo. The last letter was posted on the quay. Somebody in that pub knows where she went.");
+            return;
+        }
+        unless(foundMum) {
+            actorSay(who, "Carrowmore, up the hill road from the pub. The big dolmen.");
+            return;
+        }
+        unless(gotKey) {
+            actorSay(who, "The strongroom key is hidden in the study in Washington. Where they met, she said.");
+            return;
+        }
+        unless(gotCoil) {
+            actorSay(who, "The long-wave coil is in the strongroom at the old works in Detroit. The key fits that door.");
+            return;
+        }
+        unless(gotBearing) {
+            actorSay(who, "The bearing of the fourth stone is in the 1911 log at the cable station in Singapore.");
+            return;
+        }
+        unless(gotSong) {
+            if(getObjectOwner(Inventory::photo) == VAR_EGO)
+                actorSay(who, "Jaipur. Nani sits at the Jantar Mantar, and she has the answer to the fourth group.");
+            else
+                actorSay(who, "Nani won't sing for a stranger. The Singapore photograph on the workshop wall is the introduction.");
+            return;
+        }
+        unless(builtSet) {
+            actorSay(who, "New Zealand. The coil goes into the old set at the cove.");
+            return;
+        }
+        actorSay(who, "Sa, Ga, Re, Pa, Ga, Sa. The longest bar is Sa.");
+    }
+
+    // Fade to black, then change room. Callers should return right after.
+    script goRoom(int dest) {
+        int i;
+        if(isScriptRunning(fadeIn)) stopScript(fadeIn);
+        for(i = 231 ; i > 0 ; i -= 24) {
+            setRoomRGBIntensity(i, i, i, 0, 255);
+            breakScript();
+        }
+        setRoomRGBIntensity(0, 0, 0, 0, 255);
+        breakScript();
+        screenEffect(0);
+        startRoom(dest);
     }
 
     // Background thread: digital sounds do not loop by themselves, so
@@ -117,15 +237,15 @@ room ResRoom {
             vrb = 0;
             desc = 0;
 
-            obj = getObjectAt(VAR_VIRT_MOUSE_X, VAR_VIRT_MOUSE_Y);
-
-            unless(obj) {
-                obj = getActorAt(VAR_VIRT_MOUSE_X, VAR_VIRT_MOUSE_Y);
-                if(obj == VAR_EGO)
-                    obj = 0;
-                else if(actorObject[obj])
+            // people in front of the scenery win over the scenery
+            obj = getActorAt(VAR_VIRT_MOUSE_X, VAR_VIRT_MOUSE_Y);
+            if(obj == VAR_EGO)
+                obj = 0;
+            if(obj) {
+                if(actorObject[obj])
                     desc = actorObject[obj];
-            }
+            } else
+                obj = getObjectAt(VAR_VIRT_MOUSE_X, VAR_VIRT_MOUSE_Y);
 
             unless(obj) {
                 obj = getVerbAt(VAR_MOUSE_X, VAR_MOUSE_Y);
@@ -264,6 +384,11 @@ room ResRoom {
                 break;
             }
             if(objB) {
+                // using something on a person is offering it to them
+                if(objB is Person) if(actorObject[objB]) if(getObjectVerbEntrypoint(actorObject[objB], GivenTo)) {
+                    startObject2(actorObject[objB], GivenTo, [ GivenTo, actorObject[objB], objA ]);
+                    break;
+                }
                 if(vrb == Use) if(getObjectVerbEntrypoint(objB, UsedWith)) {
                     startObject2(objB, UsedWith, [ UsedWith, objB, objA ]);
                     break;
@@ -277,9 +402,14 @@ room ResRoom {
             break;
 
         case Give:
-            if(objB && objB is Person)
+            if(objB && objB is Person) {
+                // let the person decide what they make of it
+                if(actorObject[objB]) if(getObjectVerbEntrypoint(actorObject[objB], GivenTo)) {
+                    startObject2(actorObject[objB], GivenTo, [ GivenTo, actorObject[objB], objA ]);
+                    break;
+                }
                 egoSay("I'd rather hold on to it.");
-            else
+            } else
                 egoSay("I can't give that away.");
             break;
 
@@ -518,6 +648,61 @@ room ResRoom {
         shutdown();
     }
 
+    // Set the story up as if everything before a given point had been played.
+    script debugBoot(int path, int where) {
+        Verbs::setupVerbs();
+        Actors::setupActors();
+        Workshop::initedGame = 1;
+        Workshop::heardSignal = 1;
+        Workshop::antennaUp = 1;
+        Workshop::decoded = 1;
+        Pier::metAugustin = 1;
+        Pier::actOneDone = 1;
+        pickupObject(Inventory::telegram, Inventory);
+        pickupObject(Inventory::log, Inventory);
+        if(where == 9) {
+            // the pier, with the signal decoded and Act One about to end
+            Pier::askedSignal = 1;
+            Pier::askedParents = 1;
+            Pier::gaveTelegram = 1;
+            Pier::actOneDone = 0;
+            screenEffect(0);
+            startRoom(Pier);
+            return;
+        }
+        gPath = path;
+        if(where >= 12 || where == 10) { gotBundle = 1; pickupObject(Inventory::bundle, Inventory); }
+        if(where >= 13 || where == 10) { foundDad = 1; pickupObject(Inventory::notebook, Inventory); }
+        if(where >= 14 || where == 10) knowsCairn = 1;
+        if(where >= 15 || where == 10) {
+            foundMum = 1;
+            pickupObject(Inventory::letter, Inventory);
+            pickupObject(Inventory::photo, Inventory);
+        }
+        if(where == 16) { gotKey = 1; pickupObject(Inventory::key, Inventory); }
+        if(where >= 19) {
+            gotKey = 1; gotBearing = 1; gotSong = 1; gotCoil = 1;
+            pickupObject(Inventory::song, Inventory);
+            pickupObject(Inventory::coil, Inventory);
+        }
+        if(where >= 20) builtSet = 1;
+        screenEffect(0);
+        switch(where) {
+        case 11: startRoom(Merida); break;
+        case 12: startRoom(Cenote); break;
+        case 13: startRoom(Pub); break;
+        case 14: startRoom(Cairn); break;
+        case 15: startRoom(Study); break;
+        case 16: startRoom(Factory); break;
+        case 17: startRoom(Cable); break;
+        case 18: startRoom(Jantar); break;
+        case 19: startRoom(Cove); break;
+        case 20: startRoom(Cave); break;
+        case 21: startRoom(Ending); break;
+        default: startRoom(Map); break;
+        }
+    }
+
     // First script the engine runs.
     script main(int bootParam) {
         VAR_MAINMENU_KEY = 319;      // F5
@@ -591,18 +776,39 @@ room ResRoom {
         printOverhead();
         printEnd();
 
-        // boot parameter 1 (scummvm -b 1) jumps straight into the workshop
+        // Boot parameters for testing (scummvm -b N brij):
+        //   1        the workshop, skipping title and intro
+        //   2        the end-of-act card
+        //   9        the pier, ready for the end of Act One
+        //   1000+    the same numbers plus 1000: the game plays itself (P09 for a whole path)
+        //   P00+N    jump into the later game on path P (1 team, 2 wits, 3 fists):
+        //            10 map  11 Merida  12 cenote  13 pub  14 cairn  15 study
+        //            16 factory  17 cable station  18 Jaipur  19 cove  20 cave  21 ending
         if(bootParam == 1) {
             skipIntro = 1;
+            screenEffect(0);
             startRoom(Workshop);
             return;
         }
-        // boot parameter 2 shows the end-of-act card
         if(bootParam == 2) {
+            screenEffect(0);
             startRoom(EndCard);
             return;
         }
-        screenEffect(0x0005);
+        if(bootParam >= 1000) {
+            // autoplay: 1000 + 100 * path + starting point
+            bootParam -= 1000;
+            gTest = bootParam / 100;
+        }
+        if(bootParam == 9) {
+            debugBoot(0, 9);
+            return;
+        }
+        if(bootParam >= 100) {
+            debugBoot(bootParam / 100, bootParam - (bootParam / 100) * 100);
+            return;
+        }
+        screenEffect(0);
         startRoom(Title);
     }
 }
