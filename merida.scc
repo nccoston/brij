@@ -78,7 +78,7 @@ room Merida {
 
         cutscene(1) {
             unless(metClerk) {
-                actorSay(clerk, "Buenas tardes. Telegrams, money orders, and the mail for the eastern road.");
+                actorSay(clerk, "Buenas tardes. Telegrams and money orders at this window.");
                 waitForMessage();
                 egoSay("I'm looking for mail held for an American engineer. He wired from here in March.");
                 waitForMessage();
@@ -124,7 +124,7 @@ room Merida {
                 waitForMessage();
                 switch(selectedSentence) {
                 case 0:
-                    actorSay(clerk, "Then you have my sympathy, and not his mail.");
+                    actorSay(clerk, "I am sorry for it. But I cannot give you his mail.");
                     waitForMessage();
                     actorSay(clerk, "The regulation is clear. To the addressee, or on written authority from the family, by wire.");
                     waitForMessage();
@@ -134,9 +134,9 @@ room Merida {
                     knowsRule = 1;
                     break;
                 case 1:
-                    actorSay(clerk, "March. He sent one telegram, bought every dry cell in the shop across the street, and took the eastern road.");
+                    actorSay(clerk, "In March. He sent one telegram and bought a great many dry cells. Then he took the eastern road.");
                     waitForMessage();
-                    actorSay(clerk, "He said he would be back for his mail on Friday. He did not say which Friday.");
+                    actorSay(clerk, "He said he would come back for his mail on Friday. He did not come.");
                     break;
                 case 2:
                     actorSay(clerk, "Reyes. Reyes. One moment, I will look.");
@@ -167,15 +167,15 @@ room Merida {
             talkToClerk();
             return;
         case LookAt:
-            egoSay("Sleeve garters, green eyeshade, and a rule for everything. He's kept Dad's mail safe for six months, I'll give him that.");
+            egoSay("He wears a green eyeshade and goes by the rule book. But he has kept Dad's mail safe for six months.");
             return;
         case Push:
         case Pull:
-            egoSay("There's a counter between us, and he likes it that way.");
+            egoSay("He's behind the counter. I can't reach him.");
             return;
         case GivenTo:
             if(objB == Inventory::telegram) {
-                actorSay(clerk, "I sent this one myself. It proves he was here. It does not prove you are his.");
+                actorSay(clerk, "I sent this telegram myself. But it does not say who you are.");
                 return;
             }
             actorSay(clerk, "The office does not accept gifts, senor.");
@@ -193,7 +193,7 @@ room Merida {
                 return;
             }
             unless(knowsRule) {
-                actorSay(augustin, "Ask the man his rule first. A clerk loves a rule the way you and I love a schematic.");
+                actorSay(augustin, "Ask him what his rule is first. Clerks always have one.");
                 return;
             }
             cutscene(2) {
@@ -216,7 +216,7 @@ room Merida {
             takeBundle();
             return;
         case LookAt:
-            egoSay("Augustin, reading the tariff board as if it were poetry.");
+            egoSay("Augustin is reading the list of telegram rates.");
             return;
         }
     }
@@ -233,7 +233,7 @@ room Merida {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Calle 60, white with sun. The eastern road starts at the end of it.");
+            egoSay("The street door. The eastern road starts at the end of the street.");
             return;
         case Open:
         case Use:
@@ -255,7 +255,7 @@ room Merida {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("One speed, and that one's 'thinking about it.' The chain has a second notch nobody dares use.");
+            egoSay("The fan is turning slowly. The chain has a second notch for a faster speed.");
             return;
         case Use:
         case Push:
@@ -286,7 +286,7 @@ room Merida {
                 return;
             }
             if(gPath != PATH_FISTS) {
-                egoSay("Second speed would empty every pigeonhole in the place. There's a gentler way to do this.");
+                egoSay("That would blow every paper in the office around. I'd rather not.");
                 return;
             }
             cutscene(2) {
@@ -298,7 +298,7 @@ room Merida {
                 waitForMessage();
                 actorSay(clerk, "Madre de Dios, the money orders!");
                 waitForMessage();
-                egoSay("One arm through the grille. One pigeonhole, six months deep.");
+                egoSay("He's not looking. I can reach Dad's pigeonhole through the grille.");
                 waitForMessage();
                 actorSay(clerk, "I will be filing until Christmas!");
                 waitForMessage();
@@ -341,11 +341,11 @@ room Merida {
             if(gotBundle)
                 egoSay("One of them is empty now.");
             else
-                egoSay("Held mail. One pigeonhole is stuffed so full the string has given up.");
+                egoSay("Held mail. One pigeonhole is stuffed full. That will be Dad's.");
             return;
         case PickUp:
         case Use:
-            egoSay("Behind the grille, behind the counter, behind the clerk.");
+            egoSay("I can't reach them from here. The clerk is in the way.");
             return;
         }
     }
@@ -362,11 +362,11 @@ room Merida {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Brass bars, wide enough for a telegram form. Or an arm, if the clerk were looking the other way.");
+            egoSay("Brass bars. The gap is wide enough for an arm, if the clerk wasn't looking.");
             return;
         case Open:
         case Pull:
-            egoSay("It's there to say no. It says it well.");
+            egoSay("It doesn't open from this side.");
             return;
         }
     }
@@ -437,10 +437,10 @@ room Merida {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Closed against the heat. The light gets in anyway, in stripes.");
+            egoSay("Closed, to keep the heat out.");
             return;
         case Open:
-            egoSay("It's a hundred degrees out there. The shutters are the only thing in here doing their job.");
+            egoSay("It's a hundred degrees out there. They can stay shut.");
             return;
         }
     }

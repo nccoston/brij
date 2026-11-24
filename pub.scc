@@ -139,7 +139,7 @@ room Pub {
                     actorSay(maeve, "Ah, now. Elbow on the wood. On three.");
                     waitForMessage();
                     delay(60);
-                    egoSay("Radio men have wrists. It's all the coil winding.");
+                    egoSay("I wind coils all day. My wrists are strong.");
                     waitForMessage();
                     delay(40);
                     startSound(ResRoom::thumpSnd);
@@ -168,18 +168,18 @@ room Pub {
             talkToMaeve();
             return;
         case LookAt:
-            egoSay("Forearms like a blacksmith and a look that has ended fights before they started.");
+            egoSay("The landlady. She has arms like a blacksmith.");
             return;
         case Push:
         case Pull:
             if(gPath == PATH_FISTS)
                 egoSay("Not like that. If it comes to it, I'll do it by her rules.");
             else
-                egoSay("I like my teeth where they are.");
+                egoSay("She'd flatten me.");
             return;
         case GivenTo:
             if(objB == Inventory::tube) {
-                actorSay(maeve, "Don't hand it to me, I'd only put it in the stew. The set's on the end of the bar.");
+                actorSay(maeve, "Don't give it to me, I wouldn't know what to do with it. The set's on the end of the bar.");
                 return;
             }
             if(objB == Inventory::notebook) {
@@ -201,7 +201,7 @@ room Pub {
                 return;
             }
             unless(toldSon) {
-                actorSay(augustin, "Talk to her first. I am only a foreigner with a suitcase.");
+                actorSay(augustin, "You talk to her first. It's your mother we are looking for.");
                 return;
             }
             cutscene(2) {
@@ -213,7 +213,7 @@ room Pub {
                 waitForMessage();
                 actorSay(augustin, "Because I heard it. In Guadalajara, on a crystal set, with a bedspring for an antenna.");
                 waitForMessage();
-                actorSay(augustin, "The sky does that, some nights. Once. You sang it very well.");
+                actorSay(augustin, "Some nights a signal carries that far. You sang it very well.");
                 waitForMessage();
                 delay(40);
                 actorSay(maeve, "That was my one night on the wireless. Eleven listeners in Dublin, they told me.");
@@ -241,11 +241,11 @@ room Pub {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Turf, not coal. It smells like a wet garden on fire, and I could stand here all night.");
+            egoSay("A turf fire. It's the first time I've been warm since the boat.");
             return;
         case Use:
         case PickUp:
-            egoSay("I'm warm enough from the outside.");
+            egoSay("It's too hot to touch.");
             return;
         }
     }
@@ -262,10 +262,10 @@ room Pub {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Whiskey, stout, and one dusty bottle of something from New Zealand. Somebody brought that a long way.");
+            egoSay("Whiskey and stout. And one dusty bottle with a New Zealand label.");
             return;
         case PickUp:
-            egoSay("They're behind the bar, and so is she.");
+            egoSay("They're behind the bar.");
             return;
         }
     }
@@ -283,17 +283,17 @@ room Pub {
         verb(int vrb, int objA, int objB) {
         case LookAt:
             if(knowsCairn && gPath == PATH_WITS) {
-                egoSay("Athlone, clear as a bell. That's the only kind of bell I want to hear tonight.");
+                egoSay("It's working. That's Radio Athlone.");
                 return;
             }
-            egoSay("A Marconi table set, dark as a coal scuttle. The rectifier's gone milky.");
+            egoSay("A Marconi table set. It's dead. The rectifier tube has gone milky.");
             waitForMessage();
             egoSay("That's a type 80. I have a carton of those on the shelf at home.");
             knowsTube = 1;
             return;
         case Use:
         case Open:
-            egoSay("Dead. It wants a new rectifier, not a thump.");
+            egoSay("It's dead. It needs a new rectifier tube.");
             return;
         case UsedWith:
             if(objB != Inventory::tube) {
@@ -354,7 +354,7 @@ room Pub {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Sligo Bay, going grey. The tide's a yard higher on the quay wall than the weed says it ought to be.");
+            egoSay("Sligo Bay. The tide is a yard higher up the quay wall than the weed line.");
             return;
         }
     }

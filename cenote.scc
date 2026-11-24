@@ -48,14 +48,14 @@ room Cenote {
                 if(gPath == PATH_TEAM) {
                     actorSay(augustin, "Augustin Reyes, senor. I've listened to you count for five months. You have a very steady hand.");
                     waitForMessage();
-                    actorSay(dad, "Somebody was listening. I'll be damned.");
+                    actorSay(dad, "Somebody was listening. Well, how about that.");
                     waitForMessage();
                 }
                 actorSay(dad, "There are four of these stones, and they ring to each other through the sea. Your mother went after the second.");
                 waitForMessage();
                 actorSay(dad, "Sligo. Carrowmore. Not a word since February. Take my notebook and find her.");
                 waitForMessage();
-                actorSay(dad, "I can't leave. If I miss a night, Merida gets wet feet.");
+                actorSay(dad, "I can't leave. If I miss one night, the water reaches the town.");
                 waitForMessage();
             } override {
                 if(VAR_OVERRIDE)
@@ -65,7 +65,7 @@ room Cenote {
         foundDad = 1;
         startSound(ResRoom::pickupSnd);
         pickupObject(Inventory::notebook, Inventory);
-        egoSay("Ireland, then. She'll want to know he's still arguing.");
+        egoSay("Ireland, then. I'll tell her he's all right.");
     }
 
     local script talkToDad() {
@@ -150,11 +150,11 @@ room Cenote {
             talkToDad();
             return;
         case LookAt:
-            egoSay("Thinner, browner, and he needs a haircut. Otherwise exactly as issued.");
+            egoSay("He's thinner and very brown, and he needs a haircut. But he's all right.");
             return;
         case Push:
         case Pull:
-            egoSay("I've been trying to move that man since I was four.");
+            egoSay("He won't budge until the stones are quiet.");
             return;
         case GivenTo:
             if(objB == Inventory::telegram) {
@@ -177,7 +177,7 @@ room Cenote {
             ResRoom::hint(augustin);
             return;
         case LookAt:
-            egoSay("Augustin, listening to the drips as though they might be in code.");
+            egoSay("Augustin is listening to the water drip.");
             return;
         }
     }
@@ -194,7 +194,7 @@ room Cenote {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Forty feet of rope and optimism, back up to the jungle.");
+            egoSay("The rope ladder back up to the jungle. Forty feet of it.");
             return;
         case Use:
         case WalkTo:
@@ -215,7 +215,7 @@ room Cenote {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("A hammock, a lantern and six months of tinned beans. He's lived worse. He's lived worse on purpose.");
+            egoSay("Dad's camp. A hammock and a lantern, and a lot of empty bean tins.");
             return;
         }
     }
@@ -252,11 +252,11 @@ room Cenote {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Blue all the way down. There's a tide line on the rock a yard above where it is now.");
+            egoSay("Deep blue water. There's a line on the rock a yard above it, where the water has been.");
             return;
         case Use:
         case PickUp:
-            egoSay("Stay away from the water. For once I'm doing as I'm told.");
+            egoSay("Dad said to stay away from the water.");
             return;
         }
     }
@@ -275,11 +275,11 @@ room Cenote {
         case LookAt:
             egoSay("Taller than Dad, carved all over, with four bronze bars let into the face.");
             waitForMessage();
-            egoSay("Not Maya. Dad says the Maya found it here and built the stairs to come and look at it.");
+            egoSay("Dad says it's older than the Maya. They found it here.");
             return;
         case Use:
         case Push:
-            egoSay("Dad's got it damped. If I ring it now the water comes up and so does his temper.");
+            egoSay("Dad is keeping it quiet. I shouldn't ring it.");
             return;
         }
     }

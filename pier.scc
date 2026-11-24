@@ -82,13 +82,13 @@ room Pier {
                 break;
             case 1:
                 gPath = PATH_WITS;
-                actorSay(augustin, "Then think like a radio man. Every lock is a circuit. Find where it's open.");
+                actorSay(augustin, "Then use your head. There is usually a way round people.");
                 waitForMessage();
                 actorSay(augustin, "I'll keep the watch here. Come and tell me what you find.");
                 break;
             case 2:
                 gPath = PATH_FISTS;
-                actorSay(augustin, "Then go carefully, and only lean on what deserves it.");
+                actorSay(augustin, "Then be careful. Don't hurt anybody who doesn't deserve it.");
                 waitForMessage();
                 actorSay(augustin, "I'll keep the watch here. Come and tell me what you find.");
                 break;
@@ -116,7 +116,7 @@ room Pier {
                     waitForMessage();
                     egoSay("Brij. And you're the man who's been on my pier every night this week.");
                     waitForMessage();
-                    actorSay(augustin, "Augustin Reyes. Guadalajara, by way of Ensenada. I chase noises.");
+                    actorSay(augustin, "Augustin Reyes. From Guadalajara. I build receivers.");
                     waitForMessage();
                     metAugustin = 1;
                     setObjectName(augustinObj, "Augustin");
@@ -166,7 +166,7 @@ room Pier {
                 case 0:
                     actorSay(augustin, "Same thing you are, I think. Ten past three. Four groups, over and over.");
                     waitForMessage();
-                    actorSay(augustin, "It isn't Morse. It's older than Morse. Somebody is ringing bells at us.");
+                    actorSay(augustin, "It isn't Morse. It sounds like bells.");
                     waitForMessage();
                     actorSay(augustin, "From the south. A long way south.");
                     waitForMessage();
@@ -186,9 +186,9 @@ room Pier {
                 case 2:
                     actorSay(augustin, "Two hundred feet of copper on that spool. It isn't for lending.");
                     waitForMessage();
-                    actorSay(augustin, "Unless you've got something to show me. Something that says you're in this.");
+                    actorSay(augustin, "Unless you can show me why you need it.");
                     waitForMessage();
-                    actorSay(augustin, "Not just curious.");
+                    actorSay(augustin, "I don't lend wire to the curious.");
                     waitForMessage();
                     askedWire = 1;
                     break;
@@ -199,7 +199,7 @@ room Pier {
                     waitForMessage();
                     egoSay("Thursday.");
                     waitForMessage();
-                    actorSay(augustin, "Bring the log. And whatever your mother would tell you to bring.");
+                    actorSay(augustin, "Bring the log. And a warm coat.");
                     waitForMessage();
                     actOneDone = 1;
                     break;
@@ -233,7 +233,7 @@ room Pier {
                 egoSay("A stranger with a suitcase receiver and a spool of wire, listening to the sea.");
                 return;
             }
-            egoSay("Augustin. He hears the same thing I do, which makes two of us in the whole world.");
+            egoSay("Augustin. He hears the signal too.");
             return;
         case PickUp:
         case Push:
@@ -266,12 +266,12 @@ room Pier {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("The boardwalk, the streetcar, San Pedro harbour, and after that the rest of the world.");
+            egoSay("The boardwalk into town. The streetcar goes on to San Pedro harbour.");
             return;
         case WalkTo:
         case Use:
             unless(actOneDone) {
-                egoSay("Nothing in town is open at three in the morning. And the signal is here.");
+                egoSay("Nothing in town is open at three in the morning.");
                 return;
             }
             ResRoom::goRoom(Map);
@@ -291,7 +291,7 @@ room Pier {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Same moon over Merida. Same moon over Sligo. That's about all we're sharing these days.");
+            egoSay("Nearly full. Mum and Dad can see the same moon, wherever they are.");
             return;
         case PickUp:
             egoSay("Dad promised it to me when I was six. I'm still waiting.");
@@ -312,13 +312,13 @@ room Pier {
         verb(int vrb, int objA, int objB) {
         case LookAt:
             if(Workshop::antennaUp)
-                egoSay("City property, and now one end of my antenna. Nobody's complained yet.");
+                egoSay("My antenna wire is tied to the top of it now.");
             else
-                egoSay("The only light on this end of the pier. Augustin picked his spot well.");
+                egoSay("The only light at this end of the pier.");
             return;
         case Push:
         case Pull:
-            egoSay("It's bolted down. The city thought of that.");
+            egoSay("It's bolted down.");
             return;
         }
     }
@@ -335,7 +335,7 @@ room Pier {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("A suitcase receiver. Better than mine, and he knows it.");
+            egoSay("A receiver built into a suitcase. It's a better set than mine.");
             return;
         case Use:
         case PickUp:
@@ -382,11 +382,11 @@ room Pier {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Santa Monica Pier. End of the trail, it says underneath. Dad always said it was the start of one.");
+            egoSay("Santa Monica Pier. The end of Route 66.");
             return;
         case Push:
         case Pull:
-            egoSay("The city would have opinions about that.");
+            egoSay("It's the city's sign. I'll leave it alone.");
             return;
         }
     }
@@ -403,13 +403,13 @@ room Pier {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Due south, two thousand miles of that, and then the Yucatan.");
+            egoSay("The Pacific. The signal comes from across it, to the south.");
             waitForMessage();
             egoSay("Dad said stay away from the water. He didn't say which water.");
             return;
         case Use:
         case PickUp:
-            egoSay("I'll need something bigger than a bucket.");
+            egoSay("I've no use for sea water.");
             return;
         }
     }
@@ -460,7 +460,7 @@ room Pier {
         unless(beenHere) {
             beenHere = 1;
             waitForActor(VAR_EGO);
-            egoSay("He's there again. Same spot, same suitcase, same time.");
+            egoSay("He's there again. Same spot as last night.");
         }
     }
 }

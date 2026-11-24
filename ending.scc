@@ -35,7 +35,7 @@ room Ending {
         waitForMessage();
         actorSay(0xFF, "The stones have been quiet ever since.");
         waitForMessage();
-        actorSay(0xFF, "Mum says the tide is exactly as high as it ought to be. Dad says that's the dullest sentence he ever loved.");
+        actorSay(0xFF, "The tide comes in as high as it should, and no higher.");
         waitForMessage();
         actorSay(0xFF, "Augustin still comes by at ten past three. These nights he brings coffee.");
         waitForMessage();

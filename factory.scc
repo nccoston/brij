@@ -35,7 +35,7 @@ room Factory {
 
     local script openStrongroom() {
         if(gotCoil) {
-            egoSay("Empty now, apart from thirty years of dust and a smell of shellac.");
+            egoSay("It's empty now.");
             return;
         }
         unless(foremanGone) {
@@ -43,7 +43,7 @@ room Factory {
             return;
         }
         unless(gotKey) {
-            egoSay("Locked. A keyhole the size of my thumb, and three locksmiths' worth of scratches round it.");
+            egoSay("Locked. There are scratches all round the keyhole where somebody has tried to pick it.");
             waitForMessage();
             egoSay("Dad hid the key in the study in Washington.");
             return;
@@ -53,7 +53,7 @@ room Factory {
             waitForMessage();
             startSound(ResRoom::vaultSnd);
             delay(120);
-            egoSay("Grandpa's door. It only ever wanted the family.");
+            egoSay("It opens. Grandpa's key still fits.");
             waitForMessage();
             egoSay("And there it is on the middle shelf, under a dust sheet. The long-wave coil.");
             waitForMessage();
@@ -63,7 +63,7 @@ room Factory {
         pickupObject(Inventory::coil, Inventory);
         setObjectOwner(Inventory::key, 0);
         if(gotSong && gotBearing)
-            egoSay("The coil, the bearing and the song. Next stop, the bottom of the world.");
+            egoSay("That's all three. The coil, the bearing and the song. Next, New Zealand.");
     }
 
     local script talkToForeman() {
@@ -128,10 +128,10 @@ room Factory {
                 case 1:
                     actorSay(foreman, "The old man's long-wave gear. Mr. Hollister's had three locksmiths at it.");
                     waitForMessage();
-                    actorSay(foreman, "The old man built that door himself. It laughed at 'em.");
+                    actorSay(foreman, "The old man built that door himself. They couldn't open it.");
                     break;
                 case 2:
-                    actorSay(foreman, "Lunch whistle. Whistle blows, I walk. That's the union, and no Hollister born can change it.");
+                    actorSay(foreman, "When the lunch whistle blows, I go to lunch. That's the union rule, and Hollister can't change it.");
                     waitForMessage();
                     actorSay(foreman, "But it don't blow till noon, and that clock says eleven-forty.");
                     break;
@@ -141,7 +141,7 @@ room Factory {
                     actorSay(foreman, "I been asking for a new one since Hoover.");
                     break;
                 case 4:
-                    actorSay(foreman, "Easy's all I got left.");
+                    actorSay(foreman, "You too, kid.");
                     break;
                 }
                 waitForMessage();
@@ -159,11 +159,11 @@ room Factory {
             talkToForeman();
             return;
         case LookAt:
-            egoSay("Thirty years on this floor, and a pencil stub behind his ear that's been there for most of them.");
+            egoSay("The foreman. He looks like he has worked here all his life.");
             return;
         case Push:
         case Pull:
-            egoSay("He's built like the strongroom. I'd need a better idea.");
+            egoSay("He's twice my size. I need a better idea.");
             return;
         case GivenTo:
             if(objB == Inventory::key) {
@@ -203,7 +203,7 @@ room Factory {
             foremanLeaves();
             return;
         case LookAt:
-            egoSay("Augustin has found a clipboard somewhere. That's never a good sign for somebody.");
+            egoSay("Augustin has found a clipboard somewhere.");
             return;
         }
     }
@@ -220,7 +220,7 @@ room Factory {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("The yard, the streetcar, and Michigan Central.");
+            egoSay("The freight door, out to the yard.");
             return;
         case Open:
         case Use:
@@ -262,7 +262,7 @@ room Factory {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("A Hollister Model 6. Loud, cheap, and deaf below five hundred kilocycles.");
+            egoSay("A Hollister Model 6. It's cheap and loud, and it can't pick up long wave at all.");
             return;
         case Use:
         case Open:
@@ -295,20 +295,20 @@ room Factory {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("The cord for the steam whistle. Noon, lunch. Five, home. It runs the whole works.");
+            egoSay("The cord for the steam whistle. It blows at noon for lunch and at five to go home.");
             return;
         case Use:
         case Pull:
             if(foremanGone || gotCoil) {
-                egoSay("Once is lunch. Twice is a fire.");
+                egoSay("I shouldn't blow it twice.");
                 return;
             }
             if(gPath != PATH_WITS) {
-                egoSay("Blow the lunch whistle twenty minutes early? Clever. Not how I said I'd do this, though.");
+                egoSay("I could blow the lunch whistle early. But that's not how I said I'd do this.");
                 return;
             }
             cutscene(2) {
-                egoSay("It's noon somewhere.");
+                egoSay("Lunch time.");
                 waitForMessage();
                 startSound(ResRoom::whistleSnd);
                 delay(150);
@@ -337,7 +337,7 @@ room Factory {
             egoSay("Eleven-forty. One card in the rack. Twenty minutes to the lunch whistle.");
             return;
         case Use:
-            egoSay("I don't work here. Grandpa did, and he never punched it once.");
+            egoSay("I don't work here.");
             return;
         }
     }
@@ -370,7 +370,7 @@ room Factory {
             return;
         case Push:
         case Pull:
-            egoSay("Three locksmiths, and I'm going to shoulder it?");
+            egoSay("I can't force it. Three locksmiths have tried.");
             return;
         }
     }
@@ -396,7 +396,7 @@ room Factory {
                 return;
             }
             if(gPath != PATH_FISTS) {
-                egoSay("A quarter of a ton of radio on wheels with no brake. I'd rather not find out.");
+                egoSay("It's heavy, and the brake is broken. I'd better leave it alone.");
                 return;
             }
             cutscene(2) {
@@ -412,7 +412,7 @@ room Factory {
             foremanLeaves();
             return;
         case Pull:
-            egoSay("It only wants to go one way.");
+            egoSay("It's too heavy to pull.");
             return;
         }
     }
@@ -429,7 +429,7 @@ room Factory {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("HOLLISTER RADIO, ONE VOICE IN EVERY HOME. He's had the slogan printed before he's got the voice.");
+            egoSay("Crates of radios. The label says HOLLISTER RADIO, ONE VOICE IN EVERY HOME.");
             return;
         case Open:
         case PickUp:

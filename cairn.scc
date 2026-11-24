@@ -59,7 +59,7 @@ room Cairn {
                 waitForMessage();
                 egoSay("Dad's alive. He's in a cenote in the Yucatan, sitting on a bell.");
                 waitForMessage();
-                actorSay(mum, "Of course he is. And I'm in a field in Sligo sitting on its sister. We always did do things in pairs.");
+                actorSay(mum, "Of course he is. And I'm in a field in Sligo, sitting on another one.");
                 waitForMessage();
                 actorSay(mum, "I couldn't write, love. Hollister's men read the post in this county. They read mine, anyway.");
                 waitForMessage();
@@ -85,7 +85,7 @@ room Cairn {
                 do breakScript() while(isScriptRunning(threeThings));
                 egoSay("Singapore, Jaipur, Washington, Detroit.");
                 waitForMessage();
-                actorSay(mum, "And then south. As far south as I was born. Go on, now. I have a bell to sit on.");
+                actorSay(mum, "And then south, to where I was born. Go on, now.");
                 waitForMessage();
             } override {
                 if(VAR_OVERRIDE) {
@@ -97,7 +97,7 @@ room Cairn {
         foundMum = 1;
         startSound(ResRoom::pickupSnd);
         pickupObject(Inventory::letter, Inventory);
-        egoSay("A letter for Mr. Tan. And half the world to cross.");
+        egoSay("A letter for Mr. Tan, in Singapore.");
     }
 
     local script talkToMum() {
@@ -143,7 +143,7 @@ room Cairn {
                     actorSay(mum, "Ring them that hard and every harbour on Earth is under water by morning.");
                     break;
                 case 2:
-                    actorSay(mum, "I was born in an earthquake and married in a monsoon. A wet field is a holiday.");
+                    actorSay(mum, "I grew up on a sheep station. A wet field doesn't bother me.");
                     waitForMessage();
                     actorSay(mum, "Maeve sends up bread on Fridays. Don't tell her I said it's very good.");
                     break;
@@ -166,11 +166,11 @@ room Cairn {
             talkToMum();
             return;
         case LookAt:
-            egoSay("Wind in her hair, mud to the knee, a pencil behind her ear. She's having the time of her life and she'd never admit it.");
+            egoSay("She's muddy to the knees and she has a pencil behind her ear. She looks well.");
             return;
         case Push:
         case Pull:
-            egoSay("Nobody has ever moved her anywhere she wasn't already going.");
+            egoSay("She's not leaving until the stone is quiet.");
             return;
         case GivenTo:
             if(objB == Inventory::notebook) {
@@ -178,7 +178,7 @@ room Cairn {
                 return;
             }
             if(objB == Inventory::telegram) {
-                actorSay(mum, "'Stay away from the water.' Six words, and four of them an order. That's your father.");
+                actorSay(mum, "'Stay away from the water.' He never did waste words in a telegram.");
                 return;
             }
             if(objB == Inventory::photo) {
@@ -201,7 +201,7 @@ room Cairn {
             ResRoom::hint(augustin);
             return;
         case LookAt:
-            egoSay("Augustin, hat held on with one hand, deeply unsure about Irish weather.");
+            egoSay("Augustin is holding his hat on in the wind.");
             return;
         }
     }
@@ -239,11 +239,11 @@ room Cairn {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Army surplus, patched with sailcloth. She's been dry in there all winter out of pure spite.");
+            egoSay("Mum's tent. Army surplus, patched with sailcloth.");
             return;
         case Open:
         case Use:
-            egoSay("I learned at five not to go through her things.");
+            egoSay("I don't go through Mum's things.");
             return;
         }
     }
@@ -260,11 +260,11 @@ room Cairn {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("A field set like Dad's, a tin mug, and a tide table with every night since February ticked off.");
+            egoSay("Mum's field set, like Dad's. There's a tide table with every night since February ticked off.");
             return;
         case Use:
         case PickUp:
-            egoSay("That set is what keeps Sligo Bay in Sligo Bay.");
+            egoSay("That set keeps the stone quiet. I'm not touching it.");
             return;
         }
     }
@@ -281,11 +281,11 @@ room Cairn {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Five thousand years old, give or take a Tuesday. Somebody put a roof on the stone so the rain wouldn't ring it.");
+            egoSay("A dolmen, five thousand years old. It was built like a roof over the bell-stone.");
             return;
         case Push:
         case Pull:
-            egoSay("It's stood through everything Ireland has thrown at it. I'm not the one.");
+            egoSay("It has been standing for five thousand years. I can't move it.");
             return;
         }
     }
@@ -302,11 +302,11 @@ room Cairn {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("The same carving as Dad's. The same four bronze bars, green with five thousand years of rain.");
+            egoSay("The same carving as Dad's stone, and the same four bronze bars.");
             return;
         case Use:
         case Push:
-            egoSay("Mum has it damped. I'd as soon wake a baby.");
+            egoSay("Mum is keeping it quiet. I shouldn't ring it.");
             return;
         }
     }

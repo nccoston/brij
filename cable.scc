@@ -90,7 +90,7 @@ room Cable {
                 case 0:
                     actorSay(tan, "The logs are company property. I could not show them to a stranger.");
                     waitForMessage();
-                    actorSay(tan, "If someone I knew were to vouch for you in writing, that would be a different afternoon.");
+                    actorSay(tan, "If someone I knew were to vouch for you in writing, I could show you.");
                     break;
                 case 1:
                     actorSay(tan, "The cable rang. Like a temple bell, through eight thousand miles of copper.");
@@ -121,7 +121,7 @@ room Cable {
             talkToTan();
             return;
         case LookAt:
-            egoSay("White linen, steel spectacles, and forty years of other people's telegrams behind them.");
+            egoSay("Mr. Tan. He has run this station for forty years.");
             return;
         case Push:
         case Pull:
@@ -146,13 +146,13 @@ room Cable {
         verb(int vrb, int objA, int objB) {
         case TalkTo:
             if(letterGiven && !gotBearing) {
-                actorSay(augustin, "He pressed hard, he says. A hard pen leaves a message on the next page too. You only need something soft to ask it with.");
+                actorSay(augustin, "He says he pressed hard. Then the pen will have marked the page underneath. You could rub something soft over it.");
                 return;
             }
             ResRoom::hint(augustin);
             return;
         case LookAt:
-            egoSay("Augustin has his ear an inch from the galvanometer. He'd move in here if they'd let him.");
+            egoSay("Augustin is studying the galvanometer.");
             return;
         }
     }
@@ -169,7 +169,7 @@ room Cable {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Palms, the cable tanks, and the harbour.");
+            egoSay("The veranda door, out to the harbour.");
             return;
         case Open:
         case Use:
@@ -191,10 +191,10 @@ room Cable {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("A mirror galvanometer. A spot of light on a scale, twitching with every word between here and London.");
+            egoSay("A mirror galvanometer. The spot of light moves with every signal on the cable.");
             return;
         case Use:
-            egoSay("It isn't mine to touch. And it's busy.");
+            egoSay("It's not mine to touch.");
             return;
         }
     }
@@ -242,7 +242,7 @@ room Cable {
                 return;
             }
             if(gotBearing) {
-                egoSay("Forty-one seventeen south, one seventy-four forty-nine east. In grey pencil over a red ghost.");
+                egoSay("Forty-one seventeen south, one seventy-four forty-nine east. The rubbing shows it clearly.");
                 return;
             }
             egoSay("March 1911. The page for the fourteenth is cut out clean, with a razor.");
@@ -256,11 +256,11 @@ room Cable {
                 egoSay("Mr. Tan's hand comes down on it before mine gets there.");
                 return;
             }
-            egoSay("The page I want is gone. The one underneath remembers it, if I had something to rub over it.");
+            egoSay("The page I want is gone. But the page underneath has dents in it. I need something to rub over them.");
             return;
         case UsedWith:
             unless(letterGiven) {
-                egoSay("Mr. Tan would have my hand off at the wrist.");
+                egoSay("Mr. Tan won't let me touch it.");
                 return;
             }
             if(objB != Inventory::pencil) {
@@ -287,7 +287,7 @@ room Cable {
             }
             gotBearing = 1;
             if(gotSong && gotCoil)
-                egoSay("The bearing, the song and the coil. Next stop, the bottom of the world.");
+                egoSay("That's all three. The bearing, the song and the coil. Next, New Zealand.");
             else
                 egoSay("New Zealand. Twenty miles down the coast from where Mum was born.");
             return;
@@ -310,7 +310,7 @@ room Cable {
             return;
         case PickUp:
         case Open:
-            egoSay("They're behind Mr. Tan, and so is his opinion of people who touch them.");
+            egoSay("They're behind Mr. Tan. I can't get at them.");
             return;
         }
     }
@@ -332,7 +332,7 @@ room Cable {
         case Open:
         case Use:
         case WalkTo:
-            egoSay("Staff only. I've pushed my luck far enough.");
+            egoSay("That's for staff only.");
             return;
         }
     }

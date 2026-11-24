@@ -41,7 +41,7 @@ room Inventory {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Two hundred feet of copper. Enough antenna to hear the moon clear its throat.");
+            egoSay("Two hundred feet of copper wire. Enough for a real antenna.");
             return;
         case Preposition:
             if(vrb == Give)
@@ -65,7 +65,7 @@ room Inventory {
             unless(gPath) {
                 egoSay("Twenty forty-one north. Eighty-nine oh-seven west.");
                 waitForMessage();
-                egoSay("Then STAY AWAY FROM THE WATER, then a fourth group I don't have the alphabet for yet.");
+                egoSay("Then STAY AWAY FROM THE WATER, and a fourth group I can't read.");
                 return;
             }
             egoSay("My notes. Under the four groups I've written what comes next.");
@@ -91,7 +91,7 @@ room Inventory {
         verb(int vrb, int objA, int objB) {
         case LookAt:
         case Open:
-            egoSay("Six months of Dad's mail, tied with string. Bills, a seed catalogue, three letters from me.");
+            egoSay("Six months of Dad's mail, tied with string. Three of the letters are from me.");
             waitForMessage();
             egoSay("And a telegraph form with a pencil map on the back. Twenty kilometres east. A cross by a cenote.");
             return;
@@ -114,7 +114,7 @@ room Inventory {
         verb(int vrb, int objA, int objB) {
         case LookAt:
         case Open:
-            egoSay("Rubbings of the bell-stone, tide tables, and Dad's handwriting getting smaller as the pages run out.");
+            egoSay("Dad's notes on the bell-stone, with rubbings and tide tables.");
             waitForMessage();
             egoSay("Four stones. Yucatan. Sligo. Two more, south and east. They ring to each other through the sea.");
             waitForMessage();
@@ -201,7 +201,7 @@ room Inventory {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Grandpa's long-wave coil. Wound by hand in 1909, big as a hatbox, and it still smells of shellac.");
+            egoSay("Grandpa's long-wave coil. He wound it by hand in 1909. It's as big as a hatbox.");
             return;
         case Preposition:
             if(vrb == Give)
@@ -221,7 +221,7 @@ room Inventory {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("A cable clerk's pencil. Soft as butter.");
+            egoSay("A soft pencil from the cable station.");
             return;
         case Preposition:
             if(vrb == Give)

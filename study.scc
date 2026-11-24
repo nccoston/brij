@@ -124,7 +124,7 @@ room Study {
             egoSay("Dad's globe. He'd spin it at dinner and make us guess where his finger would stop.");
             waitForMessage();
             if(gotKey)
-                egoSay("The base is hanging open. It kept its secret twenty-five years.");
+                egoSay("The base is hanging open. The key was in there for twenty-five years.");
             else
                 egoSay("The brass base is a good deal thicker than a globe needs.");
             sawBase = 1;
@@ -133,7 +133,7 @@ room Study {
         case Push:
         case Open:
             if(gotKey) {
-                egoSay("It's given up what it had.");
+                egoSay("There's nothing else in it.");
                 return;
             }
             pressGlobe();
@@ -157,7 +157,7 @@ room Study {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Letters from the Hollister Radio Corporation. The offers go up and the manners go down.");
+            egoSay("Letters from the Hollister Radio Corporation. He kept offering more money for Grandpa's patents.");
             waitForMessage();
             egoSay("The last one just says: 'We will have the long-wave patents either way.'");
             return;
@@ -181,7 +181,7 @@ room Study {
         case LookAt:
         case Open:
         case Pull:
-            egoSay("Pipe cleaners, and a steamer ticket stub. Singapore to Penang, March 1911. He kept everything.");
+            egoSay("Pipe cleaners and an old steamer ticket. Singapore to Penang, March 1911.");
             return;
         }
     }
@@ -198,11 +198,11 @@ room Study {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Stopped at ten past three. I'm starting to think the clocks are in on it.");
+            egoSay("Stopped at ten past three. Like the one in Merida.");
             return;
         case Use:
         case Open:
-            egoSay("It can stay stopped. It's the only clock I've met that's right once a night.");
+            egoSay("I'll leave it stopped.");
             return;
         }
     }
@@ -224,7 +224,7 @@ room Study {
             egoSay("I used to think that was a dull thing to collect.");
             return;
         case PickUp:
-            egoSay("I've a notebook full of the ones that matter.");
+            egoSay("I have Dad's notebook. That's enough tide tables.");
             return;
         }
     }
@@ -241,7 +241,7 @@ room Study {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("The hall, the front steps, and Union Station.");
+            egoSay("The door to the hall and the street.");
             return;
         case Open:
         case Use:

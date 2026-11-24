@@ -31,7 +31,7 @@ room Cove {
             ResRoom::hint(augustin);
             return;
         case LookAt:
-            egoSay("Augustin, a long way from Guadalajara, and grinning into the wind.");
+            egoSay("Augustin is grinning into the wind.");
             return;
         }
     }
@@ -69,10 +69,10 @@ room Cove {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("A coastwatcher's shed. Nobody's watched this coast from it in years.");
+            egoSay("An old coastwatcher's shed. Nobody has used it in years.");
             return;
         case Open:
-            egoSay("Nailed shut. Everything worth having is out on the porch.");
+            egoSay("Nailed shut. The radio set is out on the porch.");
             return;
         }
     }
@@ -90,12 +90,12 @@ room Cove {
         verb(int vrb, int objA, int objB) {
         case LookAt:
             if(builtSet) {
-                egoSay("Grandpa's coil, Dad's tuning, Mum's bearing. A family set, with a lead running into the cave.");
+                egoSay("The set, with Grandpa's coil in it. The lead runs into the cave.");
                 return;
             }
             egoSay("A coastwatcher's long-wave set, left under the porch. Sound enough, but there's no coil in it.");
             waitForMessage();
-            egoSay("Somebody took the heart out.");
+            egoSay("Somebody has taken the coil.");
             return;
         case Use:
         case Open:
@@ -103,7 +103,7 @@ room Cove {
                 egoSay("It's tuned and waiting. The other end of that lead is where I need to be.");
                 return;
             }
-            egoSay("It's a box of valves without a coil. It wants the right heart putting in.");
+            egoSay("It won't work without a coil.");
             return;
         case UsedWith:
             if(objB != Inventory::coil) {
@@ -111,7 +111,7 @@ room Cove {
                 return;
             }
             cutscene(2) {
-                egoSay("Grandpa's coil goes in as if the set had been waiting for it.");
+                egoSay("Grandpa's coil fits.");
                 startSound(ResRoom::wireSnd);
                 waitForMessage();
                 egoSay("Dad's tables for the tuning. Mum's bearing for the lead. Nani's answer in my pocket.");
@@ -144,11 +144,11 @@ room Cove {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Pulled up above the weed line. Which is a yard higher than the weed line ought to be.");
+            egoSay("A dinghy, pulled up above the tide line. The tide line is a yard higher than it should be.");
             return;
         case Use:
         case Push:
-            egoSay("Stay away from the water. I'm walking.");
+            egoSay("I'm staying away from the water.");
             return;
         }
     }
@@ -165,7 +165,7 @@ room Cove {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Pencarrow light. It has been telling ships about these rocks since before Mum was born.");
+            egoSay("Pencarrow lighthouse. It was here before Mum was born.");
             return;
         }
     }
@@ -182,7 +182,7 @@ room Cove {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("A sea cave. Every seventh wave it breathes out, and the breath has a note in it.");
+            egoSay("A sea cave. I can hear a low note coming out of it.");
             return;
         case Use:
         case WalkTo:

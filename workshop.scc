@@ -31,9 +31,9 @@ room Workshop {
         verb(int vrb, int objA, int objB) {
         case LookAt:
             if(antennaUp)
-                egoSay("My set, with two hundred feet of Augustin's copper hanging off it. It looks smug.");
+                egoSay("My set, with Augustin's wire running out of the window and over the roof.");
             else
-                egoSay("My set. Eleven tubes, a coil I wound myself, and the best ears in Santa Monica.");
+                egoSay("My set. Eleven tubes and a coil I wound myself.");
             return;
 
         // Use wire with radio: the antenna goes up over the roof
@@ -164,7 +164,7 @@ room Workshop {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("The pier, the Pacific, and a fog bank sitting on the horizon like it's waiting for something.");
+            egoSay("The pier and the Pacific. There's a fog bank out on the horizon.");
             return;
         case Open:
             egoSay("Painted shut since before I was born.");
@@ -190,11 +190,11 @@ room Workshop {
             waitForMessage();
             egoSay("And Sligo, where Mum posted her last letter.");
             waitForMessage();
-            egoSay("Two people, two oceans apart, who went quiet in the same month.");
+            egoSay("They both went quiet in the same month.");
             return;
         case PickUp:
         case Pull:
-            egoSay("It stays on the wall until I've got somewhere to point it.");
+            egoSay("I need it on the wall.");
             return;
         }
     }
@@ -216,12 +216,12 @@ room Workshop {
         verb(int vrb, int objA, int objB) {
         case LookAt:
             if(tookPhoto) {
-                egoSay("A pale rectangle where the photograph was. It'll be back.");
+                egoSay("The wall is paler where the photograph was.");
                 return;
             }
             egoSay("Mum and Dad on the Singapore waterfront, 1911. The year they met.");
             waitForMessage();
-            egoSay("She's laughing at something he said. They look like they already know a secret.");
+            egoSay("She's laughing at something he said.");
             return;
         case PickUp:
             if(tookPhoto) {
@@ -236,7 +236,7 @@ room Workshop {
             startSound(ResRoom::pickupSnd);
             pickupObject(Inventory::photo, Inventory);
             setObjectState(photo, 1);
-            egoSay("Nani took this picture. Time it went travelling.");
+            egoSay("Nani took this picture. She'll know it.");
             return;
         }
     }
@@ -253,7 +253,7 @@ room Workshop {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Spare tubes, a jar of solder, and a tin of Mum's Assam I'm not allowed to open.");
+            egoSay("Spare tubes and solder. And Mum's tin of Assam, which I'm not allowed to open.");
             return;
         case Open:
         case PickUp:
@@ -261,10 +261,10 @@ room Workshop {
                 tookTube = 1;
                 startSound(ResRoom::pickupSnd);
                 pickupObject(Inventory::tube, Inventory);
-                egoSay("One type 80 rectifier, new in the carton. Maeve's wireless is about to have a good day.");
+                egoSay("One type 80 rectifier, new in the carton. That should fix Maeve's wireless.");
                 return;
             }
-            egoSay("She'd know. She always knows.");
+            egoSay("I don't need anything off the shelf right now.");
             return;
         }
     }

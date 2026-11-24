@@ -73,9 +73,9 @@ room Jantar {
         startSound(ResRoom::pickupSnd);
         pickupObject(Inventory::song, Inventory);
         if(gotCoil && gotBearing)
-            egoSay("The song, the coil and the bearing. Next stop, the bottom of the world.");
+            egoSay("That's all three. The song, the coil and the bearing. Next, New Zealand.");
         else
-            egoSay("Sa, Ga, Re, Pa, Ga, Sa. An answer, in six notes.");
+            egoSay("Sa, Ga, Re, Pa, Ga, Sa. Six notes.");
     }
 
     local script talkToNani() {
@@ -136,7 +136,7 @@ room Jantar {
                     actorSay(nani, "Home, away, and home again.");
                     break;
                 case 1:
-                    actorSay(nani, "From my grandmother, and hers. We were pearl traders once, before we were sensible.");
+                    actorSay(nani, "From my grandmother, and hers. We were pearl traders once, a long time ago.");
                     waitForMessage();
                     actorSay(nani, "A family that lives by the sea learns to be polite to it.");
                     break;
@@ -162,11 +162,11 @@ room Jantar {
             talkToNani();
             return;
         case LookAt:
-            egoSay("Small, straight-backed, and looking at me exactly the way Mum does when I say the set is nearly fixed.");
+            egoSay("Nani. She's small, and she sits very straight. She's looking at me the way Mum does.");
             return;
         case Push:
         case Pull:
-            egoSay("I would not survive it.");
+            egoSay("I wouldn't dare.");
             return;
         case GivenTo:
             if(objB == Inventory::photo) {
@@ -216,10 +216,10 @@ room Jantar {
         case LookAt:
             egoSay("The biggest sundial in the world. They say it's good to two seconds.");
             waitForMessage();
-            egoSay("Its shadow says a quarter to five. Nothing in Jaipur says ten past three, and I like the place for it.");
+            egoSay("Its shadow says a quarter to five.");
             return;
         case Use:
-            egoSay("It's in use. The sun's using it.");
+            egoSay("I can't move a sundial that size.");
             return;
         }
     }
@@ -236,7 +236,7 @@ room Jantar {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("A marble bowl the size of a bandstand, ruled like graph paper. A map of the sky you can walk around in.");
+            egoSay("A huge marble bowl with lines cut into it. It's a map of the sky.");
             return;
         }
     }
@@ -257,7 +257,7 @@ room Jantar {
             return;
         case Use:
         case PickUp:
-            egoSay("Not without being asked. And she hasn't asked.");
+            egoSay("It's Nani's. I'll leave it.");
             return;
         }
     }
@@ -274,7 +274,7 @@ room Jantar {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("The street, the bazaar, and the station.");
+            egoSay("The way out to the street.");
             return;
         case Use:
         case WalkTo:
@@ -315,7 +315,7 @@ room Jantar {
         unless(beenHere) {
             beenHere = 1;
             waitForActor(VAR_EGO);
-            egoSay("The Jantar Mantar. A whole garden of instruments for listening to the sky. No wonder she likes it here.");
+            egoSay("The Jantar Mantar. An observatory, two hundred years old. Nani comes here most afternoons.");
         }
     }
 }
