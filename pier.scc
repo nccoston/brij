@@ -18,8 +18,6 @@ room Pier {
     trans = 0;
 #include "graphics/rooms/pier_cycles.sch"
 
-    bit beenHere;
-
     // Brij hands over the telegram; Johannes knows the words from the signal.
     script showTelegramToJohannes() {
         cutscene(2) {
@@ -101,30 +99,11 @@ room Pier {
         cutscene(1) {
             try {
                 actorFace(johannes, VAR_EGO);
-                unless(metJohannes) {
-                    // he raps the family knock on the lid of his suitcase
-                    startSound(ResRoom::thumpSnd);
-                    delay(50);
-                    egoSay("That's our knock. Only Mum and Dad know that knock.");
-                    waitForMessage();
-                    actorSay(johannes, "Your father taught it to me before you were born. I'm Johannes.");
-                    waitForMessage();
-                    egoSay("Johannes! Dad's oldest friend. He talks about you all the time.");
-                    waitForMessage();
-                    actorSay(johannes, "He wrote to me in March. If the bells ever start, he said, go and find Brij.");
-                    waitForMessage();
-                    metJohannes = 1;
-                    setObjectName(johannesObj, "Johannes");
-                } else {
-                    actorSay(johannes, "Brij.");
-                    waitForMessage();
-                }
+                actorSay(johannes, "Brij.");
+                waitForMessage();
             } override {
-                if(VAR_OVERRIDE) {
+                if(VAR_OVERRIDE)
                     actorSay(0xFF, "");
-                    metJohannes = 1;
-                    setObjectName(johannesObj, "Johannes");
-                }
             }
         }
 
@@ -209,16 +188,12 @@ room Pier {
     }
 
     object johannesObj {
-        name = "man with a suitcase";
+        name = "Johannes";
         verb(int vrb, int objA, int objB) {
         case TalkTo:
             talkToJohannes();
             return;
         case LookAt:
-            unless(metJohannes) {
-                egoSay("A man with a suitcase receiver and a spool of wire."); waitForMessage(); egoSay("He has been here every night this week.");
-                return;
-            }
             egoSay("Johannes, Dad's oldest friend. He hears the signal too.");
             return;
         case PickUp:
@@ -434,6 +409,34 @@ room Pier {
         ResRoom::playMusic(ResRoom::pierMusic);
         ResRoom::playAmbience(ResRoom::wavesSnd);
         actorObject[johannes] = johannesObj;
+        unless(metJohannes) {
+            // The knock on the shop door was his. He is waiting outside it,
+            // and when they have met he goes back to his receiver.
+            putActorAt(johannes, 100, 122, Pier);
+            animateActor(johannes, FACE_WEST);
+            putActorAt(VAR_EGO, 26, 104, Pier);
+            cutscene(2) {
+                walkActorTo(VAR_EGO, 62, 118);
+                waitForActor(VAR_EGO);
+                actorFace(VAR_EGO, johannes);
+                actorFace(johannes, VAR_EGO);
+                egoSay("That was our knock. Who are you?");
+                waitForMessage();
+                actorSay(johannes, "Your father taught it to me before you were born. I'm Johannes.");
+                waitForMessage();
+                egoSay("Johannes! Dad's oldest friend. He talks about you all the time.");
+                waitForMessage();
+                actorSay(johannes, "He wrote to me in March. If the bells ever start, he said, go and find Brij.");
+                waitForMessage();
+                actorSay(johannes, "My receiver is set up by the lamp post. Come and listen.");
+                waitForMessage();
+                walkActorTo(johannes, 208, 124);
+                waitForActor(johannes);
+                animateActor(johannes, johannes_anim_listen);
+            }
+            metJohannes = 1;
+            return;
+        }
         putActorAt(johannes, 208, 124, Pier);
         animateActor(johannes, johannes_anim_listen);
         if(gPlace != PLACE_HOME) {
@@ -445,10 +448,5 @@ room Pier {
         }
         putActorAt(VAR_EGO, 26, 104, Pier);
         walkActorTo(VAR_EGO, 72, 120);
-        unless(beenHere) {
-            beenHere = 1;
-            waitForActor(VAR_EGO);
-            egoSay("He's there again. Same spot as last night.");
-        }
     }
 }

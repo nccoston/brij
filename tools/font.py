@@ -129,6 +129,14 @@ g("\x02", "..###../..###../..###../..###../#######/.#####./..###../...#...")
 g("\x03", "...#.../..###../.#####./#######/..###../..###../..###../..###..")
 g("\x01", "#####/#####/#####/#####/#####/#####/#####")
 
+# The engine draws its own menu (F5) and pause bar in font number 1, which is
+# this font. The menu needs four more shapes: a piece of slider track (sixteen
+# make one slider), the slider's knob, and the arrows that scroll saved games.
+g("\x0b", "..../..../..../####/..../..../....")
+g("\x0c", ".##./####/####/####/####/####/.##.")
+g("\x18", "...#.../..###../.#####./#######/..###../..###../..###..")
+g("\x19", "..###../..###../..###../#######/.#####./..###../...#...")
+
 def glyph_canvas(ch, outline):
     rows = G.get(ch)
     if rows is None:

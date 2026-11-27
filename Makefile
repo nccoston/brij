@@ -19,8 +19,8 @@ SRCS = common.scc verbs.scc dialog.scc actors.scc inventory.scc workshop.scc pie
        map.scc merida.scc cenote.scc pub.scc cairn.scc study.scc factory.scc cable.scc \
        jantar.scc cove.scc cave.scc seabed.scc office.scc party.scc ending.scc fight.scc rail.scc bike.scc flight.scc
 OBJS = $(SRCS:.scc=.roobj)
-CHARS = vera-gui.char talk.char ui.char
-SOUNS = title_mystery.soun voyage_theme.soun ending_theme.soun workshop_night.soun \
+CHARS = talk.char ui.char
+SOUNS = knock.soun title_mystery.soun voyage_theme.soun ending_theme.soun workshop_night.soun \
         pier_nocturne.soun yucatan.soun ireland.soun cities.soun singapore.soun jaipur.soun \
         storm_music.soun finale.soun chase.soun waves.soun storm.soun drips.soun pubfire.soun \
         radio_tune.soun signal.soun door.soun pickup.soun wire.soun pencil.soun telegraph.soun \

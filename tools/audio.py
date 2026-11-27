@@ -79,6 +79,27 @@ def bell(freq, seconds=1.6):
         out[i] = int(9000 * attack * v)
     return out
 
+# The family knock: one recorded knock on a door (audio/knock.mp3) laid down
+# seven times in a rhythm nobody would knock by accident. Three quick, two
+# slow, two quick. (Seconds from the start, and how hard.)
+KNOCK = ((0.00, 1.0), (0.16, 0.8), (0.32, 0.9),
+         (0.90, 1.0), (1.36, 1.0),
+         (2.00, 0.9), (2.16, 1.0))
+
+def family_knock():
+    one = trim(decode(os.path.join(SRC, "knock.mp3")))[:int(RATE * 0.30)]
+    fade = int(RATE * 0.05)
+    for i in range(fade):
+        one[len(one) - 1 - i] = one[len(one) - 1 - i] * i // fade
+    total = array.array("l", [0]) * (int(RATE * KNOCK[-1][0]) + len(one))
+    for at, hard in KNOCK:
+        start = int(RATE * at)
+        for i, v in enumerate(one):
+            total[start + i] += int(v * hard)
+    a = array.array("h", (max(-32000, min(32000, v)) for v in total))
+    write_voc(os.path.join(OUT, "knock.voc"), to_u8(a, 1.0))
+    print("%-16s %6.1fs, %d knocks" % ("knock", len(a) / RATE, len(KNOCK)))
+
 def synth():
     for name, freq in NOTES.items():
         write_voc(os.path.join(OUT, "bell_%s.voc" % name), to_u8(bell(freq), 0.85))
@@ -156,6 +177,7 @@ def main():
             a = decode(os.path.join(SRC, "song", "%s_%s.wav" % (voice, note)))
             write_voc(os.path.join(OUT, "%s_%s.voc" % (voice, note)), to_u8(a, 0.90))
     print("%-16s cut from the takes" % "sung notes")
+    family_knock()
     synth()
 
 if __name__ == "__main__":

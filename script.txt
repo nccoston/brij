@@ -1,6 +1,6 @@
 BRIJ AND THE LONG WAVE: every line of text in the game
 
-759 lines, about 6675 words.
+761 lines, about 6695 words.
 
 HOW TO EDIT
   Change the words after the speaker's name. Leave the [ID] at the start of the line alone.
@@ -92,15 +92,18 @@ THE WORKSHOP, Santa Monica
  [WRK-043] BRIJ: Dad's last telegram. I've read it so many times the paper's gone soft.
 
   -- Look at: door --
- [WRK-045] BRIJ: The stairs down to the pier.
+ [WRK-045] BRIJ: Somebody knocked at the shop door, down these stairs. Our knock.
+ [WRK-046] BRIJ: The stairs down to the pier.
 
   -- Close: door --
- [WRK-046] BRIJ: It is closed.
+ [WRK-047] BRIJ: It is closed.
 
   -- arriving --
- [WRK-047] BRIJ: Santa Monica. October, 1936.
- [WRK-048] BRIJ: Mum and Dad have been missing for six months.
- [WRK-049] BRIJ: And every night at ten past three, my set picks up bells.
+ [WRK-048] BRIJ: Santa Monica. October, 1936.
+ [WRK-049] BRIJ: Mum and Dad have been missing for six months.
+ [WRK-050] BRIJ: And every night at ten past three, my set picks up bells.
+ [WRK-051] BRIJ: That's our knock. Only Mum and Dad know that knock.
+ [WRK-052] BRIJ: It came from the shop door, down the stairs.
 
   -- names of things you can point at --
  [WRK-001] THING: radio set
@@ -134,93 +137,90 @@ THE PIER, Santa Monica
  [PIER-012] JOHANNES: Then mind who you hit. I'll keep listening here.
 
   -- scene: talkToJohannes --
- [PIER-013] BRIJ: That's our knock. Only Mum and Dad know that knock.
- [PIER-014] JOHANNES: Your father taught it to me before you were born. I'm Johannes.
- [PIER-015] BRIJ: Johannes! Dad's oldest friend. He talks about you all the time.
- [PIER-016] JOHANNES: He wrote to me in March. If the bells ever start, he said, go and find Brij.
- [PIER-018] JOHANNES: Brij.
- [PIER-020] BRIJ (choice): What are you listening for?
- [PIER-021] BRIJ (choice): Mum and Dad have been gone since March.
- [PIER-022] BRIJ (choice): I need more wire for my antenna.
- [PIER-023] BRIJ (choice): The signal is a position. In the Yucatan.
- [PIER-024] BRIJ (choice): I'll leave you to it.
- [PIER-025] JOHANNES: The same thing you are. Ten past three, every night.
- [PIER-026] JOHANNES: It sounds like bells. It comes from the south-east, a long way off.
- [PIER-027] JOHANNES: I know. His last letter to me came from the Yucatan.
- [PIER-028] JOHANNES: And that is where the bells are coming from.
- [PIER-029] JOHANNES: There's two hundred feet on that spool, and it's yours.
- [PIER-030] JOHANNES: But first show me the last thing your father sent you.
- [PIER-031] JOHANNES: Then we're going.
- [PIER-032] JOHANNES: There's a freighter out of San Pedro on Thursday, at dawn.
- [PIER-033] BRIJ: Thursday.
- [PIER-034] JOHANNES: Keep listening.
+ [PIER-013] JOHANNES: Brij.
+ [PIER-014] BRIJ (choice): What are you listening for?
+ [PIER-015] BRIJ (choice): Mum and Dad have been gone since March.
+ [PIER-016] BRIJ (choice): I need more wire for my antenna.
+ [PIER-017] BRIJ (choice): The signal is a position. In the Yucatan.
+ [PIER-018] BRIJ (choice): I'll leave you to it.
+ [PIER-019] JOHANNES: The same thing you are. Ten past three, every night.
+ [PIER-020] JOHANNES: It sounds like bells. It comes from the south-east, a long way off.
+ [PIER-021] JOHANNES: I know. His last letter to me came from the Yucatan.
+ [PIER-022] JOHANNES: And that is where the bells are coming from.
+ [PIER-023] JOHANNES: There's two hundred feet on that spool, and it's yours.
+ [PIER-024] JOHANNES: But first show me the last thing your father sent you.
+ [PIER-025] JOHANNES: Then we're going.
+ [PIER-026] JOHANNES: There's a freighter out of San Pedro on Thursday, at dawn.
+ [PIER-027] BRIJ: Thursday.
+ [PIER-028] JOHANNES: Keep listening.
 
-  -- Look at: man with a suitcase --
- [PIER-036] BRIJ: A man with a suitcase receiver and a spool of wire.
- [PIER-037] BRIJ: Johannes, Dad's oldest friend. He hears the signal too.
+  -- Look at: Johannes --
+ [PIER-030] BRIJ: Johannes, Dad's oldest friend. He hears the signal too.
 
-  -- Pick up / Push / Pull: man with a suitcase --
- [PIER-038] BRIJ: He's bigger than he looks.
+  -- Pick up / Push / Pull: Johannes --
+ [PIER-031] BRIJ: He's bigger than he looks.
 
-  -- Give something to: man with a suitcase --
- [PIER-039] JOHANNES: I've read it. Keep it close.
- [PIER-040] JOHANNES: Hold on to that. You'll need it before I do.
+  -- Give something to: Johannes --
+ [PIER-032] JOHANNES: I've read it. Keep it close.
+ [PIER-033] JOHANNES: Hold on to that. You'll need it before I do.
 
   -- Look at: boardwalk to town --
- [PIER-042] BRIJ: The boardwalk into town. The streetcar goes on to San Pedro harbour.
+ [PIER-035] BRIJ: The boardwalk into town. The streetcar goes on to San Pedro harbour.
 
   -- Walk to / Use: boardwalk to town --
- [PIER-043] BRIJ: Nothing in town is open at three in the morning.
+ [PIER-036] BRIJ: Nothing in town is open at three in the morning.
 
   -- Look at: moon --
- [PIER-045] BRIJ: Nearly full. Mum and Dad can see the same moon, wherever they are.
+ [PIER-038] BRIJ: Nearly full. Mum and Dad can see the same moon, wherever they are.
 
   -- Pick up: moon --
- [PIER-046] BRIJ: Dad promised it to me when I was six. I'm still waiting.
+ [PIER-039] BRIJ: Dad promised it to me when I was six. I'm still waiting.
 
   -- Look at: lamp post --
- [PIER-048] BRIJ: My antenna wire is tied to the top of it now.
- [PIER-049] BRIJ: The only light at this end of the pier.
+ [PIER-041] BRIJ: My antenna wire is tied to the top of it now.
+ [PIER-042] BRIJ: The only light at this end of the pier.
 
   -- Push / Pull: lamp post --
- [PIER-050] BRIJ: It's bolted down.
+ [PIER-043] BRIJ: It's bolted down.
 
   -- Look at: suitcase receiver --
- [PIER-052] BRIJ: A receiver built into a suitcase. It's a better set than mine.
+ [PIER-045] BRIJ: A receiver built into a suitcase. It's a better set than mine.
 
   -- Use / Pick up / Open: suitcase receiver --
- [PIER-053] BRIJ: Not without asking.
+ [PIER-046] BRIJ: Not without asking.
 
   -- Look at: shop door --
- [PIER-055] BRIJ: Home. The shop downstairs, the workshop up.
+ [PIER-048] BRIJ: Home. The shop downstairs, the workshop up.
 
   -- Look at: sign --
- [PIER-057] BRIJ: Santa Monica Pier. The end of Route 66.
+ [PIER-050] BRIJ: Santa Monica Pier. The end of Route 66.
 
   -- Push / Pull: sign --
- [PIER-058] BRIJ: It's the city's sign. I'll leave it alone.
+ [PIER-051] BRIJ: It's the city's sign. I'll leave it alone.
 
   -- Look at: Pacific --
- [PIER-060] BRIJ: The Pacific. The signal comes from the other way, over the land to the south-east.
- [PIER-061] BRIJ: Dad said stay away from the water. He didn't say which water.
+ [PIER-053] BRIJ: The Pacific. The signal comes from the other way, over the land to the south-east.
+ [PIER-054] BRIJ: Dad said stay away from the water. He didn't say which water.
 
   -- Use / Pick up: Pacific --
- [PIER-062] BRIJ: I've no use for sea water.
+ [PIER-055] BRIJ: I've no use for sea water.
 
   -- arriving --
- [PIER-063] BRIJ: He's there again. Same spot as last night.
+ [PIER-056] BRIJ: That was our knock. Who are you?
+ [PIER-057] JOHANNES: Your father taught it to me before you were born. I'm Johannes.
+ [PIER-058] BRIJ: Johannes! Dad's oldest friend. He talks about you all the time.
+ [PIER-059] JOHANNES: He wrote to me in March. If the bells ever start, he said, go and find Brij.
+ [PIER-060] JOHANNES: My receiver is set up by the lamp post. Come and listen.
 
   -- names of things you can point at --
- [PIER-017] THING: Johannes
- [PIER-019] THING: Johannes
- [PIER-035] THING: man with a suitcase
- [PIER-041] THING: boardwalk to town
- [PIER-044] THING: moon
- [PIER-047] THING: lamp post
- [PIER-051] THING: suitcase receiver
- [PIER-054] THING: shop door
- [PIER-056] THING: sign
- [PIER-059] THING: Pacific
+ [PIER-029] THING: Johannes
+ [PIER-034] THING: boardwalk to town
+ [PIER-037] THING: moon
+ [PIER-040] THING: lamp post
+ [PIER-044] THING: suitcase receiver
+ [PIER-047] THING: shop door
+ [PIER-049] THING: sign
+ [PIER-052] THING: Pacific
 
 
 ==============================================================================

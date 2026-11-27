@@ -241,6 +241,7 @@ room ResRoom @ 26 {
     sound tuneSnd;
     sound signalSnd;
     sound doorSnd;
+    sound knockSnd;
     sound pickupSnd;
     sound wireSnd;
     sound pencilSnd;

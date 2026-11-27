@@ -36,7 +36,7 @@ There are four ancient **bell-stones**, each with four bronze bars, in the Yucat
 
 0. **The opening.** After the title, with no input: the four stones ring one after another (cenote, Carrowmore, the seabed off Singapore, the sea cave), one caption each, ending "When nobody answers them, the sea rises." The player knows the premise before Brij does, so nobody has to explain it at length later.
 1. **Act I: Santa Monica.** Workshop and pier. Telegram, Johannes, wire, antenna, decode. Ends with the path choice.
-   - **Johannes** is Dad's oldest friend. Brij knows him from Dad's stories but has never met him. He proves who he is by rapping the family knock code on his suitcase. He is named for a real friend of the author; he has no surname and no stated nationality.
+   - **Johannes** is Dad's oldest friend. Brij knows him from Dad's stories but has never met him. The game's first event is his knock on the shop door: the family knock (seven knocks: three quick, two slow, two quick), which Brij believes only Mum and Dad know. Brij goes down and finds him outside the door; then Johannes walks back to his receiver by the lamp post. He is named for a real friend of the author; he has no surname and no stated nationality.
    - After the end-of-act card, a short scene in **Hollister's office** in Detroit: he has found three stones, wants the fourth so he can speak to every wireless set on Earth, and orders the family followed.
 2. **The choice.** Johannes asks how Brij means to do this:
    - **Team:** Johannes comes along. He is in every room, gives hints when spoken to, and solves one problem per place in his own way.
@@ -113,11 +113,12 @@ North star: the VGA look of Fate of Atlantis and Last Crusade. Painted backgroun
 
 **Panel grid.** Sentence strip y 144-151. Verbs 3x3 cells of 48x16 from x 0. Scroll arrows x 144-159. Inventory 4x2 cells of 40x24 from x 160. Everything sits on an 8-pixel grid.
 
-**Sound.** Music and effects were generated with ElevenLabs. SCUMM v6 digital sound is 8-bit Sound Blaster audio and does not loop, so `ResRoom::soundWatch` restarts the current music and ambience when they end. Rooms call `ResRoom::playMusic(snd)` and `ResRoom::playAmbience(snd)` on entry. Title: a slow, smoky 1936 big-band mystery. Map: a small ocean-liner salon orchestra, gentle and wistful. Each region has its own gentle loop. Ending: a celebration. The three scenes with no verbs share one chase tune (`chaseMusic`: a fast matinee-serial chase for a small period orchestra), so that each place's own music starts fresh when Brij arrives; a second take is kept in `audio/spares/chase_b.mp3`.
+**Sound.** Music and effects were generated with ElevenLabs. SCUMM v6 digital sound is 8-bit Sound Blaster audio and does not loop, so `ResRoom::soundWatch` restarts the current music and ambience when they end. Rooms call `ResRoom::playMusic(snd)` and `ResRoom::playAmbience(snd)` on entry. Title: a hushed mystery for celesta, harp and low strings, with a far-off bell (it plays on through the opening and stops dead at the knock on the shop door). Map: a small ocean-liner salon orchestra, gentle and wistful. Each region has its own gentle loop. Ending: a celebration. The three scenes with no verbs share one chase tune (`chaseMusic`: a fast matinee-serial chase for a small period orchestra), so that each place's own music starts fresh when Brij arrives; a second take is kept in `audio/spares/chase_b.mp3`.
 
 ## Technical notes
 
 - 320x200. Rooms are 320x144, the interface takes the bottom 56 lines.
+- The engine's own pause bar, quit question and F5 menu take their colours from `VAR_GUI_COLORS` (set in `common.scc`), which points at the interface slots of the palette, so they match the verb panel in every room.
 - Room changes go through `ResRoom::goRoom(dest)` (fade to black, switch, fade in). Playable rooms start with `ResRoom::enterPlace()`.
 - Each room places its own people in its entry script and points `actorObject[who]` at the object that answers verbs for them. Giving (or using) an item on a person calls the `GivenTo` verb on that object.
 - People behind counters ignore walk boxes and are clipped by z-plane 1 (`mask` rectangles in `tools/art.py`).
@@ -174,6 +175,7 @@ Boot parameters (`scummvm -b N brij`):
 | 1 | the workshop, skipping title and intro |
 | 3 | the opening (the four stones), then the workshop |
 | 2 | the end-of-act card |
+| 4 | out of the shop door for the first time: Johannes is waiting |
 | 9 | the pier, ready for the end of Act I |
 | P25 | the handcar chase |
 | P26 | the bicycle chase |

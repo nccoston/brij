@@ -181,23 +181,35 @@
 },
 "WRK-045": {
 "file": "workshop.scc",
-"text": "The stairs down to the pier."
+"text": "Somebody knocked at the shop door, down these stairs. Our knock."
 },
 "WRK-046": {
 "file": "workshop.scc",
-"text": "It is closed."
+"text": "The stairs down to the pier."
 },
 "WRK-047": {
 "file": "workshop.scc",
-"text": "Santa Monica. October, 1936."
+"text": "It is closed."
 },
 "WRK-048": {
 "file": "workshop.scc",
-"text": "Mum and Dad have been missing for six months."
+"text": "Santa Monica. October, 1936."
 },
 "WRK-049": {
 "file": "workshop.scc",
+"text": "Mum and Dad have been missing for six months."
+},
+"WRK-050": {
+"file": "workshop.scc",
 "text": "And every night at ten past three, my set picks up bells."
+},
+"WRK-051": {
+"file": "workshop.scc",
+"text": "That's our knock. Only Mum and Dad know that knock."
+},
+"WRK-052": {
+"file": "workshop.scc",
+"text": "It came from the shop door, down the stairs."
 },
 "PIER-001": {
 "file": "pier.scc",
@@ -249,207 +261,195 @@
 },
 "PIER-013": {
 "file": "pier.scc",
-"text": "That's our knock. Only Mum and Dad know that knock."
+"text": "Brij."
 },
 "PIER-014": {
 "file": "pier.scc",
-"text": "Your father taught it to me before you were born. I'm Johannes."
+"text": "What are you listening for?"
 },
 "PIER-015": {
 "file": "pier.scc",
-"text": "Johannes! Dad's oldest friend. He talks about you all the time."
+"text": "Mum and Dad have been gone since March."
 },
 "PIER-016": {
 "file": "pier.scc",
-"text": "He wrote to me in March. If the bells ever start, he said, go and find Brij."
+"text": "I need more wire for my antenna."
 },
 "PIER-017": {
 "file": "pier.scc",
-"text": "Johannes"
+"text": "The signal is a position. In the Yucatan."
 },
 "PIER-018": {
 "file": "pier.scc",
-"text": "Brij."
+"text": "I'll leave you to it."
 },
 "PIER-019": {
 "file": "pier.scc",
-"text": "Johannes"
+"text": "The same thing you are. Ten past three, every night."
 },
 "PIER-020": {
 "file": "pier.scc",
-"text": "What are you listening for?"
+"text": "It sounds like bells. It comes from the south-east, a long way off."
 },
 "PIER-021": {
 "file": "pier.scc",
-"text": "Mum and Dad have been gone since March."
+"text": "I know. His last letter to me came from the Yucatan."
 },
 "PIER-022": {
 "file": "pier.scc",
-"text": "I need more wire for my antenna."
+"text": "And that is where the bells are coming from."
 },
 "PIER-023": {
 "file": "pier.scc",
-"text": "The signal is a position. In the Yucatan."
+"text": "There's two hundred feet on that spool, and it's yours."
 },
 "PIER-024": {
 "file": "pier.scc",
-"text": "I'll leave you to it."
+"text": "But first show me the last thing your father sent you."
 },
 "PIER-025": {
 "file": "pier.scc",
-"text": "The same thing you are. Ten past three, every night."
+"text": "Then we're going."
 },
 "PIER-026": {
 "file": "pier.scc",
-"text": "It sounds like bells. It comes from the south-east, a long way off."
+"text": "There's a freighter out of San Pedro on Thursday, at dawn."
 },
 "PIER-027": {
 "file": "pier.scc",
-"text": "I know. His last letter to me came from the Yucatan."
+"text": "Thursday."
 },
 "PIER-028": {
 "file": "pier.scc",
-"text": "And that is where the bells are coming from."
+"text": "Keep listening."
 },
 "PIER-029": {
 "file": "pier.scc",
-"text": "There's two hundred feet on that spool, and it's yours."
+"text": "Johannes"
 },
 "PIER-030": {
 "file": "pier.scc",
-"text": "But first show me the last thing your father sent you."
+"text": "Johannes, Dad's oldest friend. He hears the signal too."
 },
 "PIER-031": {
 "file": "pier.scc",
-"text": "Then we're going."
+"text": "He's bigger than he looks."
 },
 "PIER-032": {
 "file": "pier.scc",
-"text": "There's a freighter out of San Pedro on Thursday, at dawn."
+"text": "I've read it. Keep it close."
 },
 "PIER-033": {
 "file": "pier.scc",
-"text": "Thursday."
+"text": "Hold on to that. You'll need it before I do."
 },
 "PIER-034": {
 "file": "pier.scc",
-"text": "Keep listening."
+"text": "boardwalk to town"
 },
 "PIER-035": {
 "file": "pier.scc",
-"text": "man with a suitcase"
+"text": "The boardwalk into town. The streetcar goes on to San Pedro harbour."
 },
 "PIER-036": {
 "file": "pier.scc",
-"text": "A man with a suitcase receiver and a spool of wire."
+"text": "Nothing in town is open at three in the morning."
 },
 "PIER-037": {
 "file": "pier.scc",
-"text": "Johannes, Dad's oldest friend. He hears the signal too."
+"text": "moon"
 },
 "PIER-038": {
 "file": "pier.scc",
-"text": "He's bigger than he looks."
+"text": "Nearly full. Mum and Dad can see the same moon, wherever they are."
 },
 "PIER-039": {
 "file": "pier.scc",
-"text": "I've read it. Keep it close."
+"text": "Dad promised it to me when I was six. I'm still waiting."
 },
 "PIER-040": {
 "file": "pier.scc",
-"text": "Hold on to that. You'll need it before I do."
+"text": "lamp post"
 },
 "PIER-041": {
 "file": "pier.scc",
-"text": "boardwalk to town"
+"text": "My antenna wire is tied to the top of it now."
 },
 "PIER-042": {
 "file": "pier.scc",
-"text": "The boardwalk into town. The streetcar goes on to San Pedro harbour."
+"text": "The only light at this end of the pier."
 },
 "PIER-043": {
 "file": "pier.scc",
-"text": "Nothing in town is open at three in the morning."
+"text": "It's bolted down."
 },
 "PIER-044": {
 "file": "pier.scc",
-"text": "moon"
+"text": "suitcase receiver"
 },
 "PIER-045": {
 "file": "pier.scc",
-"text": "Nearly full. Mum and Dad can see the same moon, wherever they are."
+"text": "A receiver built into a suitcase. It's a better set than mine."
 },
 "PIER-046": {
 "file": "pier.scc",
-"text": "Dad promised it to me when I was six. I'm still waiting."
+"text": "Not without asking."
 },
 "PIER-047": {
 "file": "pier.scc",
-"text": "lamp post"
+"text": "shop door"
 },
 "PIER-048": {
 "file": "pier.scc",
-"text": "My antenna wire is tied to the top of it now."
+"text": "Home. The shop downstairs, the workshop up."
 },
 "PIER-049": {
 "file": "pier.scc",
-"text": "The only light at this end of the pier."
+"text": "sign"
 },
 "PIER-050": {
 "file": "pier.scc",
-"text": "It's bolted down."
+"text": "Santa Monica Pier. The end of Route 66."
 },
 "PIER-051": {
 "file": "pier.scc",
-"text": "suitcase receiver"
+"text": "It's the city's sign. I'll leave it alone."
 },
 "PIER-052": {
 "file": "pier.scc",
-"text": "A receiver built into a suitcase. It's a better set than mine."
+"text": "Pacific"
 },
 "PIER-053": {
 "file": "pier.scc",
-"text": "Not without asking."
+"text": "The Pacific. The signal comes from the other way, over the land to the south-east."
 },
 "PIER-054": {
 "file": "pier.scc",
-"text": "shop door"
+"text": "Dad said stay away from the water. He didn't say which water."
 },
 "PIER-055": {
 "file": "pier.scc",
-"text": "Home. The shop downstairs, the workshop up."
+"text": "I've no use for sea water."
 },
 "PIER-056": {
 "file": "pier.scc",
-"text": "sign"
+"text": "That was our knock. Who are you?"
 },
 "PIER-057": {
 "file": "pier.scc",
-"text": "Santa Monica Pier. The end of Route 66."
+"text": "Your father taught it to me before you were born. I'm Johannes."
 },
 "PIER-058": {
 "file": "pier.scc",
-"text": "It's the city's sign. I'll leave it alone."
+"text": "Johannes! Dad's oldest friend. He talks about you all the time."
 },
 "PIER-059": {
 "file": "pier.scc",
-"text": "Pacific"
+"text": "He wrote to me in March. If the bells ever start, he said, go and find Brij."
 },
 "PIER-060": {
 "file": "pier.scc",
-"text": "The Pacific. The signal comes from the other way, over the land to the south-east."
-},
-"PIER-061": {
-"file": "pier.scc",
-"text": "Dad said stay away from the water. He didn't say which water."
-},
-"PIER-062": {
-"file": "pier.scc",
-"text": "I've no use for sea water."
-},
-"PIER-063": {
-"file": "pier.scc",
-"text": "He's there again. Same spot as last night."
+"text": "My receiver is set up by the lamp post. Come and listen."
 },
 "OFF-001": {
 "file": "office.scc",

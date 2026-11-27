@@ -795,6 +795,22 @@ def goon_walk_frames():
         frames["walk_%02d" % i] = shrink(rows, mask, box, scale, DANCE_W, DANCE_H, anchor="head" if i >= 4 else "torso")
     return frames
 
+def johannes_walk_frames():
+    """Johannes on the move: four walking pictures seen from the side
+    (paintings/johannes_walk.png, one row facing right; the fifth figure,
+    standing, sets the size, and the sixth, knocking, is not used yet)."""
+    rows = decode(os.path.join(P, "johannes_walk.png"))
+    blobs = find_blobs(rows, 6)
+    assert len(blobs) == 6, "johannes walk sheet: expected 6 figures, got %d" % len(blobs)
+    feet = max(b[0][3] for b in blobs)
+    stand = blobs[4][0]
+    scale = JOHANNES_HEIGHT / (stand[3] - stand[1])
+    frames = {}
+    for i, (box, mask) in enumerate(blobs[:4]):
+        box = (box[0], box[1], box[2], feet)
+        frames["walk_%02d" % i] = shrink(rows, mask, box, scale, SPRITE_W, SPRITE_H, anchor="torso")
+    return frames
+
 def build_johannes():
     rows = decode(os.path.join(P, "johannes_sheet.png"))
     grid, mask = find_figures(rows)
@@ -813,6 +829,7 @@ def build_johannes():
     frames["talk_E_00"] = graft_head(frames["stand_E"], get(1, True), rows=17)
     frames["talk_S_00"] = graft_head(frames["stand_S"], get(3, False), rows=17)
     frames.update(dance_frames("johannes"))
+    frames.update(johannes_walk_frames())
     # Hollister's man only appears on the Fists path, where Johannes stays at
     # home, so the two of them share Johannes's 31 colours.
     goon = fight_frames("goon")

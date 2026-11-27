@@ -59,7 +59,7 @@ room EndCard {
 room ResRoom {
 
     // the GUI uses the first charset, so force its address
-    chset chset1 @ 1 = "vera-gui.char";
+    chset chset1 @ 1 = "ui.char";
     chset chtest = "talk.char";
     chset dialogCharset = "ui.char";
 
@@ -84,6 +84,7 @@ room ResRoom {
     sound tuneSnd = "radio_tune.soun";
     sound signalSnd = "signal.soun";
     sound doorSnd = "door.soun";
+    sound knockSnd = "knock.soun";
     sound pickupSnd = "pickup.soun";
     sound wireSnd = "wire.soun";
     sound pencilSnd = "pencil.soun";
@@ -891,11 +892,16 @@ room ResRoom {
         VAR_CUTSCENEEXIT_KEY = 27;   // Esc
 
         VAR_GAME_VERSION = 0;
-        VAR_GUI_COLORS[0] = [ 0x00, 0x00, 0x43, 0x00, 0xD7, 0x34, 0x52, 0x90, 0x00, 0x6A,
-                              0x06, 0x1A, 0xD5, 0xE5, 0xE3, 0xE5, 0xE3, 0xE5, 0xE3, 0xE5,
-                              0xE3, 0x00, 0x00, 0x00, 0x00, 0x14, 0xD7, 0xE5, 0xE3, 0xE5,
-                              0xE3, 0x37, 0x1C, 0xE5, 0xE3, 0xE5, 0xE3, 0x14, 0xD7, 0xE5,
-                              0xE3, 0xE5, 0xE3, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 ];
+        // The colours of the engine's own pause bar, quit question and menu.
+        // They are slots in the interface's part of the palette (1 to 15, the
+        // same in every room): 13 the verb panel's brown, 14 its dark edge,
+        // 15 its lettering, 6 the highlight. Entries 25 to 48 are the four
+        // banners (text, fill, top, bottom, left, right); the rest is the menu.
+        VAR_GUI_COLORS[0] = [ 0x00, 0x00, 0x0F, 0x00, 0x0D, 0x0F, 0x06, 0x0E, 0x00, 0x0E,
+                              0x0F, 0x06, 0x0E, 0x0F, 0x0E, 0x0F, 0x0E, 0x0F, 0x0E, 0x0F,
+                              0x0E, 0x00, 0x00, 0x00, 0x00, 0x0F, 0x0D, 0x0F, 0x0E, 0x0F,
+                              0x0E, 0x0F, 0x0D, 0x0F, 0x0E, 0x0F, 0x0E, 0x0F, 0x0D, 0x0F,
+                              0x0E, 0x0F, 0x0E, 0x0F, 0x0D, 0x0F, 0x0E, 0x0F, 0x0E, 0x00 ];
 
         VAR_DEBUG_PASSWORD[0] = "";
 
@@ -961,6 +967,7 @@ room ResRoom {
         // Boot parameters for testing (scummvm -b N brij):
         //   1        the workshop, skipping title and intro
         //   2        the end-of-act card
+        //   4        out of the shop door for the first time: Johannes is waiting
         //   9        the pier, ready for the end of Act One
         //   1000+    the same numbers plus 1000: the game plays itself (P09 for a whole path)
         //   P00+N    jump into the later game on path P (1 team, 2 wits, 3 fists):
@@ -982,6 +989,15 @@ room ResRoom {
         if(bootParam == 2) {
             screenEffect(0);
             startRoom(EndCard);
+            return;
+        }
+        if(bootParam == 4) {
+            // just after the knock: Brij comes out of the shop door
+            Verbs::setupVerbs();
+            Actors::setupActors();
+            Workshop::initedGame = 1;
+            screenEffect(0);
+            startRoom(Pier);
             return;
         }
         if(bootParam >= 1000) {

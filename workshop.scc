@@ -303,6 +303,10 @@ room Workshop {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
+            unless(Pier::metJohannes) {
+                egoSay("Somebody knocked at the shop door, down these stairs. Our knock.");
+                return;
+            }
             egoSay("The stairs down to the pier.");
             return;
         case Open:
@@ -339,17 +343,14 @@ room Workshop {
         ResRoom::overhead();
         ResRoom::fadeIn();
         ResRoom::playAmbience(0);
-        ResRoom::playMusic(ResRoom::workshopMusic);
+        // the first time, the title's tune carries on until the knock
+        if(initedGame) ResRoom::playMusic(ResRoom::workshopMusic);
         unless(initedGame) {
             initedGame = 1;
             Verbs::setupVerbs();
             Actors::setupActors();
             putActorAt(VAR_EGO, 180, 128, Workshop);
-            if(skipIntro) {
-                Verbs::showVerbs(1);
-                return;
-            }
-            cutscene(2) {
+            unless(skipIntro) cutscene(2) {
                 try {
                     delay(40);
                     egoSay("Santa Monica. October, 1936.");
@@ -363,6 +364,22 @@ room Workshop {
                         actorSay(0xFF, "");
                 }
             }
+            // Somebody raps the family knock on the shop door, at the foot of
+            // the stairs. The music stops for it, and Escape does not skip
+            // it: this is where the story starts.
+            cutscene(1) {
+                ResRoom::playMusic(0);
+                delay(50);
+                startSound(ResRoom::knockSnd);
+                delay(90);
+                animateActor(VAR_EGO, FACE_EAST);
+                delay(80);
+                egoSay("That's our knock. Only Mum and Dad know that knock.");
+                waitForMessage();
+                egoSay("It came from the shop door, down the stairs.");
+                waitForMessage();
+            }
+            ResRoom::playMusic(ResRoom::workshopMusic);
             Verbs::showVerbs(1);
             return;
         }
