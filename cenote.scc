@@ -2,6 +2,7 @@
 
 #include <scummVars6.s>
 #include "common.sch"
+#include "workshop.sch"
 #include "verbs.sch"
 #include "dialog.sch"
 #include "inventory.sch"
@@ -10,7 +11,7 @@
 room Cenote {
     object dadObj;
     object mumObj;
-    object augustinObj;
+    object johannesObj;
 }
 
 room Cenote {
@@ -29,53 +30,29 @@ room Cenote {
                 actorFace(dad, VAR_EGO);
                 egoSay("Mum? Dad!");
                 waitForMessage();
-                actorSay(mum, "Brij! Oh, look at you. You've been soldering with the window shut again, I can smell it from here.");
+                actorSay(mum, "Brij! Oh, look at you.");
                 waitForMessage();
                 actorSay(dad, "You came down that ladder like your mother. Feet first, arguing.");
                 waitForMessage();
-                egoSay("Six months. One telegram. Stay away from the water.");
+                egoSay("Six months. One telegram.");
                 waitForMessage();
-                actorSay(dad, "It was all we had time for. The line went dead while I was still keying, and it never came back.");
+                actorSay(mum, "We couldn't leave, love. When that stone rings and nobody answers, the sea comes up.");
                 waitForMessage();
-                actorSay(mum, "And I couldn't write, love. Hollister's men read the post.");
-                waitForMessage();
-                actorSay(dad, "Listen. That stone rings every night at ten past three. Like a bell, by itself.");
-                waitForMessage();
-                actorSay(dad, "And when it rings with nobody answering, the water in here comes up. A hand's width a night.");
-                waitForMessage();
-                actorSay(mum, "So we answer it. Every night, with the set on that crate. One of us listens and one of us keys. It takes two.");
-                waitForMessage();
-                egoSay("The signal on my set. The four groups.");
-                waitForMessage();
-                actorSay(dad, "That's us. The stone only rings four ways, so we count on it. Our position, then the old knock code from when you were small.");
-                waitForMessage();
-                actorSay(mum, "Then the part we can't read. That one is the stone's own. It isn't a message, Brij. It's a question.");
+                actorSay(dad, "So we answer it, every night. That's the signal on your set.");
                 waitForMessage();
                 if(gPath == PATH_TEAM) {
-                    actorSay(augustin, "Augustin Reyes. I've listened to you count for five months. You have very steady hands.");
+                    actorSay(dad, "Johannes! I'll be damned. You got my letter.");
                     waitForMessage();
-                    actorSay(dad, "Somebody was listening. I'll be damned.");
-                    waitForMessage();
-                    actorSay(mum, "And you've brought a friend, Brij. Good. You never used to.");
+                    actorSay(johannes, "I got your letter. And your boy found you by himself.");
                     waitForMessage();
                 }
-                actorSay(mum, "There are four of these stones, and they ring to each other through the sea. We found the second one first, at Carrowmore, above Sligo.");
+                actorSay(mum, "There are four stones, Brij. Answer the fourth one the right way, and they all go quiet.");
                 waitForMessage();
-                actorSay(mum, "The third is under the sea off Singapore. The cable ship fouled it in 1911.");
+                actorSay(mum, "I worked out how. It's in my field book, and my field book is in Ireland.");
                 waitForMessage();
-                actorSay(dad, "That's how we met. Two clerks on a night shift, listening to a telegraph cable ring like a bell.");
+                actorSay(mum, "Under the flat stone at our tent door. Ask Maeve, at Brennan's pub in Sligo.");
                 waitForMessage();
-                actorSay(mum, "The fourth is the one that matters. It asks, and the other three repeat. Answer the fourth and they all go quiet.");
-                waitForMessage();
-                actorSay(mum, "I had the answer nearly worked out. It's all in my field book, and my field book is in Ireland.");
-                waitForMessage();
-                actorSay(dad, "We left Carrowmore in the dark, with Hollister's men on the hill road. Then this stone started ringing, and we've been here ever since.");
-                waitForMessage();
-                actorSay(mum, "It's in a biscuit tin, under the flat stone at the door of our tent. Maeve at Brennan's pub in Sligo knows where we camped.");
-                waitForMessage();
-                actorSay(mum, "She won't tell a stranger. I asked her not to.");
-                waitForMessage();
-                actorSay(dad, "We can't leave, Brij. If we miss one night, the water reaches the town. Take my notebook, you'll want the tuning tables.");
+                actorSay(dad, "Take my notebook. And watch out for Hollister's men.");
                 waitForMessage();
             } override {
                 if(VAR_OVERRIDE)
@@ -124,11 +101,10 @@ room Cenote {
                 waitForMessage();
                 switch(selectedSentence) {
                 case 0:
-                    actorSay(dad, "A man named Hollister. Detroit. He bought your grandfather's works out from under us in '33.");
+                    actorSay(dad, "A man named Hollister. He bought your grandfather's works.");
                     waitForMessage();
-                    actorSay(dad, "His people were in Merida in March asking about 'the transmitter.' He thinks somebody left a broadcasting station switched on.");
+                    actorSay(dad, "He thinks the stones are a radio transmitter. He wants them.");
                     waitForMessage();
-                    actorSay(dad, "He wants the microphone.");
                     break;
                 case 1:
                     actorSay(dad, "The water keeps coming. Here it's a cenote. In Sligo it's a whole bay.");
@@ -138,18 +114,11 @@ room Cenote {
                 case 2:
                     actorSay(dad, "When all four are quiet. Not before.");
                     waitForMessage();
-                    actorSay(dad, "Is the shop all right? Did you fix the Zenith for Mrs. Abernathy?");
-                    waitForMessage();
-                    egoSay("In April.");
-                    waitForMessage();
-                    actorSay(dad, "Good. Good.");
                     break;
                 case 3:
                     actorSay(dad, "In the study, in Washington. Where we met.");
                     waitForMessage();
-                    egoSay("That's all you're going to say?");
-                    waitForMessage();
-                    actorSay(dad, "That's all. You'll work it out.");
+                    actorSay(dad, "That's all I'm saying. You'll work it out.");
                     waitForMessage();
                     actorSay(mum, "Insufferable man.");
                     break;
@@ -213,11 +182,11 @@ room Cenote {
                     }
                     break;
                 case 1:
-                    actorSay(mum, "A man who has never listened to anything in his life, and owns four radio stations.");
+                    actorSay(mum, "He owns four radio stations and has never listened to anything.");
                     waitForMessage();
-                    actorSay(mum, "He thinks the stones are a transmitter. He means to drive them at power and talk to the whole world at once.");
+                    actorSay(mum, "He wants to shout through the stones to the whole world.");
                     waitForMessage();
-                    actorSay(mum, "Ring them that hard and every harbour on Earth is under water by morning.");
+                    actorSay(mum, "Ring them that hard and every harbour is under water.");
                     break;
                 case 2:
                     actorSay(mum, "I grew up on a sheep station. A wet cave doesn't bother me.");
@@ -318,14 +287,14 @@ room Cenote {
         }
     }
 
-    object augustinObj {
-        name = "Augustin";
+    object johannesObj {
+        name = "Johannes";
         verb(int vrb, int objA, int objB) {
         case TalkTo:
-            ResRoom::hint(augustin);
+            ResRoom::hint(johannes);
             return;
         case LookAt:
-            egoSay("Augustin is listening to the water drip.");
+            egoSay("Johannes is listening to the water drip.");
             return;
         }
     }
@@ -432,6 +401,41 @@ room Cenote {
         }
     }
 
+    // The opening: this stone rings (see Title in common.scc).
+    local script introShot() {
+        int skipped;
+
+        ResRoom::playAmbience(0);
+        ResRoom::fadeIn();
+        ResRoom::captionAt(126);
+        skipped = 0;
+        cutscene(1) {
+            try {
+                delay(30);
+                startSound(ResRoom::bellSaSnd);
+                setShakeOn();
+                delay(30);
+                setShakeOff();
+                actorSay(0xFF, "Every night at ten past three, a stone rings in the Yucatan.");
+                waitForMessage();
+                delay(20);
+            } override {
+                if(VAR_OVERRIDE) {
+                    actorSay(0xFF, "");
+                    setShakeOff();
+                    skipped = 1;
+                }
+            }
+        }
+        if(skipped) {
+            gIntro = 0;
+            ResRoom::goRoom(Workshop);
+            return;
+        }
+        gIntro = 2;
+        ResRoom::goRoom(Cairn);
+    }
+
     // The finale: the song is heard here too (see cave.scc).
     local script finaleShot() {
         Verbs::showVerbs(0);
@@ -487,6 +491,10 @@ room Cenote {
     }
 
     local script entry() {
+        if(gIntro) {
+            introShot();
+            return;
+        }
         if(gFinale) {
             finaleShot();
             return;
@@ -501,9 +509,9 @@ room Cenote {
         actorObject[mum] = mumObj;
         putActorAt(mum, 190, 113, Cenote);
         if(gPath == PATH_TEAM) {
-            actorObject[augustin] = augustinObj;
-            putActorAt(augustin, 96, 114, Cenote);
-            actorFace(augustin, dad);
+            actorObject[johannes] = johannesObj;
+            putActorAt(johannes, 96, 114, Cenote);
+            actorFace(johannes, dad);
         }
         putActorAt(VAR_EGO, 60, 110, Cenote);
         unless(foundParents) {

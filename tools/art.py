@@ -7,7 +7,7 @@
 Sources (painted or generated at high resolution, kept in paintings/):
     workshop_night.png, pier_receiver.png, title.png, endcard_text.png
     brij_sheet.png      4 rows x 6 poses on green
-    augustin_sheet.png  1 row x 6 poses on transparency
+    johannes_sheet.png  1 row x 6 poses on transparency
     icons_sheet.png     inventory items on green
 
 Outputs go to graphics/. Rooms are reduced the way LucasArts reduced scanned
@@ -26,7 +26,7 @@ P = os.path.join(ROOT, "paintings")
 ROOM_W, ROOM_H = 320, 144
 SPRITE_W, SPRITE_H = 48, 72        # every costume frame uses this canvas
 BRIJ_HEIGHT = 64                   # pixels, standing, at 100% scale
-AUGUSTIN_HEIGHT = 66               # includes the hat
+JOHANNES_HEIGHT = 66               # includes the hat
 
 # --------------------------------------------------------------------------
 # Decoding and colour reduction
@@ -312,7 +312,7 @@ def write_costume_frames(folder, pal, canvases):
 DANCE_W, DANCE_H = 88, 96
 DANCE = {
     "brij":     (520, BRIJ_HEIGHT),
-    "augustin": (691, AUGUSTIN_HEIGHT),
+    "johannes": (691, JOHANNES_HEIGHT),
     "dad":      (682, 67),
     "mum":      (720, 62),
 }
@@ -352,12 +352,12 @@ def build_brij():
     pal, canvases = quantise_frames(frames)
     return write_costume_frames("brij", pal, canvases), canvases
 
-def build_augustin():
-    rows = decode(os.path.join(P, "augustin_sheet.png"))
+def build_johannes():
+    rows = decode(os.path.join(P, "johannes_sheet.png"))
     grid, mask = find_figures(rows)
-    assert [len(r) for r in grid] == [6], "augustin sheet: expected 1 row of 6, got %s" % [len(r) for r in grid]
+    assert [len(r) for r in grid] == [6], "johannes sheet: expected 1 row of 6, got %s" % [len(r) for r in grid]
     g = grid[0]
-    scale = AUGUSTIN_HEIGHT / (g[2][3] - g[2][1])
+    scale = JOHANNES_HEIGHT / (g[2][3] - g[2][1])
     # the sheet faces left; costumes are stored facing east and mirrored by the engine
     def get(c, flip):
         return shrink(rows, mask, g[c], scale, SPRITE_W, SPRITE_H, flip=flip)
@@ -369,9 +369,9 @@ def build_augustin():
     }
     frames["talk_E_00"] = graft_head(frames["stand_E"], get(1, True), rows=17)
     frames["talk_S_00"] = graft_head(frames["stand_S"], get(3, False), rows=17)
-    frames.update(dance_frames("augustin"))
+    frames.update(dance_frames("johannes"))
     pal, canvases = quantise_frames(frames)
-    return write_costume_frames("augustin", pal, canvases), canvases
+    return write_costume_frames("johannes", pal, canvases), canvases
 
 # --------------------------------------------------------------------------
 # The rest of the cast. Each has a sheet of four poses in one row:
@@ -465,7 +465,7 @@ DANCE_STEPS = {
     "brij":     steps([0, 1, 3, 2, 4, 5, 3, 4]),
     "mum":      steps([0, 1, 2, 3, 4, 5, 4, 3]),
     "dad":      steps([0, 1, 2, 3, 5, 4, 5, 3]),
-    "augustin": steps([1, 2, 3, 4, 5, 0, 0, 4]),
+    "johannes": steps([1, 2, 3, 4, 5, 0, 0, 4]),
 }
 
 def npc_frames(name):
@@ -651,7 +651,11 @@ ROOMS = {
     "party":    dict(painting="pier_dawn.png", npc="dad", boxes=[
         {"name": "deck", "pts": [(40, 114), (304, 114), (304, 138), (40, 138)], "slot": 0},
     ], slots=[(175, 108, 255, 142)],
-        stand=[("mum", 118, 130), ("brijE", 150, 128), ("npc", 184, 130), ("augustin", 244, 128)]),
+        stand=[("mum", 118, 130), ("brijE", 150, 128), ("npc", 184, 130), ("johannes", 244, 128)]),
+    "seabed":   dict(painting="seabed.png"),
+    "office":   dict(painting="office.png", npc="hollister", boxes=[
+        {"name": "floor", "pts": [(40, 118), (300, 118), (300, 140), (40, 140)]},
+    ], stand=[("npcE", 150, 130)]),
     "workshop": dict(painting="workshop_night.png", objects=obj_workshop, boxes=[
         {"name": "back",  "pts": [(96, 110), (268, 110), (268, 120), (96, 120)]},
         {"name": "front", "pts": [(86, 120), (244, 120), (244, 140), (86, 140)]},
@@ -661,44 +665,44 @@ ROOMS = {
         {"name": "deck",  "pts": [(14, 110), (218, 110), (218, 126), (50, 126)], "slot": 0},
         {"name": "front", "pts": [(96, 126), (310, 126), (310, 140), (96, 140)], "slot": 0},
     ], slots=[(175, 108, 255, 142), (120, 100, 178, 110)],
-        stand=[("brijE", 170, 126), ("augustin", 208, 124)]),
+        stand=[("brijE", 170, 126), ("johannes", 208, 124)]),
     "merida":   dict(painting="merida.png", npc="clerk", mask=[(84, 79, 226, 108)], boxes=[
         {"name": "back",  "pts": [(72, 108), (262, 108), (262, 118), (72, 118)], "slot": 0},
         {"name": "front", "pts": [(96, 118), (262, 118), (262, 140), (96, 140)], "slot": 0},
-    ], slots=[(200, 108, 255, 140)], stand=[("npc", 152, 102), ("brij", 150, 124), ("augustin", 232, 126)]),
+    ], slots=[(200, 108, 255, 140)], stand=[("npc", 152, 102), ("brij", 150, 124), ("johannes", 232, 126)]),
     "cenote":   dict(painting="cenote.png", npc="dad", boxes=[
         {"name": "ledge", "pts": [(52, 106), (226, 106), (226, 117), (52, 117)]},
-    ], stand=[("npc", 214, 114), ("mum", 190, 113), ("brijE", 152, 115), ("augustin", 96, 114)]),
+    ], stand=[("npc", 214, 114), ("mum", 190, 113), ("brijE", 152, 115), ("johannes", 96, 114)]),
     "pub":      dict(painting="pub.png", npc="maeve", mask=[(108, 71, 200, 108)], boxes=[
         {"name": "back",  "pts": [(88, 108), (270, 108), (270, 118), (88, 118)]},
         {"name": "front", "pts": [(92, 118), (268, 118), (268, 140), (92, 140)]},
-    ], stand=[("npc", 150, 100), ("brij", 152, 124), ("augustin", 226, 124)]),
+    ], stand=[("npc", 150, 100), ("brij", 152, 124), ("johannes", 226, 124)]),
     "cairn":    dict(painting="cairn.png", post=post_cairn, boxes=[
         {"name": "grass", "pts": [(56, 104), (252, 104), (240, 122), (100, 122)], "slot": 0},
-    ], slots=[(118, 104, 150, 122)], stand=[("brijE", 128, 108), ("augustin", 214, 110)]),
+    ], slots=[(118, 104, 150, 122)], stand=[("brijE", 128, 108), ("johannes", 214, 110)]),
     "study":    dict(painting="study.png", boxes=[
         {"name": "back",  "pts": [(86, 110), (242, 110), (242, 120), (86, 120)]},
         {"name": "front", "pts": [(86, 120), (262, 120), (262, 138), (86, 138)]},
-    ], stand=[("brij", 150, 126), ("augustin", 216, 128)]),
+    ], stand=[("brij", 150, 126), ("johannes", 216, 128)]),
     "factory":  dict(painting="factory.png", npc="foreman", boxes=[
         {"name": "back",  "pts": [(52, 102), (240, 102), (240, 112), (52, 112)], "slot": 0},
         {"name": "front", "pts": [(56, 112), (250, 112), (250, 138), (56, 138)], "slot": 0},
-    ], slots=[(165, 100, 235, 138)], stand=[("npc", 172, 104), ("brij", 140, 118), ("augustin", 80, 116)]),
+    ], slots=[(165, 100, 235, 138)], stand=[("npc", 172, 104), ("brij", 140, 118), ("johannes", 80, 116)]),
     "cable":    dict(painting="cable.png", npc="tan", mask=[(104, 77, 202, 109)], boxes=[
         {"name": "back",  "pts": [(64, 110), (268, 110), (268, 118), (64, 118)]},
         {"name": "front", "pts": [(66, 118), (252, 118), (252, 138), (66, 138)]},
-    ], stand=[("npc", 178, 102), ("brij", 150, 124), ("augustin", 228, 124)]),
+    ], stand=[("npc", 178, 102), ("brij", 150, 124), ("johannes", 228, 124)]),
     "jantar":   dict(painting="jantar.png", npc="nani", boxes=[
         {"name": "back",  "pts": [(64, 98), (268, 98), (268, 110), (64, 110)], "slot": 0},
         {"name": "front", "pts": [(90, 110), (262, 110), (262, 136), (90, 136)], "slot": 0},
-    ], slots=[(128, 98, 190, 136)], stand=[("npc", 120, 102), ("brijE", 96, 104), ("augustin", 200, 108)]),
+    ], slots=[(128, 98, 190, 136)], stand=[("npc", 120, 102), ("brijE", 96, 104), ("johannes", 200, 108)]),
     "cove":     dict(painting="cove.png", boxes=[
         {"name": "back",  "pts": [(92, 106), (244, 106), (244, 112), (92, 112)], "slot": 0},
         {"name": "front", "pts": [(44, 112), (250, 112), (236, 126), (96, 126)], "slot": 0},
-    ], slots=[(112, 104, 150, 126)], stand=[("brijE", 80, 118), ("augustin", 130, 118)]),
+    ], slots=[(112, 104, 150, 126)], stand=[("brijE", 80, 118), ("johannes", 130, 118)]),
     "cave":     dict(painting="cave.png", npc="hollister", boxes=[
         {"name": "shelf", "pts": [(112, 112), (276, 112), (276, 124), (112, 124)]},
-    ], stand=[("npc", 236, 120), ("brijE", 140, 120), ("augustin", 118, 118)]),
+    ], stand=[("npc", 236, 120), ("brijE", 140, 120), ("johannes", 118, 118)]),
 }
 
 def scaled(cv, factor):
@@ -773,7 +777,7 @@ def main():
         os.makedirs(os.path.join(G, sub), exist_ok=True)
 
     brij_pal, brij = build_brij()
-    aug_pal, aug = build_augustin()
+    aug_pal, aug = build_johannes()
     cast = build_cast()
     icon_pal, icons = build_icons()
 
@@ -814,7 +818,7 @@ def main():
             write_bmp1(os.path.join(G, "rooms", name + "_mask1.bmp"), m)
             write_boxes(os.path.join(G, "rooms", name + ".box"), room["boxes"], room.get("slots", ()))
         sprites = {"brij": (brij["stand_S"], EGO_BASE), "brijE": (brij["stand_E"], EGO_BASE),
-                   "augustin": (aug["stand_S"], AUG_BASE)}
+                   "johannes": (aug["stand_S"], AUG_BASE)}
         if npc:
             sprites["npc"] = (cast[npc][1]["stand_S"], NPC_BASE)
             sprites["npcE"] = (cast[npc][1]["stand_E"], NPC_BASE)

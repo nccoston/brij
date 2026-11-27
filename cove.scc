@@ -8,7 +8,7 @@
 
 // declared ahead so scripts can name them before they are defined
 room Cove {
-    object augustinObj;
+    object johannesObj;
 }
 
 room Cove {
@@ -20,18 +20,18 @@ room Cove {
 
     bit beenHere;
 
-    object augustinObj {
-        name = "Augustin";
+    object johannesObj {
+        name = "Johannes";
         verb(int vrb, int objA, int objB) {
         case TalkTo:
             if(builtSet) {
-                actorSay(augustin, "Fifty kilowatts on the band, and close. He is in the cave, Brij. So is the stone.");
+                actorSay(johannes, "A big transmitter, and close. He is in the cave, Brij.");
                 return;
             }
-            ResRoom::hint(augustin);
+            ResRoom::hint(johannes);
             return;
         case LookAt:
-            egoSay("Augustin is grinning into the wind.");
+            egoSay("Johannes is grinning into the wind.");
             return;
         }
     }
@@ -114,14 +114,14 @@ room Cove {
                 egoSay("Grandpa's coil fits.");
                 startSound(ResRoom::wireSnd);
                 waitForMessage();
-                egoSay("Dad's tables for the tuning. Mum's bearing for the lead. Nani's answer in my pocket.");
+                egoSay("Dad's tables to tune it. Nani's song in my pocket.");
                 waitForMessage();
                 startSound(ResRoom::tuneSnd);
                 delay(120);
                 startSound(ResRoom::signalSnd);
                 egoSay("There's the stone. Loud enough to rattle the porch.");
                 waitForMessage();
-                egoSay("And there's a carrier sitting right on top of it. Fifty kilowatts, close.");
+                egoSay("And somebody's transmitter is sitting right on top of it.");
                 waitForMessage();
                 egoSay("Hollister got here first. He's in the cave.");
                 waitForMessage();
@@ -187,7 +187,7 @@ room Cove {
         case Use:
         case WalkTo:
             unless(builtSet) {
-                egoSay("Not yet. Whatever I say to that stone has to reach the other three, and it won't without the set.");
+                egoSay("Not yet. The song won't reach the other stones without the set.");
                 return;
             }
             ResRoom::goRoom(Cave);
@@ -214,9 +214,9 @@ room Cove {
         ResRoom::playAmbience(ResRoom::wavesSnd);
         ResRoom::playMusic(ResRoom::stormMusic);
         if(gPath == PATH_TEAM) {
-            actorObject[augustin] = augustinObj;
-            putActorAt(augustin, 130, 118, Cove);
-            actorFace(augustin, caveMouth);
+            actorObject[johannes] = johannesObj;
+            putActorAt(johannes, 130, 118, Cove);
+            actorFace(johannes, caveMouth);
         }
         if(gPlace == PLACE_NEWZEALAND && beenHere) {
             // back out of the cave

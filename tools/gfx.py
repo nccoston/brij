@@ -7,7 +7,7 @@ Palette contract, identical in every room:
     16-127   the room's own 112 colours, chosen from its painting
     128-159  inventory icon colours
     160-191  the costume of whoever lives in this room (one local character)
-    192-223  Augustin's costume
+    192-223  Johannes's costume
     224-255  Brij's costume
 """
 import os, struct, zlib

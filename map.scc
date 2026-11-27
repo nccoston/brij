@@ -181,11 +181,7 @@ room Map {
         ResRoom::playAmbience(0);
         ResRoom::playMusic(ResRoom::voyageMusic);
         ResRoom::fadeIn();
-        printBegin();
-        printAt(160, 132);
-        printColor(1);
-        printCenter();
-        printEnd();
+        ResRoom::captionAt(132);
         cutscene(1) {
             try {
                 delay(40);

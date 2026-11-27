@@ -18,8 +18,10 @@ SNAP = os.path.join(ROOT, "tools", ".script_snapshot.json")
 
 # file, id prefix, heading -- in the order a player meets them
 FILES = [
+    ("seabed.scc", "SEA", "THE OPENING: the stone under the sea"),
     ("workshop.scc", "WRK", "THE WORKSHOP, Santa Monica"),
     ("pier.scc", "PIER", "THE PIER, Santa Monica"),
+    ("office.scc", "OFF", "DETROIT: Hollister's office (after Act One)"),
     ("map.scc", "MAP", "THE TRAVEL MAP"),
     ("merida.scc", "MER", "MERIDA: the telegraph office"),
     ("cenote.scc", "CEN", "THE CENOTE: Dad"),
@@ -37,9 +39,9 @@ FILES = [
     ("common.scc", "GEN", "HINTS, AND WHAT BRIJ SAYS WHEN NOTHING SPECIAL HAPPENS"),
 ]
 
-SPEAKERS = {"augustin": "AUGUSTIN", "clerk": "CLERK", "dad": "DAD", "maeve": "MAEVE", "mum": "MUM",
+SPEAKERS = {"johannes": "JOHANNES", "clerk": "CLERK", "dad": "DAD", "maeve": "MAEVE", "mum": "MUM",
             "foreman": "FOREMAN", "tan": "MR. TAN", "nani": "NANI", "hollister": "HOLLISTER",
-            "0xFF": "NARRATOR", "who": "HINT (Brij or Augustin)"}
+            "0xFF": "NARRATOR", "who": "HINT (Brij or Johannes)"}
 VERBS = {"LookAt": "Look at", "TalkTo": "Talk to", "PickUp": "Pick up", "UsedWith": "Use something with",
          "GivenTo": "Give something to", "WalkTo": "Walk to", "Use": "Use", "Open": "Open", "Close": "Close",
          "Push": "Push", "Pull": "Pull", "Give": "Give"}

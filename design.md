@@ -34,9 +34,12 @@ There are four ancient **bell-stones**, each with four bronze bars, in the Yucat
 
 ## Structure (Fate of Atlantis shape)
 
-1. **Act I: Santa Monica.** Workshop and pier. Telegram, Augustin, wire, antenna, decode. Ends with the path choice.
-2. **The choice.** Augustin asks how Brij means to do this:
-   - **Team:** Augustin comes along. He is in every room, gives hints when spoken to, and solves one problem per place in his own way.
+0. **The opening.** After the title, with no input: the four stones ring one after another (cenote, Carrowmore, the seabed off Singapore, the sea cave), one caption each, ending "When nobody answers them, the sea rises." The player knows the premise before Brij does, so nobody has to explain it at length later.
+1. **Act I: Santa Monica.** Workshop and pier. Telegram, Johannes, wire, antenna, decode. Ends with the path choice.
+   - **Johannes** is Dad's oldest friend. Brij knows him from Dad's stories but has never met him. He proves who he is by rapping the family knock code on his suitcase. He is named for a real friend of the author; he has no surname and no stated nationality.
+   - After the end-of-act card, a short scene in **Hollister's office** in Detroit: he has found three stones, wants the fourth so he can speak to every wireless set on Earth, and orders the family followed.
+2. **The choice.** Johannes asks how Brij means to do this:
+   - **Team:** Johannes comes along. He is in every room, gives hints when spoken to, and solves one problem per place in his own way.
    - **Wits:** Brij alone, thinking round people.
    - **Fists:** Brij alone, leaning on things.
 3. **The travel map.** Pins appear as Brij learns where to go; a red line draws the route.
@@ -47,16 +50,16 @@ There are four ancient **bell-stones**, each with four bronze bars, in the Yucat
 
 | Place | Who | What Brij needs | Team | Wits | Fists |
 |---|---|---|---|---|---|
-| Merida telegraph office | the clerk | Dad's held mail (map to the cenote) | Augustin trades radio valves | get the clerk's back turned, then key a wire on the office loop | pull the fan chain |
+| Merida telegraph office | the clerk | Dad's held mail (map to the cenote) | Johannes trades radio valves | get the clerk's back turned, then key a wire on the office loop | pull the fan chain |
 | Cenote | Mum and Dad | the truth, Dad's notebook, and where Mum's field book is | | | |
-| Brennan's pub, Sligo | Maeve | where Mum and Dad camped | Augustin once heard her sing on 2RN | mend her wireless with a tube from the workshop | arm-wrestle her |
+| Brennan's pub, Sligo | Maeve | where Mum and Dad camped | Johannes once heard her sing on 2RN | mend her wireless with a tube from the workshop | arm-wrestle her |
 | Carrowmore | nobody: the camp they left | Mum's field book (the three errands) and her letter for Mr. Tan, under the flat stone at the tent door | | | |
 | Dad's study, Washington | | strongroom key: press Singapore on the globe ("where we met") | | | |
-| Detroit works | the foreman | Grandpa's long-wave coil (key opens the strongroom) | Augustin the insurance inspector | blow the lunch whistle early | shove the hand truck |
+| Detroit works | the foreman | Grandpa's long-wave coil (key opens the strongroom) | Johannes the insurance inspector | blow the lunch whistle early | shove the hand truck |
 | Cable station, Singapore | Mr. Tan | the bearing: give the letter, then pencil-rub the page under the one that was cut out | | | |
 | Jantar Mantar, Jaipur | Nani | the song: bring her the Singapore photograph from the workshop wall | | | |
 | Cove, New Zealand | | put the coil in the coastwatcher's set | | | |
-| Sea cave | Hollister | get him away from the stone | Augustin overloads his carrier from the set | talk him into putting his headphones on, then ring a bar | push him in the water |
+| Sea cave | Hollister | get him away from the stone | Johannes overloads his carrier from the set | talk him into putting his headphones on, then ring a bar | push him in the water |
 
 Then the artifact puzzle: four bars, longest lowest. Sa Ga Re Pa Ga Sa is bars 1, 3, 2, 4, 3, 1. A wrong note starts the song again.
 
@@ -66,12 +69,19 @@ Unlocks: Ireland after the cenote; Washington, Detroit, Singapore and Jaipur aft
 1. The cave: the ground shakes, the water starts to drop.
 2. The song is heard in each place Brij has been: Mum and Dad in the cenote ("Pack the kettle. We're going home."), Maeve in the pub, Mr. Tan at the cable station, Nani in Jaipur.
 3. The map: east across the Pacific to the Yucatan for Mum and Dad, then home.
-4. The pier at sunrise: Augustin is waiting. Brij sings Mum the song, and the four of them dance. Each has a `dance` animation of six poses (sheets `paintings/*_dance.png`, cut out by `dance_frames` in `tools/art.py`); the script starts them a beat apart, turns them now and then, and has everybody jump together at the end.
+4. The pier at sunrise: Johannes is waiting. Brij sings Mum the song, and the four of them dance. Each has a `dance` animation of six poses (sheets `paintings/*_dance.png`, cut out by `dance_frames` in `tools/art.py`); the script starts them a beat apart, turns them now and then, and has everybody jump together at the end.
 5. The last picture: THE END.
 
 Esc skips a scene at a time. The scenes are driven by `gFinale` (see `finaleShot` in the rooms, `homeward` in `map.scc`, and `party.scc`).
 
-**Hints.** Reading the signal log, or talking to Augustin (anywhere on the Team path, on the pier otherwise), says what to do next. Mum's field book lists the three errands and which are done.
+**Hints.** Reading the signal log, or talking to Johannes (anywhere on the Team path, on the pier otherwise), says what to do next. Mum's field book lists the three errands and which are done.
+
+## Writing rules
+
+- Show it, don't explain it. If a scene needs more than about ten lines, it wants a picture or a cutscene.
+- A character says one or two lines, then somebody else speaks or something happens.
+- Each scene ends with one plain line that says what to do next.
+- No radio jargon. A child should be able to follow every line.
 
 ## Rules we keep from Lucas
 
@@ -84,14 +94,14 @@ Esc skips a scene at a time. The scenes are driven by `gFinale` (see `finaleShot
 
 North star: the VGA look of Fate of Atlantis and Last Crusade. Painted backgrounds reduced to 320x200 with per-room palettes and dithering, a flat bordered verb panel, crisp outlined speech text, a travel map with red route lines.
 
-**Sources.** High-resolution art lives in `paintings/`, generated with Magnific from prompts in the idiom "pixel art background for a 1992 LucasArts VGA point-and-click adventure, hand-painted 256-colour style, visible dithering, no people, no text". Edits (night relight, the saloon-style pier sign, the sunrise ending) were done by reference-editing an existing painting, which keeps composition. Each character is one sheet on a flat green key: 4 rows of 6 poses for Brij, 6 for Augustin, 4 for everyone else. Brij, Augustin, Mum and Dad also have a sheet of six dance poses for the finale.
+**Sources.** High-resolution art lives in `paintings/`, generated with Magnific from prompts in the idiom "pixel art background for a 1992 LucasArts VGA point-and-click adventure, hand-painted 256-colour style, visible dithering, no people, no text". Edits (night relight, the saloon-style pier sign, the sunrise ending) were done by reference-editing an existing painting, which keeps composition. Each character is one sheet on a flat green key: 4 rows of 6 poses for Brij, 6 for Johannes, 4 for everyone else. Brij, Johannes, Mum and Dad also have a sheet of six dance poses for the finale.
 
 **Pipeline.** `make art` runs three tools:
 - `tools/font.py` writes the hand-drawn pixel font as `fonts/talk.bmp` (outlined, speech) and `fonts/ui.bmp` (plain, panel and dialogue choices).
 - `tools/art.py` is data-driven: `ROOMS` lists each painting with its walk boxes, scale slots, furniture masks and local character; `CAST` lists character heights; `MAP_PLACES` lists the map pins. It slices sprite sheets, imports rooms (crop to 320:144, median-cut palette, Floyd-Steinberg at 80%), builds icons and the panel, and writes previews. `python3 tools/art.py debug` also writes overlays of hotspots and walk boxes read from the room scripts.
 - `tools/audio.py` converts `audio/*.mp3` to 8-bit 22 kHz mono VOC in `sounds/`, and synthesises the four bronze-bar notes and the song.
 
-**Palette contract, every room.** 0 black; 1-15 interface; 16-127 the room's own colours; 128-159 inventory icons; 160-191 the local character of that room (Mum and Dad share one set of 31 colours, so they can stand together); 192-223 Augustin; 224-255 Brij.
+**Palette contract, every room.** 0 black; 1-15 interface; 16-127 the room's own colours; 128-159 inventory icons; 160-191 the local character of that room (Mum and Dad share one set of 31 colours, so they can stand together); 192-223 Johannes; 224-255 Brij.
 
 **Panel grid.** Sentence strip y 144-151. Verbs 3x3 cells of 48x16 from x 0. Scroll arrows x 144-159. Inventory 4x2 cells of 40x24 from x 160. Everything sits on an 8-pixel grid.
 
@@ -114,9 +124,10 @@ Boot parameters (`scummvm -b N brij`):
 | N | Starts at |
 |---|---|
 | 1 | the workshop, skipping title and intro |
+| 3 | the opening (the four stones), then the workshop |
 | 2 | the end-of-act card |
 | 9 | the pier, ready for the end of Act I |
-| P10 to P23 | later points on path P (1 team, 2 wits, 3 fists): 10 map, 11 Merida, 12 cenote, 13 pub, 14 Carrowmore, 15 study, 16 works, 17 cable station, 18 Jaipur, 19 cove, 20 cave, 21 last picture, 22 the whole finale, 23 the pier dance |
+| P10 to P23 | later points on path P (1 team, 2 wits, 3 fists): 10 map, 11 Merida, 12 cenote, 13 pub, 14 Carrowmore, 15 study, 16 works, 17 cable station, 18 Jaipur, 19 cove, 20 cave, 21 last picture, 22 the whole finale, 23 the pier dance, 24 Hollister's office |
 | 1000 + any of the above | **autoplay**: every room's `selfTest` script does what a player would. `-b 1109`, `-b 1209` and `-b 1309` play each whole path from the end of Act I and print `TEST` lines as they go. |
 
 ## Milestones
@@ -128,4 +139,7 @@ Boot parameters (`scummvm -b N brij`):
 - [x] M5: browser edition. ScummVM's WebAssembly port with only the SCUMM engine, the same `tentacle.000/.001`, and our own start page, packed into `web/` by `tools/web.sh` (see README).
 - [x] M6: Mum and Dad together (found in the cenote; Ireland holds the field book), and a finale with the song heard round the world, the voyage home and a dance on the pier.
 - [x] Hosted: the game is live at https://nick-coston.com/brij/ (copied into the site repo by `tools/site.sh`).
+- [x] Second draft, part 1 (clarity): the opening, Hollister shown early, Johannes as Dad's friend, the big scenes cut to about half their lines, plainer words for the radio ideas ("groups", "bearing", "carrier" are gone).
+- [ ] Second draft, part 2: the song sung by voices and learned by ear; a staged, harder climax; the Team path as a two-person job.
+- [ ] Second draft, part 3: three scenes with no verb menu (rail cart in the Yucatan, bicycle chase in Ireland, flying boat to New Zealand).
 - [ ] Polish: more walk frames, animated set pieces, an ear-check of the sound mix.

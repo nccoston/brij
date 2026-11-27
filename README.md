@@ -17,7 +17,7 @@ factory in Detroit, a cable station in Singapore, the Jantar Mantar in Jaipur
 and a sea cave in New Zealand. As in Fate of Atlantis, the player chooses one
 of three ways through the middle of the game: Team, Wits or Fists.
 
-It is a complete short adventure: 17 rooms, 10 characters, about an hour of play.
+It is a complete short adventure: 19 rooms, 10 characters, about an hour of play.
 
 See `design.md` for the story, puzzles, art direction, and technical notes.
 

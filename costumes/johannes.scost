@@ -1,21 +1,21 @@
-/* BRIJ - Augustin Reyes. Frames are 48x72 with the feet on the bottom row,
- * sliced from paintings/augustin_sheet.png by tools/art.py.
+/* BRIJ - Johannes Reyes. Frames are 48x72 with the feet on the bottom row,
+ * sliced from paintings/johannes_sheet.png by tools/art.py.
  * Palette slots 192-223 of every room. West is the east frames mirrored. */
 
 palette([192-223]);
 flags = FLIP;
 
-picture standE = { path = "../graphics/augustin/stand_E.bmp", position = { -24, -72 } };
-picture standW = { path = "../graphics/augustin/stand_E.bmp", position = { -24, -72 } };
-picture standS = { path = "../graphics/augustin/stand_S.bmp", position = { -24, -72 } };
-picture standN = { path = "../graphics/augustin/stand_N.bmp", position = { -24, -72 } };
+picture standE = { path = "../graphics/johannes/stand_E.bmp", position = { -24, -72 } };
+picture standW = { path = "../graphics/johannes/stand_E.bmp", position = { -24, -72 } };
+picture standS = { path = "../graphics/johannes/stand_S.bmp", position = { -24, -72 } };
+picture standN = { path = "../graphics/johannes/stand_N.bmp", position = { -24, -72 } };
 
-picture talkE = { path = "../graphics/augustin/talk_E_00.bmp", position = { -24, -72 } };
-picture talkW = { path = "../graphics/augustin/talk_E_00.bmp", position = { -24, -72 } };
-picture talkS = { path = "../graphics/augustin/talk_S_00.bmp", position = { -24, -72 } };
+picture talkE = { path = "../graphics/johannes/talk_E_00.bmp", position = { -24, -72 } };
+picture talkW = { path = "../graphics/johannes/talk_E_00.bmp", position = { -24, -72 } };
+picture talkS = { path = "../graphics/johannes/talk_S_00.bmp", position = { -24, -72 } };
 
-picture listenE = { path = "../graphics/augustin/listen_E.bmp", position = { -24, -72 } };
-picture listenW = { path = "../graphics/augustin/listen_E.bmp", position = { -24, -72 } };
+picture listenE = { path = "../graphics/johannes/listen_E.bmp", position = { -24, -72 } };
+picture listenW = { path = "../graphics/johannes/listen_E.bmp", position = { -24, -72 } };
 
 limb body;
 
@@ -63,9 +63,9 @@ anim listen @ 24 = {
     N = { body(listenE) };
 };
 
-/* The finale dance: six poses from paintings/augustin_dance.png, 88x96.
+/* The finale dance: six poses from paintings/johannes_dance.png, 88x96.
  * It is the same in every direction; facing west mirrors it. */
-picture dance = { glob = "../graphics/augustin/dance_??.bmp", position = { -44, -96 } };
+picture dance = { glob = "../graphics/johannes/dance_??.bmp", position = { -44, -96 } };
 
 anim dance @ 28 = {
     E = { body(dance01, dance01, dance02, dance02, dance03, dance03, dance04, dance04, dance05, dance05, dance00, dance00, dance00, dance00, dance04, dance04) };

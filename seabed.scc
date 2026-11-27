@@ -1,0 +1,51 @@
+/* BRIJ - the third stone, on the seabed off Singapore. Nobody can walk here;
+ * it is only seen in the opening. */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "workshop.sch"
+#include "verbs.sch"
+
+room Seabed {
+
+    image = "graphics/rooms/seabed.bmp";
+
+    // The opening: this stone rings (see Title in common.scc).
+    local script introShot() {
+        int skipped;
+
+        ResRoom::playAmbience(0);
+        ResRoom::fadeIn();
+        ResRoom::captionAt(126);
+        skipped = 0;
+        cutscene(1) {
+            try {
+                delay(30);
+                startSound(ResRoom::bellGaSnd);
+                setShakeOn();
+                delay(30);
+                setShakeOff();
+                actorSay(0xFF, "And another, under the sea off Singapore.");
+                waitForMessage();
+                delay(20);
+            } override {
+                if(VAR_OVERRIDE) {
+                    actorSay(0xFF, "");
+                    setShakeOff();
+                    skipped = 1;
+                }
+            }
+        }
+        if(skipped) {
+            gIntro = 0;
+            ResRoom::goRoom(Workshop);
+            return;
+        }
+        gIntro = 4;
+        ResRoom::goRoom(Cave);
+    }
+
+    local script entry() {
+        introShot();
+    }
+}

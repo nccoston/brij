@@ -57,8 +57,8 @@ actor brij;
 #define BRIJ_COLOR      11
 #define BRIJ_DIM_COLOR  3
 
-actor augustin;
-#define AUGUSTIN_COLOR  9
+actor johannes;
+#define JOHANNES_COLOR  9
 #define BRIJ_TALK_COLOR 6
 
 // The rest of the cast, with their speech colours
@@ -109,6 +109,10 @@ int gTest, gPick;
 // The finale: 0 while the game is being played, then counts up through the
 // closing scenes (see cave.scc, and finaleShot in the rooms it visits).
 int gFinale;
+
+// The opening: 0 normally, 1 to 4 while the four stones are shown ringing
+// before the game starts (see introShot in the rooms it visits).
+int gIntro;
 #define T_SETTLE delay(40); do breakScript() while(isScriptRunning(VAR_SENTENCE_SCRIPT) || !cursorOn || !verbsOn || VAR_HAVE_MSG)
 #define T_PICK do breakScript() until(selectedSentence == -1 && numActiveDialog > 0); delay(10); selectedSentence = gPick; breakScript()
 
@@ -126,6 +130,8 @@ room Cable;
 room Jantar;
 room Cove;
 room Cave;
+room Seabed;
+room Office;
 room Party;
 room Ending;
 
@@ -178,6 +184,8 @@ room ResRoom {
     script blackOut();
     script hint(int who);
     script fieldBook();
+    script captionAt(int y);
+    script overhead();
     script enterPlace();
     script goRoom(int dest);
 

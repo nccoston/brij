@@ -17,7 +17,7 @@ SCC_FLAGS = -V 6 -I $(SCUMMC)/include -I . -R .
 
 SRCS = common.scc verbs.scc dialog.scc actors.scc inventory.scc workshop.scc pier.scc \
        map.scc merida.scc cenote.scc pub.scc cairn.scc study.scc factory.scc cable.scc \
-       jantar.scc cove.scc cave.scc party.scc ending.scc
+       jantar.scc cove.scc cave.scc seabed.scc office.scc party.scc ending.scc
 OBJS = $(SRCS:.scc=.roobj)
 CHARS = vera-gui.char talk.char ui.char
 SOUNS = title_mystery.soun voyage_theme.soun ending_theme.soun workshop_night.soun \
@@ -41,18 +41,18 @@ tentacle.000 tentacle.001 tentacle.sou: $(OBJS)
 tentacle: tentacle.000 tentacle.001
 	@[ -f tentacle.sou ] && cp tentacle.sou monster.sou || true
 
-%.roobj: %.scc common.sch verbs.sch dialog.sch inventory.sch workshop.sch pier.sch actors.sch brij_anim.sch augustin_anim.sch
+%.roobj: %.scc common.sch verbs.sch dialog.sch inventory.sch workshop.sch pier.sch actors.sch brij_anim.sch johannes_anim.sch
 	$(SCC) -o $@ $(SCC_FLAGS) $<
 
 # extra dependencies: resources referenced at compile time
 common.roobj: $(CHARS) $(SOUNS)
-actors.roobj: brij.cost augustin.cost $(NPCS:%=%.cost)
+actors.roobj: brij.cost johannes.cost $(NPCS:%=%.cost)
 
 brij.cost brij_anim.sch: costumes/brij.scost $(wildcard graphics/brij/*.bmp)
 	$(COST) -o brij.cost -I costumes -header brij_anim.sch -prefix brij_anim_ $<
 
-augustin.cost augustin_anim.sch: costumes/augustin.scost $(wildcard graphics/augustin/*.bmp)
-	$(COST) -o augustin.cost -I costumes -header augustin_anim.sch -prefix augustin_anim_ $<
+johannes.cost johannes_anim.sch: costumes/johannes.scost $(wildcard graphics/johannes/*.bmp)
+	$(COST) -o johannes.cost -I costumes -header johannes_anim.sch -prefix johannes_anim_ $<
 
 $(NPCS:%=%.cost): %.cost: costumes/%.scost
 	$(COST) -o $@ -I costumes -header $*_anim.sch -prefix $*_anim_ $<

@@ -10,7 +10,7 @@
 // declared ahead so scripts can name them before they are defined
 room Merida {
     object clerkObj;
-    object augustinObj;
+    object johannesObj;
 }
 
 room Merida {
@@ -66,11 +66,11 @@ room Merida {
         actorSay(clerk, "Ramirez... Rendon... Requena...");
         delay(360);
         unless(clerkBusy) return;
-        actorSay(clerk, "Rey... Reyes, Baltasar. No.");
+        actorSay(clerk, "Abbott... Aberdeen... no.");
         delay(360);
         unless(clerkBusy) return;
         clerkBusy = 0;
-        actorSay(clerk, "Nothing for an Augustin Reyes, senor.");
+        actorSay(clerk, "Nothing for a Mrs. Abernathy, senor.");
     }
 
     local script talkToClerk() {
@@ -104,7 +104,7 @@ room Merida {
             Dialog::dialogAdd(sentence);
             sentence = 0;
             if(gPath == PATH_WITS && knowsRule && !gotBundle)
-                sentence[0] = "Is there anything for a Reyes? Augustin Reyes?";
+                sentence[0] = "Is there anything for a Mrs. Abernathy?";
             Dialog::dialogAdd(sentence);
             sentence = 0;
             if(gPath == PATH_FISTS && knowsRule && !gotBundle)
@@ -124,22 +124,19 @@ room Merida {
                 waitForMessage();
                 switch(selectedSentence) {
                 case 0:
-                    actorSay(clerk, "I am sorry for it. But I cannot give you his mail.");
+                    actorSay(clerk, "I am sorry. The rule is clear.");
                     waitForMessage();
-                    actorSay(clerk, "The regulation is clear. To the addressee, or on written authority from the family, by wire.");
+                    actorSay(clerk, "Only to him, or on a wire from his family.");
                     waitForMessage();
-                    egoSay("By wire. From where?");
-                    waitForMessage();
-                    actorSay(clerk, "From wherever the family is. It must arrive on that sounder, and I must copy it with my own hand.");
+                    actorSay(clerk, "It must arrive on that sounder, and I must copy it myself.");
                     knowsRule = 1;
                     break;
                 case 1:
-                    actorSay(clerk, "In March. He sent one telegram and bought a great many dry cells. Then he took the eastern road.");
+                    actorSay(clerk, "In March. They sent one telegram and took the eastern road.");
                     waitForMessage();
-                    actorSay(clerk, "He said he would come back for his mail on Friday. He did not come.");
                     break;
                 case 2:
-                    actorSay(clerk, "Reyes. Reyes. One moment, I will look.");
+                    actorSay(clerk, "Abernathy. Abernathy. One moment, I will look.");
                     break;
                 case 3:
                     actorSay(clerk, "And so it will stay. One more pull of that chain and it scatters every form in the office.");
@@ -183,32 +180,32 @@ room Merida {
         }
     }
 
-    // Team path: Augustin and the clerk are the same kind of man.
-    object augustinObj {
-        name = "Augustin";
+    // Team path: Johannes and the clerk are the same kind of man.
+    object johannesObj {
+        name = "Johannes";
         verb(int vrb, int objA, int objB) {
         case TalkTo:
             if(gotBundle) {
-                ResRoom::hint(augustin);
+                ResRoom::hint(johannes);
                 return;
             }
             unless(knowsRule) {
-                actorSay(augustin, "Ask him what his rule is first. Clerks always have one.");
+                actorSay(johannes, "Ask him what his rule is first. Clerks always have one.");
                 return;
             }
             cutscene(2) {
-                actorSay(augustin, "By wire, from the family. Leave this one to me.");
+                actorSay(johannes, "By wire, from the family. Leave this one to me.");
                 waitForMessage();
-                actorSay(augustin, "Compadre. That receiver on your shelf. It hasn't spoken since the rains, no?");
+                actorSay(johannes, "My friend. That receiver on your shelf. It hasn't spoken since the rains, has it?");
                 waitForMessage();
-                actorSay(clerk, "Since April. The valves. Mexico City says six months.");
+                actorSay(clerk, "Since April. The valves.");
                 waitForMessage();
-                actorSay(augustin, "I carry a matched pair in my suitcase. They are yours tonight.");
+                actorSay(johannes, "I have a pair in my suitcase. They are yours.");
                 waitForMessage();
-                actorSay(augustin, "If the regulation can find a way to see the son of the addressee standing in front of it.");
+                actorSay(johannes, "If the rule can see his son standing here.");
                 waitForMessage();
                 delay(40);
-                actorSay(clerk, "The regulation says by wire, from the family. It does not say which end of the wire the family must stand at.");
+                actorSay(clerk, "The rule says a wire from the family. It does not say how long the wire must be.");
                 waitForMessage();
                 actorSay(clerk, "Sign here. Both of you.");
                 waitForMessage();
@@ -216,7 +213,7 @@ room Merida {
             takeBundle();
             return;
         case LookAt:
-            egoSay("Augustin is reading the list of telegram rates.");
+            egoSay("Johannes is reading the list of telegram rates.");
             return;
         }
     }
@@ -415,9 +412,9 @@ room Merida {
                 waitForMessage();
                 actorSay(clerk, "Santa Monica... release all... to bearer. Family.");
                 waitForMessage();
-                actorSay(clerk, "It is most irregular for the authority to arrive at the very moment it is wanted.");
+                actorSay(clerk, "Most irregular.");
                 waitForMessage();
-                actorSay(clerk, "But it arrived on the sounder, and I copied it with my own hand. Sign here.");
+                actorSay(clerk, "But it came on the sounder, and I copied it myself. Sign here.");
                 waitForMessage();
             }
             takeBundle();
@@ -457,7 +454,7 @@ room Merida {
                 gPick = 4;
                 T_PICK;
                 T_SETTLE;
-                doSentence(TalkTo, augustin, 0, 0);
+                doSentence(TalkTo, johannes, 0, 0);
             }
             if(gPath == PATH_WITS) {
                 gPick = 2;
@@ -494,9 +491,9 @@ room Merida {
         actorObject[clerk] = clerkObj;
         putActorAt(clerk, 152, 102, Merida);
         if(gPath == PATH_TEAM) {
-            actorObject[augustin] = augustinObj;
-            putActorAt(augustin, 232, 126, Merida);
-            actorFace(augustin, clerk);
+            actorObject[johannes] = johannesObj;
+            putActorAt(johannes, 232, 126, Merida);
+            actorFace(johannes, clerk);
         }
         putActorAt(VAR_EGO, 76, 112, Merida);
         walkActorTo(VAR_EGO, 112, 122);

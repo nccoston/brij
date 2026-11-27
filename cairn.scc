@@ -3,13 +3,14 @@
 
 #include <scummVars6.s>
 #include "common.sch"
+#include "workshop.sch"
 #include "verbs.sch"
 #include "dialog.sch"
 #include "inventory.sch"
 
 // declared ahead so scripts can name them before they are defined
 room Cairn {
-    object augustinObj;
+    object johannesObj;
     object flatStone;
 }
 
@@ -26,7 +27,7 @@ room Cairn {
     local script findBook() {
         cutscene(2) {
             try {
-                egoSay("It lifts. And there's the biscuit tin, just where she said.");
+                egoSay("There's the biscuit tin, just where she said.");
                 startSound(ResRoom::pickupSnd);
                 waitForMessage();
                 egoSay("Mum's field book. And a letter, addressed to Mr. Tan in Singapore.");
@@ -38,7 +39,7 @@ room Cairn {
                 egoSay("And then south, to where Mum was born.");
                 waitForMessage();
                 if(gPath == PATH_TEAM) {
-                    actorSay(augustin, "Your mother makes very good lists.");
+                    actorSay(johannes, "Your mother makes very good lists.");
                     waitForMessage();
                 }
             } override {
@@ -53,14 +54,14 @@ room Cairn {
         pickupObject(Inventory::letter, Inventory);
     }
 
-    object augustinObj {
-        name = "Augustin";
+    object johannesObj {
+        name = "Johannes";
         verb(int vrb, int objA, int objB) {
         case TalkTo:
-            ResRoom::hint(augustin);
+            ResRoom::hint(johannes);
             return;
         case LookAt:
-            egoSay("Augustin is holding his hat on in the wind.");
+            egoSay("Johannes is holding his hat on in the wind.");
             return;
         }
     }
@@ -206,6 +207,41 @@ room Cairn {
         }
     }
 
+    // The opening: this stone rings (see Title in common.scc).
+    local script introShot() {
+        int skipped;
+
+        ResRoom::playAmbience(0);
+        ResRoom::fadeIn();
+        ResRoom::captionAt(126);
+        skipped = 0;
+        cutscene(1) {
+            try {
+                delay(30);
+                startSound(ResRoom::bellReSnd);
+                setShakeOn();
+                delay(30);
+                setShakeOff();
+                actorSay(0xFF, "A stone answers it in Ireland.");
+                waitForMessage();
+                delay(20);
+            } override {
+                if(VAR_OVERRIDE) {
+                    actorSay(0xFF, "");
+                    setShakeOff();
+                    skipped = 1;
+                }
+            }
+        }
+        if(skipped) {
+            gIntro = 0;
+            ResRoom::goRoom(Workshop);
+            return;
+        }
+        gIntro = 3;
+        ResRoom::goRoom(Seabed);
+    }
+
     // Autoplay: what a player would do here (see common.sch).
     local script selfTest() {
         delay(60);
@@ -222,15 +258,19 @@ room Cairn {
     }
 
     local script entry() {
+        if(gIntro) {
+            introShot();
+            return;
+        }
         if(gTest) selfTest();
         ResRoom::enterPlace();
         ResRoom::playAmbience(ResRoom::stormSnd);
         ResRoom::playMusic(ResRoom::irelandMusic);
         gPlace = PLACE_IRELAND;
         if(gPath == PATH_TEAM) {
-            actorObject[augustin] = augustinObj;
-            putActorAt(augustin, 214, 110, Cairn);
-            actorFace(augustin, dolmen);
+            actorObject[johannes] = johannesObj;
+            putActorAt(johannes, 214, 110, Cairn);
+            actorFace(johannes, dolmen);
         }
         putActorAt(VAR_EGO, 66, 108, Cairn);
         walkActorTo(VAR_EGO, 104, 110);

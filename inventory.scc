@@ -63,12 +63,10 @@ room Inventory {
         verb(int vrb, int objA, int objB) {
         case LookAt:
             unless(gPath) {
-                egoSay("Twenty forty-one north. Eighty-nine oh-seven west.");
-                waitForMessage();
-                egoSay("Then STAY AWAY FROM THE WATER, and a fourth group I can't read.");
+                egoSay("Then the family knock: STAY AWAY FROM THE WATER.");
                 return;
             }
-            egoSay("My notes. Under the four groups I've written what comes next.");
+            egoSay("My notes. At the bottom I've written what comes next.");
             waitForMessage();
             ResRoom::hint(VAR_EGO);
             return;
@@ -114,9 +112,9 @@ room Inventory {
         verb(int vrb, int objA, int objB) {
         case LookAt:
         case Open:
-            egoSay("Dad's notes on the bell-stone, with rubbings and tide tables.");
+            egoSay("Dad's notes on the stones, with tide tables.");
             waitForMessage();
-            egoSay("Four stones. Yucatan. Sligo. Two more, south and east. They ring to each other through the sea.");
+            egoSay("Four stones. They ring to each other through the sea.");
             waitForMessage();
             egoSay("He's called it the Long Wave.");
             return;

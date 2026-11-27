@@ -15,9 +15,11 @@
 room Title {
     image = "graphics/rooms/title.bmp";
 
+    // A click starts the opening: the four stones ring, then the workshop.
     script proceed(int area, int cmd, int btn) {
         VAR_VERB_SCRIPT = ResRoom::inputHandler;
-        ResRoom::goRoom(Workshop);
+        gIntro = 1;
+        ResRoom::goRoom(Cenote);
     }
 
     local script entry() {
@@ -34,7 +36,7 @@ room EndCard {
     script proceed(int area, int cmd, int btn) {
         if(area == 4) return;
         stopSound(ResRoom::finaleMusic);
-        ResRoom::goRoom(Map);
+        ResRoom::goRoom(Office);
     }
 
     local script entry() {
@@ -47,7 +49,8 @@ room EndCard {
         if(gTest) {
             delay(120);
             dbgPrint("TEST endcard, path %i{gPath}");
-            ResRoom::goRoom(Map);
+            stopSound(ResRoom::finaleMusic);
+            ResRoom::goRoom(Office);
         }
     }
 }
@@ -135,8 +138,27 @@ room ResRoom {
         setRoomRGBIntensity(0, 0, 0, 0, 255);
     }
 
+    // Captions and speech share one text slot. captionAt() puts the next lines
+    // centred at a fixed height (for narration: actorSay(0xFF, ...)); overhead()
+    // puts speech back over the speaker's head. Call overhead() before anybody
+    // talks after a caption.
+    script captionAt(int y) {
+        printBegin();
+        printAt(160, y);
+        printColor(1);
+        printCenter();
+        printEnd();
+    }
+
+    script overhead() {
+        egoPrintBegin();
+        egoPrintOverhead();
+        actorPrintEnd();
+    }
+
     // What every playable room does first: fade in, verbs on, normal input.
     script enterPlace() {
+        overhead();
         VAR_VERB_SCRIPT = inputHandler;
         Verbs::showVerbs(1);
         ResRoom::fadeIn();
@@ -145,39 +167,39 @@ room ResRoom {
     // Brij reads the list at the back of Mum's field book. It tells him which
     // of the three things he still has to fetch.
     script fieldBook() {
-        egoSay("Mum's field book. The last page is a list. 'Three things to answer the fourth stone.'");
+        egoSay("Mum's field book. 'Three things to answer the fourth stone.'");
         waitForMessage();
         if(gotBearing)
-            egoSay("One, the bearing of the fourth stone. I have that.");
+            egoSay("One, where the fourth stone is. I have that.");
         else
-            egoSay("'One. The bearing of the fourth stone. We logged it in Singapore in 1911. Mr. Tan keeps the station now. Give him my letter.'");
+            egoSay("'One. Where the fourth stone is. Mr. Tan in Singapore has it in his log. Give him my letter.'");
         waitForMessage();
         if(gotSong)
             egoSay("Two, the answer. I have Nani's song.");
         else {
-            egoSay("'Two. The answer. It is a song, and only my mother can hold the tune. She sits at the Jantar Mantar in Jaipur most afternoons.'");
+            egoSay("'Two. The answer. It is a song. Ask my mother, in Jaipur.'");
             waitForMessage();
-            egoSay("'She won't sing for a stranger. Take her the Singapore photograph from the workshop wall. She took it.'");
+            egoSay("'Take her the photograph from the workshop wall, or she won't believe you.'");
         }
         waitForMessage();
         if(gotCoil)
             egoSay("Three, Grandpa's long-wave coil. I have it.");
         else {
-            egoSay("'Three. Grandpa's long-wave coil. Nothing else will carry the answer to all four stones at once.'");
+            egoSay("'Three. Grandpa's coil, to carry the song to all four stones.'");
             waitForMessage();
-            egoSay("'It is in the strongroom at the works in Detroit. The key is hidden in the study in Washington.'");
+            egoSay("'It is locked up at the works in Detroit. The key is in the study in Washington.'");
             waitForMessage();
-            egoSay("'Where we met, your father says, and he won't say another word.'");
+            egoSay("'Your father hid it where we met. That is all he will say.'");
         }
         waitForMessage();
     }
 
-    // What to do next, said by whoever is asked: Augustin when you talk to
+    // What to do next, said by whoever is asked: Johannes when you talk to
     // him, Brij when he reads his own signal log.
     script hint(int who) {
-        // Augustin turns to whoever asked him
-        if(who == augustin)
-            actorFace(augustin, VAR_EGO);
+        // Johannes turns to whoever asked him
+        if(who == johannes)
+            actorFace(johannes, VAR_EGO);
         unless(gotBundle) {
             actorSay(who, "Merida first. The telegraph office is still holding the mail nobody collected.");
             return;
@@ -203,14 +225,14 @@ room ResRoom {
             return;
         }
         unless(gotBearing) {
-            actorSay(who, "The bearing of the fourth stone is in the 1911 log at the cable station in Singapore.");
+            actorSay(who, "Where the fourth stone is: that's in the 1911 log at the cable station in Singapore.");
             return;
         }
         unless(gotSong) {
             if(getObjectOwner(Inventory::photo) == VAR_EGO)
-                actorSay(who, "Jaipur. Nani sits at the Jantar Mantar, and she has the answer to the fourth group.");
+                actorSay(who, "Jaipur. Nani sits at the Jantar Mantar, and she has the song.");
             else
-                actorSay(who, "Nani won't sing for a stranger. The Singapore photograph on the workshop wall is the introduction.");
+                actorSay(who, "Nani won't sing for a stranger. Take her the photograph from the workshop wall.");
             return;
         }
         unless(builtSet) {
@@ -689,7 +711,7 @@ room ResRoom {
         Workshop::heardSignal = 1;
         Workshop::antennaUp = 1;
         Workshop::decoded = 1;
-        Pier::metAugustin = 1;
+        Pier::metJohannes = 1;
         Pier::actOneDone = 1;
         pickupObject(Inventory::telegram, Inventory);
         pickupObject(Inventory::log, Inventory);
@@ -733,6 +755,7 @@ room ResRoom {
         case 19: startRoom(Cove); break;
         case 20: startRoom(Cave); break;
         case 21: startRoom(Ending); break;
+        case 24: startRoom(Office); break;
         case 22: gFinale = 1; startRoom(Cenote); break;
         case 23: gFinale = 6; startRoom(Party); break;
         default: startRoom(Map); break;
@@ -824,6 +847,13 @@ room ResRoom {
             skipIntro = 1;
             screenEffect(0);
             startRoom(Workshop);
+            return;
+        }
+        if(bootParam == 3) {
+            // the opening: the four stones, then the workshop
+            gIntro = 1;
+            screenEffect(0);
+            startRoom(Cenote);
             return;
         }
         if(bootParam == 2) {

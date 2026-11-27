@@ -10,7 +10,7 @@
 // declared ahead so scripts can name them before they are defined
 room Pub {
     object maeveObj;
-    object augustinObj;
+    object johannesObj;
 }
 
 room Pub {
@@ -29,9 +29,9 @@ room Pub {
         cutscene(2) {
             actorSay(maeve, "They camped at Carrowmore, lad. Up the hill road, the big dolmen with the cap on it.");
             waitForMessage();
-            actorSay(maeve, "They left the night of the big tide, in a great hurry. The tent's still there. I go up on Fridays to see nobody's been at it.");
+            actorSay(maeve, "They left in a hurry, the night of the big tide. The tent's still there.");
             waitForMessage();
-            actorSay(maeve, "Go at dusk, and go quietly. The Detroit gentlemen take their walks in the mornings.");
+            actorSay(maeve, "Go quietly. The Detroit gentlemen are about.");
             waitForMessage();
         }
     }
@@ -72,9 +72,9 @@ room Pub {
             unless(metMaeve) {
                 actorSay(maeve, "We're closed. We're always closed, it saves argument.");
                 waitForMessage();
-                egoSay("A woman from New Zealand and a man from Washington camped near here last winter. I need to find their camp.");
+                egoSay("A man and a woman camped near here last winter. I need to find their camp.");
                 waitForMessage();
-                actorSay(maeve, "Are you, now. So were two gentlemen from Detroit with very clean boots.");
+                actorSay(maeve, "So do two gentlemen from Detroit with very clean boots.");
                 waitForMessage();
                 actorSay(maeve, "I told them what I'll tell you. Never heard of them.");
                 waitForMessage();
@@ -125,9 +125,8 @@ room Pub {
                     toldSon = 1;
                     break;
                 case 1:
-                    actorSay(maeve, "Died the night of the big tide in February, and the nearest man who can mend it is in Dublin.");
+                    actorSay(maeve, "Died the night of the big tide, and the nearest man who can mend it is in Dublin.");
                     waitForMessage();
-                    actorSay(maeve, "First winter in ten years without a note of music in this house.");
                     break;
                 case 2:
                     actorSay(maeve, "I'll tell you what I told the Detroit gentlemen.");
@@ -191,40 +190,38 @@ room Pub {
         }
     }
 
-    // Team path: Augustin has heard her before, from very far away.
-    object augustinObj {
-        name = "Augustin";
+    // Team path: Johannes has heard her before, from very far away.
+    object johannesObj {
+        name = "Johannes";
         verb(int vrb, int objA, int objB) {
         case TalkTo:
             if(knowsCairn) {
-                ResRoom::hint(augustin);
+                ResRoom::hint(johannes);
                 return;
             }
             unless(toldSon) {
-                actorSay(augustin, "You talk to her first. It's your mother's camp we are looking for.");
+                actorSay(johannes, "You talk to her first. It's your mother's camp we are looking for.");
                 return;
             }
             cutscene(2) {
-                actorSay(augustin, "Senora. Forgive me. Dublin, station 2RN. The first night of January, 1926.");
-                waitForMessage();
-                actorSay(augustin, "A woman sang The Coolin, at ten o'clock.");
+                actorSay(johannes, "Forgive me. Dublin, 1926. A woman sang The Coolin on station 2RN.");
                 waitForMessage();
                 actorSay(maeve, "How would you know that?");
                 waitForMessage();
-                actorSay(augustin, "Because I heard it. In Guadalajara, on a crystal set, with a bedspring for an antenna.");
+                actorSay(johannes, "I heard it. Four thousand miles away, on a crystal set.");
                 waitForMessage();
-                actorSay(augustin, "Some nights a signal carries that far. You sang it very well.");
+                actorSay(johannes, "You sang it very well.");
                 waitForMessage();
                 delay(40);
-                actorSay(maeve, "That was my one night on the wireless. Eleven listeners in Dublin, they told me.");
+                actorSay(maeve, "That was my one night on the wireless.");
                 waitForMessage();
-                actorSay(maeve, "And one in Mexico. Sit down, the pair of you.");
+                actorSay(maeve, "And one across the ocean. Sit down, the pair of you.");
                 waitForMessage();
             }
             trusted();
             return;
         case LookAt:
-            egoSay("Augustin is looking at the landlady as if he's trying to place a tune.");
+            egoSay("Johannes is looking at the landlady as if he's trying to place a tune.");
             return;
         }
     }
@@ -309,7 +306,7 @@ room Pub {
                 waitForMessage();
                 actorSay(maeve, "That's the first music in this house since February.");
                 waitForMessage();
-                actorSay(maeve, "It went the once before, you know. A woman from New Zealand mended it. Same valve.");
+                actorSay(maeve, "A woman from New Zealand mended it once before. Same valve.");
                 waitForMessage();
                 actorSay(maeve, "Same face on her while she did it.");
                 waitForMessage();
@@ -397,7 +394,7 @@ room Pub {
                 gPick = 4;
                 T_PICK;
                 T_SETTLE;
-                doSentence(TalkTo, augustin, 0, 0);
+                doSentence(TalkTo, johannes, 0, 0);
             }
             if(gPath == PATH_WITS) {
                 gPick = 4;
@@ -438,9 +435,9 @@ room Pub {
         actorObject[maeve] = maeveObj;
         putActorAt(maeve, 150, 100, Pub);
         if(gPath == PATH_TEAM) {
-            actorObject[augustin] = augustinObj;
-            putActorAt(augustin, 226, 124, Pub);
-            actorFace(augustin, maeve);
+            actorObject[johannes] = johannesObj;
+            putActorAt(johannes, 226, 124, Pub);
+            actorFace(johannes, maeve);
         }
         putActorAt(VAR_EGO, 252, 114, Pub);
         walkActorTo(VAR_EGO, 200, 122);

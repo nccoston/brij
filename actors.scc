@@ -7,7 +7,7 @@
 room Actors {
 
     cost brijCost = "brij.cost";
-    cost augustinCost = "augustin.cost";
+    cost johannesCost = "johannes.cost";
     cost clerkCost = "clerk.cost";
     cost dadCost = "dad.cost";
     cost maeveCost = "maeve.cost";
@@ -52,7 +52,7 @@ room Actors {
 
         VAR_EGO = brij;
 
-        setupPerson(augustin, augustinCost, AUGUSTIN_COLOR);
+        setupPerson(johannes, johannesCost, JOHANNES_COLOR);
         setupPerson(clerk, clerkCost, CLERK_COLOR);
         setupPerson(dad, dadCost, DAD_COLOR);
         setupPerson(maeve, maeveCost, MAEVE_COLOR);

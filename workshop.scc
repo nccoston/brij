@@ -31,7 +31,7 @@ room Workshop {
         verb(int vrb, int objA, int objB) {
         case LookAt:
             if(antennaUp)
-                egoSay("My set, with Augustin's wire running out of the window and over the roof.");
+                egoSay("My set, with Johannes's wire running out of the window and over the roof.");
             else
                 egoSay("My set. Eleven tubes and a coil I wound myself.");
             return;
@@ -63,7 +63,7 @@ room Workshop {
         case Pull:
         case Push:
             if(decoded) {
-                egoSay("I've got it written down. Every group but the last.");
+                egoSay("I've got it written down.");
                 return;
             }
             if(antennaUp) {
@@ -76,16 +76,12 @@ room Workshop {
                         delay(120);
                         egoSay("There. Clear as a church bell.");
                         waitForMessage();
-                        egoSay("Two, zero, four, one. Eight, nine, zero, seven.");
+                        egoSay("Numbers first. Twenty forty-one north, eighty-nine oh-seven west.");
                         waitForMessage();
-                        egoSay("Then the third group, the one Augustin knows. Stay away from the water.");
-                        waitForMessage();
-                        egoSay("And a fourth I can't read at all.");
+                        egoSay("Then the family knock. Stay away from the water.");
                         waitForMessage();
                         delay(30);
-                        egoSay("Twenty forty-one north. Eighty-nine oh-seven west.");
-                        waitForMessage();
-                        egoSay("That's the Yucatan. That's a morning's walk from Dad's last post office.");
+                        egoSay("That's the Yucatan. It's them.");
                         waitForMessage();
                     } override {
                         if(VAR_OVERRIDE)
@@ -106,11 +102,9 @@ room Workshop {
                     delay(40);
                     unless(heardSignal) {
                         heardSignal = 1;
-                        egoSay("There. Again. Someone keying at the very bottom of the band.");
+                        egoSay("There. The bells again, at the very bottom of the band.");
                         waitForMessage();
-                        egoSay("Same four groups, every night. It isn't any Morse I was taught.");
-                        waitForMessage();
-                        egoSay("Too faint to copy. I'd need ten times the antenna.");
+                        egoSay("Too faint to read. I need a much bigger antenna.");
                         waitForMessage();
                     } else {
                         egoSay("Still there, still too faint. I need more wire in the sky.");
@@ -341,6 +335,7 @@ room Workshop {
 
     local script entry() {
         if(gTest) selfTest();
+        ResRoom::overhead();
         ResRoom::fadeIn();
         ResRoom::playAmbience(0);
         ResRoom::playMusic(ResRoom::workshopMusic);
@@ -358,11 +353,9 @@ room Workshop {
                     delay(40);
                     egoSay("Santa Monica. October, 1936.");
                     waitForMessage();
-                    egoSay("Mum and Dad went to Ireland last winter, and then on to the Yucatan.");
+                    egoSay("Mum and Dad have been missing for six months.");
                     waitForMessage();
-                    egoSay("Seven months since Mum's last letter. Six since Dad's last wire.");
-                    waitForMessage();
-                    egoSay("And every night at ten past three, the set picks up something that shouldn't exist.");
+                    egoSay("And every night at ten past three, my set picks up bells.");
                     waitForMessage();
                 } override {
                     if(VAR_OVERRIDE)

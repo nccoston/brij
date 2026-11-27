@@ -32,30 +32,27 @@ room Party {
         putActorAt(mum, 118, 130, Party);
         putActorAt(VAR_EGO, 150, 128, Party);
         putActorAt(dad, 184, 130, Party);
-        putActorAt(augustin, 244, 128, Party);
+        putActorAt(johannes, 244, 128, Party);
         animateActor(mum, 249);
         animateActor(VAR_EGO, 249);
         animateActor(dad, 249);
-        animateActor(augustin, 248);
+        animateActor(johannes, 248);
         ResRoom::fadeIn();
-        printBegin();
-        printAt(160, 6);
-        printColor(1);
-        printCenter();
-        printEnd();
+        ResRoom::captionAt(6);
 
         cutscene(1) {
             try {
                 delay(60);
                 actorSay(0xFF, "Santa Monica. November, 1936.");
                 waitForMessage();
-                actorSay(augustin, "Ten past three this morning. I listened for an hour.");
+                ResRoom::overhead();
+                actorSay(johannes, "Ten past three this morning. I listened for an hour.");
                 waitForMessage();
-                actorSay(augustin, "Nothing. Not one bell. It was beautiful.");
+                actorSay(johannes, "Nothing. Not one bell. It was beautiful.");
                 waitForMessage();
                 actorSay(dad, "So you're the man with two hundred feet of wire.");
                 waitForMessage();
-                actorSay(mum, "You'll stay for breakfast, Augustin. It won't be beans.");
+                actorSay(mum, "You'll stay for breakfast, Johannes. It won't be beans.");
                 waitForMessage();
                 animateActor(VAR_EGO, 248);
                 animateActor(mum, 249);
@@ -71,17 +68,18 @@ room Party {
 
                 // The dance. Each costume has a "dance" animation of six poses
                 // (see costumes/*.scost); they start a beat apart so nobody is in step.
+                ResRoom::captionAt(6);
                 ResRoom::playMusic(ResRoom::endingMusic);
                 // A beat is 24 sixtieths of a second. Each pose is held for about one beat.
                 setCurrentActor(VAR_EGO); setActorAnimSpeed(6);
                 setCurrentActor(mum); setActorAnimSpeed(6);
                 setCurrentActor(dad); setActorAnimSpeed(6);
-                setCurrentActor(augustin); setActorAnimSpeed(6);
+                setCurrentActor(johannes); setActorAnimSpeed(6);
                 for(beat = 0 ; beat < 74 ; beat++) {
                     if(beat == 0) animateActor(VAR_EGO, DANCE_ANIM);
                     if(beat == 1) animateActor(mum, DANCE_ANIM);
                     if(beat == 2) animateActor(dad, DANCE_ANIM);
-                    if(beat == 3) animateActor(augustin, DANCE_ANIM);
+                    if(beat == 3) animateActor(johannes, DANCE_ANIM);
                     if(beat == 6)
                         actorSay(0xFF, "The stones have been quiet ever since.");
                     if(beat == 24)
@@ -90,9 +88,9 @@ room Party {
                         actorSay(0xFF, "And at ten past three, the set picks up nothing at all.");
                     // now and then somebody turns round, which mirrors their steps
                     if(beat == 12) { pose(VAR_EGO, 0, 0); pose(dad, 0, 0); }
-                    if(beat == 24) { pose(mum, 0, 0); pose(augustin, 0, 1); }
+                    if(beat == 24) { pose(mum, 0, 0); pose(johannes, 0, 1); }
                     if(beat == 36) { pose(VAR_EGO, 0, 1); pose(dad, 0, 1); }
-                    if(beat == 48) { pose(mum, 0, 1); pose(augustin, 0, 0); }
+                    if(beat == 48) { pose(mum, 0, 1); pose(johannes, 0, 0); }
                     if(beat < 62)
                         delay(24);
                     else {
@@ -104,7 +102,7 @@ room Party {
                             pose(VAR_EGO, up, -1);
                             pose(mum, up, -1);
                             pose(dad, up, -1);
-                            pose(augustin, up, -1);
+                            pose(johannes, up, -1);
                             delay(4);
                         }
                     }
@@ -118,7 +116,7 @@ room Party {
         pose(VAR_EGO, 0, -1);
         pose(mum, 0, -1);
         pose(dad, 0, -1);
-        pose(augustin, 0, -1);
+        pose(johannes, 0, -1);
         gFinale = 7;
         ResRoom::goRoom(Ending);
     }

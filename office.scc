@@ -1,0 +1,45 @@
+/* BRIJ - Hollister's office in Detroit. Seen once, after Act One, so the
+ * player knows who else is looking for the fourth stone. */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "verbs.sch"
+
+room Office {
+
+    image = "graphics/rooms/office.bmp";
+    zplane = { "graphics/rooms/office_mask1.bmp" };
+    boxd = "graphics/rooms/office.box";
+    trans = 0;
+
+    local script entry() {
+        Verbs::showVerbs(0);
+        ResRoom::playAmbience(0);
+        ResRoom::playMusic(ResRoom::stormMusic);
+        putActorAt(hollister, 150, 130, Office);
+        animateActor(hollister, 249);
+        ResRoom::fadeIn();
+        ResRoom::captionAt(6);
+        cutscene(1) {
+            try {
+                delay(40);
+                actorSay(0xFF, "Detroit. The same morning.");
+                waitForMessage();
+                ResRoom::overhead();
+                actorSay(hollister, "Four stones. Three of them only repeat what they hear.");
+                waitForMessage();
+                actorSay(hollister, "The fourth one speaks first. Whoever holds it can talk to every wireless set on Earth.");
+                waitForMessage();
+                animateActor(hollister, 250);
+                actorSay(hollister, "That family knows where it is. Follow the son.");
+                waitForMessage();
+                delay(30);
+            } override {
+                if(VAR_OVERRIDE)
+                    actorSay(0xFF, "");
+            }
+        }
+        ResRoom::playMusic(0);
+        ResRoom::goRoom(Map);
+    }
+}

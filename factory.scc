@@ -10,7 +10,7 @@
 // declared ahead so scripts can name them before they are defined
 room Factory {
     object foremanObj;
-    object augustinObj;
+    object johannesObj;
 }
 
 room Factory {
@@ -63,7 +63,7 @@ room Factory {
         pickupObject(Inventory::coil, Inventory);
         setObjectOwner(Inventory::key, 0);
         if(gotSong && gotBearing)
-            egoSay("That's all three. The coil, the bearing and the song. Next, New Zealand.");
+            egoSay("That's all three things. Next, New Zealand.");
     }
 
     local script talkToForeman() {
@@ -76,9 +76,9 @@ room Factory {
                 waitForMessage();
                 egoSay("It used to be Detroit Wireless.");
                 waitForMessage();
-                actorSay(foreman, "Used to be a lot of things. I wound coils on this floor for the old man for twenty years.");
+                actorSay(foreman, "I wound coils on this floor for the old man for twenty years.");
                 waitForMessage();
-                actorSay(foreman, "Now I stand in front of a strongroom nobody's got the key to.");
+                actorSay(foreman, "Now I guard a door nobody's got the key to.");
                 waitForMessage();
                 metForeman = 1;
             } else if(gotCoil) {
@@ -120,7 +120,7 @@ room Factory {
                 waitForMessage();
                 switch(selectedSentence) {
                 case 0:
-                    actorSay(foreman, "Then you've got his chin. And I've still got Mr. Hollister's orders. Nobody near that door.");
+                    actorSay(foreman, "Then you've got his chin. But nobody goes near that door.");
                     waitForMessage();
                     actorSay(foreman, "I like you, kid. I like my pension more.");
                     toldFamily = 1;
@@ -131,14 +131,13 @@ room Factory {
                     actorSay(foreman, "The old man built that door himself. They couldn't open it.");
                     break;
                 case 2:
-                    actorSay(foreman, "When the lunch whistle blows, I go to lunch. That's the union rule, and Hollister can't change it.");
+                    actorSay(foreman, "When the lunch whistle blows, I go to lunch. Union rule.");
                     waitForMessage();
-                    actorSay(foreman, "But it don't blow till noon, and that clock says eleven-forty.");
+                    actorSay(foreman, "But it don't blow till noon.");
                     break;
                 case 3:
                     actorSay(foreman, "Don't lean on it. Brake's shot. One shove and it's through the far wall.");
                     waitForMessage();
-                    actorSay(foreman, "I been asking for a new one since Hoover.");
                     break;
                 case 4:
                     actorSay(foreman, "You too, kid.");
@@ -175,27 +174,27 @@ room Factory {
         }
     }
 
-    // Team path: Augustin does a very good insurance inspector.
-    object augustinObj {
-        name = "Augustin";
+    // Team path: Johannes does a very good insurance inspector.
+    object johannesObj {
+        name = "Johannes";
         verb(int vrb, int objA, int objB) {
         case TalkTo:
             if(gotCoil || foremanGone) {
-                ResRoom::hint(augustin);
+                ResRoom::hint(johannes);
                 return;
             }
             unless(metForeman) {
-                actorSay(augustin, "Go and say good morning to the man. I want to hear how he talks.");
+                actorSay(johannes, "Go and talk to him first. I want to hear how he talks.");
                 return;
             }
             cutscene(2) {
-                actorSay(augustin, "A man who loves his pension. I know exactly who frightens such a man.");
+                actorSay(johannes, "He loves his pension. I know who frightens a man like that.");
                 waitForMessage();
-                actorSay(augustin, "Good morning! Reyes, Hartford Mutual. The fire policy on this building lapses at noon.");
+                actorSay(johannes, "Good morning! Hartford Mutual. The fire policy on this building runs out at noon.");
                 waitForMessage();
-                actorSay(augustin, "Unless I see the extinguisher certificates. All of them. Since 1929.");
+                actorSay(johannes, "Unless I see the extinguisher certificates. All of them.");
                 waitForMessage();
-                actorSay(foreman, "Aw, for the love of... They're in the yard office. In a box. Under another box.");
+                actorSay(foreman, "Aw, for the love of... They're in the yard office.");
                 waitForMessage();
                 actorSay(foreman, "Don't touch nothing.");
                 waitForMessage();
@@ -203,7 +202,7 @@ room Factory {
             foremanLeaves();
             return;
         case LookAt:
-            egoSay("Augustin has found a clipboard somewhere.");
+            egoSay("Johannes has found a clipboard somewhere.");
             return;
         }
     }
@@ -452,7 +451,7 @@ room Factory {
             doSentence(Open, strongroom, 0, 0);
             T_SETTLE;
             if(gPath == PATH_TEAM)
-                doSentence(TalkTo, augustin, 0, 0);
+                doSentence(TalkTo, johannes, 0, 0);
             if(gPath == PATH_WITS)
                 doSentence(Pull, whistleCord, 0, 0);
             if(gPath == PATH_FISTS)
@@ -481,9 +480,9 @@ room Factory {
         actorObject[foreman] = foremanObj;
         putActorAt(foreman, 150, 106, Factory);
         if(gPath == PATH_TEAM) {
-            actorObject[augustin] = augustinObj;
-            putActorAt(augustin, 74, 112, Factory);
-            actorFace(augustin, foreman);
+            actorObject[johannes] = johannesObj;
+            putActorAt(johannes, 74, 112, Factory);
+            actorFace(johannes, foreman);
         }
         putActorAt(VAR_EGO, 58, 110, Factory);
         walkActorTo(VAR_EGO, 122, 120);

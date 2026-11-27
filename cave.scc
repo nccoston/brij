@@ -2,6 +2,7 @@
 
 #include <scummVars6.s>
 #include "common.sch"
+#include "workshop.sch"
 #include "verbs.sch"
 #include "dialog.sch"
 #include "inventory.sch"
@@ -9,7 +10,7 @@
 // declared ahead so scripts can name them before they are defined
 room Cave {
     object hollisterObj;
-    object augustinObj;
+    object johannesObj;
 }
 
 room Cave {
@@ -19,7 +20,7 @@ room Cave {
     boxd = "graphics/rooms/cave.box";
     trans = 0;
 
-    bit beenHere, listening, augustinOut;
+    bit beenHere, listening, johannesOut;
     int step;
 
     // Hollister leaves the cave: a blink of darkness and he's gone.
@@ -28,10 +29,10 @@ room Cave {
         do breakScript() while(isScriptRunning(ResRoom::blackOut));
         putActorAt(hollister, 0, 0, 0);
         hollisterGone = 1;
-        if(augustinOut) {
-            augustinOut = 0;
-            putActorAt(augustin, 126, 120, Cave);
-            actorFace(augustin, VAR_EGO);
+        if(johannesOut) {
+            johannesOut = 0;
+            putActorAt(johannes, 126, 120, Cave);
+            actorFace(johannes, VAR_EGO);
         }
         ResRoom::fadeIn();
         do breakScript() while(isScriptRunning(ResRoom::fadeIn));
@@ -55,10 +56,10 @@ room Cave {
             egoSay("And the water's going down. Look at the rock. A hand's width already.");
             waitForMessage();
             if(gPath == PATH_TEAM) {
-                actorSay(augustin, "Listen.");
+                actorSay(johannes, "Listen.");
                 waitForMessage();
                 delay(60);
-                actorSay(augustin, "Nothing. I have not heard nothing since May. It is beautiful.");
+                actorSay(johannes, "Nothing. I have not heard nothing since May. It is beautiful.");
                 waitForMessage();
             }
             egoSay("They'll be hearing that everywhere.");
@@ -91,7 +92,7 @@ room Cave {
                 hollisterLeaves();
                 return;
             }
-            actorSay(hollister, "Hands off the stone, son. My engineer has his thumb on fifty kilowatts.");
+            actorSay(hollister, "Hands off the stone, son. One word from me and it's switched on.");
             return;
         }
 
@@ -142,7 +143,7 @@ room Cave {
             sentence[0] = "Drive that stone and the sea comes up. Everywhere.";
             Dialog::dialogAdd(sentence);
             sentence = 0;
-            sentence[0] = "You don't know what the fourth group says.";
+            sentence[0] = "You don't know what the stone is asking.";
             Dialog::dialogAdd(sentence);
             sentence = 0;
             if(gPath == PATH_WITS && !listening)
@@ -165,7 +166,7 @@ room Cave {
                     actorSay(hollister, "The sea is not my department.");
                     break;
                 case 1:
-                    actorSay(hollister, "It's a carrier wave. It says whatever I tell it to say.");
+                    actorSay(hollister, "It says whatever I tell it to say.");
                     waitForMessage();
                     egoSay("It's a question. And you're about to answer it by shouting.");
                     break;
@@ -197,15 +198,13 @@ room Cave {
                 walkActorTo(VAR_EGO, 150, 120);
                 waitForActor(VAR_EGO);
                 actorFace(hollister, VAR_EGO);
-                actorSay(hollister, "That's far enough. You're the radio repairman. The grandson.");
+                actorSay(hollister, "That's far enough. You're the grandson.");
                 waitForMessage();
                 egoSay("And you're the man who cuts telegraph lines.");
                 waitForMessage();
-                actorSay(hollister, "I'm the man who is going to speak to every wireless set on Earth at the same instant, son.");
+                actorSay(hollister, "I'm going to speak to every wireless set on Earth at once.");
                 waitForMessage();
-                actorSay(hollister, "Your family has sat on the greatest transmitter ever built for twenty-five years and used it to play pat-a-cake.");
-                waitForMessage();
-                actorSay(hollister, "One more step toward that stone and my engineer puts fifty kilowatts through it.");
+                actorSay(hollister, "One more step and my engineer switches it on.");
                 waitForMessage();
             } override {
                 if(VAR_OVERRIDE)
@@ -256,45 +255,45 @@ room Cave {
         }
     }
 
-    // Team path: while Brij keeps Hollister talking, Augustin goes back to the set.
-    object augustinObj {
-        name = "Augustin";
+    // Team path: while Brij keeps Hollister talking, Johannes goes back to the set.
+    object johannesObj {
+        name = "Johannes";
         verb(int vrb, int objA, int objB) {
         case TalkTo:
             if(hollisterGone) {
-                ResRoom::hint(augustin);
+                ResRoom::hint(johannes);
                 return;
             }
             cutscene(2) {
-                actorSay(augustin, "Keep him talking. I am going back to the set.");
+                actorSay(johannes, "Keep him talking. I am going back to the set.");
                 waitForMessage();
                 ResRoom::blackOut();
                 do breakScript() while(isScriptRunning(ResRoom::blackOut));
-                putActorAt(augustin, 0, 0, 0);
-                augustinOut = 1;
+                putActorAt(johannes, 0, 0, 0);
+                johannesOut = 1;
                 ResRoom::fadeIn();
                 do breakScript() while(isScriptRunning(ResRoom::fadeIn));
-                egoSay("Tell me about the transmitter, Mr. Hollister. Fifty kilowatts, was it?");
+                egoSay("Tell me about your transmitter, Mr. Hollister.");
                 waitForMessage();
-                actorSay(hollister, "Fifty thousand watts, crystal controlled, the finest rig ever to leave Detroit. It cost me...");
+                actorSay(hollister, "Fifty thousand watts, the finest rig ever to leave Detroit. It cost me...");
                 waitForMessage();
                 startSound(ResRoom::signalSnd);
                 delay(60);
-                actorSay(hollister, "What in blazes? The meters! Who's on my carrier?");
+                actorSay(hollister, "What in blazes? The meters! Who's on my signal?");
                 waitForMessage();
                 startSound(ResRoom::thumpSnd);
                 delay(40);
-                actorSay(hollister, "It's melted. Fifty thousand dollars of transmitter, and it has MELTED.");
+                actorSay(hollister, "It's melted. Fifty thousand dollars, and it has MELTED.");
                 waitForMessage();
                 actorSay(hollister, "Get the truck. Get the truck!");
                 waitForMessage();
             }
             hollisterLeaves();
             do breakScript() while(isScriptRunning(hollisterLeaves));
-            actorSay(augustin, "I turned your grandfather's coil all the way up, on his frequency.");
+            actorSay(johannes, "I turned your grandfather's coil all the way up.");
             return;
         case LookAt:
-            egoSay("Augustin keeps looking at the lead that runs back to the set.");
+            egoSay("Johannes keeps looking at the lead that runs back to the set.");
             return;
         }
     }
@@ -455,6 +454,43 @@ room Cave {
         }
     }
 
+    // The opening: this stone rings (see Title in common.scc).
+    local script introShot() {
+        int skipped;
+
+        ResRoom::playAmbience(0);
+        ResRoom::fadeIn();
+        ResRoom::captionAt(126);
+        skipped = 0;
+        cutscene(1) {
+            try {
+                delay(30);
+                startSound(ResRoom::bellPaSnd);
+                setShakeOn();
+                delay(30);
+                setShakeOff();
+                actorSay(0xFF, "And one more, far to the south.");
+                waitForMessage();
+                actorSay(0xFF, "When nobody answers them, the sea rises.");
+                waitForMessage();
+                delay(20);
+            } override {
+                if(VAR_OVERRIDE) {
+                    actorSay(0xFF, "");
+                    setShakeOff();
+                    skipped = 1;
+                }
+            }
+        }
+        if(skipped) {
+            gIntro = 0;
+            ResRoom::goRoom(Workshop);
+            return;
+        }
+        gIntro = 0;
+        ResRoom::goRoom(Workshop);
+    }
+
     // Autoplay: what a player would do here (see common.sch).
     local script selfTest() {
         delay(60);
@@ -463,7 +499,7 @@ room Cave {
             doSentence(Use, bar1, 0, 0);
             T_SETTLE;
             if(gPath == PATH_TEAM)
-                doSentence(TalkTo, augustin, 0, 0);
+                doSentence(TalkTo, johannes, 0, 0);
             if(gPath == PATH_WITS) {
                 doSentence(TalkTo, hollister, 0, 0);
                 gPick = 2;
@@ -499,6 +535,10 @@ room Cave {
     }
 
     local script entry() {
+        if(gIntro) {
+            introShot();
+            return;
+        }
         if(gTest) selfTest();
         ResRoom::enterPlace();
         ResRoom::playAmbience(ResRoom::dripsSnd);
@@ -506,18 +546,18 @@ room Cave {
         gPlace = PLACE_NEWZEALAND;
         step = 0;
         listening = 0;
-        augustinOut = 0;
+        johannesOut = 0;
         unless(hollisterGone) {
             actorObject[hollister] = hollisterObj;
             putActorAt(hollister, 236, 120, Cave);
         }
         if(gPath == PATH_TEAM) {
-            actorObject[augustin] = augustinObj;
-            putActorAt(augustin, 126, 120, Cave);
+            actorObject[johannes] = johannesObj;
+            putActorAt(johannes, 126, 120, Cave);
             if(hollisterGone)
-                actorFace(augustin, stoneTop);
+                actorFace(johannes, stoneTop);
             else
-                actorFace(augustin, hollister);
+                actorFace(johannes, hollister);
         }
         putActorAt(VAR_EGO, 114, 118, Cave);
         unless(beenHere) {

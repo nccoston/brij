@@ -79,12 +79,6 @@
 
     #start.loading #go { visibility: hidden; }
 
-    #how {
-      max-width: 40em;
-      margin: 0;
-      color: #b9ab88;
-    }
-
     #meter {
       width: min(100%, 420px);
       height: 10px;
@@ -125,11 +119,6 @@
   <div id="start">
     <img id="poster" src="title.png" width="320" height="120" alt="Brij and the Long Wave">
     <p id="go">Click to load the game</p>
-    <p id="how">
-      Click on the picture to walk and look around. The words at the bottom are things Brij can do.
-      A right click does the most likely thing. Esc skips a scene.
-      It plays best on a computer with a mouse.
-    </p>
     <div id="meter"><div id="fill"></div></div>
     <p id="status"></p>
     <p id="about">
@@ -154,7 +143,7 @@
 
     // The big files, fetched up front so there is a progress bar instead of a black screen.
     // Sizes are filled in by tools/web.sh.
-    var BIG_FILES = [{url:"scummvm.wasm",size:13170283},{url:"data/games/brij/tentacle.001",size:18533972}];
+    var BIG_FILES = [{url:"scummvm.wasm",size:13170283},{url:"data/games/brij/tentacle.001",size:18588873}];
 
     var startEl = document.getElementById("start");
     var statusEl = document.getElementById("status");

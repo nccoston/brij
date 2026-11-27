@@ -9,7 +9,7 @@
 // declared ahead so scripts can name them before they are defined
 room Jantar {
     object naniObj;
-    object augustinObj;
+    object johannesObj;
 }
 
 room Jantar {
@@ -33,7 +33,7 @@ room Jantar {
                 actorFace(nani, VAR_EGO);
                 actorSay(nani, "I took this.");
                 waitForMessage();
-                actorSay(nani, "Singapore, 1911. Your father had just said something foolish, and she was laughing at him.");
+                actorSay(nani, "Singapore, 1911. She was laughing at your father.");
                 waitForMessage();
                 actorSay(nani, "She is still laughing at him, I hope?");
                 waitForMessage();
@@ -45,18 +45,16 @@ room Jantar {
                 waitForMessage();
                 egoSay("Mum says there's a song. One she could never hold.");
                 waitForMessage();
-                actorSay(nani, "That girl could not hold a tune in a bucket. And it is not a lullaby, whatever she told you.");
+                actorSay(nani, "That girl could not hold a tune in a bucket.");
                 waitForMessage();
-                actorSay(nani, "My grandmother called it the answer. When the sea asks, she said, you answer. Then you may sleep.");
+                actorSay(nani, "My grandmother called it the answer. When the sea asks, you answer.");
                 waitForMessage();
                 ResRoom::playMusic(0);
                 delay(40);
                 sing();
                 do breakScript() while(isScriptRunning(sing));
                 waitForMessage();
-                actorSay(nani, "Six notes. Sa is home. Re is one step from home, Ga is the next.");
-                waitForMessage();
-                actorSay(nani, "And Pa is as far from home as this song ever goes. Then it comes back. That is the whole of it.");
+                actorSay(nani, "Six notes. It starts at home, and it comes back home.");
                 waitForMessage();
                 actorSay(nani, "I have written it down for you, because you are your mother's child.");
                 waitForMessage();
@@ -73,7 +71,7 @@ room Jantar {
         startSound(ResRoom::pickupSnd);
         pickupObject(Inventory::song, Inventory);
         if(gotCoil && gotBearing)
-            egoSay("That's all three. The song, the coil and the bearing. Next, New Zealand.");
+            egoSay("That's all three things. Next, New Zealand.");
         else
             egoSay("Sa, Ga, Re, Pa, Ga, Sa. Six notes.");
     }
@@ -86,7 +84,7 @@ room Jantar {
             unless(metNani) {
                 egoSay("Namaste. Nani?");
                 waitForMessage();
-                actorSay(nani, "Every month some young man comes and tells me he is somebody's grandson.");
+                actorSay(nani, "Every month some young man tells me he is somebody's grandson.");
                 waitForMessage();
                 actorSay(nani, "Last month it was a tax inspector.");
                 waitForMessage();
@@ -138,7 +136,6 @@ room Jantar {
                 case 1:
                     actorSay(nani, "From my grandmother, and hers. We were pearl traders once, a long time ago.");
                     waitForMessage();
-                    actorSay(nani, "A family that lives by the sea learns to be polite to it.");
                     break;
                 case 2:
                     actorSay(nani, "When there is a wedding or a baby. Not before.");
@@ -190,14 +187,14 @@ room Jantar {
         }
     }
 
-    object augustinObj {
-        name = "Augustin";
+    object johannesObj {
+        name = "Johannes";
         verb(int vrb, int objA, int objB) {
         case TalkTo:
-            ResRoom::hint(augustin);
+            ResRoom::hint(johannes);
             return;
         case LookAt:
-            egoSay("Augustin is pacing out the shadow of the sundial and checking it against his watch.");
+            egoSay("Johannes is pacing out the shadow of the sundial and checking it against his watch.");
             return;
         }
     }
@@ -335,9 +332,9 @@ room Jantar {
         actorObject[nani] = naniObj;
         putActorAt(nani, 120, 102, Jantar);
         if(gPath == PATH_TEAM) {
-            actorObject[augustin] = augustinObj;
-            putActorAt(augustin, 200, 108, Jantar);
-            actorFace(augustin, nani);
+            actorObject[johannes] = johannesObj;
+            putActorAt(johannes, 200, 108, Jantar);
+            actorFace(johannes, nani);
         }
         putActorAt(VAR_EGO, 264, 102, Jantar);
         walkActorTo(VAR_EGO, 170, 106);
