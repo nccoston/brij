@@ -113,7 +113,7 @@ North star: the VGA look of Fate of Atlantis and Last Crusade. Painted backgroun
 
 **Panel grid.** Sentence strip y 144-151. Verbs 3x3 cells of 48x16 from x 0. Scroll arrows x 144-159. Inventory 4x2 cells of 40x24 from x 160. Everything sits on an 8-pixel grid.
 
-**Sound.** Music and effects were generated with ElevenLabs. SCUMM v6 digital sound is 8-bit Sound Blaster audio and does not loop, so `ResRoom::soundWatch` restarts the current music and ambience when they end. Rooms call `ResRoom::playMusic(snd)` and `ResRoom::playAmbience(snd)` on entry. Title: a slow, smoky 1936 big-band mystery. Map: a small ocean-liner salon orchestra, gentle and wistful. Each region has its own gentle loop. Ending: a celebration.
+**Sound.** Music and effects were generated with ElevenLabs. SCUMM v6 digital sound is 8-bit Sound Blaster audio and does not loop, so `ResRoom::soundWatch` restarts the current music and ambience when they end. Rooms call `ResRoom::playMusic(snd)` and `ResRoom::playAmbience(snd)` on entry. Title: a slow, smoky 1936 big-band mystery. Map: a small ocean-liner salon orchestra, gentle and wistful. Each region has its own gentle loop. Ending: a celebration. The three scenes with no verbs share one chase tune (`chaseMusic`: a fast matinee-serial chase for a small period orchestra), so that each place's own music starts fresh when Brij arrives; a second take is kept in `audio/spares/chase_b.mp3`.
 
 ## Technical notes
 

@@ -76,6 +76,7 @@ room ResRoom {
     sound jaipurMusic = "jaipur.soun";
     sound stormMusic = "storm_music.soun";
     sound finaleMusic = "finale.soun";
+    sound chaseMusic = "chase.soun";
     sound wavesSnd = "waves.soun";
     sound stormSnd = "storm.soun";
     sound dripsSnd = "drips.soun";

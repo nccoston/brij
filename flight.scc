@@ -527,9 +527,9 @@ room Flight {
     local script entry() {
         ResRoom::overhead();
         ResRoom::playAmbience(ResRoom::stormSnd);
-        // The travelling music from the map carries on through the flight. (The
-        // storm music is the cove's own, and must not start until he lands.)
-        ResRoom::playMusic(ResRoom::voyageMusic);
+        // the chase tune, shared by the three scenes with no verbs. (The storm
+        // music is the cove's own, and must not start until he lands.)
+        ResRoom::playMusic(ResRoom::chaseMusic);
         setObjectClass(wave1, [ 0x80 + ClassUntouchable ]);
         setObjectClass(wave2, [ 0x80 + ClassUntouchable ]);
         setObjectClass(wave3, [ 0x80 + ClassUntouchable ]);

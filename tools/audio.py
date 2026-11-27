@@ -31,6 +31,7 @@ MIX = {
     "jaipur":         (0.60, False),
     "storm_music":    (0.70, False),
     "finale":         (0.90, False),
+    "chase":          (0.75, True),
     # looping ambience
     "waves":          (0.35, False),
     "storm":          (0.40, False),

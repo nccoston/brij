@@ -432,7 +432,9 @@ room Rail {
     local script entry() {
         ResRoom::overhead();
         ResRoom::playAmbience(0);
-        ResRoom::playMusic(ResRoom::yucatanMusic);
+        // the chase tune, shared by the three scenes with no verbs; the
+        // cenote's own music starts when he gets there
+        ResRoom::playMusic(ResRoom::chaseMusic);
         setObjectClass(tree1, [ 0x80 + ClassUntouchable ]);
         setObjectClass(tree2, [ 0x80 + ClassUntouchable ]);
         setObjectClass(tree3, [ 0x80 + ClassUntouchable ]);

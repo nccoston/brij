@@ -233,6 +233,7 @@ room ResRoom @ 26 {
     sound jaipurMusic;
     sound stormMusic;
     sound finaleMusic;
+    sound chaseMusic;
     sound wavesSnd;
     sound stormSnd;
     sound dripsSnd;

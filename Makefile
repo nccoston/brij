@@ -22,7 +22,7 @@ OBJS = $(SRCS:.scc=.roobj)
 CHARS = vera-gui.char talk.char ui.char
 SOUNS = title_mystery.soun voyage_theme.soun ending_theme.soun workshop_night.soun \
         pier_nocturne.soun yucatan.soun ireland.soun cities.soun singapore.soun jaipur.soun \
-        storm_music.soun finale.soun waves.soun storm.soun drips.soun pubfire.soun \
+        storm_music.soun finale.soun chase.soun waves.soun storm.soun drips.soun pubfire.soun \
         radio_tune.soun signal.soun door.soun pickup.soun wire.soun pencil.soun telegraph.soun \
         whistle.soun fan.soun splash.soun vault.soun thump.soun click.soun cart.soun \
         bell_sa.soun bell_re.soun bell_ga.soun bell_pa.soun song.soun \

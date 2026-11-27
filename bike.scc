@@ -489,7 +489,8 @@ room Bike {
     local script entry() {
         ResRoom::overhead();
         ResRoom::playAmbience(0);
-        ResRoom::playMusic(ResRoom::irelandMusic);
+        // the chase tune, shared by the three scenes with no verbs
+        ResRoom::playMusic(ResRoom::chaseMusic);
         setObjectClass(puddle1, [ 0x80 + ClassUntouchable ]);
         setObjectClass(puddle2, [ 0x80 + ClassUntouchable ]);
         setObjectClass(puddle3, [ 0x80 + ClassUntouchable ]);
