@@ -2717,7 +2717,7 @@
 },
 "CAVE-010": {
 "file": "cave.scc",
-"text": "Something clicked on the end of Hollister's cable. Good thing I took that clamp off."
+"text": "Something clicked, away down the tunnel. Good thing I took his cable off."
 },
 "CAVE-011": {
 "file": "cave.scc",
@@ -2733,7 +2733,7 @@
 },
 "CAVE-014": {
 "file": "cave.scc",
-"text": "His cable, Brij! It is clamped to the stone!"
+"text": "His cable, Brij! In the tunnel!"
 },
 "CAVE-015": {
 "file": "cave.scc",
@@ -2757,7 +2757,7 @@
 },
 "CAVE-020": {
 "file": "cave.scc",
-"text": "I can't hear the bars over that howl. His cable is still clamped to the stone."
+"text": "I can't hear the bars over that howl. His cable is still fixed on, in the tunnel."
 },
 "CAVE-021": {
 "file": "cave.scc",
@@ -3005,73 +3005,65 @@
 },
 "CAVE-082": {
 "file": "cave.scc",
-"text": "clamp"
+"text": "tunnel"
 },
 "CAVE-083": {
 "file": "cave.scc",
-"text": "Hollister's cable. It isn't touching the stone any more."
+"text": "His cable is lying loose on the floor in there now."
 },
 "CAVE-084": {
 "file": "cave.scc",
-"text": "Hollister's cable, screwed to the foot of the stone with a brass clamp."
+"text": "Bootprints, and Hollister's cable, clamped to an iron post just inside."
 },
 "CAVE-085": {
 "file": "cave.scc",
-"text": "It's off. That's all I wanted."
+"text": "Hollister's cable runs off down there to a generator truck. I can hear it idling."
 },
 "CAVE-086": {
 "file": "cave.scc",
-"text": "It's screwed down tight. I can't shift it with my fingers. I need a lever."
+"text": "That only goes to Hollister's generator."
 },
 "CAVE-087": {
 "file": "cave.scc",
-"text": "It's already off."
+"text": "His cable is off. That's all I wanted."
 },
 "CAVE-088": {
 "file": "cave.scc",
-"text": "That won't shift it. I need something heavy to lever with."
+"text": "His cable is clamped to a post just inside. I can't shift it with my fingers. I need a lever."
 },
 "CAVE-089": {
 "file": "cave.scc",
-"text": "Touch that cable and you'll answer to me, son."
+"text": "It's already off."
 },
 "CAVE-090": {
 "file": "cave.scc",
-"text": "Grandpa's key. Heavy brass. It makes a good lever."
+"text": "That won't shift the clamp. I need something heavy to lever with."
 },
 "CAVE-091": {
 "file": "cave.scc",
-"text": "It's off! And the howl has stopped."
+"text": "Touch that cable and you'll answer to me, son."
 },
 "CAVE-092": {
 "file": "cave.scc",
-"text": "Now the whole song, from the top."
+"text": "Grandpa's key. Heavy brass. It makes a good lever."
 },
 "CAVE-093": {
 "file": "cave.scc",
-"text": "It's off. Whatever he meant to send down that cable, he can't now."
+"text": "It's off! And the howl has stopped."
 },
 "CAVE-094": {
 "file": "cave.scc",
-"text": "tunnel"
+"text": "Now the whole song, from the top."
 },
 "CAVE-095": {
 "file": "cave.scc",
-"text": "Cables and bootprints. A long way off, somebody is shouting at a truck."
+"text": "It's off. Whatever he meant to send up that cable, he can't now."
 },
 "CAVE-096": {
 "file": "cave.scc",
-"text": "Hollister's cables run off down there to a generator truck. I can hear it idling."
-},
-"CAVE-097": {
-"file": "cave.scc",
-"text": "That only goes to Hollister's generator."
-},
-"CAVE-098": {
-"file": "cave.scc",
 "text": "And one more, far to the south."
 },
-"CAVE-099": {
+"CAVE-097": {
 "file": "cave.scc",
 "text": "When nobody answers them, the sea rises."
 },
@@ -3349,7 +3341,7 @@
 },
 "GEN-021": {
 "file": "common.scc",
-"text": "Hollister's cable is clamped to the foot of the stone."
+"text": "Hollister's cable is clamped to a post, just inside the tunnel."
 },
 "GEN-022": {
 "file": "common.scc",

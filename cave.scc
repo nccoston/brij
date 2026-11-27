@@ -12,8 +12,6 @@
 room Cave {
     object hollisterObj;
     object johannesObj;
-    object clamp;
-    object rig;
 }
 
 room Cave {
@@ -24,24 +22,42 @@ room Cave {
     trans = 0;
 #include "graphics/rooms/cave_cycles.sch"
 
-    bit beenHere, listening, johannesOut, clampOff;
+    bit beenHere, listening, johannesOut, cableOff;
     int step;
 
-    // Hollister's clamp and cable: on the stone, spitting sparks while his
-    // transmitter is switched on, and lying loose once it has been levered off.
-    local script rigWatch() {
-        int f;
-        f = 0;
-        while(1) {
-            if(clampOff)
-                setObjectState(rig, 4);
-            else if(gClimax == 2) {
-                f = 1 - f;
-                setObjectState(rig, 2 + f);
-            } else
-                setObjectState(rig, 1);
-            delay(5);
+    // Brij goes up to the mouth of the tunnel, where Hollister's cable is
+    // clamped to a post just inside, levers it off and comes back. Nothing of
+    // Hollister's is drawn on the picture: it is all in the dark of the tunnel.
+    // Wait for it with  do breakScript() while(isScriptRunning(unhook));
+    local script unhook() {
+        int i;
+
+        setCurrentActor(VAR_EGO);
+        setActorIgnoreBoxes();
+        animateActor(VAR_EGO, FACE_EAST);
+        animateActor(VAR_EGO, ANIM_WALK);
+        for(i = 0 ; i <= 8 ; i++) {
+            setActorScale(255 - 10 * i);
+            putActorAt(VAR_EGO, 236 + 2 * i, 120 - (22 * i) / 8, Cave);
+            delay(4);
         }
+        animateActor(VAR_EGO, FACE_EAST);
+        ResRoom::pose(VAR_EGO, BRIJ_CROUCH);
+        delay(20);
+        startSound(ResRoom::thumpSnd);
+        delay(30);
+        ResRoom::pose(VAR_EGO, 0);
+        animateActor(VAR_EGO, FACE_WEST);
+        animateActor(VAR_EGO, ANIM_WALK);
+        for(i = 8 ; i >= 0 ; i--) {
+            setActorScale(255 - 10 * i);
+            putActorAt(VAR_EGO, 236 + 2 * i, 120 - (22 * i) / 8, Cave);
+            delay(4);
+        }
+        animateActor(VAR_EGO, ANIM_STAND);
+        setCurrentActor(VAR_EGO);
+        setActorScale(255);
+        setActorFollowBoxes();
     }
 
     // Hollister leaves the cave: a blink of darkness and he's gone.
@@ -113,8 +129,8 @@ room Cave {
             } else {
                 egoSay("Four notes, and it gave four back.");
                 waitForMessage();
-                if(clampOff) {
-                    egoSay("Something clicked on the end of Hollister's cable. Good thing I took that clamp off.");
+                if(cableOff) {
+                    egoSay("Something clicked, away down the tunnel. Good thing I took his cable off.");
                     waitForMessage();
                     egoSay("Now the whole song.");
                     waitForMessage();
@@ -131,7 +147,7 @@ room Cave {
                     egoSay("I can't hear the bars. And the water is coming back up.");
                     waitForMessage();
                     if(gPath == PATH_TEAM) {
-                        actorSay(johannes, "His cable, Brij! It is clamped to the stone!");
+                        actorSay(johannes, "His cable, Brij! In the tunnel!");
                         waitForMessage();
                     }
                     gClimax = 2;
@@ -167,7 +183,7 @@ room Cave {
         }
 
         if(gClimax == 2) {
-            egoSay("I can't hear the bars over that howl. His cable is still clamped to the stone.");
+            egoSay("I can't hear the bars over that howl. His cable is still fixed on, in the tunnel.");
             return;
         }
 
@@ -590,90 +606,8 @@ room Cave {
         }
     }
 
-    // The picture of the clamp and cable (see rigWatch). Not clickable: the
-    // clamp below is what the player points at.
-    object rig {
-        x = 192;
-        y = 80;
-        w = 72;
-        h = 32;
-        trans = 0;
-        states = {
-            { 0, 0, "graphics/cave/rig1.bmp" },
-            { 0, 0, "graphics/cave/rig2.bmp" },
-            { 0, 0, "graphics/cave/rig3.bmp" },
-            { 0, 0, "graphics/cave/rig4.bmp" }
-        };
-        state = 1;
-    }
-
-    object clamp {
-        x = 192;
-        y = 88;
-        w = 16;
-        h = 16;
-        name = "clamp";
-        class = { Low };
-        dir = NORTH;
-        hs_x = 0;
-        hs_y = 32;
-
-        verb(int vrb, int objA, int objB) {
-        case LookAt:
-            if(clampOff)
-                egoSay("Hollister's cable. It isn't touching the stone any more.");
-            else
-                egoSay("Hollister's cable, screwed to the foot of the stone with a brass clamp.");
-            return;
-        case Use:
-        case Open:
-        case Pull:
-        case Push:
-        case PickUp:
-            if(clampOff) {
-                egoSay("It's off. That's all I wanted.");
-                return;
-            }
-            egoSay("It's screwed down tight. I can't shift it with my fingers. I need a lever.");
-            return;
-        case UsedWith:
-            if(clampOff) {
-                egoSay("It's already off.");
-                return;
-            }
-            if(objB != Inventory::key) {
-                egoSay("That won't shift it. I need something heavy to lever with.");
-                return;
-            }
-            unless(hollisterGone) {
-                actorSay(hollister, "Touch that cable and you'll answer to me, son.");
-                return;
-            }
-            cutscene(2) {
-                egoSay("Grandpa's key. Heavy brass. It makes a good lever.");
-                waitForMessage();
-                ResRoom::pose(VAR_EGO, BRIJ_CROUCH);
-                delay(20);
-                startSound(ResRoom::thumpSnd);
-                delay(30);
-                ResRoom::pose(VAR_EGO, 0);
-                clampOff = 1;
-                if(gClimax == 2) {
-                    ResRoom::playAmbience(ResRoom::dripsSnd);
-                    egoSay("It's off! And the howl has stopped.");
-                    waitForMessage();
-                    egoSay("Now the whole song, from the top.");
-                    waitForMessage();
-                    gClimax = 3;
-                } else {
-                    egoSay("It's off. Whatever he meant to send down that cable, he can't now.");
-                    waitForMessage();
-                }
-            }
-            return;
-        }
-    }
-
+    // The way to Hollister's generator truck. His cable comes up it and is
+    // clamped to an iron post just inside, out of sight.
     object tunnel {
         x = 232;
         y = 40;
@@ -687,14 +621,58 @@ room Cave {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            if(hollisterGone)
-                egoSay("Cables and bootprints. A long way off, somebody is shouting at a truck.");
+            if(cableOff)
+                egoSay("His cable is lying loose on the floor in there now.");
+            else if(hollisterGone)
+                egoSay("Bootprints, and Hollister's cable, clamped to an iron post just inside.");
             else
-                egoSay("Hollister's cables run off down there to a generator truck. I can hear it idling.");
+                egoSay("Hollister's cable runs off down there to a generator truck. I can hear it idling.");
             return;
-        case Use:
         case WalkTo:
             egoSay("That only goes to Hollister's generator.");
+            return;
+        case Use:
+        case Open:
+        case Pull:
+        case Push:
+        case PickUp:
+            if(cableOff) {
+                egoSay("His cable is off. That's all I wanted.");
+                return;
+            }
+            egoSay("His cable is clamped to a post just inside. I can't shift it with my fingers. I need a lever.");
+            return;
+        case UsedWith:
+            if(cableOff) {
+                egoSay("It's already off.");
+                return;
+            }
+            if(objB != Inventory::key) {
+                egoSay("That won't shift the clamp. I need something heavy to lever with.");
+                return;
+            }
+            unless(hollisterGone) {
+                actorSay(hollister, "Touch that cable and you'll answer to me, son.");
+                return;
+            }
+            cutscene(2) {
+                egoSay("Grandpa's key. Heavy brass. It makes a good lever.");
+                waitForMessage();
+                unhook();
+                do breakScript() while(isScriptRunning(unhook));
+                cableOff = 1;
+                if(gClimax == 2) {
+                    ResRoom::playAmbience(ResRoom::dripsSnd);
+                    egoSay("It's off! And the howl has stopped.");
+                    waitForMessage();
+                    egoSay("Now the whole song, from the top.");
+                    waitForMessage();
+                    gClimax = 3;
+                } else {
+                    egoSay("It's off. Whatever he meant to send up that cable, he can't now.");
+                    waitForMessage();
+                }
+            }
             return;
         }
     }
@@ -704,7 +682,6 @@ room Cave {
         int skipped;
 
         ResRoom::playAmbience(0);
-        setObjectState(rig, 0);
         ResRoom::fadeIn();
         ResRoom::captionAt(126);
         skipped = 0;
@@ -788,9 +765,9 @@ room Cave {
         doSentence(LookAt, Inventory::song, 0, 0);
         T_SETTLE;
         delay(480);
-        doSentence(Use, Inventory::key, 0, clamp);
+        doSentence(Use, Inventory::key, 0, tunnel);
         T_SETTLE;
-        dbgPrint("TEST cave, clamp off %i{clampOff}, climax %i{gClimax}");
+        dbgPrint("TEST cave, cable off %i{cableOff}, climax %i{gClimax}");
         // the whole song
         doSentence(Use, bar1, 0, 0);
         T_SETTLE;
@@ -816,8 +793,6 @@ room Cave {
         ResRoom::playAmbience(ResRoom::dripsSnd);
         ResRoom::playMusic(ResRoom::stormMusic);
         gPlace = PLACE_NEWZEALAND;
-        setObjectClass(rig, [ 0x80 + ClassUntouchable ]);
-        rigWatch();
         step = 0;
         listening = 0;
         johannesOut = 0;

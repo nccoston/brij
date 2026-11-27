@@ -66,7 +66,7 @@ There are four ancient **bell-stones**, each with four bronze bars, in the Yucat
 **The last scene.** Four bars, longest lowest. The song is bars 1, 3, 2, 4, 3, 1, but nobody says so.
 1. Get Hollister away from the stone (one way per path).
 2. The stone takes the song in rounds: the first two notes, then the first four. Each time it answers and the water drops. A wrong first note costs nothing, so the bars can be tried; a wrong note part-way starts the round again.
-3. After the second round Hollister's men switch on a transmitter from the truck. The howl drowns the bars and the water comes back. His cable is clamped to the foot of the stone; Grandpa's brass key levers the clamp off. (Take the clamp off earlier and this never happens.)
+3. After the second round Hollister's men switch on a transmitter from the truck. The howl drowns the bars and the water comes back. His cable comes up the tunnel and is clamped to a post just inside it, out of sight; Brij goes to the tunnel mouth and levers it off with Grandpa's brass key. (Take it off earlier and this never happens.) Nothing of Hollister's is drawn on the cave picture: Nick wants the stone clean and the painting's colours left alone.
 4. All six notes, and the finale begins.
 
 If the song goes wrong four times, the scribble says which bars to strike, so a player with no sound is not stuck.
@@ -130,7 +130,7 @@ North star: the VGA look of Fate of Atlantis and Last Crusade. Painted backgroun
 
 - **Poses.** Besides walking and talking, Brij has eleven poses (`BRIJ_REACH` to `BRIJ_SING` in `common.sch`, sliced by `tools/art.py` from `paintings/brij_act.png` and `brij_move.png`): reach, reach up, crouch, reach seen from behind, read, startled, climb, push, pull, strike, sing. The clerk has four (`paintings/clerk_act.png`). `ResRoom::pose(who, anim)` holds somebody in a pose until `pose(who, 0)`; while posed they do not get a talking picture.
 - **Hands on everything.** `ResRoom::handsOn` runs before every Pick up, Use, Open, Close, Push, Pull and Give: Brij reaches (from behind if he faces north), pushes, pulls, or goes down on one knee for objects of class `Low`. Objects of class `NoHands` (ways out, the bars on the fourth stone) are skipped. Things of class `Paper` in his pockets are held up to be read.
-- **Set pieces.** Merida: the fan turns (object states), the clerk hunts along the pigeonholes with his back turned, the forms fly, Dad's pigeonhole empties. Cenote: Brij climbs the rope ladder in and out. Cave: he strikes the bars; Hollister's clamp sparks while the transmitter is on and lies loose once levered off.
+- **Set pieces.** Merida: the fan turns (object states), the clerk hunts along the pigeonholes with his back turned, the forms fly, Dad's pigeonhole empties. Cenote: Brij climbs the rope ladder in and out. Cave: he strikes the bars; he goes up to the tunnel mouth, small in the dark, to lever Hollister's cable off.
 - **Water and fire** move by colour cycling (`shimmer=` in a room's entry in `tools/art.py`, which writes `graphics/rooms/<room>_cycles.sch` for the room script to include).
 - **Speech** is written along the top of the picture, above the speaker, so it never lies across a face. No line may wrap to more than three lines in a 152-pixel column; `tools/script.py export` marks any that do with `!`.
 
@@ -145,7 +145,7 @@ North star: the VGA look of Fate of Atlantis and Last Crusade. Painted backgroun
 | Detroit, after the coil | Hollister's man | 4, 2 |
 | The cave | the engineer, then Hollister, who goes backwards off the shelf into the sea | 4, 2 then 6, 3 |
 
-**What the last fight settles.** Hollister does not give up. Up to his chest in the sea he sees for himself that it is rising, and Brij tells him why ("It comes up every night nobody answers the stone"). His men haul him out through the cave mouth on a rope, and he goes shouting "Switch on everything we have!" That gets him away from the stone so Brij can play the song, and it is why the transmitter howls two rounds later and the clamp has to come off. Each bar is drawn on the side of the picture its owner stands on.
+**What the last fight settles.** Hollister does not give up. Up to his chest in the sea he sees for himself that it is rising, and Brij tells him why ("It comes up every night nobody answers the stone"). His men haul him out through the cave mouth on a rope, and he goes shouting "Switch on everything we have!" That gets him away from the stone so Brij can play the song, and it is why the transmitter howls two rounds later and the cable has to come off. Each bar is drawn on the side of the picture its owner stands on.
 
 Hollister's man is one costume (`goon`, from `paintings/goon_fight.png`) in Johannes's colour slots, since Johannes stays home on this path.
 

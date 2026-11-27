@@ -1,6 +1,6 @@
 BRIJ AND THE LONG WAVE: every line of text in the game
 
-740 lines, about 6521 words.
+739 lines, about 6513 words.
 
 HOW TO EDIT
   Change the words after the speaker's name. Leave the [ID] at the start of the line alone.
@@ -1230,11 +1230,11 @@ NEW ZEALAND: the sea cave
  [CAVE-007] BRIJ: It answered! And the water has dropped a little.
  [CAVE-008] BRIJ: It wants more of the song. From the top, and further this time.
  [CAVE-009] BRIJ: Four notes, and it gave four back.
- [CAVE-010] BRIJ: Something clicked on the end of Hollister's cable. Good thing I took that clamp off.
+ [CAVE-010] BRIJ: Something clicked, away down the tunnel. Good thing I took his cable off.
  [CAVE-011] BRIJ: Now the whole song.
  [CAVE-012] BRIJ: That howl! Hollister's men have switched on a transmitter from the truck.
  [CAVE-013] BRIJ: I can't hear the bars. And the water is coming back up.
- [CAVE-014] JOHANNES: His cable, Brij! It is clamped to the stone!
+ [CAVE-014] JOHANNES: His cable, Brij! In the tunnel!
 
   -- scene: strike --
  [CAVE-015] BRIJ: He has the gain turned all the way up. One note should do it.
@@ -1242,7 +1242,7 @@ NEW ZEALAND: the sea cave
  [CAVE-017] HOLLISTER: My ears! Turn it off! Get me out of this hole!
  [CAVE-018] BRIJ: That's what it sounds like, Mr. Hollister.
  [CAVE-019] HOLLISTER: Hands off the stone, son. One word from me and it's switched on.
- [CAVE-020] BRIJ: I can't hear the bars over that howl. His cable is still clamped to the stone.
+ [CAVE-020] BRIJ: I can't hear the bars over that howl. His cable is still fixed on, in the tunnel.
  [CAVE-021] BRIJ: No. That's not how she sang it. From the top.
 
   -- scene: talkToHollister --
@@ -1327,33 +1327,30 @@ NEW ZEALAND: the sea cave
   -- Look at: fourth bar --
  [CAVE-081] BRIJ: The shortest bar. The highest note this stone has.
 
-  -- Look at: clamp --
- [CAVE-083] BRIJ: Hollister's cable. It isn't touching the stone any more.
- [CAVE-084] BRIJ: Hollister's cable, screwed to the foot of the stone with a brass clamp.
-
-  -- Use / Open / Pull / Push / Pick up: clamp --
- [CAVE-085] BRIJ: It's off. That's all I wanted.
- [CAVE-086] BRIJ: It's screwed down tight. I can't shift it with my fingers. I need a lever.
-
-  -- Use something with: clamp --
- [CAVE-087] BRIJ: It's already off.
- [CAVE-088] BRIJ: That won't shift it. I need something heavy to lever with.
- [CAVE-089] HOLLISTER: Touch that cable and you'll answer to me, son.
- [CAVE-090] BRIJ: Grandpa's key. Heavy brass. It makes a good lever.
- [CAVE-091] BRIJ: It's off! And the howl has stopped.
- [CAVE-092] BRIJ: Now the whole song, from the top.
- [CAVE-093] BRIJ: It's off. Whatever he meant to send down that cable, he can't now.
-
   -- Look at: tunnel --
- [CAVE-095] BRIJ: Cables and bootprints. A long way off, somebody is shouting at a truck.
- [CAVE-096] BRIJ: Hollister's cables run off down there to a generator truck. I can hear it idling.
+ [CAVE-083] BRIJ: His cable is lying loose on the floor in there now.
+ [CAVE-084] BRIJ: Bootprints, and Hollister's cable, clamped to an iron post just inside.
+ [CAVE-085] BRIJ: Hollister's cable runs off down there to a generator truck. I can hear it idling.
 
-  -- Use / Walk to: tunnel --
- [CAVE-097] BRIJ: That only goes to Hollister's generator.
+  -- Walk to: tunnel --
+ [CAVE-086] BRIJ: That only goes to Hollister's generator.
+
+  -- Use / Open / Pull / Push / Pick up: tunnel --
+ [CAVE-087] BRIJ: His cable is off. That's all I wanted.
+ [CAVE-088] BRIJ: His cable is clamped to a post just inside. I can't shift it with my fingers. I need a lever.
+
+  -- Use something with: tunnel --
+ [CAVE-089] BRIJ: It's already off.
+ [CAVE-090] BRIJ: That won't shift the clamp. I need something heavy to lever with.
+ [CAVE-091] HOLLISTER: Touch that cable and you'll answer to me, son.
+ [CAVE-092] BRIJ: Grandpa's key. Heavy brass. It makes a good lever.
+ [CAVE-093] BRIJ: It's off! And the howl has stopped.
+ [CAVE-094] BRIJ: Now the whole song, from the top.
+ [CAVE-095] BRIJ: It's off. Whatever he meant to send up that cable, he can't now.
 
   -- scene: introShot --
- [CAVE-098] NARRATOR: And one more, far to the south.
- [CAVE-099] NARRATOR: When nobody answers them, the sea rises.
+ [CAVE-096] NARRATOR: And one more, far to the south.
+ [CAVE-097] NARRATOR: When nobody answers them, the sea rises.
 
   -- names of things you can point at --
  [CAVE-039] THING: Hollister
@@ -1364,8 +1361,7 @@ NEW ZEALAND: the sea cave
  [CAVE-076] THING: second bar
  [CAVE-078] THING: third bar
  [CAVE-080] THING: fourth bar
- [CAVE-082] THING: clamp
- [CAVE-094] THING: tunnel
+ [CAVE-082] THING: tunnel
 
 
 ==============================================================================
@@ -1488,7 +1484,7 @@ HINTS, AND WHAT BRIJ SAYS WHEN NOTHING SPECIAL HAPPENS
  [GEN-018] HINT (Brij or Johannes): Jaipur. Nani sits at the Jantar Mantar, and she has the song.
  [GEN-019] HINT (Brij or Johannes): Nani won't sing for a stranger. Take her the photograph from the workshop wall.
  [GEN-020] HINT (Brij or Johannes): New Zealand. The coil goes into the old set at the cove.
- [GEN-021] HINT (Brij or Johannes): Hollister's cable is clamped to the foot of the stone.
+ [GEN-021] HINT (Brij or Johannes): Hollister's cable is clamped to a post, just inside the tunnel.
  [GEN-022] HINT (Brij or Johannes): Hum Nani's song, and find each note on the bars. The longest bar is the lowest note.
 
   -- scene: defaultAction --

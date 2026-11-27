@@ -335,7 +335,7 @@ room ResRoom {
             return;
         }
         if(gClimax == 2) {
-            actorSay(who, "Hollister's cable is clamped to the foot of the stone."); waitForMessage(); actorSay(who, "Something heavy would lever it off.");
+            actorSay(who, "Hollister's cable is clamped to a post, just inside the tunnel."); waitForMessage(); actorSay(who, "Something heavy would lever it off.");
             return;
         }
         actorSay(who, "Hum Nani's song, and find each note on the bars. The longest bar is the lowest note.");

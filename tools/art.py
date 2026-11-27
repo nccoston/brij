@@ -1146,57 +1146,6 @@ def post_cairn(cv, pal):
     for x in range(67, 78):
         cv.px(x, 109, dark)
 
-CAVE_RIG = (192, 80, 72, 32)            # Hollister's clamp and cable: the object's rectangle
-
-def obj_cave(cv, pal, out):
-    """Hollister's cable, clamped to the foot of the fourth stone. It uses the
-    fixed interface colours (brass, red), because the cave's own colours are
-    all blue-green and it has to be seen. Four pictures: clamped on, clamped
-    on and sparking (twice), and levered off."""
-    D, B, H, S, R = 14, 10, 12, 13, 5
-    clamp = ["...DDD...",
-             "..BBHBB..",
-             "....B....",
-             ".DBBBBBD.",
-             ".DHB..SD.",
-             ".DB......",
-             ".DB......",
-             ".DHB..SD.",
-             ".DBBBBSD.",
-             "..DDDDD.."]
-    loose = ["..........",
-             ".DDDDDDD..",
-             "DBHBBBBSD.",
-             "DB.....BD.",
-             "DB..D..BSD",
-             "DDD.D.DDDD"]
-    key = {"D": D, "B": B, "H": H, "S": S}
-    def draw(c, art, x, y):
-        for yy, line in enumerate(art):
-            for xx, ch in enumerate(line):
-                if ch != ".":
-                    c.px(x + xx, y + yy, key[ch])
-    def cable(c, x, y, n, sag):
-        for i in range(n):
-            yy = y + (i * i) // sag
-            c.px(x + i, yy, B if i % 7 == 3 else R)
-            c.px(x + i, yy + 1, D)
-    rx, ry, rw, rh = CAVE_RIG
-    sparks = ([(3, 4, 6), (4, 3, 1), (6, 2, 6), (1, 6, 9), (7, 7, 6), (8, 5, 1), (-1, 3, 6)],
-              [(4, 5, 1), (5, 4, 6), (2, 2, 9), (8, 3, 6), (0, 8, 6), (6, 8, 1), (9, 1, 6)])
-    for n in range(1, 5):
-        c = Canvas(rw, rh, 0)
-        if n < 4:
-            cable(c, 12, 13, 52, 300)
-            draw(c, clamp, 4, 5)
-            if n > 1:
-                for dx, dy, col in sparks[n - 2]:
-                    c.px(4 + dx, 5 + dy, col)
-        else:
-            cable(c, 22, 20, 42, 600)
-            draw(c, loose, 13, 17)
-        write_bmp8(os.path.join(out, "rig%d.bmp" % n), c, pal)
-
 def post_ending(cv, pal):
     t = label("CLICK TO PLAY AGAIN", pal)
     cv.blit(t, (cv.w - t.w) // 2, 132, transparent=0)
@@ -1268,7 +1217,7 @@ ROOMS = {
         {"name": "back",  "pts": [(92, 106), (244, 106), (244, 112), (92, 112)], "slot": 0},
         {"name": "front", "pts": [(44, 112), (250, 112), (236, 126), (96, 126)], "slot": 0},
     ], slots=[(112, 104, 150, 126)], stand=[("brijE", 80, 118), ("johannes", 130, 118)]),
-    "cave":     dict(painting="cave.png", npc="hollister", objects=obj_cave,
+    "cave":     dict(painting="cave.png", npc="hollister",
                      shimmer=[dict(kind="water", box=(16, 78, 280, 144), runs=4)], boxes=[
         {"name": "shelf", "pts": [(112, 112), (276, 112), (276, 124), (112, 124)]},
     ], stand=[("npc", 236, 120), ("brijE", 140, 120), ("johannes", 118, 118)]),
