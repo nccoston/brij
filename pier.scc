@@ -168,7 +168,7 @@ room Pier {
                     waitForMessage();
                     actorSay(augustin, "It isn't Morse. It sounds like bells.");
                     waitForMessage();
-                    actorSay(augustin, "From the south. A long way south.");
+                    actorSay(augustin, "From the south-east. A long way off.");
                     waitForMessage();
                     askedSignal = 1;
                     break;
@@ -403,7 +403,7 @@ room Pier {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("The Pacific. The signal comes from across it, to the south.");
+            egoSay("The Pacific. The signal comes from the other way, over the land to the south-east.");
             waitForMessage();
             egoSay("Dad said stay away from the water. He didn't say which water.");
             return;

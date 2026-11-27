@@ -1,6 +1,6 @@
 BRIJ AND THE LONG WAVE: every line of text in the game
 
-715 lines, about 7260 words.
+715 lines, about 7265 words.
 
 HOW TO EDIT
   Change the words after the speaker's name. Leave the [ID] at the start of the line alone.
@@ -22,7 +22,7 @@ THE WORKSHOP, Santa Monica
 
   -- Use something with: radio set --
  [WRK-004] BRIJ: Up the drainpipe, over the roof, down to the lamp post on the pier.
- [WRK-005] BRIJ: Two hundred feet. That'll pull in anything south of Panama.
+ [WRK-005] BRIJ: Two hundred feet. That'll pull in anything this side of Panama.
  [WRK-006] BRIJ: That won't help the set.
 
   -- Use / Pull / Push: radio set --
@@ -145,7 +145,7 @@ THE PIER, Santa Monica
  [PIER-028] BRIJ (choice): I'll leave you to it.
 *[PIER-029] AUGUSTIN: Same thing you are, I think. Ten past three. Four groups, over and over.
  [PIER-030] AUGUSTIN: It isn't Morse. It sounds like bells.
- [PIER-031] AUGUSTIN: From the south. A long way south.
+ [PIER-031] AUGUSTIN: From the south-east. A long way off.
  [PIER-032] AUGUSTIN: I'm sorry. Where?
  [PIER-033] BRIJ: A letter from Sligo in February. A wire from the Yucatan in March. Then nothing.
  [PIER-034] AUGUSTIN: The Yucatan.
@@ -205,7 +205,7 @@ THE PIER, Santa Monica
  [PIER-067] BRIJ: It's the city's sign. I'll leave it alone.
 
   -- Look at: Pacific --
- [PIER-069] BRIJ: The Pacific. The signal comes from across it, to the south.
+ [PIER-069] BRIJ: The Pacific. The signal comes from the other way, over the land to the south-east.
  [PIER-070] BRIJ: Dad said stay away from the water. He didn't say which water.
 
   -- Use / Pick up: Pacific --

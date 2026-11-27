@@ -13,7 +13,7 @@ Both parents are missing.
 - They met in Singapore in 1911.
 - They went away together. Their last letter was Mum's, postmarked Sligo, February 1936. Their last word was Dad's telegram from Merida, March 1936: *FOUND IT STOP NOT WHAT WE THOUGHT STOP STAY AWAY FROM THE WATER STOP LOVE MUM AND DAD*.
 
-Every night at 3:10 a.m., Brij's set picks up a keyed signal at the bottom of the band, from due south. Four groups, not Morse.
+Every night at 3:10 a.m., Brij's set picks up a keyed signal at the bottom of the band, from the south-east. Four groups, not Morse.
 
 Mum and Dad are never given first names in the game. They are Mum and Dad.
 

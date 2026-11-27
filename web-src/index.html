@@ -198,12 +198,14 @@
         delete stash[path];
         return Promise.resolve(new Response(kept.bytes, { status: 200, headers: { "Content-Type": kept.type } }));
       }
-      return realFetch(input, init);
+      // Always check with the server that a game file is still current. A stale
+      // copy of one file next to a fresh copy of another stops the game loading.
+      return realFetch(input, Object.assign({ cache: "no-cache" }, init || {}));
     };
 
     // Download one file into the stash, reporting how many bytes have arrived so far.
     async function pull(url, onBytes) {
-      var response = await realFetch(url);
+      var response = await realFetch(url, { cache: "no-cache" });
       if (!response.ok) throw new Error(url + ": " + response.status);
       var type = url.slice(-5) === ".wasm" ? "application/wasm" : "application/octet-stream";
       var bytes;
@@ -246,6 +248,10 @@
         }));
         fillEl.style.width = "100%";
         say("Starting...");
+        // ScummVM crashes if it starts in a window with no size (a hidden tab or pane),
+        // so wait until there is something to draw on.
+        while (!window.innerWidth || !window.innerHeight)
+          await new Promise(function (r) { setTimeout(r, 250); });
         // ScummVM asks for MIDI devices as it starts, which makes some browsers show a
         // permission box. This game has no MIDI music, so take the question away.
         try { delete Navigator.prototype.requestMIDIAccess; } catch (e) {}

@@ -45,7 +45,7 @@ room Workshop {
                         startSound(ResRoom::wireSnd);
                         waitForMessage();
                         delay(60);
-                        egoSay("Two hundred feet. That'll pull in anything south of Panama.");
+                        egoSay("Two hundred feet. That'll pull in anything this side of Panama.");
                         waitForMessage();
                     } override {
                         if(VAR_OVERRIDE)

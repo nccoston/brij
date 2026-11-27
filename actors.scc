@@ -30,6 +30,15 @@ room Actors {
         setObjectClass(who, [ 0x80 + Person ]);
     }
 
+    // Brij's mouth and legs are one drawing. Left alone, the engine would swap
+    // in a talking or standing picture whenever a line starts or ends, and if he
+    // is walking at that moment his legs stop while he keeps moving. So the
+    // talking pictures are only used when he is standing still.
+    script brijTalk(int who, int frame) {
+        unless(isActorMoving(who))
+            animateActor(who, frame);
+    }
+
     script setupActors() {
         setCurrentActor(brij);
         initActor();
@@ -39,6 +48,7 @@ room Actors {
         setActorTalkColor(BRIJ_TALK_COLOR);
         setActorWidth(24);
         setActorAnimSpeed(3);
+        setActorTalkScript(brijTalk);
 
         VAR_EGO = brij;
 

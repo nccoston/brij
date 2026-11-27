@@ -17,7 +17,7 @@
 },
 "WRK-005": {
 "file": "workshop.scc",
-"text": "Two hundred feet. That'll pull in anything south of Panama."
+"text": "Two hundred feet. That'll pull in anything this side of Panama."
 },
 "WRK-006": {
 "file": "workshop.scc",
@@ -333,7 +333,7 @@
 },
 "PIER-031": {
 "file": "pier.scc",
-"text": "From the south. A long way south."
+"text": "From the south-east. A long way off."
 },
 "PIER-032": {
 "file": "pier.scc",
@@ -485,7 +485,7 @@
 },
 "PIER-069": {
 "file": "pier.scc",
-"text": "The Pacific. The signal comes from across it, to the south."
+"text": "The Pacific. The signal comes from the other way, over the land to the south-east."
 },
 "PIER-070": {
 "file": "pier.scc",
