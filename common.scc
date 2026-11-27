@@ -352,6 +352,7 @@ room ResRoom {
         }
         setRoomRGBIntensity(0, 0, 0, 0, 255);
         breakScript();
+        if(borrowed) Actors::usualCast();
         screenEffect(0);
         startRoom(dest);
     }
@@ -871,6 +872,7 @@ room ResRoom {
         case 20: startRoom(Cave); break;
         case 25: startRoom(Rail); break;
         case 26: startRoom(Bike); break;
+        case 27: startRoom(Flight); break;
         case 21: startRoom(Ending); break;
         case 24: startRoom(Office); break;
         case 22: gFinale = 1; startRoom(Cenote); break;

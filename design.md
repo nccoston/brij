@@ -159,7 +159,9 @@ Every so often the verbs go away and Brij does something with his whole body, as
 
 The engine has room for twelve actors and the game uses all twelve, so this scene borrows two who are never in it (`Actors::bikeCast`): the handcar actor wears the motorcycle and the Detroit foreman wears the flock. Both are given their own costumes back when the ride ends. The flock is an actor so that it can move smoothly; the farmer, his dog and the puddles are objects.
 
-Still to come: the flying boat to New Zealand.
+**The flight to New Zealand** (`flight.scc`), the first time Brij chooses New Zealand on the map. He has the wheel of the mail plane, a small flying boat ("The pilot is asleep in the back. He said to keep her out of the clouds, and off the waves."), with two of Hollister's men behind him in a floatplane. Click to climb; any key or right-click dives. The engines look after the speed and the player looks after the height: thunderclouds hang down from above and storm waves stand up from the sea, turn and turn about, so he goes under one and over the next. Each press moves the plane 12 pixels and a held key keeps it diving. There is no height that is safe from both (under a cloud the hull must be at 100 or lower, over a wave at 96 or higher). A cloud gives him a bolt of lightning and a wave a faceful of spray; either slows the plane for a moment and the men gain. If they catch him they shout through a megaphone and then have to ease off, because they are burning too much petrol. At the end their tank runs dry: they glide down and sit on the sea shaking their fists while Brij flies on and comes down by the cove's headland and its lighthouse.
+
+For this scene Brij's own actor wears the flying boat (`Actors::flightCast`), so the camera and his lines work as usual, and the handcar actor wears the floatplane. `ResRoom::goRoom` gives everybody their own costume back once the picture has gone dark (`Actors::usualCast`, when the `borrowed` bit is set), so nobody is seen changing. The aeroplanes are drawn about a sixth of the size people are drawn anywhere else.
 
 ### Testing
 
@@ -173,6 +175,7 @@ Boot parameters (`scummvm -b N brij`):
 | 9 | the pier, ready for the end of Act I |
 | P25 | the handcar chase |
 | P26 | the bicycle chase |
+| P27 | the flight to New Zealand |
 | P10 to P23 | later points on path P (1 team, 2 wits, 3 fists): 10 map, 11 Merida, 12 cenote, 13 pub, 14 Carrowmore, 15 study, 16 works, 17 cable station, 18 Jaipur, 19 cove, 20 cave, 21 last picture, 22 the whole finale, 23 the pier dance, 24 Hollister's office |
 | 1000 + any of the above | **autoplay**: every room's `selfTest` script does what a player would. `-b 1109`, `-b 1209` and `-b 1309` play each whole path from the end of Act I and print `TEST` lines as they go. |
 
@@ -192,5 +195,5 @@ Boot parameters (`scummvm -b N brij`):
 - [ ] Still to do from part 2: the Team path as a two-person job; on the Team and Wits paths Hollister is still one step.
 - [x] Second draft, part 3a: the handcar chase on the plantation railway.
 - [x] Second draft, part 3b: the bicycle chase on the lane to Carrowmore.
-- [ ] Second draft, part 3c: the last scene with no verb menu (flying boat to New Zealand).
+- [x] Second draft, part 3c: the flight to New Zealand in the mail plane.
 - [ ] Polish: walking pictures for Hollister's man (he slides in with his fists up), more set pieces (the hand truck, the strongroom door), an ear-check of the sound mix.

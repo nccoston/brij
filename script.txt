@@ -1,6 +1,6 @@
 BRIJ AND THE LONG WAVE: every line of text in the game
 
-748 lines, about 6579 words.
+759 lines, about 6675 words.
 
 HOW TO EDIT
   Change the words after the speaker's name. Leave the [ID] at the start of the line alone.
@@ -425,6 +425,24 @@ THE LANE TO CARROWMORE (no verbs: a bicycle chase)
  [BIKE-007] BRIJ: It doesn't like the wet.
  [BIKE-008] HOLLISTER'S MEN (on the motorcycle): Sheep! Hundreds of them! Shoo! Move!
  [BIKE-009] BRIJ: That flock will take an hour to pass. Carrowmore is just over the hill.
+
+
+==============================================================================
+THE FLIGHT TO NEW ZEALAND (no verbs: the mail plane)
+==============================================================================
+
+  -- scene: fly --
+ [FLY-001] BRIJ: The mail plane. The pilot is asleep in the back.
+ [FLY-002] BRIJ: He said to keep her out of the clouds, and off the waves.
+ [FLY-003] BRIJ: Johannes is back there too, holding on to the mail bags.
+ [FLY-004] HOLLISTER'S MEN (in the floatplane): There's the mail plane! Stay on his tail!
+ [FLY-005] BRIJ: Hollister's men. Under the clouds and over the waves!
+ [FLY-006] HOLLISTER'S MEN (in the floatplane): Land that boat, kid! Mr. Hollister's orders!
+ [FLY-007] BRIJ: I can't hear you!
+ [FLY-008] HOLLISTER'S MEN (in the floatplane): Ease off! We're burning too much gas!
+ [FLY-009] HOLLISTER'S MEN (in the floatplane): That's it! The tank's dry! Put her down!
+ [FLY-010] HOLLISTER'S MEN (in the floatplane): Hey! Come back! Throw us a rope!
+ [FLY-011] BRIJ: A fishing boat will pick them up. And there's the cove light.
 
 
 ==============================================================================

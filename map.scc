@@ -130,6 +130,8 @@ room Map {
         }
         delay(30);
         travelling = 0;
+        // the first time, New Zealand is a flight in the mail plane
+        if(dest == Cove && !flewBoat) dest = Flight;
         ResRoom::goRoom(dest);
     }
 

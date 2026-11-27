@@ -20,6 +20,8 @@ room Actors {
     cost chasersCost = "chasers.cost";
     cost ridersCost = "riders.cost";
     cost flockCost = "flock.cost";
+    cost boatCost = "boat.cost";
+    cost floatplaneCost = "floatplane.cost";
 
     // Brij's mouth and legs are one drawing. Left alone, the engine would swap
     // in a talking or standing picture whenever a line starts or ends, and if he
@@ -97,13 +99,43 @@ room Actors {
     // wears the motorcycle and the foreman of the Detroit works wears the
     // sheep, for that scene only.
     script bikeCast(int on) {
+        unless(on) {
+            usualCast();
+            return;
+        }
+        borrowed = 1;
         setCurrentActor(chasers);
-        if(on) setActorCostume(ridersCost);
-        else setActorCostume(chasersCost);
+        setActorCostume(ridersCost);
         setCurrentActor(foreman);
-        if(on) setActorCostume(flockCost);
-        else setActorCostume(foremanCost);
+        setActorCostume(flockCost);
         setCurrentActor(VAR_EGO);
+    }
+
+    // The flight to New Zealand (flight.scc): Brij's own actor wears the flying
+    // boat, so that the camera, his lines and the rest work as they always do,
+    // and the handcar actor wears the men's floatplane.
+    script flightCast(int on) {
+        unless(on) {
+            usualCast();
+            return;
+        }
+        borrowed = 1;
+        setCurrentActor(chasers);
+        setActorCostume(floatplaneCost);
+        setCurrentActor(VAR_EGO);
+        setActorCostume(boatCost);
+    }
+
+    // Everybody back in their own costume. ResRoom::goRoom calls this once
+    // the picture has gone dark, so nobody is seen changing.
+    script usualCast() {
+        borrowed = 0;
+        setCurrentActor(chasers);
+        setActorCostume(chasersCost);
+        setCurrentActor(foreman);
+        setActorCostume(foremanCost);
+        setCurrentActor(VAR_EGO);
+        setActorCostume(brijCost);
     }
 
     // Called before every room entry; nothing to load yet.

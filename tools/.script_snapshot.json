@@ -919,6 +919,50 @@
 "file": "bike.scc",
 "text": "That flock will take an hour to pass. Carrowmore is just over the hill."
 },
+"FLY-001": {
+"file": "flight.scc",
+"text": "The mail plane. The pilot is asleep in the back."
+},
+"FLY-002": {
+"file": "flight.scc",
+"text": "He said to keep her out of the clouds, and off the waves."
+},
+"FLY-003": {
+"file": "flight.scc",
+"text": "Johannes is back there too, holding on to the mail bags."
+},
+"FLY-004": {
+"file": "flight.scc",
+"text": "There's the mail plane! Stay on his tail!"
+},
+"FLY-005": {
+"file": "flight.scc",
+"text": "Hollister's men. Under the clouds and over the waves!"
+},
+"FLY-006": {
+"file": "flight.scc",
+"text": "Land that boat, kid! Mr. Hollister's orders!"
+},
+"FLY-007": {
+"file": "flight.scc",
+"text": "I can't hear you!"
+},
+"FLY-008": {
+"file": "flight.scc",
+"text": "Ease off! We're burning too much gas!"
+},
+"FLY-009": {
+"file": "flight.scc",
+"text": "That's it! The tank's dry! Put her down!"
+},
+"FLY-010": {
+"file": "flight.scc",
+"text": "Hey! Come back! Throw us a rope!"
+},
+"FLY-011": {
+"file": "flight.scc",
+"text": "A fishing boat will pick them up. And there's the cove light."
+},
 "CEN-001": {
 "file": "cenote.scc",
 "text": "Mum? Dad!"

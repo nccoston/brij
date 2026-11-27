@@ -26,6 +26,7 @@ FILES = [
     ("merida.scc", "MER", "MERIDA: the telegraph office"),
     ("rail.scc", "RAIL", "THE PLANTATION RAILWAY (no verbs: a handcar chase)"),
     ("bike.scc", "BIKE", "THE LANE TO CARROWMORE (no verbs: a bicycle chase)"),
+    ("flight.scc", "FLY", "THE FLIGHT TO NEW ZEALAND (no verbs: the mail plane)"),
     ("cenote.scc", "CEN", "THE CENOTE: Dad"),
     ("pub.scc", "PUB", "SLIGO: Brennan's pub"),
     ("cairn.scc", "CAIRN", "CARROWMORE: Mum"),
@@ -44,7 +45,7 @@ FILES = [
 
 SPEAKERS = {"johannes": "JOHANNES", "clerk": "CLERK", "dad": "DAD", "maeve": "MAEVE", "mum": "MUM",
             "foreman": "FOREMAN", "tan": "MR. TAN", "nani": "NANI", "hollister": "HOLLISTER",
-            "0xFF": "NARRATOR", "who": "HINT (Brij or Johannes)", "goon": "HOLLISTER'S MAN", "chasers": "HOLLISTER'S MEN (on the handcar)", "riders": "HOLLISTER'S MEN (on the motorcycle)",
+            "0xFF": "NARRATOR", "who": "HINT (Brij or Johannes)", "goon": "HOLLISTER'S MAN", "chasers": "HOLLISTER'S MEN (on the handcar)", "riders": "HOLLISTER'S MEN (on the motorcycle)", "flyers": "HOLLISTER'S MEN (in the floatplane)",
             "foe": "HOLLISTER'S MAN (or Hollister)"}
 VERBS = {"LookAt": "Look at", "TalkTo": "Talk to", "PickUp": "Pick up", "UsedWith": "Use something with",
          "GivenTo": "Give something to", "WalkTo": "Walk to", "Use": "Use", "Open": "Open", "Close": "Close",

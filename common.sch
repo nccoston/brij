@@ -149,6 +149,9 @@ bit gotKey, gotCoil, gotBearing, gotSong, builtSet, hollisterGone;
 // the handcar ride from Merida to the cenote has been done (rail.scc)
 bit rodeRail;
 bit rodeBike;
+bit flewBoat;
+// set while somebody is wearing a costume that is not their own (Actors::usualCast)
+bit borrowed;
 
 
 // ------------------------------------------------------------------ autoplay
@@ -196,6 +199,7 @@ room Cave;
 room Seabed;
 room Rail;
 room Bike;
+room Flight;
 room Office;
 room Party;
 room Ending;

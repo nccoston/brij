@@ -1,0 +1,540 @@
+/* BRIJ - the flight to New Zealand. A scene with no verbs: Brij has the wheel
+ * of the mail plane, a small flying boat, with two of Hollister's men behind
+ * him in a floatplane.
+ *
+ *   click                        climb
+ *   any key, or right-click      dive
+ *
+ * It uses the machinery of the plantation railway (rail.scc): the picture is
+ * three screens wide and repeats every 640 pixels, and the camera moves in
+ * steps of 8 pixels. What is different is that the engines look after the
+ * speed and the player looks after the height. Thunderclouds hang down from
+ * above and storm waves stand up from the sea, turn and turn about, so he has
+ * to go under one and over the next. Each press moves the plane 12 pixels;
+ * holding a key keeps it diving.
+ *
+ * Brij can't lose. A cloud gives him a bolt of lightning and a wave a faceful
+ * of spray, and either slows the plane for a moment, which lets the men gain.
+ * If they catch him they shout at him through a megaphone and then have to
+ * ease off, because they are burning too much petrol. In the end they run out.
+ *
+ * The aeroplanes are two borrowed costumes (Actors::flightCast): for this
+ * scene Brij's actor wears the flying boat.
+ *
+ * Time is counted in ticks of 2/60 of a second.
+ */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "verbs.sch"
+#include "fight.sch"
+#include "actors.sch"
+
+// a borrowed actor (see Actors::flightCast)
+#define flyers chasers
+
+// the flying boat's pictures (costumes/boat.scost) and the men's (floatplane.scost)
+#define BOAT_UP     6
+#define BOAT_DOWN   7
+#define BOAT_ZAP    8
+#define BOAT_SPRAY  9
+#define BOAT_REST   10
+#define BOAT_LEVEL  11
+#define MEN_UP      6
+#define MEN_GLIDE   7
+#define MEN_ZAP     8
+#define MEN_SHOUT   9
+#define MEN_REST    10
+#define MEN_LEVEL   11
+
+// how far the flight is, in camera steps of 8 pixels
+#define FLIGHT_GOAL  190
+// how high and how low the hull can go, and where it sits on the water
+#define SKY_TOP    44
+#define SKY_LOW    116
+#define SEA_Y      122
+// under a cloud the hull must be at least this low; over a wave, this high
+#define UNDER_CLOUD  100
+#define OVER_WAVE    96
+// the nose is this far ahead of the middle of the plane
+#define NOSE  30
+
+room Flight {
+
+    image = "graphics/rooms/flight.bmp";
+
+    int upNow, downNow;         // what the player has just asked for
+    int lastLeg;                // the end of the flight: only the first cloud is left
+    // the flight's own numbers (a script can only have sixteen of its own)
+    int cam, bx, by, cx, cy, gap, acc, cacc, period, cperiod, dist, climb, dive, stun, cstun, safe;
+
+    object wave1 {
+        x = 40;
+        y = 92;
+        w = 72;
+        h = 32;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/flight/wave.bmp" }
+        };
+        state = 1;
+    }
+
+    object cloud1 {
+        x = 160;
+        y = 0;
+        w = 152;
+        h = 64;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/flight/cloud1.bmp" }
+        };
+        state = 1;
+    }
+
+    object wave2 {
+        x = 376;
+        y = 92;
+        w = 72;
+        h = 32;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/flight/wave.bmp" }
+        };
+        state = 1;
+    }
+
+    object cloud2 {
+        x = 496;
+        y = 16;
+        w = 88;
+        h = 48;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/flight/cloud2.bmp" }
+        };
+        state = 1;
+    }
+
+    // the same wave and cloud as the first two, one turn of the picture further on
+    object wave3 {
+        x = 680;
+        y = 92;
+        w = 72;
+        h = 32;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/flight/wave.bmp" }
+        };
+        state = 1;
+    }
+
+    object cloud3 {
+        x = 800;
+        y = 0;
+        w = 152;
+        h = 64;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/flight/cloud1.bmp" }
+        };
+        state = 1;
+    }
+
+    // the cove's headland and its light: only at the end of the flight
+    object headland {
+        x = 536;
+        y = 8;
+        w = 104;
+        h = 112;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/flight/headland.bmp" }
+        };
+    }
+
+    script input(int area, int cmd, int btn) {
+        if(area == 4 || btn == 2)
+            downNow = 1;
+        else
+            upNow = 1;
+    }
+
+    // 1 if there is thundercloud over x. (A cloud is a little narrower than
+    // its picture.)
+    local script cloudAt(int x) {
+        VAR_RETURN = 0;
+        if(x >= 170 && x <= 302) VAR_RETURN = 1;
+        if(lastLeg) return;
+        if(x >= 504 && x <= 576) VAR_RETURN = 1;
+        if(x >= 810 && x <= 942) VAR_RETURN = 1;
+    }
+
+    // 1 if the crest of a storm wave stands up at x.
+    local script waveAt(int x) {
+        VAR_RETURN = 0;
+        if(lastLeg) return;
+        if(x >= 56 && x <= 100) VAR_RETURN = 1;
+        if(x >= 392 && x <= 436) VAR_RETURN = 1;
+        if(x >= 696 && x <= 740) VAR_RETURN = 1;
+    }
+
+    // The strip under the picture: how far along everybody is.
+    local script strip(int dist, int gap) {
+        int x;
+        drawBox(38, 166, 282, 174, 0);
+        drawBox(40, 171, 280, 172, 13);
+        drawBox(276, 163, 277, 172, 15);
+        drawBox(278, 163, 283, 166, 7);
+        x = 40 + (dist * 232) / FLIGHT_GOAL;
+        if(x > 272) x = 272;
+        if(gap < 400) if(x - gap / 7 - 4 > 40)
+            drawBox(x - gap / 7 - 4, 167, x - gap / 7, 170, 5);
+        drawBox(x, 167, x + 4, 170, 6);
+    }
+
+    local script fly() {
+        int tilt, was, hit, ending, bumps, i, hits, ticks, want, cwas;
+
+        Verbs::showVerbs(0);
+        Actors::flightCast(1);
+        setCurrentActor(VAR_EGO);
+        setActorIgnoreBoxes();
+        setCurrentActor(flyers);
+        setActorIgnoreBoxes();
+        cam = 320;
+        setCameraAt(cam);
+        bx = cam + 24;
+        by = 98;
+        putActorAt(VAR_EGO, bx, by, Flight);
+        animateActor(VAR_EGO, FACE_EAST);
+        ResRoom::pose(VAR_EGO, BOAT_LEVEL);
+        ResRoom::fadeIn();
+
+        cutscene(1) {
+            delay(40);
+            egoSay("The mail plane. The pilot is asleep in the back.");
+            waitForMessage();
+            egoSay("He said to keep her out of the clouds, and off the waves.");
+            waitForMessage();
+            if(gPath == PATH_TEAM) {
+                egoSay("Johannes is back there too, holding on to the mail bags.");
+                waitForMessage();
+            }
+            // the men come up behind him
+            cy = 84;
+            putActorAt(flyers, cam - 190, cy, Flight);
+            animateActor(flyers, FACE_EAST);
+            ResRoom::pose(flyers, MEN_LEVEL);
+            for(i = 0 ; i < 22 ; i++) {
+                putActorAt(flyers, cam - 190 + 4 * i, cy, Flight);
+                delay(4);
+            }
+            actorSay(flyers, "There's the mail plane! Stay on his tail!");
+            waitForMessage();
+            egoSay("Hollister's men. Under the clouds and over the waves!");
+            waitForMessage();
+        }
+        ResRoom::showCursor();
+
+        VAR_VERB_SCRIPT = input;
+        initCharset(ResRoom::dialogCharset);
+        setCurrentVerb(fightHint);
+        initVerb();
+        setVerbName("Click to climb. Any key or right-click dives.");
+        Fight::label(fightHint, 160, 184, 15);
+        initCharset(ResRoom::chtest);
+
+        gap = 130;
+        dist = 0;
+        lastLeg = 0;
+        upNow = 0;
+        downNow = 0;
+        ending = 0;
+        acc = 0;
+        cacc = 0;
+        climb = 0;
+        dive = 0;
+        stun = 0;
+        cstun = 0;
+        safe = 0;
+        tilt = 0;
+        strip(dist, gap);
+
+        while(ending < 2) {
+            delay(2);
+
+            // ---- playing by itself: under the clouds and over the waves. To try
+            // everything, it flies straight on at the start, through whatever
+            // comes, until the men have caught it once.
+            if(gTest) {
+                ticks++;
+                if(bumps > 0 || ticks > 900) {
+                    want = 0;
+                    cloudAt(bx + NOSE + 30);
+                    if(VAR_RETURN) want = 1;
+                    cloudAt(bx + NOSE);
+                    if(VAR_RETURN) want = 1;
+                    waveAt(bx + NOSE + 30);
+                    if(VAR_RETURN) want = 2;
+                    waveAt(bx + NOSE);
+                    if(VAR_RETURN) want = 2;
+                    if(want == 1 && by < UNDER_CLOUD + 4) downNow = 1;
+                    if(want == 2 && by > OVER_WAVE - 4) upNow = 1;
+                }
+            }
+
+            // ---- Brij
+            if(stun > 0) {
+                stun--;
+                if(stun == 0) {
+                    tilt = 0;
+                    animateActor(VAR_EGO, BOAT_LEVEL);
+                }
+            } else {
+                // each press is worth six ticks of climbing or diving
+                if(upNow) {
+                    climb = 6;
+                    dive = 0;
+                }
+                if(downNow) {
+                    dive = 6;
+                    climb = 0;
+                }
+                was = tilt;
+                tilt = 0;
+                if(climb > 0) {
+                    climb--;
+                    if(by > SKY_TOP) {
+                        by -= 2;
+                        tilt = 1;
+                    }
+                } else if(dive > 0) {
+                    dive--;
+                    if(by < SKY_LOW) {
+                        by += 2;
+                        tilt = 2;
+                    }
+                }
+                if(tilt != was) {
+                    if(tilt == 1) animateActor(VAR_EGO, BOAT_UP);
+                    if(tilt == 2) animateActor(VAR_EGO, BOAT_DOWN);
+                    if(tilt == 0) animateActor(VAR_EGO, BOAT_LEVEL);
+                }
+            }
+            upNow = 0;
+            downNow = 0;
+
+            // the engines look after the speed; a knock slows her for a moment
+            period = 3;
+            if(stun) period = 8;
+            acc++;
+            if(acc >= period) {
+                acc = 0;
+                cam += 8;
+                gap += 8;
+                if(dist < FLIGHT_GOAL) dist++;
+                if(cam >= 800) cam -= 640;
+                setCameraAt(cam);
+                strip(dist, gap);
+            }
+            bx = cam + 24;
+            putActorAt(VAR_EGO, bx, by, Flight);
+
+            // ---- clouds and waves
+            hit = 0;
+            cloudAt(bx + NOSE);
+            if(VAR_RETURN) {
+                hit = 3;
+                if(by < UNDER_CLOUD) hit = 1;
+            }
+            waveAt(bx + NOSE);
+            if(VAR_RETURN) {
+                hit = 3;
+                if(by > OVER_WAVE) hit = 2;
+            }
+            // one knock from each is enough: nothing more until she is clear of it
+            if(hit == 0) safe = 0;
+            if(hit == 1 && !safe) {
+                // into the cloud, and the cloud answers
+                safe = 1;
+                stun = 24;
+                climb = 0;
+                dive = 0;
+                hits++;
+                animateActor(VAR_EGO, BOAT_ZAP);
+                startSound(ResRoom::thumpSnd);
+            }
+            if(hit == 2 && !safe) {
+                // the hull clips the top of the wave
+                safe = 1;
+                stun = 24;
+                climb = 0;
+                dive = 0;
+                hits++;
+                by -= 4;
+                animateActor(VAR_EGO, BOAT_SPRAY);
+                startSound(ResRoom::splashSnd);
+            }
+
+            // ---- the men: they keep station behind him, and gain when he is slowed
+            cperiod = 3;
+            if(gap > 150) cperiod = 2;
+            if(gap < 104) cperiod = 4;
+            if(cstun > 0) {
+                cstun--;
+                if(cstun == 0) animateActor(flyers, MEN_LEVEL);
+            } else {
+                cacc++;
+                if(cacc >= cperiod) {
+                    cacc = 0;
+                    gap -= 8;
+                }
+            }
+            cx = bx - gap;
+            // they pick their own way under and over
+            want = 0;
+            cloudAt(cx + 60);
+            if(VAR_RETURN) want = 106;
+            cloudAt(cx + 26);
+            if(VAR_RETURN) want = 106;
+            waveAt(cx + 60);
+            if(VAR_RETURN) want = 90;
+            waveAt(cx + 26);
+            if(VAR_RETURN) want = 90;
+            if(want && cstun == 0) {
+                if(cy < want) cy += 2;
+                if(cy > want) cy -= 2;
+            }
+            if(cx >= cam - 216) {
+                putActorAt(flyers, cx, cy, Flight);
+                cloudAt(cx + 26);
+                i = VAR_RETURN;
+                if(i && !cwas && cstun == 0) {
+                    if(getRandomNumber(99) < 30) {
+                        // they don't quite get under it
+                        cstun = 26;
+                        animateActor(flyers, MEN_ZAP);
+                        startSound(ResRoom::thumpSnd);
+                    }
+                }
+                cwas = i;
+            } else
+                putActorAt(flyers, 0, 0, 0);
+
+            // ---- they catch him up: a lot of shouting, and then they have to ease off
+            if(gap <= 88 && cstun == 0) {
+                cstun = 70;
+                gap = 90;
+                animateActor(flyers, MEN_SHOUT);
+                startSound(ResRoom::clickSnd);
+                if(bumps == 0) {
+                    cutscene(1) {
+                        actorSay(flyers, "Land that boat, kid! Mr. Hollister's orders!");
+                        waitForMessage();
+                        egoSay("I can't hear you!");
+                        waitForMessage();
+                        animateActor(flyers, MEN_LEVEL);
+                        actorSay(flyers, "Ease off! We're burning too much gas!");
+                        waitForMessage();
+                    }
+                    ResRoom::showCursor();
+                    upNow = 0;
+                    downNow = 0;
+                }
+                bumps++;
+            }
+
+            // ---- the end of the flight
+            if(ending == 0 && dist >= FLIGHT_GOAL) ending = 1;
+            if(ending == 1 && bx <= 216) ending = 2;
+        }
+
+        // ---- the men run out of petrol, and Brij comes down by the cove's light
+        Fight::unlabel(fightHint);
+        drawBox(0, 144, 319, 199, 0);
+        VAR_VERB_SCRIPT = ResRoom::inputHandler;
+        lastLeg = 1;
+        setObjectState(wave2, 0);
+        setObjectState(cloud2, 0);
+        setObjectState(headland, 1);
+        cutscene(1) {
+            animateActor(VAR_EGO, BOAT_LEVEL);
+            if(cx < cam - 120) cx = cam - 120;
+            putActorAt(flyers, cx, cy, Flight);
+            animateActor(flyers, MEN_GLIDE);
+            startSound(ResRoom::clickSnd);
+            actorSay(flyers, "That's it! The tank's dry! Put her down!");
+            waitForMessage();
+            // Brij flies on out of the picture while they glide down to the sea
+            for(i = 0 ; i < 64 ; i++) {
+                bx += 4;
+                putActorAt(VAR_EGO, bx, by, Flight);
+                if(cy < SEA_Y + 1) {
+                    cy++;
+                    cx += 2;
+                    putActorAt(flyers, cx, cy, Flight);
+                    if(cy == SEA_Y + 1) {
+                        animateActor(flyers, MEN_REST);
+                        startSound(ResRoom::splashSnd);
+                    }
+                }
+                delay(2);
+            }
+            putActorAt(VAR_EGO, 0, 0, 0);
+            delay(30);
+            actorSay(flyers, "Hey! Come back! Throw us a rope!");
+            waitForMessage();
+            // on to the headland, where the mail plane is coming down
+            bx = 420;
+            by = 96;
+            putActorAt(VAR_EGO, bx, by, Flight);
+            animateActor(VAR_EGO, BOAT_DOWN);
+            hit = 0;
+            while(cam < 440 || hit < 30) {
+                if(cam < 440) {
+                    cam += 8;
+                    setCameraAt(cam);
+                }
+                bx++;
+                if(by < SEA_Y) {
+                    by++;
+                    if(by == SEA_Y) {
+                        animateActor(VAR_EGO, BOAT_SPRAY);
+                        startSound(ResRoom::splashSnd);
+                    }
+                } else
+                    hit++;
+                putActorAt(VAR_EGO, bx, by, Flight);
+                delay(2);
+            }
+            animateActor(VAR_EGO, BOAT_REST);
+            delay(40);
+            egoSay("A fishing boat will pick them up. And there's the cove light.");
+            waitForMessage();
+        }
+        putActorAt(flyers, 0, 0, 0);
+        posed[flyers] = 0;
+        // (everybody gets their own costume back once the picture has gone
+        // dark: see ResRoom::goRoom)
+        setCurrentActor(VAR_EGO);
+        setActorFollowBoxes();
+        flewBoat = 1;
+        dbgPrint("TEST flight, caught %i{bumps}, knocks %i{hits}");
+        ResRoom::goRoom(Cove);
+    }
+
+    local script entry() {
+        ResRoom::overhead();
+        ResRoom::playAmbience(ResRoom::stormSnd);
+        ResRoom::playMusic(ResRoom::stormMusic);
+        setObjectClass(wave1, [ 0x80 + ClassUntouchable ]);
+        setObjectClass(wave2, [ 0x80 + ClassUntouchable ]);
+        setObjectClass(wave3, [ 0x80 + ClassUntouchable ]);
+        setObjectClass(cloud1, [ 0x80 + ClassUntouchable ]);
+        setObjectClass(cloud2, [ 0x80 + ClassUntouchable ]);
+        setObjectClass(cloud3, [ 0x80 + ClassUntouchable ]);
+        setObjectClass(headland, [ 0x80 + ClassUntouchable ]);
+        fly();
+    }
+}
