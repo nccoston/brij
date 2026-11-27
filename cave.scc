@@ -337,37 +337,69 @@ room Cave {
                 waitForActor(goon);
                 putActorAt(goon, 0, 0, 0);
                 actorSay(hollister, "Do I have to do everything myself?");
-                walkActorTo(hollister, 212, 120);
+                // he gets between Brij and the way out
+                walkActorTo(hollister, 134, 120);
                 waitForActor(hollister);
+                animateActor(VAR_EGO, FACE_WEST);
+                animateActor(hollister, FACE_EAST);
                 waitForMessage();
-                actorSay(hollister, "I boxed for Yale, son.");
+                actorSay(hollister, "You're not leaving with that song. I boxed for Yale, son.");
                 waitForMessage();
             }
             Fight::bout(hollister, 6, 3);
             do breakScript() while(isScriptRunning(Fight::bout));
             cutscene(2) {
-                // the last one sends him backwards off the shelf, into the pool round the stone
+                // the last one sends him staggering back off the end of the shelf, into the sea
                 setCurrentActor(hollister);
                 setActorIgnoreBoxes();
-                ResRoom::pose(hollister, FIGHT_HIT);
-                for(i = 1 ; i <= 8 ; i++) {
-                    putActorAt(hollister, 212 + 3 * i, 120 - 2 * i, Cave);
+                ResRoom::pose(hollister, HOLLISTER_STAGGER);
+                for(i = 1 ; i <= 7 ; i++) {
+                    putActorAt(hollister, 134 - 4 * i, 120 + i, Cave);
+                    delay(4);
+                }
+                animateActor(hollister, HOLLISTER_FALL);
+                for(i = 1 ; i <= 5 ; i++) {
+                    putActorAt(hollister, 106 - 6 * i, 127 + 3 * i, Cave);
                     delay(3);
                 }
                 startSound(ResRoom::splashSnd);
-                animateActor(hollister, FIGHT_DOWN);
-                delay(60);
+                putActorAt(hollister, 72, 143, Cave);
+                animateActor(hollister, HOLLISTER_SPLASH);
+                setShakeOn();
+                delay(8);
+                setShakeOff();
+                delay(30);
+                animateActor(hollister, HOLLISTER_SPLUTTER);
+                walkActorTo(VAR_EGO, 140, 122);
+                waitForActor(VAR_EGO);
+                animateActor(VAR_EGO, FACE_WEST);
                 egoSay("Stay away from the water, Mr. Hollister.");
                 waitForMessage();
                 actorSay(hollister, "I can't swim in these shoes!");
                 waitForMessage();
-                actorSay(hollister, "Get me out! Pull the plug on the whole damn thing and get me OUT!");
+                animateActor(hollister, HOLLISTER_FIST);
+                actorSay(hollister, "The sea! It's coming up the rock!");
                 waitForMessage();
+                egoSay("It comes up every night nobody answers the stone. Let me answer it.");
+                waitForMessage();
+                // his men haul him out through the cave mouth on a rope
+                animateActor(hollister, HOLLISTER_ROPE);
+                actorSay(hollister, "A rope! Haul me out, damn you!");
+                waitForMessage();
+                for(i = 1 ; i <= 22 ; i++) {
+                    putActorAt(hollister, 72 - 4 * i, 143 - i / 3, Cave);
+                    delay(4);
+                }
+                actorSay(hollister, "That stone is mine, boy. Switch it on! Switch on everything we have!");
+                waitForMessage();
+                egoSay("He hasn't given up. I'd better be quick.");
+                waitForMessage();
+                putActorAt(hollister, 0, 0, 0);
                 setCurrentActor(hollister);
                 setActorFollowBoxes();
                 posed[hollister] = 0;
             }
-            hollisterLeaves();
+            hollisterGone = 1;
             return;
         case Pull:
             egoSay("I can't pull him anywhere.");
@@ -721,8 +753,10 @@ room Cave {
                 T_SETTLE;
                 doSentence(Use, bar4, 0, 0);
             }
-            if(gPath == PATH_FISTS)
+            if(gPath == PATH_FISTS) {
                 doSentence(Push, hollister, 0, 0);
+                do breakScript() until(hollisterGone);
+            }
             delay(120);
             T_SETTLE;
             delay(150);

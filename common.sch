@@ -77,6 +77,13 @@ int *posed;
 #define CLERK_SEARCH    7
 #define CLERK_PANIC     8
 #define CLERK_GIVE      9
+// Hollister going into the sea (costumes/hollister.scost)
+#define HOLLISTER_STAGGER  6
+#define HOLLISTER_FALL     7
+#define HOLLISTER_SPLASH   8
+#define HOLLISTER_SPLUTTER 9
+#define HOLLISTER_FIST     10
+#define HOLLISTER_ROPE     11
 // animateActor numbers the engine gives a meaning to
 #define ANIM_WALK       2
 #define ANIM_STAND      252

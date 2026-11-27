@@ -102,3 +102,14 @@ anim win @ 56 = {
     N = { body(fight00) };
 };
 
+
+/* Hollister goes into the sea: six pictures from paintings/hollister_wet.png, 88x96.
+ * The last four stand on the water line, not on his feet. */
+picture wet = { glob = "../graphics/hollister/wet_??.bmp", position = { -44, -96 } };
+
+anim stagger @ 6 = { E = { body(wet00) }; W = { body(wet00) }; S = { body(wet00) }; N = { body(wet00) }; };
+anim fall @ 7 = { E = { body(wet01) }; W = { body(wet01) }; S = { body(wet01) }; N = { body(wet01) }; };
+anim splash @ 8 = { E = { body(wet02) }; W = { body(wet02) }; S = { body(wet02) }; N = { body(wet02) }; };
+anim splutter @ 9 = { E = { body(wet03) }; W = { body(wet03) }; S = { body(wet03) }; N = { body(wet03) }; };
+anim fist @ 10 = { E = { body(wet04) }; W = { body(wet04) }; S = { body(wet04) }; N = { body(wet04) }; };
+anim rope @ 11 = { E = { body(wet05) }; W = { body(wet05) }; S = { body(wet05) }; N = { body(wet05) }; };

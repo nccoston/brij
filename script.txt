@@ -1,6 +1,6 @@
 BRIJ AND THE LONG WAVE: every line of text in the game
 
-736 lines, about 6482 words.
+740 lines, about 6521 words.
 
 HOW TO EDIT
   Change the words after the speaker's name. Leave the [ID] at the start of the line alone.
@@ -1278,90 +1278,94 @@ NEW ZEALAND: the sea cave
  [CAVE-046] HOLLISTER: Today you throw boys out of caves.
  [CAVE-047] HOLLISTER'S MAN: I quit. I'm an engineer. I quit!
  [CAVE-048] HOLLISTER: Do I have to do everything myself?
- [CAVE-049] HOLLISTER: I boxed for Yale, son.
+ [CAVE-049] HOLLISTER: You're not leaving with that song. I boxed for Yale, son.
  [CAVE-050] BRIJ: Stay away from the water, Mr. Hollister.
  [CAVE-051] HOLLISTER: I can't swim in these shoes!
- [CAVE-052] HOLLISTER: Get me out! Pull the plug on the whole damn thing and get me OUT!
+ [CAVE-052] HOLLISTER: The sea! It's coming up the rock!
+ [CAVE-053] BRIJ: It comes up every night nobody answers the stone. Let me answer it.
+ [CAVE-054] HOLLISTER: A rope! Haul me out, damn you!
+ [CAVE-055] HOLLISTER: That stone is mine, boy. Switch it on! Switch on everything we have!
+ [CAVE-056] BRIJ: He hasn't given up. I'd better be quick.
 
   -- Pull: Hollister --
- [CAVE-053] BRIJ: I can't pull him anywhere.
+ [CAVE-057] BRIJ: I can't pull him anywhere.
 
   -- Give something to: Hollister --
- [CAVE-054] HOLLISTER: I don't want your souvenirs. I own the factory they came from.
+ [CAVE-058] HOLLISTER: I don't want your souvenirs. I own the factory they came from.
 
   -- Talk to: Johannes --
- [CAVE-056] JOHANNES: Keep him talking. I am going back to the set.
- [CAVE-057] BRIJ: Tell me about your transmitter, Mr. Hollister.
- [CAVE-058] HOLLISTER: Fifty thousand watts, the finest rig ever to leave Detroit. It cost me...
- [CAVE-059] HOLLISTER: What in blazes? The meters! Who's on my signal?
- [CAVE-060] HOLLISTER: It's melted. Fifty thousand dollars, and it has MELTED.
- [CAVE-061] HOLLISTER: Get the truck. Get the truck!
- [CAVE-062] JOHANNES: I turned your grandfather's coil all the way up.
+ [CAVE-060] JOHANNES: Keep him talking. I am going back to the set.
+ [CAVE-061] BRIJ: Tell me about your transmitter, Mr. Hollister.
+ [CAVE-062] HOLLISTER: Fifty thousand watts, the finest rig ever to leave Detroit. It cost me...
+ [CAVE-063] HOLLISTER: What in blazes? The meters! Who's on my signal?
+ [CAVE-064] HOLLISTER: It's melted. Fifty thousand dollars, and it has MELTED.
+ [CAVE-065] HOLLISTER: Get the truck. Get the truck!
+ [CAVE-066] JOHANNES: I turned your grandfather's coil all the way up.
 
   -- Look at: Johannes --
- [CAVE-063] BRIJ: Johannes keeps looking at the lead that runs back to the set.
+ [CAVE-067] BRIJ: Johannes keeps looking at the lead that runs back to the set.
 
   -- Look at: cave mouth --
- [CAVE-065] BRIJ: The way out to the cove.
+ [CAVE-069] BRIJ: The way out to the cove.
 
   -- Look at: fourth stone --
- [CAVE-067] BRIJ: The fourth stone. It's bigger than the others.
- [CAVE-068] BRIJ: Four bronze bars, the longest on the left. The longest rings lowest.
+ [CAVE-071] BRIJ: The fourth stone. It's bigger than the others.
+ [CAVE-072] BRIJ: Four bronze bars, the longest on the left. The longest rings lowest.
 
   -- Use / Push: fourth stone --
- [CAVE-069] BRIJ: The bars are what ring.
+ [CAVE-073] BRIJ: The bars are what ring.
 
   -- Look at: first bar --
- [CAVE-071] BRIJ: The longest bar. It'll ring the lowest of the four.
+ [CAVE-075] BRIJ: The longest bar. It'll ring the lowest of the four.
 
   -- Look at: second bar --
- [CAVE-073] BRIJ: The second bar, a hand shorter than the first. One step up.
+ [CAVE-077] BRIJ: The second bar, a hand shorter than the first. One step up.
 
   -- Look at: third bar --
- [CAVE-075] BRIJ: The third bar. Shorter again.
+ [CAVE-079] BRIJ: The third bar. Shorter again.
 
   -- Look at: fourth bar --
- [CAVE-077] BRIJ: The shortest bar. The highest note this stone has.
+ [CAVE-081] BRIJ: The shortest bar. The highest note this stone has.
 
   -- Look at: clamp --
- [CAVE-079] BRIJ: Hollister's cable. It isn't touching the stone any more.
- [CAVE-080] BRIJ: Hollister's cable, screwed to the foot of the stone with a brass clamp.
+ [CAVE-083] BRIJ: Hollister's cable. It isn't touching the stone any more.
+ [CAVE-084] BRIJ: Hollister's cable, screwed to the foot of the stone with a brass clamp.
 
   -- Use / Open / Pull / Push / Pick up: clamp --
- [CAVE-081] BRIJ: It's off. That's all I wanted.
- [CAVE-082] BRIJ: It's screwed down tight. I can't shift it with my fingers. I need a lever.
+ [CAVE-085] BRIJ: It's off. That's all I wanted.
+ [CAVE-086] BRIJ: It's screwed down tight. I can't shift it with my fingers. I need a lever.
 
   -- Use something with: clamp --
- [CAVE-083] BRIJ: It's already off.
- [CAVE-084] BRIJ: That won't shift it. I need something heavy to lever with.
- [CAVE-085] HOLLISTER: Touch that cable and you'll answer to me, son.
- [CAVE-086] BRIJ: Grandpa's key. Heavy brass. It makes a good lever.
- [CAVE-087] BRIJ: It's off! And the howl has stopped.
- [CAVE-088] BRIJ: Now the whole song, from the top.
- [CAVE-089] BRIJ: It's off. Whatever he meant to send down that cable, he can't now.
+ [CAVE-087] BRIJ: It's already off.
+ [CAVE-088] BRIJ: That won't shift it. I need something heavy to lever with.
+ [CAVE-089] HOLLISTER: Touch that cable and you'll answer to me, son.
+ [CAVE-090] BRIJ: Grandpa's key. Heavy brass. It makes a good lever.
+ [CAVE-091] BRIJ: It's off! And the howl has stopped.
+ [CAVE-092] BRIJ: Now the whole song, from the top.
+ [CAVE-093] BRIJ: It's off. Whatever he meant to send down that cable, he can't now.
 
   -- Look at: tunnel --
- [CAVE-091] BRIJ: Cables and bootprints. A long way off, somebody is shouting at a truck.
- [CAVE-092] BRIJ: Hollister's cables run off down there to a generator truck. I can hear it idling.
+ [CAVE-095] BRIJ: Cables and bootprints. A long way off, somebody is shouting at a truck.
+ [CAVE-096] BRIJ: Hollister's cables run off down there to a generator truck. I can hear it idling.
 
   -- Use / Walk to: tunnel --
- [CAVE-093] BRIJ: That only goes to Hollister's generator.
+ [CAVE-097] BRIJ: That only goes to Hollister's generator.
 
   -- scene: introShot --
- [CAVE-094] NARRATOR: And one more, far to the south.
- [CAVE-095] NARRATOR: When nobody answers them, the sea rises.
+ [CAVE-098] NARRATOR: And one more, far to the south.
+ [CAVE-099] NARRATOR: When nobody answers them, the sea rises.
 
   -- names of things you can point at --
  [CAVE-039] THING: Hollister
- [CAVE-055] THING: Johannes
- [CAVE-064] THING: cave mouth
- [CAVE-066] THING: fourth stone
- [CAVE-070] THING: first bar
- [CAVE-072] THING: second bar
- [CAVE-074] THING: third bar
- [CAVE-076] THING: fourth bar
- [CAVE-078] THING: clamp
- [CAVE-090] THING: tunnel
+ [CAVE-059] THING: Johannes
+ [CAVE-068] THING: cave mouth
+ [CAVE-070] THING: fourth stone
+ [CAVE-074] THING: first bar
+ [CAVE-076] THING: second bar
+ [CAVE-078] THING: third bar
+ [CAVE-080] THING: fourth bar
+ [CAVE-082] THING: clamp
+ [CAVE-094] THING: tunnel
 
 
 ==============================================================================

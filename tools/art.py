@@ -415,6 +415,37 @@ def act_frames(name):
         frames["move_06"] = [line[::-1] for line in frames["move_00"]]
     return frames
 
+# Hollister goes into the sea (the end of the Fists path): six pictures in one
+# row, facing right. Staggering back, falling, the splash, then three of him
+# up to his chest in it: spluttering, shaking his fist, and hanging on to a
+# rope. The last four are painted larger than the first two.
+def hollister_wet_frames():
+    rows = decode(os.path.join(P, "hollister_wet.png"))
+    blobs = find_blobs(rows, 6, pure_green)
+    assert len(blobs) == 6, "hollister_wet: expected 6 pictures, got %d" % len(blobs)
+    first = blobs[0][0]
+    dry = CAST["hollister"][0] / ((first[3] - first[1]) / 0.92)     # he is leaning back in the first one
+    frames = {}
+    for i, (box, mask) in enumerate(blobs):
+        if i < 2:
+            frames["wet_%02d" % i] = shrink(rows, mask, box, dry, DANCE_W, DANCE_H, anchor="torso", despill=False)
+        else:
+            frames["wet_%02d" % i] = shrink(rows, mask, box, dry * 0.72, DANCE_W, DANCE_H, anchor="base", despill=False)
+    return frames
+
+HOLLISTER_WET_SCOST = """
+/* Hollister goes into the sea: six pictures from paintings/hollister_wet.png, %dx%d.
+ * The last four stand on the water line, not on his feet. */
+picture wet = { glob = "../graphics/hollister/wet_??.bmp", position = { -%d, -%d } };
+
+anim stagger @ 6 = { E = { body(wet00) }; W = { body(wet00) }; S = { body(wet00) }; N = { body(wet00) }; };
+anim fall @ 7 = { E = { body(wet01) }; W = { body(wet01) }; S = { body(wet01) }; N = { body(wet01) }; };
+anim splash @ 8 = { E = { body(wet02) }; W = { body(wet02) }; S = { body(wet02) }; N = { body(wet02) }; };
+anim splutter @ 9 = { E = { body(wet03) }; W = { body(wet03) }; S = { body(wet03) }; N = { body(wet03) }; };
+anim fist @ 10 = { E = { body(wet04) }; W = { body(wet04) }; S = { body(wet04) }; N = { body(wet04) }; };
+anim rope @ 11 = { E = { body(wet05) }; W = { body(wet05) }; S = { body(wet05) }; N = { body(wet05) }; };
+""" % (DANCE_W, DANCE_H, DANCE_W // 2, DANCE_H)
+
 # The clerk's extra animations, appended to his costume.
 CLERK_ACT_SCOST = """
 /* What the clerk does at his shelves: six poses from paintings/clerk_act.png, %dx%d. */
@@ -762,6 +793,8 @@ def npc_frames(name):
         frames.update(fight_frames(name))
     if name in ACTS:
         frames.update(act_frames(name))
+    if name == "hollister":
+        frames.update(hollister_wet_frames())
     return frames
 
 def build_cast():
@@ -785,6 +818,8 @@ def build_cast():
                     f.write(fight_scost(name) + "\n")
                 if name == "clerk":
                     f.write(CLERK_ACT_SCOST)
+                if name == "hollister":
+                    f.write(HOLLISTER_WET_SCOST)
             out[name] = (write_costume_frames(name, pal, mine), mine)
     return out
 

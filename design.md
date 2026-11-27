@@ -143,7 +143,9 @@ North star: the VGA look of Fate of Atlantis and Last Crusade. Painted backgroun
 | Merida, after the fan | Hollister's man at the street door | 3, 0 |
 | Carrowmore, after the field book | two of Hollister's men, one after the other | 3 then 4, 1 |
 | Detroit, after the coil | Hollister's man | 4, 2 |
-| The cave | the engineer, then Hollister, who ends up sitting in the pool | 4, 2 then 6, 3 |
+| The cave | the engineer, then Hollister, who goes backwards off the shelf into the sea | 4, 2 then 6, 3 |
+
+**What the last fight settles.** Hollister does not give up. Up to his chest in the sea he sees for himself that it is rising, and Brij tells him why ("It comes up every night nobody answers the stone"). His men haul him out through the cave mouth on a rope, and he goes shouting "Switch on everything we have!" That gets him away from the stone so Brij can play the song, and it is why the transmitter howls two rounds later and the clamp has to come off. Each bar is drawn on the side of the picture its owner stands on.
 
 Hollister's man is one costume (`goon`, from `paintings/goon_fight.png`) in Johannes's colour slots, since Johannes stays home on this path.
 
@@ -151,7 +153,7 @@ Hollister's man is one costume (`goon`, from `paintings/goon_fight.png`) in Joha
 
 Every so often the verbs go away and Brij does something with his whole body, as in Fate of Atlantis.
 
-**The plantation railway** (`rail.scc`), the first time Brij leaves Merida for the cenote. He pumps a handcar east with two of Hollister's men pumping after him. Click to pump (each click is a stroke of the lever), right-click or any key to duck under the branches that hang over the line. A branch stops him dead for a moment; if the men catch him they are too out of breath to do anything, so the ride can't be lost. At the end he throws a switch lever as he passes and the men's handcar ends up in a heap of henequen. The room is three screens wide, the middle one mirrored, and repeats every 640 pixels: when the camera reaches the third screen everything is moved back two screens, so the line is as long as the script wants (`RAIL_GOAL`). The camera moves in steps of 8 pixels and the handcar's speed is how often it steps. The engine draws no speech while the camera is moving, so people only talk when the handcar is standing still.
+**The plantation railway** (`rail.scc`), the first time Brij leaves Merida for the cenote. He pumps a handcar east with two of Hollister's men pumping after him. Click to pump (each click is a stroke of the lever), right-click or any key to duck under the branches that hang over the line. The two are asked for separately, so he can pump while he is ducked (a key held with one hand, clicking with the other). A branch stops him dead for a moment; if the men catch him they are too out of breath to do anything, so the ride can't be lost. At the end he throws a switch lever as he passes and the men's handcar ends up in a heap of henequen. The room is three screens wide, the middle one mirrored, and repeats every 640 pixels: when the camera reaches the third screen everything is moved back two screens, so the line is as long as the script wants (`RAIL_GOAL`). The camera moves in steps of 8 pixels and the handcar's speed is how often it steps. The engine draws no speech while the camera is moving, so people only talk when the handcar is standing still.
 
 Still to come: a bicycle in Ireland and the flying boat to New Zealand.
 

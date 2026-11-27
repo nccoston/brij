@@ -4,6 +4,9 @@
  *   click                        pump (each click is one stroke of the lever)
  *   right-click, or any key      duck under a branch
  *
+ * He can pump while he is ducked: the two are asked for separately, so a key
+ * held down with one hand and clicking with the other both count.
+ *
  * The picture is three screens wide and repeats every 640 pixels (see
  * RAIL_TREES in tools/art.py), so the line is as long as the script wants:
  * when the camera reaches the third screen, everything is moved back two
@@ -43,7 +46,7 @@ room Rail {
 
     image = "graphics/rooms/rail.bmp";
 
-    int press;                  // what the player has just asked for: 1 pump, 2 duck
+    int pumpNow, duckNow;       // what the player has just asked for
     // the ride's own numbers (a script can only have sixteen of its own)
     int cam, bx, cx, gap, power, acc, cacc, period, cperiod, dist, duck, stun, cstun;
 
@@ -97,9 +100,9 @@ room Rail {
 
     script input(int area, int cmd, int btn) {
         if(area == 4 || btn == 2)
-            press = 2;
+            duckNow = 1;
         else
-            press = 1;
+            pumpNow = 1;
     }
 
     // 1 if a branch hangs over the line at x. The branches reach from 10 to
@@ -169,14 +172,15 @@ room Rail {
         initCharset(ResRoom::dialogCharset);
         setCurrentVerb(fightHint);
         initVerb();
-        setVerbName("Click to pump. Right-click or any key to duck.");
+        setVerbName("Click to pump. Hold any key, or right-click, to duck.");
         Fight::label(fightHint, 160, 184, 15);
         initCharset(ResRoom::chtest);
 
         gap = 130;
         power = 30;
         dist = 0;
-        press = 0;
+        pumpNow = 0;
+        duckNow = 0;
         ending = 0;
         acc = 0;
         cacc = 0;
@@ -192,8 +196,8 @@ room Rail {
             // ---- playing by itself: keep pumping, and duck in good time
             if(gTest) {
                 branchAt(bx + 40);
-                if(VAR_RETURN) press = 2;
-                else if(power < 80) press = 1;
+                if(VAR_RETURN) duckNow = 1;
+                if(power < 80) pumpNow = 1;
             }
 
             // ---- Brij
@@ -202,7 +206,8 @@ room Rail {
                 if(stun == 0) animateActor(VAR_EGO, CART_UP);
             } else if(ending >= 2) {
                 // the last stretch runs by itself: he pumps, and ducks if he must
-                press = 0;
+                pumpNow = 0;
+                duckNow = 0;
                 branchAt(bx + 16);
                 if(VAR_RETURN && duck == 0 && ending == 2) {
                     duck = 6;
@@ -216,21 +221,26 @@ room Rail {
                         animateActor(VAR_EGO, CART_DOWN);
                 }
             } else {
-                if(press == 2 && duck == 0) {
+                if(duckNow) {
+                    // a key held down keeps asking, and keeps him down
+                    if(duck == 0) animateActor(VAR_EGO, CART_DUCK);
                     duck = 16;
-                    animateActor(VAR_EGO, CART_DUCK);
                 }
-                if(press == 1 && duck == 0) {
+                if(pumpNow) {
+                    // crouched or standing, a stroke of the lever is a stroke
                     power += 13;
                     if(power > 100) power = 100;
-                    pumpUp = 1 - pumpUp;
-                    if(pumpUp)
-                        animateActor(VAR_EGO, CART_UP);
-                    else
-                        animateActor(VAR_EGO, CART_DOWN);
+                    if(duck == 0) {
+                        pumpUp = 1 - pumpUp;
+                        if(pumpUp)
+                            animateActor(VAR_EGO, CART_UP);
+                        else
+                            animateActor(VAR_EGO, CART_DOWN);
+                    }
                 }
             }
-            press = 0;
+            pumpNow = 0;
+            duckNow = 0;
             // the handcar runs down by itself, two ticks in every three
             i++;
             if(i >= 3) i = 0;
@@ -343,7 +353,8 @@ room Rail {
                     }
                     ResRoom::showCursor();
                     stun = 4;
-                    press = 0;
+                    pumpNow = 0;
+                    duckNow = 0;
                 }
                 bumps++;
             }

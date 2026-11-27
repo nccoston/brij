@@ -26,6 +26,7 @@ room Fight {
 
     int press;                  // what the player has just asked for: 1 punch, 2 block
     int bHP, fHP, fMax;
+    int foeLeft;                // 1 if the other man is on the left of the picture
 
     // Takes the place of the usual input script while a fight is on.
     script input(int area, int cmd, int btn) {
@@ -35,19 +36,26 @@ room Fight {
             press = 1;
     }
 
-    // The bars: Brij's on the left in yellow, the other man's on the right in red.
+    // The bars: Brij's in yellow, the other man's in red, each on the side of
+    // the picture its owner is standing on.
     script bars() {
-        int i, w;
+        int i, w, bx, fx;
 
-        drawBox(20, 162, 132, 176, 15);
-        drawBox(22, 164, 130, 174, 0);
+        bx = 20;
+        fx = 188;
+        if(foeLeft) {
+            bx = 188;
+            fx = 20;
+        }
+        drawBox(bx, 162, bx + 112, 176, 15);
+        drawBox(bx + 2, 164, bx + 110, 174, 0);
         for(i = 0 ; i < bHP ; i++)
-            drawBox(24 + 21 * i, 166, 24 + 21 * i + 18, 172, 6);
-        drawBox(188, 162, 300, 176, 15);
-        drawBox(190, 164, 298, 174, 0);
+            drawBox(bx + 4 + 21 * i, 166, bx + 4 + 21 * i + 18, 172, 6);
+        drawBox(fx, 162, fx + 112, 176, 15);
+        drawBox(fx + 2, 164, fx + 110, 174, 0);
         w = 105 / fMax;
         for(i = 0 ; i < fHP ; i++)
-            drawBox(192 + w * i, 166, 192 + w * i + w - 3, 172, 5);
+            drawBox(fx + 4 + w * i, 166, fx + 4 + w * i + w - 3, 172, 5);
     }
 
     script label(int vrb, int x, int y, int colour) {
@@ -89,7 +97,11 @@ room Fight {
         fx = getObjectX(foe);
         fy = getObjectY(foe);
         back = 2;
-        if(fx < bx) back = -2;
+        foeLeft = 0;
+        if(fx < bx) {
+            back = -2;
+            foeLeft = 1;
+        }
         // arm's length apart, at whatever size they are drawn here
         gap = (42 * getActorXScale(VAR_EGO)) / 255;
         if(gap < 14) gap = 14;
@@ -103,14 +115,14 @@ room Fight {
         setCurrentVerb(fightYou);
         initVerb();
         setVerbName("BRIJ");
-        label(fightYou, 76, 150, 6);
+        label(fightYou, foeLeft ? 244 : 76, 150, 6);
         setCurrentVerb(fightFoe);
         initVerb();
         if(foe == hollister)
             setVerbName("HOLLISTER");
         else
             setVerbName("HOLLISTER'S MAN");
-        label(fightFoe, 244, 150, 5);
+        label(fightFoe, foeLeft ? 76 : 244, 150, 5);
         setCurrentVerb(fightHint);
         initVerb();
         setVerbName("Click to punch. Right-click or any key to block.");
@@ -261,13 +273,18 @@ room Fight {
             }
         }
 
-        // ---- he goes down
+        // ---- he goes down (Hollister doesn't sit: the cave has other plans for him)
         delay(20);
-        animateActor(foe, FIGHT_DOWN);
-        startSound(ResRoom::thumpSnd);
         putActorAt(VAR_EGO, bx, by, VAR_ROOM);
-        animateActor(VAR_EGO, FIGHT_WIN);
-        delay(70);
+        if(foe == hollister) {
+            animateActor(foe, FIGHT_HIT);
+            delay(16);
+        } else {
+            animateActor(foe, FIGHT_DOWN);
+            startSound(ResRoom::thumpSnd);
+            animateActor(VAR_EGO, FIGHT_WIN);
+            delay(70);
+        }
 
         unlabel(fightHint);
         unlabel(fightYou);
