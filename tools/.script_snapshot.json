@@ -883,6 +883,42 @@
 "file": "rail.scc",
 "text": "That's henequen. They make rope out of it."
 },
+"BIKE-001": {
+"file": "bike.scc",
+"text": "Maeve's bicycle. It's two miles up the lane to Carrowmore."
+},
+"BIKE-002": {
+"file": "bike.scc",
+"text": "Johannes is coming behind with the bags, in the pony trap."
+},
+"BIKE-003": {
+"file": "bike.scc",
+"text": "There he is! The kid on the bicycle!"
+},
+"BIKE-004": {
+"file": "bike.scc",
+"text": "Hollister's men, on a motorcycle. Pedal!"
+},
+"BIKE-005": {
+"file": "bike.scc",
+"text": "Got him!"
+},
+"BIKE-006": {
+"file": "bike.scc",
+"text": "No! It's stalled again!"
+},
+"BIKE-007": {
+"file": "bike.scc",
+"text": "It doesn't like the wet."
+},
+"BIKE-008": {
+"file": "bike.scc",
+"text": "Sheep! Hundreds of them! Shoo! Move!"
+},
+"BIKE-009": {
+"file": "bike.scc",
+"text": "That flock will take an hour to pass. Carrowmore is just over the hill."
+},
 "CEN-001": {
 "file": "cenote.scc",
 "text": "Mum? Dad!"
@@ -1237,7 +1273,7 @@
 },
 "PUB-005": {
 "file": "pub.scc",
-"text": "Up the hill, to Carrowmore."
+"text": "Up the lane, to Carrowmore."
 },
 "PUB-006": {
 "file": "pub.scc",

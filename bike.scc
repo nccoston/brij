@@ -1,0 +1,500 @@
+/* BRIJ - the lane from the quay up to Carrowmore. A scene with no verbs: Brij
+ * rides Maeve's bicycle with two of Hollister's men after him on a motorcycle
+ * and sidecar.
+ *
+ *   click                        pedal (each click is one push on the pedals)
+ *   any key, or right-click      hop the bicycle over a puddle
+ *
+ * It is built like the plantation railway (rail.scc): the picture is three
+ * screens wide and repeats every 640 pixels, the camera moves in steps of 8
+ * pixels, and the bicycle's speed is how often it steps. What is different is
+ * the hop. It has to be started before the front wheel reaches the puddle,
+ * and it cannot be held: after he lands he needs a moment before the next.
+ *
+ * Brij can't lose. A puddle stops him dead for a moment. If the men catch him
+ * their engine stalls.
+ *
+ * At the end a farmer is waiting with his sheep along the wall. Brij rides
+ * past them, the farmer drives them across the lane behind him, and the
+ * motorcycle ends up in the middle of the flock.
+ *
+ * Time is counted in ticks of 2/60 of a second.
+ */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "verbs.sch"
+#include "fight.sch"
+#include "actors.sch"
+
+// two borrowed actors (see Actors::bikeCast)
+#define riders chasers
+#define flock  foreman
+
+// Brij's bicycle pictures (costumes/brij.scost) and the men's (riders.scost)
+#define BIKE_A       23
+#define BIKE_B       24
+#define BIKE_HOP     25
+#define BIKE_LOOK    26
+#define BIKE_SPLASH  27
+#define BIKE_WIN     29
+#define MEN_RIDE     6
+#define MEN_SPLASH   7
+#define MEN_GRAB     8
+#define MEN_STALLED  9
+#define MEN_SHEEP    10
+
+// how far the ride is, in camera steps of 8 pixels
+#define BIKE_GOAL  200
+// the wheels stand on this line
+#define BIKE_Y     115
+// the front wheel is this far ahead of the middle of the bicycle
+#define BIKE_NOSE  24
+// where the ride ends: Brij stops here, and the camera drifts back to there
+#define BIKE_STOP  544
+#define BIKE_VIEW  424
+
+room Bike {
+
+    image = "graphics/rooms/bike.bmp";
+
+    int pedalNow, hopNow;       // what the player has just asked for
+    int lastLeg;                // the end of the ride: only the first puddle is left
+    // the ride's own numbers (a script can only have sixteen of its own)
+    int cam, bx, cx, gap, power, acc, cacc, period, cperiod, dist, air, cool, stun, cstun, lift;
+
+    object puddle1 {
+        x = 176;
+        y = 104;
+        w = 64;
+        h = 16;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/bike/puddle.bmp" }
+        };
+        state = 1;
+    }
+
+    object puddle2 {
+        x = 400;
+        y = 112;
+        w = 48;
+        h = 8;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/bike/puddle2.bmp" }
+        };
+        state = 1;
+    }
+
+    object puddle3 {
+        x = 560;
+        y = 104;
+        w = 64;
+        h = 16;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/bike/puddle.bmp" }
+        };
+        state = 1;
+    }
+
+    // the same puddle as the first, one turn of the picture further on
+    object puddle4 {
+        x = 816;
+        y = 104;
+        w = 64;
+        h = 16;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/bike/puddle.bmp" }
+        };
+        state = 1;
+    }
+
+    // the farmer, his dog and a few of his sheep: only at the end of the ride
+    object farmer {
+        x = 408;
+        y = 56;
+        w = 104;
+        h = 56;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/bike/sheep.bmp" }
+        };
+    }
+
+    script input(int area, int cmd, int btn) {
+        if(area == 4 || btn == 2)
+            hopNow = 1;
+        else
+            pedalNow = 1;
+    }
+
+    // 1 if there is puddle under a wheel at x. (The water is a little
+    // narrower than its picture.)
+    local script puddleAt(int x) {
+        VAR_RETURN = 0;
+        if(x >= 182 && x <= 234) VAR_RETURN = 1;
+        if(lastLeg) return;
+        if(x >= 406 && x <= 442) VAR_RETURN = 1;
+        if(x >= 566 && x <= 618) VAR_RETURN = 1;
+        if(x >= 822 && x <= 874) VAR_RETURN = 1;
+    }
+
+    // How high the wheels are, for each tick of a hop.
+    local script liftAt(int t) {
+        VAR_RETURN = 0;
+        if(t == 1 || t == 13) VAR_RETURN = 3;
+        if(t == 2 || t == 12) VAR_RETURN = 6;
+        if(t == 3 || t == 11) VAR_RETURN = 8;
+        if(t == 4 || t == 10) VAR_RETURN = 10;
+        if(t == 5 || t == 9) VAR_RETURN = 11;
+        if(t >= 6 && t <= 8) VAR_RETURN = 12;
+    }
+
+    // The strip under the picture: how far along the lane everybody is.
+    local script strip(int dist, int gap) {
+        int x;
+        drawBox(38, 166, 282, 174, 0);
+        drawBox(40, 171, 280, 172, 13);
+        drawBox(276, 163, 277, 172, 15);
+        drawBox(278, 163, 283, 166, 7);
+        x = 40 + (dist * 232) / BIKE_GOAL;
+        if(x > 272) x = 272;
+        if(gap < 400) if(x - gap / 7 - 4 > 40)
+            drawBox(x - gap / 7 - 4, 167, x - gap / 7, 170, 5);
+        drawBox(x, 167, x + 4, 170, 6);
+    }
+
+    local script ride() {
+        int foot, under, wasUnder, cunder, cwasUnder, ending, bumps, i, shown, splashes, ticks;
+
+        Verbs::showVerbs(0);
+        Actors::bikeCast(1);
+        setCurrentActor(VAR_EGO);
+        setActorIgnoreBoxes();
+        setCurrentActor(riders);
+        setActorIgnoreBoxes();
+        setCurrentActor(flock);
+        setActorIgnoreBoxes();
+        cam = 320;
+        setCameraAt(cam);
+        bx = cam + 24;
+        putActorAt(VAR_EGO, bx, BIKE_Y, Bike);
+        animateActor(VAR_EGO, FACE_EAST);
+        ResRoom::pose(VAR_EGO, BIKE_A);
+        ResRoom::fadeIn();
+
+        cutscene(1) {
+            delay(40);
+            egoSay("Maeve's bicycle. It's two miles up the lane to Carrowmore.");
+            waitForMessage();
+            if(gPath == PATH_TEAM) {
+                egoSay("Johannes is coming behind with the bags, in the pony trap.");
+                waitForMessage();
+            }
+            // the men roll up behind him
+            putActorAt(riders, cam - 170, BIKE_Y, Bike);
+            animateActor(riders, FACE_EAST);
+            ResRoom::pose(riders, MEN_RIDE);
+            for(i = 0 ; i < 14 ; i++) {
+                putActorAt(riders, cam - 170 + 4 * i, BIKE_Y, Bike);
+                delay(4);
+            }
+            ResRoom::pose(VAR_EGO, BIKE_LOOK);
+            actorSay(riders, "There he is! The kid on the bicycle!");
+            waitForMessage();
+            egoSay("Hollister's men, on a motorcycle. Pedal!");
+            waitForMessage();
+        }
+        ResRoom::showCursor();
+
+        VAR_VERB_SCRIPT = input;
+        initCharset(ResRoom::dialogCharset);
+        setCurrentVerb(fightHint);
+        initVerb();
+        setVerbName("Click to pedal. Any key or right-click hops a puddle.");
+        Fight::label(fightHint, 160, 184, 15);
+        initCharset(ResRoom::chtest);
+
+        gap = 138;
+        lastLeg = 0;
+        power = 30;
+        dist = 0;
+        pedalNow = 0;
+        hopNow = 0;
+        ending = 0;
+        acc = 0;
+        cacc = 0;
+        air = 0;
+        cool = 0;
+        stun = 0;
+        cstun = 0;
+        ResRoom::pose(VAR_EGO, BIKE_A);
+        strip(dist, gap);
+
+        while(ending < 4) {
+            delay(2);
+
+            // ---- playing by itself: keep pedalling, and hop in good time. To try
+            // everything, it dawdles at the start until the men have caught it
+            // once, and rides straight into the small puddle once.
+            if(gTest) {
+                ticks++;
+                puddleAt(bx + BIKE_NOSE + 12);
+                if(VAR_RETURN) unless(splashes == 0 && bx >= 370 && bx <= 430) hopNow = 1;
+                if(power < 80) if(bumps > 0 || ticks > 400) pedalNow = 1;
+            }
+            // the last stretch runs by itself
+            if(ending >= 2) {
+                hopNow = 0;
+                pedalNow = 0;
+                puddleAt(bx + BIKE_NOSE + 12);
+                if(VAR_RETURN) hopNow = 1;
+            }
+
+            // ---- Brij
+            if(stun > 0) {
+                stun--;
+                if(stun == 0) animateActor(VAR_EGO, BIKE_A);
+            } else {
+                if(hopNow && air == 0 && cool == 0) {
+                    air = 1;
+                    animateActor(VAR_EGO, BIKE_HOP);
+                }
+                if(pedalNow) {
+                    // in the air or on the ground, a push on the pedals counts
+                    power += 13;
+                    if(power > 100) power = 100;
+                }
+                if(air == 0 && (pedalNow || (ending == 2 && acc == 0))) {
+                    foot = 1 - foot;
+                    if(foot)
+                        animateActor(VAR_EGO, BIKE_A);
+                    else
+                        animateActor(VAR_EGO, BIKE_B);
+                }
+            }
+            pedalNow = 0;
+            hopNow = 0;
+            if(cool > 0) cool--;
+            // the bicycle runs down by itself, two ticks in every three
+            i++;
+            if(i >= 3) i = 0;
+            if(i && power > 0) power--;
+
+            puddleAt(bx + BIKE_NOSE);
+            under = VAR_RETURN;
+
+            period = 0;
+            if(power >= 4) period = 9;
+            if(power >= 18) period = 6;
+            if(power >= 35) period = 4;
+            if(power >= 55) period = 3;
+            if(power >= 78) period = 2;
+            // a hop carries him over the water however slowly he took off
+            if(air > 0 && under) if(period == 0 || period > 3) period = 3;
+            if(ending >= 2) period = 3;
+            if(stun) period = 0;
+            acc++;
+            if(period && acc >= period) {
+                acc = 0;
+                cam += 8;
+                gap += 8;
+                if(dist < BIKE_GOAL) dist++;
+                if(cam >= 800 && ending < 2) cam -= 640;
+                setCameraAt(cam);
+                strip(dist, gap);
+            }
+            bx = cam + 24;
+
+            // ---- the hop
+            lift = 0;
+            if(air > 0) {
+                air++;
+                // he stays up for as long as the front wheel is over water
+                if(under && air > 7) air = 7;
+                if(air >= 14) {
+                    air = 0;
+                    cool = 5;
+                    if(stun == 0) animateActor(VAR_EGO, BIKE_A);
+                } else {
+                    liftAt(air);
+                    lift = VAR_RETURN;
+                }
+            }
+            putActorAt(VAR_EGO, bx, BIKE_Y - lift, Bike);
+
+            // ---- puddles
+            puddleAt(bx + BIKE_NOSE);
+            under = VAR_RETURN;
+            if(under && !wasUnder) {
+                if(air == 0 && ending < 2) {
+                    // straight in, up to the hubs: it stops him dead
+                    stun = 24;
+                    power = 0;
+                    splashes++;
+                    animateActor(VAR_EGO, BIKE_SPLASH);
+                    startSound(ResRoom::splashSnd);
+                }
+            }
+            wasUnder = under;
+
+            // ---- the men: quicker when they are far behind, slower when close
+            if(ending < 2) {
+                cperiod = 4;
+                if(gap > 130) cperiod = 3;
+                if(gap > 190) cperiod = 2;
+                if(gap < 96) cperiod = 5;
+                if(cstun > 0) {
+                    cstun--;
+                    // after a grab that misses, the engine dies
+                    if(cstun == 96) animateActor(riders, MEN_STALLED);
+                    if(cstun == 0) animateActor(riders, MEN_RIDE);
+                } else {
+                    cacc++;
+                    if(cacc >= cperiod) {
+                        cacc = 0;
+                        gap -= 8;
+                    }
+                }
+            }
+            cx = bx - gap;
+            if(cx >= cam - 216) {
+                putActorAt(riders, cx, BIKE_Y, Bike);
+                if(ending < 2) {
+                    puddleAt(cx + 30);
+                    cunder = VAR_RETURN;
+                    if(cunder && !cwasUnder && cstun == 0) {
+                        if(getRandomNumber(99) < 35) {
+                            // a faceful of muddy water
+                            cstun = 26;
+                            animateActor(riders, MEN_SPLASH);
+                            startSound(ResRoom::splashSnd);
+                        }
+                    }
+                    cwasUnder = cunder;
+                }
+            } else
+                putActorAt(riders, 0, 0, 0);
+
+            // ---- they catch him: the man in the sidecar grabs, and the engine stalls
+            if(gap <= 72 && ending < 2 && cstun == 0 && air == 0) {
+                power = 0;
+                stun = 30;
+                cstun = 110;
+                gap = 74;
+                animateActor(VAR_EGO, BIKE_LOOK);
+                animateActor(riders, MEN_GRAB);
+                startSound(ResRoom::clickSnd);
+                if(bumps == 0) {
+                    cutscene(1) {
+                        actorSay(riders, "Got him!");
+                        waitForMessage();
+                        animateActor(riders, MEN_STALLED);
+                        startSound(ResRoom::thumpSnd);
+                        actorSay(riders, "No! It's stalled again!");
+                        waitForMessage();
+                        egoSay("It doesn't like the wet.");
+                        waitForMessage();
+                    }
+                    ResRoom::showCursor();
+                    cstun = 90;
+                    stun = 4;
+                    pedalNow = 0;
+                    hopNow = 0;
+                }
+                bumps++;
+            }
+
+            // ---- the end of the lane
+            if(ending == 0 && dist >= BIKE_GOAL) ending = 1;
+            if(ending == 1 && bx <= 216) {
+                // the farmer and his sheep are up ahead, off the right-hand edge,
+                // and the motorcycle has stalled once more and dropped behind
+                lastLeg = 1;
+                setObjectState(puddle2, 0);
+                setObjectState(puddle3, 0);
+                setObjectState(farmer, 1);
+                putActorAt(flock, 470, 110, Bike);
+                animateActor(riders, MEN_STALLED);
+                ending = 2;
+                shown = 0;
+            }
+            if(ending == 2 && bx >= 352 && shown == 0) {
+                // he rings his bell at them as he goes by
+                startSound(ResRoom::clickSnd);
+                shown = 1;
+            }
+            if(ending == 2 && bx >= BIKE_STOP) ending = 4;
+        }
+
+        // ---- stopped, past the sheep
+        Fight::unlabel(fightHint);
+        drawBox(0, 144, 319, 199, 0);
+        VAR_VERB_SCRIPT = ResRoom::inputHandler;
+        cutscene(1) {
+            putActorAt(VAR_EGO, bx, BIKE_Y, Bike);
+            putActorAt(riders, 0, 0, 0);
+            animateActor(VAR_EGO, BIKE_LOOK);
+            delay(20);
+            // the farmer drives his sheep across the lane, and we look back
+            for(i = 0 ; i <= 12 ; i++) {
+                if(cam > BIKE_VIEW) {
+                    cam -= 8;
+                    setCameraAt(cam);
+                }
+                putActorAt(flock, 470 - 4 * i, 110 + i / 3, Bike);
+                delay(5);
+            }
+            delay(20);
+            // and here come the men, too fast
+            putActorAt(riders, 220, BIKE_Y, Bike);
+            animateActor(riders, MEN_RIDE);
+            for(i = 0 ; i <= 10 ; i++) {
+                putActorAt(riders, 220 + 8 * i, BIKE_Y, Bike);
+                delay(2);
+            }
+            animateActor(riders, MEN_SHEEP);
+            startSound(ResRoom::thumpSnd);
+            delay(50);
+            actorSay(riders, "Sheep! Hundreds of them! Shoo! Move!");
+            waitForMessage();
+            animateActor(VAR_EGO, BIKE_WIN);
+            egoSay("That flock will take an hour to pass. Carrowmore is just over the hill.");
+            waitForMessage();
+            // and away, off the right-hand edge
+            for(i = 0 ; i < 24 ; i++) {
+                bx += 4;
+                putActorAt(VAR_EGO, bx, BIKE_Y, Bike);
+                if((i & 7) == 0) animateActor(VAR_EGO, BIKE_A);
+                if((i & 7) == 4) animateActor(VAR_EGO, BIKE_B);
+                delay(3);
+            }
+        }
+        putActorAt(riders, 0, 0, 0);
+        putActorAt(flock, 0, 0, 0);
+        posed[riders] = 0;
+        Actors::bikeCast(0);
+        setCurrentActor(flock);
+        setActorFollowBoxes();
+        setCurrentActor(VAR_EGO);
+        setActorFollowBoxes();
+        rodeBike = 1;
+        dbgPrint("TEST bike, caught %i{bumps}, splashed %i{splashes}");
+        ResRoom::goRoom(Cairn);
+    }
+
+    local script entry() {
+        ResRoom::overhead();
+        ResRoom::playAmbience(0);
+        ResRoom::playMusic(ResRoom::irelandMusic);
+        setObjectClass(puddle1, [ 0x80 + ClassUntouchable ]);
+        setObjectClass(puddle2, [ 0x80 + ClassUntouchable ]);
+        setObjectClass(puddle3, [ 0x80 + ClassUntouchable ]);
+        setObjectClass(puddle4, [ 0x80 + ClassUntouchable ]);
+        setObjectClass(farmer, [ 0x80 + ClassUntouchable ]);
+        ride();
+    }
+}

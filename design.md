@@ -155,7 +155,11 @@ Every so often the verbs go away and Brij does something with his whole body, as
 
 **The plantation railway** (`rail.scc`), the first time Brij leaves Merida for the cenote. He pumps a handcar east with two of Hollister's men pumping after him. Click to pump (each click is a stroke of the lever), right-click or any key to duck under the branches that hang over the line. The two are asked for separately, so he can pump while he is ducked (a key held with one hand, clicking with the other). A branch stops him dead for a moment; if the men catch him they are too out of breath to do anything, so the ride can't be lost. At the end he throws a switch lever as he passes and the men's handcar ends up in a heap of henequen. The room is three screens wide, the middle one mirrored, and repeats every 640 pixels: when the camera reaches the third screen everything is moved back two screens, so the line is as long as the script wants (`RAIL_GOAL`). The camera moves in steps of 8 pixels and the handcar's speed is how often it steps. The engine draws no speech while the camera is moving, so people only talk when the handcar is standing still.
 
-Still to come: a bicycle in Ireland and the flying boat to New Zealand.
+**The lane to Carrowmore** (`bike.scc`), the first time Brij leaves the pub for the cairn. He rides Maeve's bicycle with two of Hollister's men after him on a motorcycle and sidecar. Click to pedal; any key or right-click hops the bicycle over a puddle. It is the railway's machinery (the same wide looping picture and stepped camera) with a different skill: the hop must be started before the front wheel reaches the water, it carries him over however slowly he took off, and it cannot be held, because he needs a moment on the ground before the next. A puddle stops him dead in a splash. If the men catch him the one in the sidecar grabs, misses, and the engine stalls; they sometimes take a faceful of puddle on their own. At the end a farmer is standing with his sheep along the wall. Brij rides past, the farmer drives the flock across the lane behind him, the camera drifts back, and the motorcycle arrives too fast and ends up in the middle of the sheep.
+
+The engine has room for twelve actors and the game uses all twelve, so this scene borrows two who are never in it (`Actors::bikeCast`): the handcar actor wears the motorcycle and the Detroit foreman wears the flock. Both are given their own costumes back when the ride ends. The flock is an actor so that it can move smoothly; the farmer, his dog and the puddles are objects.
+
+Still to come: the flying boat to New Zealand.
 
 ### Testing
 
@@ -168,6 +172,7 @@ Boot parameters (`scummvm -b N brij`):
 | 2 | the end-of-act card |
 | 9 | the pier, ready for the end of Act I |
 | P25 | the handcar chase |
+| P26 | the bicycle chase |
 | P10 to P23 | later points on path P (1 team, 2 wits, 3 fists): 10 map, 11 Merida, 12 cenote, 13 pub, 14 Carrowmore, 15 study, 16 works, 17 cable station, 18 Jaipur, 19 cove, 20 cave, 21 last picture, 22 the whole finale, 23 the pier dance, 24 Hollister's office |
 | 1000 + any of the above | **autoplay**: every room's `selfTest` script does what a player would. `-b 1109`, `-b 1209` and `-b 1309` play each whole path from the end of Act I and print `TEST` lines as they go. |
 
@@ -186,5 +191,6 @@ Boot parameters (`scummvm -b N brij`):
 - [x] Fights on the Fists path (Merida, Carrowmore, Detroit, and the engineer and Hollister in the cave).
 - [ ] Still to do from part 2: the Team path as a two-person job; on the Team and Wits paths Hollister is still one step.
 - [x] Second draft, part 3a: the handcar chase on the plantation railway.
-- [ ] Second draft, part 3b: the other two scenes with no verb menu (bicycle chase in Ireland, flying boat to New Zealand).
+- [x] Second draft, part 3b: the bicycle chase on the lane to Carrowmore.
+- [ ] Second draft, part 3c: the last scene with no verb menu (flying boat to New Zealand).
 - [ ] Polish: walking pictures for Hollister's man (he slides in with his fists up), more set pieces (the hand truck, the strongroom door), an ear-check of the sound mix.

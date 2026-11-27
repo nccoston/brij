@@ -246,6 +246,8 @@ def shrink(rows, mask, box, scale, canvas_w, canvas_h, anchor="head", flip=False
         ax = sx / n + 0.5
     elif anchor == "right":    # its right-hand edge on the canvas's right-hand edge
         ax = x1 - canvas_w / 2 / scale
+    elif isinstance(anchor, (int, float)):      # this sheet x in the middle of the canvas
+        ax = anchor
     else:
         ax = (x0 + x1) / 2
     out = []
@@ -480,15 +482,20 @@ CART_SCALE = BRIJ_HEIGHT / 292         # Brij stands 292 sheet pixels tall on hi
 def pure_green(p):
     return p[1] > 180 and p[0] < 110 and p[2] < 110
 
-def cart_frames(sheet, key=None):
+def cart_frames(sheet, key=None, prefix="cart", scale=None, w=CART_W, h=CART_H, by_tail=False):
+    """Six pictures of somebody on a vehicle, in one row, wheels on one line.
+    by_tail lines the pictures up by their left-hand ends (the back wheel),
+    for vehicles that leave the ground or lift a wheel."""
     rows = decode(os.path.join(P, sheet))
     blobs = find_blobs(rows, 6, key)
     assert len(blobs) == 6, "%s: expected 6 pictures, got %d" % (sheet, len(blobs))
     wheels = sorted(b[0][3] for b in blobs)[2]       # the line the wheels stand on
+    usual = sorted(b[0][2] - b[0][0] for b in blobs)[2]
     frames = {}
     for i, (box, mask) in enumerate(blobs):
         box = (box[0], box[1], box[2], max(box[3], wheels))
-        frames["cart_%02d" % i] = shrink(rows, mask, box, CART_SCALE, CART_W, CART_H, anchor="base")
+        anchor = box[0] + usual / 2 if by_tail else "base"
+        frames["%s_%02d" % (prefix, i)] = shrink(rows, mask, box, scale or CART_SCALE, w, h, anchor=anchor)
     return frames
 
 CHASERS_SCOST = """/* BRIJ - two of Hollister's men on a handcar (the plantation railway).
@@ -569,6 +576,109 @@ def obj_rail(cv, pal, out):
     for name, f in props.items():
         write_bmp8(os.path.join(out, name + ".bmp"), canvas(f), pal)
 
+# --------------------------------------------------------------------------
+# The lane to Carrowmore (bike.scc): Brij on Maeve's bicycle, two of
+# Hollister's men on a motorcycle and sidecar, puddles, and a flock of sheep.
+#   brij_bike: pedal, pedal, front wheel up (the hop), look back, splash, win
+#   goon_bike: riding, bounced, splash, grab, stalled, stuck among sheep
+#   bike_props: heap of stones (not used), puddle, sheep with their farmer
+#               and his dog, a long flock
+# --------------------------------------------------------------------------
+BIKE_W, BIKE_H = 80, 80
+BIKE_SCALE = 58 / 223                   # Brij's head is 223 sheet pixels above the road
+RIDERS_SCALE = 0.32                     # the men, and the sheep, to match the goon on his feet
+FLOCK_W, FLOCK_H = 192, 40
+
+def bike_things():
+    """The four things on the props sheet, each with everything that belongs
+    to it (the farmer and his dog are separate shapes from his sheep).
+    Returns (rows, [(box, mask)]) left to right."""
+    rows = decode(os.path.join(P, "bike_props.png"))
+    w = len(rows[0])
+    blobs = find_blobs(rows, 12, pure_green)
+    edges = [0.115 * w, 0.365 * w, 0.59 * w, w]          # the gaps between the four
+    out = []
+    for i, right in enumerate(edges):
+        left = edges[i - 1] if i else 0
+        mine = [(b, m) for b, m in blobs if left <= (b[0] + b[2]) / 2 < right and (b[2] - b[0]) * (b[3] - b[1]) > 400]
+        assert mine, "bike props: nothing found for thing %d" % i
+        box = (min(b[0] for b, _ in mine), min(b[1] for b, _ in mine), max(b[2] for b, _ in mine), max(b[3] for b, _ in mine))
+        mask = [bytearray(w) for _ in rows]
+        for _, m in mine:
+            for y in range(box[1], box[3]):
+                row, src = mask[y], m[y]
+                for x in range(box[0], box[2]):
+                    if src[x]:
+                        row[x] = 1
+        out.append((box, mask))
+    return rows, out
+
+# name: (which thing, scale, canvas w, canvas h)
+BIKE_PROPS = {
+    "puddle":  (1, 0.17, 64, 16),
+    "puddle2": (1, 0.14, 48, 8),
+    "sheep":   (2, RIDERS_SCALE, 104, 56),
+}
+
+def bike_props():
+    rows, things = bike_things()
+    out = {}
+    for name, (i, scale, w, h) in BIKE_PROPS.items():
+        box, mask = things[i]
+        out[name] = shrink(rows, mask, box, scale, w, h, anchor="centre", despill=False)
+    return out
+
+def bike_extra():
+    """Colours the lane needs besides the painting's own."""
+    return [p for f in bike_props().values() for line in f for p in line if p] * 2
+
+def obj_bike(cv, pal, out):
+    cache = {}
+    for name, f in bike_props().items():
+        c = Canvas(len(f[0]), len(f), 0)
+        for y, line in enumerate(f):
+            for x, p in enumerate(line):
+                if p:
+                    c.d[y][x] = ROOM_FIRST + nearest(pal[ROOM_FIRST:ROOM_FIRST + STILL[0]], p, cache)
+        write_bmp8(os.path.join(out, name + ".bmp"), c, pal)
+
+def vehicle_scost(what, sheet, folder, w, h, anims):
+    one = "anim %s = { E = { body(%s) }; W = { body(%s) }; S = { body(%s) }; N = { body(%s) }; };"
+    lines = ["/* BRIJ - %s." % what,
+             " * Generated by tools/art.py from paintings/%s. %dx%d, standing on the" % (sheet, w, h),
+             " * bottom row. Local costume colours 160-191 of the lane to Carrowmore. */", "",
+             "palette([160-191]);", "flags = FLIP;", "",
+             'picture pic = { glob = "../graphics/%s/pic_??.bmp", position = { -%d, -%d } };' % (folder, w // 2, h), "",
+             "limb body;", ""]
+    for name in ("walk", "stand", "init", "talkStart", "talkStop"):
+        lines.append(one % ((name,) + ("pic00",) * 4))
+    for name, frames in anims:
+        lines.append(one % ((name,) + (frames,) * 4))
+    return "\n".join(lines) + "\n"
+
+def build_riders():
+    """The men on the motorcycle, and the flock that stops them: two costumes
+    that share the lane's 31 local colours."""
+    frames = cart_frames("goon_bike.png", pure_green, "pic", RIDERS_SCALE, by_tail=True)
+    rows, things = bike_things()
+    box, mask = things[3]
+    both = dict(frames)
+    both["flock/pic_00"] = shrink(rows, mask, box, RIDERS_SCALE, FLOCK_W, FLOCK_H, anchor="centre", despill=False)
+    pal, canvases = quantise_frames(both)
+    flock = {k[6:]: cv for k, cv in canvases.items() if k.startswith("flock/")}
+    canvases = {k: cv for k, cv in canvases.items() if not k.startswith("flock/")}
+    with open(os.path.join(ROOT, "costumes", "riders.scost"), "w") as f:
+        f.write(vehicle_scost("two of Hollister's men on a motorcycle and sidecar (the lane to Carrowmore)",
+                              "goon_bike.png", "riders", CART_W, CART_H, [
+            ("ride @ 6", "pic00, pic00, pic00, pic00, pic00, pic01, pic01"),
+            ("splash @ 7", "pic02"), ("grab @ 8", "pic03"), ("stalled @ 9", "pic04"), ("sheep @ 10", "pic05")]))
+    with open(os.path.join(ROOT, "costumes", "flock.scost"), "w") as f:
+        f.write(vehicle_scost("a flock of sheep filling the lane", "bike_props.png", "flock", FLOCK_W, FLOCK_H, []))
+    write_costume_frames("flock", pal, flock)
+    bmp_pal = write_costume_frames("riders", pal, canvases)
+    canvases["stand_S"] = canvases["stand_E"] = canvases["pic_00"]
+    return bmp_pal, canvases
+
 def build_brij():
     rows = decode(os.path.join(P, "brij_sheet.png"))
     grid, mask = find_figures(rows)
@@ -591,6 +701,7 @@ def build_brij():
     frames.update(fight_frames("brij"))
     frames.update(act_frames("brij"))
     frames.update(cart_frames("brij_cart.png"))
+    frames.update(cart_frames("brij_bike.png", None, "bike", BIKE_SCALE, BIKE_W, BIKE_H, by_tail=True))
     pal, canvases = quantise_frames(frames)
     return write_costume_frames("brij", pal, canvases), canvases
 
@@ -1165,6 +1276,7 @@ ROOMS = {
     ], slots=[(175, 108, 255, 142)],
         stand=[("mum", 118, 130), ("brijE", 150, 128), ("npc", 184, 130), ("johannes", 244, 128)]),
     "rail":     dict(painting="rail.png", npc="chasers", wide=3, extra=rail_extra, objects=obj_rail),
+    "bike":     dict(painting="bike.png", npc="riders", wide=3, extra=bike_extra, objects=obj_bike),
     "seabed":   dict(painting="seabed.png",
                      shimmer=[dict(kind="water", box=(0, 0, 320, 144), density=6, delay=12)]),
     "office":   dict(painting="office.png", npc="hollister", boxes=[
@@ -1298,6 +1410,7 @@ def main():
     aug_pal, aug = build_johannes()
     cast = build_cast()
     cast["chasers"] = build_chasers()
+    cast["riders"] = build_riders()
     icon_pal, icons = build_icons()
 
     fixed = base_palette()

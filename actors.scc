@@ -18,6 +18,8 @@ room Actors {
     cost hollisterCost = "hollister.cost";
     cost goonCost = "goon.cost";
     cost chasersCost = "chasers.cost";
+    cost ridersCost = "riders.cost";
+    cost flockCost = "flock.cost";
 
     // Brij's mouth and legs are one drawing. Left alone, the engine would swap
     // in a talking or standing picture whenever a line starts or ends, and if he
@@ -87,6 +89,20 @@ room Actors {
         setActorIgnoreBoxes();
         setActorZClip(1);
 
+        setCurrentActor(VAR_EGO);
+    }
+
+    // The lane to Carrowmore (bike.scc) needs the men on their motorcycle and a
+    // flock of sheep, and there are no actors to spare. So the handcar actor
+    // wears the motorcycle and the foreman of the Detroit works wears the
+    // sheep, for that scene only.
+    script bikeCast(int on) {
+        setCurrentActor(chasers);
+        if(on) setActorCostume(ridersCost);
+        else setActorCostume(chasersCost);
+        setCurrentActor(foreman);
+        if(on) setActorCostume(flockCost);
+        else setActorCostume(foremanCost);
         setCurrentActor(VAR_EGO);
     }
 

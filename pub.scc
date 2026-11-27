@@ -45,7 +45,7 @@ room Pub {
             return;
         }
         sentence = 0;
-        sentence[0] = "Up the hill, to Carrowmore.";
+        sentence[0] = "Up the lane, to Carrowmore.";
         Dialog::dialogAdd(sentence);
         sentence = 0;
         sentence[0] = "Down to the quay.";
@@ -59,8 +59,13 @@ room Pub {
         Dialog::dialogHide();
         Dialog::dialogClear(1);
         Dialog::dialogEnd();
-        if(selectedSentence == 0)
-            ResRoom::goRoom(Cairn);
+        if(selectedSentence == 0) {
+            // the first time, it is a ride on Maeve's bicycle
+            if(rodeBike)
+                ResRoom::goRoom(Cairn);
+            else
+                ResRoom::goRoom(Bike);
+        }
         if(selectedSentence == 1)
             ResRoom::goRoom(Map);
     }

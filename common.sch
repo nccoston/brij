@@ -115,6 +115,8 @@ actor goon;
 #define GOON_COLOR      3
 // Two of them on a handcar (the plantation railway)
 actor chasers;
+// The engine has room for twelve actors and these are all twelve. The scenes
+// with no verbs borrow two who are never there: see Actors::bikeCast.
 #define CLERK_COLOR     7
 #define DAD_COLOR       10
 #define MAEVE_COLOR     12
@@ -146,6 +148,7 @@ bit gotBundle, foundParents, knowsTube, knowsCairn, foundNotes;
 bit gotKey, gotCoil, gotBearing, gotSong, builtSet, hollisterGone;
 // the handcar ride from Merida to the cenote has been done (rail.scc)
 bit rodeRail;
+bit rodeBike;
 
 
 // ------------------------------------------------------------------ autoplay
@@ -192,6 +195,7 @@ room Cove;
 room Cave;
 room Seabed;
 room Rail;
+room Bike;
 room Office;
 room Party;
 room Ending;

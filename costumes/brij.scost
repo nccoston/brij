@@ -149,3 +149,14 @@ anim cartDuck @ 19 = { E = { body(cart02) }; W = { body(cart02) }; S = { body(ca
 anim cartLook @ 20 = { E = { body(cart03) }; W = { body(cart03) }; S = { body(cart03) }; N = { body(cart03) }; };
 anim cartGrab @ 21 = { E = { body(cart04) }; W = { body(cart04) }; S = { body(cart04) }; N = { body(cart04) }; };
 anim cartWin @ 22 = { E = { body(cart05) }; W = { body(cart05) }; S = { body(cart05) }; N = { body(cart05) }; };
+
+/* Brij on Maeve's bicycle (bike.scc): six pictures of him and the bicycle
+ * together, from paintings/brij_bike.png, 80x80, wheels on the bottom row. */
+picture bike = { glob = "../graphics/brij/bike_??.bmp", position = { -40, -80 } };
+
+anim bikeA @ 23 = { E = { body(bike00) }; W = { body(bike00) }; S = { body(bike00) }; N = { body(bike00) }; };
+anim bikeB @ 24 = { E = { body(bike01) }; W = { body(bike01) }; S = { body(bike01) }; N = { body(bike01) }; };
+anim bikeHop @ 25 = { E = { body(bike02) }; W = { body(bike02) }; S = { body(bike02) }; N = { body(bike02) }; };
+anim bikeLook @ 26 = { E = { body(bike03) }; W = { body(bike03) }; S = { body(bike03) }; N = { body(bike03) }; };
+anim bikeSplash @ 27 = { E = { body(bike04) }; W = { body(bike04) }; S = { body(bike04) }; N = { body(bike04) }; };
+anim bikeWin @ 29 = { E = { body(bike05) }; W = { body(bike05) }; S = { body(bike05) }; N = { body(bike05) }; };

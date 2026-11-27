@@ -3,4 +3,5 @@
 room Actors {
     script setupActors();
     script loadObjects();
+    script bikeCast(int on);
 }

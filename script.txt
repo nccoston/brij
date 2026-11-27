@@ -1,6 +1,6 @@
 BRIJ AND THE LONG WAVE: every line of text in the game
 
-739 lines, about 6513 words.
+748 lines, about 6579 words.
 
 HOW TO EDIT
   Change the words after the speaker's name. Leave the [ID] at the start of the line alone.
@@ -412,6 +412,22 @@ THE PLANTATION RAILWAY (no verbs: a handcar chase)
 
 
 ==============================================================================
+THE LANE TO CARROWMORE (no verbs: a bicycle chase)
+==============================================================================
+
+  -- scene: ride --
+ [BIKE-001] BRIJ: Maeve's bicycle. It's two miles up the lane to Carrowmore.
+ [BIKE-002] BRIJ: Johannes is coming behind with the bags, in the pony trap.
+ [BIKE-003] HOLLISTER'S MEN (on the motorcycle): There he is! The kid on the bicycle!
+ [BIKE-004] BRIJ: Hollister's men, on a motorcycle. Pedal!
+ [BIKE-005] HOLLISTER'S MEN (on the motorcycle): Got him!
+ [BIKE-006] HOLLISTER'S MEN (on the motorcycle): No! It's stalled again!
+ [BIKE-007] BRIJ: It doesn't like the wet.
+ [BIKE-008] HOLLISTER'S MEN (on the motorcycle): Sheep! Hundreds of them! Shoo! Move!
+ [BIKE-009] BRIJ: That flock will take an hour to pass. Carrowmore is just over the hill.
+
+
+==============================================================================
 THE CENOTE: Dad
 ==============================================================================
 
@@ -552,7 +568,7 @@ SLIGO: Brennan's pub
  [PUB-004] MAEVE: Go quietly. The Detroit gentlemen are about.
 
   -- scene: leave --
- [PUB-005] BRIJ (choice): Up the hill, to Carrowmore.
+ [PUB-005] BRIJ (choice): Up the lane, to Carrowmore.
  [PUB-006] BRIJ (choice): Down to the quay.
  [PUB-007] BRIJ (choice): Not yet.
 
