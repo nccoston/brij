@@ -1408,6 +1408,27 @@ def main():
         if debug:
             debug_overlay(name, room, cv, pal, sprites)
 
+    # The people's pictures were all rewritten above, and their colours live in fixed
+    # palette slots of every room picture. When only some rooms were rebuilt, bring the
+    # slots of the others up to date too, or the people are drawn in scrambled colours there.
+    for name, room in ROOMS.items():
+        path = os.path.join(G, "rooms", name + ".bmp")
+        if not only or name in only or not os.path.exists(path):
+            continue
+        slots = {}
+        for i, c in enumerate(icon_pal):
+            slots[ICON_BASE + 1 + i] = c
+        for i in range(1, 32):
+            slots[AUG_BASE + i] = aug_pal[i]
+            slots[EGO_BASE + i] = brij_pal[i]
+            if room.get("npc"):
+                slots[NPC_BASE + i] = cast[room["npc"]][0][i]
+        d = bytearray(open(path, "rb").read())
+        at = 14 + struct.unpack("<I", d[14:18])[0]
+        for s, (r, g, b) in slots.items():
+            d[at + 4 * s:at + 4 * s + 3] = bytes([b, g, r])
+        open(path, "wb").write(d)
+
     # contact sheets
     sheet = Canvas(SPRITE_W * 7, SPRITE_H * 4, 3)
     order = (["walk_E_%02d" % i for i in range(6)] + ["stand_E"] +
