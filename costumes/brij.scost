@@ -138,3 +138,14 @@ anim push @ 13 = { E = { body(mov02) }; W = { body(mov02) }; S = { body(mov02) }
 anim pull @ 14 = { E = { body(mov03) }; W = { body(mov03) }; S = { body(mov03) }; N = { body(mov03) }; };
 anim strike @ 15 = { E = { body(mov04) }; W = { body(mov04) }; S = { body(mov04) }; N = { body(mov04) }; };
 anim sing @ 16 = { E = { body(mov05) }; W = { body(mov05) }; S = { body(mov05) }; N = { body(mov05) }; };
+
+/* Brij on the plantation handcar (rail.scc): six pictures of him and the cart
+ * together, from paintings/brij_cart.png, 104x104, wheels on the bottom row. */
+picture cart = { glob = "../graphics/brij/cart_??.bmp", position = { -52, -104 } };
+
+anim cartUp @ 17 = { E = { body(cart00) }; W = { body(cart00) }; S = { body(cart00) }; N = { body(cart00) }; };
+anim cartDown @ 18 = { E = { body(cart01) }; W = { body(cart01) }; S = { body(cart01) }; N = { body(cart01) }; };
+anim cartDuck @ 19 = { E = { body(cart02) }; W = { body(cart02) }; S = { body(cart02) }; N = { body(cart02) }; };
+anim cartLook @ 20 = { E = { body(cart03) }; W = { body(cart03) }; S = { body(cart03) }; N = { body(cart03) }; };
+anim cartGrab @ 21 = { E = { body(cart04) }; W = { body(cart04) }; S = { body(cart04) }; N = { body(cart04) }; };
+anim cartWin @ 22 = { E = { body(cart05) }; W = { body(cart05) }; S = { body(cart05) }; N = { body(cart05) }; };

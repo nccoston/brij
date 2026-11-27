@@ -869,6 +869,7 @@ room ResRoom {
         case 18: startRoom(Jantar); break;
         case 19: startRoom(Cove); break;
         case 20: startRoom(Cave); break;
+        case 25: startRoom(Rail); break;
         case 21: startRoom(Ending); break;
         case 24: startRoom(Office); break;
         case 22: gFinale = 1; startRoom(Cenote); break;
@@ -939,6 +940,8 @@ room ResRoom {
 
         dimInt(actorObject, 0x10);
         dimInt(posed, 0x10);
+        // has to be used somewhere, or the linker leaves it out (see common.sch)
+        dottPad = 0;
 
         initCharset(chtest);
 

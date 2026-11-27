@@ -1,6 +1,6 @@
 BRIJ AND THE LONG WAVE: every line of text in the game
 
-728 lines, about 6422 words.
+736 lines, about 6482 words.
 
 HOW TO EDIT
   Change the words after the speaker's name. Leave the [ID] at the start of the line alone.
@@ -394,6 +394,21 @@ MERIDA: the telegraph office
  [MER-068] THING: grille
  [MER-071] THING: telegraph key
  [MER-083] THING: shutters
+
+
+==============================================================================
+THE PLANTATION RAILWAY (no verbs: a handcar chase)
+==============================================================================
+
+  -- scene: ride --
+ [RAIL-001] BRIJ: A handcar, on the plantation line. It runs east, to the cenote.
+ [RAIL-002] BRIJ: Johannes is following with the bags, on the mule cart.
+ [RAIL-003] HOLLISTER'S MEN (on the handcar): There he is! That's the boy with the mail!
+ [RAIL-004] BRIJ: Hollister's men. Pump!
+ [RAIL-005] HOLLISTER'S MEN (on the handcar): Got him! Just... give me... a minute.
+ [RAIL-006] BRIJ: Take two.
+ [RAIL-007] HOLLISTER'S MEN (on the handcar): It's all spikes! Get me out of this salad!
+ [RAIL-008] BRIJ: That's henequen. They make rope out of it.
 
 
 ==============================================================================

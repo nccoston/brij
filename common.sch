@@ -106,6 +106,8 @@ actor hollister;
 // Hollister's man: any of the Detroit gentlemen in grey hats (Fists path)
 actor goon;
 #define GOON_COLOR      3
+// Two of them on a handcar (the plantation railway)
+actor chasers;
 #define CLERK_COLOR     7
 #define DAD_COLOR       10
 #define MAEVE_COLOR     12
@@ -135,6 +137,9 @@ int gPlace;
 
 bit gotBundle, foundParents, knowsTube, knowsCairn, foundNotes;
 bit gotKey, gotCoil, gotBearing, gotSong, builtSet, hollisterGone;
+// the handcar ride from Merida to the cenote has been done (rail.scc)
+bit rodeRail;
+
 
 // ------------------------------------------------------------------ autoplay
 // scummvm -b 1PNN brij plays the game by itself on path P from point NN
@@ -179,6 +184,7 @@ room Jantar;
 room Cove;
 room Cave;
 room Seabed;
+room Rail;
 room Office;
 room Party;
 room Ending;
@@ -186,7 +192,17 @@ room Ending;
 // Music and ambience that should keep looping (0 for none)
 int musicSnd, ambienceSnd;
 
-room ResRoom {
+// ResRoom is pinned to room number 26, and nobody ever walks into it. The
+// game runs in ScummVM disguised as Day of the Tentacle, and ScummVM carries a
+// fix for that game's "can't get the teeth" bug: every time room 26 is entered
+// it reads bit variable 69. We have fewer bit variables than that, so whichever
+// of our rooms happened to be number 26 stopped the game when Brij walked in
+// ("variable 69 is out of bounds"). It was the pier, once.
+room ResRoom @ 26 {
+    // ScummVM also sets bit variable 352 as that game starts (its copy
+    // protection). This one exists so that there are that many: see main.
+    bit dottPad @ 359;
+
     chset chtest;
     chset dialogCharset;
 

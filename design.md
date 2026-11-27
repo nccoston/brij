@@ -123,6 +123,7 @@ North star: the VGA look of Fate of Atlantis and Last Crusade. Painted backgroun
 - People behind counters ignore walk boxes and are clipped by z-plane 1 (`mask` rectangles in `tools/art.py`).
 - Story state is a handful of global bits in `common.sch` (`gotBundle`, `foundParents`, `knowsCairn`, `foundNotes`, `gotKey`, `gotCoil`, `gotBearing`, `gotSong`, `builtSet`, `hollisterGone`) plus `gPath` and `gPlace`.
 - Build: `make tentacle` masks the game as Day of the Tentacle so stock ScummVM will run it.
+- **Room 26 must be a room nobody enters.** ScummVM thinks this is Day of the Tentacle, and it carries a fix for that game's "can't get the teeth" bug that reads bit variable 69 whenever room 26 is loaded. We have fewer bit variables than that, so a playable room numbered 26 stops the game with "variable 69 is out of bounds". `ResRoom` (scripts and sounds only) is pinned there with `room ResRoom @ 26` in `common.sch`. For the same reason `Verbs` is pinned to room 13 (other fixes for that game look at room 13), and `ResRoom::dottPad` is a bit variable at number 359, so that there are more than 352 of them: ScummVM sets number 352 as that game starts.
 - ScummC gotchas: no string literals as script arguments; no empty script bodies; no trailing `//` comments on `#define` lines; `#define` takes no arguments; no `%` operator; `room` is a reserved word; objects and local scripts must be declared before they are used; `cutscene(1)` hides verbs without restoring them.
 
 ### Animation
@@ -146,6 +147,14 @@ North star: the VGA look of Fate of Atlantis and Last Crusade. Painted backgroun
 
 Hollister's man is one costume (`goon`, from `paintings/goon_fight.png`) in Johannes's colour slots, since Johannes stays home on this path.
 
+### Scenes with no verbs
+
+Every so often the verbs go away and Brij does something with his whole body, as in Fate of Atlantis.
+
+**The plantation railway** (`rail.scc`), the first time Brij leaves Merida for the cenote. He pumps a handcar east with two of Hollister's men pumping after him. Click to pump (each click is a stroke of the lever), right-click or any key to duck under the branches that hang over the line. A branch stops him dead for a moment; if the men catch him they are too out of breath to do anything, so the ride can't be lost. At the end he throws a switch lever as he passes and the men's handcar ends up in a heap of henequen. The room is three screens wide, the middle one mirrored, and repeats every 640 pixels: when the camera reaches the third screen everything is moved back two screens, so the line is as long as the script wants (`RAIL_GOAL`). The camera moves in steps of 8 pixels and the handcar's speed is how often it steps. The engine draws no speech while the camera is moving, so people only talk when the handcar is standing still.
+
+Still to come: a bicycle in Ireland and the flying boat to New Zealand.
+
 ### Testing
 
 Boot parameters (`scummvm -b N brij`):
@@ -156,6 +165,7 @@ Boot parameters (`scummvm -b N brij`):
 | 3 | the opening (the four stones), then the workshop |
 | 2 | the end-of-act card |
 | 9 | the pier, ready for the end of Act I |
+| P25 | the handcar chase |
 | P10 to P23 | later points on path P (1 team, 2 wits, 3 fists): 10 map, 11 Merida, 12 cenote, 13 pub, 14 Carrowmore, 15 study, 16 works, 17 cable station, 18 Jaipur, 19 cove, 20 cave, 21 last picture, 22 the whole finale, 23 the pier dance, 24 Hollister's office |
 | 1000 + any of the above | **autoplay**: every room's `selfTest` script does what a player would. `-b 1109`, `-b 1209` and `-b 1309` play each whole path from the end of Act I and print `TEST` lines as they go. |
 
@@ -173,5 +183,6 @@ Boot parameters (`scummvm -b N brij`):
 - [x] Animation pass: poses for everything Brij does with his hands, the Merida office and the rope ladder animated, moving water and fire, speech kept off faces.
 - [x] Fights on the Fists path (Merida, Carrowmore, Detroit, and the engineer and Hollister in the cave).
 - [ ] Still to do from part 2: the Team path as a two-person job; on the Team and Wits paths Hollister is still one step.
-- [ ] Second draft, part 3: three scenes with no verb menu (rail cart in the Yucatan, bicycle chase in Ireland, flying boat to New Zealand).
+- [x] Second draft, part 3a: the handcar chase on the plantation railway.
+- [ ] Second draft, part 3b: the other two scenes with no verb menu (bicycle chase in Ireland, flying boat to New Zealand).
 - [ ] Polish: walking pictures for Hollister's man (he slides in with his fists up), more set pieces (the hand truck, the strongroom door), an ear-check of the sound mix.

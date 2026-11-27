@@ -1,0 +1,431 @@
+/* BRIJ - the plantation railway, east of Merida. A scene with no verbs: Brij
+ * pumps a handcar to the cenote with two of Hollister's men pumping after him.
+ *
+ *   click                        pump (each click is one stroke of the lever)
+ *   right-click, or any key      duck under a branch
+ *
+ * The picture is three screens wide and repeats every 640 pixels (see
+ * RAIL_TREES in tools/art.py), so the line is as long as the script wants:
+ * when the camera reaches the third screen, everything is moved back two
+ * screens and nobody can tell. The camera moves in steps of 8 pixels, which
+ * is how the engine scrolls, and the handcar's speed is how often it steps.
+ *
+ * Brij can't lose. If a branch catches him he stops dead for a moment. If the
+ * men catch him they are too out of breath to do anything about it.
+ *
+ * Time is counted in ticks of 2/60 of a second.
+ */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "verbs.sch"
+#include "fight.sch"
+
+// Brij's handcar pictures (costumes/brij.scost) and the men's (chasers.scost)
+#define CART_UP    17
+#define CART_DOWN  18
+#define CART_DUCK  19
+#define CART_LOOK  20
+#define CART_GRAB  21
+#define CART_WIN   22
+#define MEN_PUMP   6
+#define MEN_DUCK   7
+#define MEN_HAT    8
+#define MEN_TIRED  9
+#define MEN_CRASH  10
+
+// how far the ride is, in camera steps of 8 pixels
+#define RAIL_GOAL  210
+// the wheels stand on this line
+#define RAIL_Y     116
+
+room Rail {
+
+    image = "graphics/rooms/rail.bmp";
+
+    int press;                  // what the player has just asked for: 1 pump, 2 duck
+    // the ride's own numbers (a script can only have sixteen of its own)
+    int cam, bx, cx, gap, power, acc, cacc, period, cperiod, dist, duck, stun, cstun;
+
+    object tree1 {
+        x = 168;
+        y = 0;
+        w = 152;
+        h = 112;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/rail/tree1.bmp" }
+        };
+        state = 1;
+    }
+
+    object tree2 {
+        x = 456;
+        y = 0;
+        w = 128;
+        h = 112;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/rail/tree2.bmp" }
+        };
+        state = 1;
+    }
+
+    object tree3 {
+        x = 808;
+        y = 0;
+        w = 152;
+        h = 112;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/rail/tree1.bmp" }
+        };
+        state = 1;
+    }
+
+    // only stands there at the end of the ride
+    object switchStand {
+        x = 376;
+        y = 48;
+        w = 40;
+        h = 64;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/rail/switch.bmp" }
+        };
+    }
+
+    script input(int area, int cmd, int btn) {
+        if(area == 4 || btn == 2)
+            press = 2;
+        else
+            press = 1;
+    }
+
+    // 1 if a branch hangs over the line at x. The branches reach from 10 to
+    // 118 pixels along from the left edge of each tree's picture.
+    local script branchAt(int x) {
+        VAR_RETURN = 0;
+        if(x >= 178 && x <= 286) VAR_RETURN = 1;
+        if(x >= 466 && x <= 560) VAR_RETURN = 1;
+        if(x >= 818 && x <= 926) VAR_RETURN = 1;
+    }
+
+    // The strip under the picture: how far along the line everybody is.
+    local script strip(int dist, int gap) {
+        int x;
+        drawBox(38, 166, 282, 174, 0);
+        drawBox(40, 171, 280, 172, 13);
+        drawBox(276, 163, 277, 172, 15);
+        drawBox(278, 163, 283, 166, 7);
+        x = 40 + (dist * 232) / RAIL_GOAL;
+        if(x > 272) x = 272;
+        if(gap < 400) if(x - gap / 7 - 4 > 40)
+            drawBox(x - gap / 7 - 4, 167, x - gap / 7, 170, 5);
+        drawBox(x, 167, x + 4, 170, 6);
+    }
+
+    local script ride() {
+        int pumpUp, under, wasUnder, cunder, cwasUnder, ending, bumps, i, shown, said;
+
+        Verbs::showVerbs(0);
+        setCurrentActor(VAR_EGO);
+        setActorIgnoreBoxes();
+        setCurrentActor(chasers);
+        setActorIgnoreBoxes();
+        cam = 320;
+        setCameraAt(cam);
+        bx = cam + 24;
+        putActorAt(VAR_EGO, bx, RAIL_Y, Rail);
+        animateActor(VAR_EGO, FACE_EAST);
+        ResRoom::pose(VAR_EGO, CART_UP);
+        ResRoom::fadeIn();
+
+        cutscene(1) {
+            delay(40);
+            egoSay("A handcar, on the plantation line. It runs east, to the cenote.");
+            waitForMessage();
+            if(gPath == PATH_TEAM) {
+                egoSay("Johannes is following with the bags, on the mule cart.");
+                waitForMessage();
+            }
+            // the men roll up behind him
+            putActorAt(chasers, cam - 150, RAIL_Y, Rail);
+            animateActor(chasers, FACE_EAST);
+            ResRoom::pose(chasers, MEN_PUMP);
+            for(i = 0 ; i < 12 ; i++) {
+                putActorAt(chasers, cam - 150 + 4 * i, RAIL_Y, Rail);
+                delay(4);
+            }
+            ResRoom::pose(VAR_EGO, CART_LOOK);
+            actorSay(chasers, "There he is! That's the boy with the mail!");
+            waitForMessage();
+            egoSay("Hollister's men. Pump!");
+            waitForMessage();
+        }
+        ResRoom::showCursor();
+
+        VAR_VERB_SCRIPT = input;
+        initCharset(ResRoom::dialogCharset);
+        setCurrentVerb(fightHint);
+        initVerb();
+        setVerbName("Click to pump. Right-click or any key to duck.");
+        Fight::label(fightHint, 160, 184, 15);
+        initCharset(ResRoom::chtest);
+
+        gap = 130;
+        power = 30;
+        dist = 0;
+        press = 0;
+        ending = 0;
+        acc = 0;
+        cacc = 0;
+        duck = 0;
+        stun = 0;
+        cstun = 0;
+        ResRoom::pose(VAR_EGO, CART_UP);
+        strip(dist, gap);
+
+        while(ending < 5) {
+            delay(2);
+
+            // ---- playing by itself: keep pumping, and duck in good time
+            if(gTest) {
+                branchAt(bx + 40);
+                if(VAR_RETURN) press = 2;
+                else if(power < 80) press = 1;
+            }
+
+            // ---- Brij
+            if(stun > 0) {
+                stun--;
+                if(stun == 0) animateActor(VAR_EGO, CART_UP);
+            } else if(ending >= 2) {
+                // the last stretch runs by itself: he pumps, and ducks if he must
+                press = 0;
+                branchAt(bx + 16);
+                if(VAR_RETURN && duck == 0 && ending == 2) {
+                    duck = 6;
+                    animateActor(VAR_EGO, CART_DUCK);
+                }
+                if(ending == 2 && duck == 0 && acc == 0) {
+                    pumpUp = 1 - pumpUp;
+                    if(pumpUp)
+                        animateActor(VAR_EGO, CART_UP);
+                    else
+                        animateActor(VAR_EGO, CART_DOWN);
+                }
+            } else {
+                if(press == 2 && duck == 0) {
+                    duck = 16;
+                    animateActor(VAR_EGO, CART_DUCK);
+                }
+                if(press == 1 && duck == 0) {
+                    power += 13;
+                    if(power > 100) power = 100;
+                    pumpUp = 1 - pumpUp;
+                    if(pumpUp)
+                        animateActor(VAR_EGO, CART_UP);
+                    else
+                        animateActor(VAR_EGO, CART_DOWN);
+                }
+            }
+            press = 0;
+            // the handcar runs down by itself, two ticks in every three
+            i++;
+            if(i >= 3) i = 0;
+            if(i && power > 0) power--;
+
+            period = 0;
+            if(power >= 4) period = 9;
+            if(power >= 18) period = 6;
+            if(power >= 35) period = 4;
+            if(power >= 55) period = 3;
+            if(power >= 78) period = 2;
+            if(stun) period = 0;
+            if(ending >= 2) period = 3;
+            // past the switch he lets it roll a little way, then stops to watch
+            if(ending == 3 && shown >= 12) period = 0;
+            if(ending >= 4) period = 0;
+            acc++;
+            if(period && acc >= period) {
+                acc = 0;
+                cam += 8;
+                gap += 8;
+                if(ending == 3) shown++;
+                if(dist < RAIL_GOAL) dist++;
+                if(cam >= 800) cam -= 640;
+                setCameraAt(cam);
+                strip(dist, gap);
+            }
+            bx = cam + 24;
+            putActorAt(VAR_EGO, bx, RAIL_Y, Rail);
+
+            // ---- branches
+            branchAt(bx);
+            under = VAR_RETURN;
+            if(under && !wasUnder) {
+                if(duck == 0 && ending < 2) {
+                    // it catches him across the chest and stops him dead
+                    stun = 24;
+                    power = 0;
+                    animateActor(VAR_EGO, CART_LOOK);
+                    startSound(ResRoom::thumpSnd);
+                }
+            }
+            wasUnder = under;
+            if(duck > 0) {
+                // he stays down for as long as the branch is over him
+                if(under) duck = 3;
+                duck--;
+                if(duck == 0 && stun == 0 && ending < 3) animateActor(VAR_EGO, CART_UP);
+            }
+
+            // ---- the men: quicker when they are far behind, slower when close
+            if(ending < 4) {
+                cperiod = 4;
+                if(gap > 120) cperiod = 3;
+                if(gap > 180) cperiod = 2;
+                if(gap < 84) cperiod = 5;
+                if(ending >= 2) {
+                    // on the last stretch they hang on just behind him
+                    cperiod = 3;
+                    if(gap > 120 || ending == 3) cperiod = 2;
+                }
+                if(cstun > 0) {
+                    cstun--;
+                    if(cstun == 0) animateActor(chasers, MEN_PUMP);
+                } else {
+                    cacc++;
+                    if(cacc >= cperiod) {
+                        cacc = 0;
+                        gap -= 8;
+                    }
+                }
+            }
+            cx = bx - gap;
+            if(ending == 4) cx = shown;
+            if(cx >= cam - 216) {
+                putActorAt(chasers, cx, RAIL_Y, Rail);
+                if(ending < 4) {
+                    branchAt(cx + 20);
+                    cunder = VAR_RETURN;
+                    if(cunder && !cwasUnder && cstun == 0) {
+                        if(getRandomNumber(99) < 35) {
+                            // the branch takes the front man's hat off, and nearly his head
+                            cstun = 26;
+                            animateActor(chasers, MEN_HAT);
+                            startSound(ResRoom::thumpSnd);
+                        } else
+                            animateActor(chasers, MEN_DUCK);
+                    }
+                    if(!cunder && cwasUnder && cstun == 0) animateActor(chasers, MEN_PUMP);
+                    cwasUnder = cunder;
+                }
+            } else
+                putActorAt(chasers, 0, 0, 0);
+
+            // ---- they catch him: and can do nothing about it
+            if(gap <= 64 && ending < 2 && cstun == 0) {
+                power = 0;
+                stun = 30;
+                cstun = 110;
+                gap = 66;
+                animateActor(VAR_EGO, CART_LOOK);
+                animateActor(chasers, MEN_TIRED);
+                startSound(ResRoom::clickSnd);
+                if(bumps == 0) {
+                    cutscene(1) {
+                        actorSay(chasers, "Got him! Just... give me... a minute.");
+                        waitForMessage();
+                        egoSay("Take two.");
+                        waitForMessage();
+                    }
+                    ResRoom::showCursor();
+                    stun = 4;
+                    press = 0;
+                }
+                bumps++;
+            }
+
+            // ---- the end of the line
+            if(ending == 0 && dist >= RAIL_GOAL) ending = 1;
+            if(ending == 1 && bx <= 216) {
+                // the switch stand is up ahead, off the right-hand edge
+                setObjectState(switchStand, 1);
+                ending = 2;
+            }
+            if(ending == 2 && bx >= 376) {
+                // Brij throws the lever as he goes by
+                ending = 3;
+                stun = 0;
+                duck = 0;
+                animateActor(VAR_EGO, CART_GRAB);
+                startSound(ResRoom::clickSnd);
+                said = 16;
+                shown = 0;
+            }
+            if(ending == 3) {
+                if(said > 0) {
+                    said--;
+                    if(said == 0) animateActor(VAR_EGO, CART_LOOK);
+                }
+                if(cx >= 374 && cx < 600) {
+                    // and the men's handcar takes the wrong road
+                    ending = 4;
+                    shown = 374;
+                    putActorAt(chasers, shown, RAIL_Y + 6, Rail);
+                    animateActor(chasers, MEN_CRASH);
+                    startSound(ResRoom::thumpSnd);
+                    startSound(ResRoom::cartSnd);
+                    said = 30;
+                }
+            }
+            if(ending == 4) {
+                putActorAt(chasers, shown, RAIL_Y + 6, Rail);
+                said--;
+                if(said == 0) ending = 5;
+            }
+        }
+
+        // ---- stopped, with the men upside down in a heap of henequen
+        Fight::unlabel(fightHint);
+        drawBox(0, 144, 319, 199, 0);
+        VAR_VERB_SCRIPT = ResRoom::inputHandler;
+        cutscene(1) {
+            animateActor(VAR_EGO, CART_LOOK);
+            delay(30);
+            actorSay(chasers, "It's all spikes! Get me out of this salad!");
+            waitForMessage();
+            animateActor(VAR_EGO, CART_WIN);
+            egoSay("That's henequen. They make rope out of it.");
+            waitForMessage();
+            // and away, off the right-hand edge
+            for(i = 0 ; i < 46 ; i++) {
+                bx += 4;
+                putActorAt(VAR_EGO, bx, RAIL_Y, Rail);
+                if((i & 7) == 0) animateActor(VAR_EGO, CART_UP);
+                if((i & 7) == 4) animateActor(VAR_EGO, CART_DOWN);
+                delay(3);
+            }
+        }
+        putActorAt(chasers, 0, 0, 0);
+        posed[chasers] = 0;
+        setCurrentActor(VAR_EGO);
+        setActorFollowBoxes();
+        rodeRail = 1;
+        dbgPrint("TEST rail, bumps %i{bumps}");
+        ResRoom::goRoom(Cenote);
+    }
+
+    local script entry() {
+        ResRoom::overhead();
+        ResRoom::playAmbience(0);
+        ResRoom::playMusic(ResRoom::yucatanMusic);
+        setObjectClass(tree1, [ 0x80 + ClassUntouchable ]);
+        setObjectClass(tree2, [ 0x80 + ClassUntouchable ]);
+        setObjectClass(tree3, [ 0x80 + ClassUntouchable ]);
+        setObjectClass(switchStand, [ 0x80 + ClassUntouchable ]);
+        ride();
+    }
+}

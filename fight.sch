@@ -18,5 +18,7 @@ int gFightWon;
 
 room Fight {
     script input(int area, int cmd, int btn);
+    script label(int vrb, int x, int y, int colour);
+    script unlabel(int vrb);
     script bout(int foe, int hp, int lvl);
 }

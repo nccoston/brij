@@ -24,6 +24,7 @@ FILES = [
     ("office.scc", "OFF", "DETROIT: Hollister's office (after Act One)"),
     ("map.scc", "MAP", "THE TRAVEL MAP"),
     ("merida.scc", "MER", "MERIDA: the telegraph office"),
+    ("rail.scc", "RAIL", "THE PLANTATION RAILWAY (no verbs: a handcar chase)"),
     ("cenote.scc", "CEN", "THE CENOTE: Dad"),
     ("pub.scc", "PUB", "SLIGO: Brennan's pub"),
     ("cairn.scc", "CAIRN", "CARROWMORE: Mum"),
@@ -42,7 +43,7 @@ FILES = [
 
 SPEAKERS = {"johannes": "JOHANNES", "clerk": "CLERK", "dad": "DAD", "maeve": "MAEVE", "mum": "MUM",
             "foreman": "FOREMAN", "tan": "MR. TAN", "nani": "NANI", "hollister": "HOLLISTER",
-            "0xFF": "NARRATOR", "who": "HINT (Brij or Johannes)", "goon": "HOLLISTER'S MAN",
+            "0xFF": "NARRATOR", "who": "HINT (Brij or Johannes)", "goon": "HOLLISTER'S MAN", "chasers": "HOLLISTER'S MEN (on the handcar)",
             "foe": "HOLLISTER'S MAN (or Hollister)"}
 VERBS = {"LookAt": "Look at", "TalkTo": "Talk to", "PickUp": "Pick up", "UsedWith": "Use something with",
          "GivenTo": "Give something to", "WalkTo": "Walk to", "Use": "Use", "Open": "Open", "Close": "Close",

@@ -117,8 +117,13 @@ room Merida {
         Dialog::dialogHide();
         Dialog::dialogClear(1);
         Dialog::dialogEnd();
-        if(selectedSentence == 0)
-            ResRoom::goRoom(Cenote);
+        if(selectedSentence == 0) {
+            // the first time, it is a ride on the plantation railway
+            if(rodeRail)
+                ResRoom::goRoom(Cenote);
+            else
+                ResRoom::goRoom(Rail);
+        }
         if(selectedSentence == 1)
             ResRoom::goRoom(Map);
     }

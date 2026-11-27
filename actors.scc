@@ -17,6 +17,7 @@ room Actors {
     cost naniCost = "nani.cost";
     cost hollisterCost = "hollister.cost";
     cost goonCost = "goon.cost";
+    cost chasersCost = "chasers.cost";
 
     // Brij's mouth and legs are one drawing. Left alone, the engine would swap
     // in a talking or standing picture whenever a line starts or ends, and if he
@@ -72,6 +73,7 @@ room Actors {
         setupPerson(nani, naniCost, NANI_COLOR);
         setupPerson(hollister, hollisterCost, HOLLISTER_COLOR);
         setupPerson(goon, goonCost, GOON_COLOR);
+        setupPerson(chasers, chasersCost, GOON_COLOR);
 
         // the three who stand behind a counter are outside the walk boxes
         // and are clipped by the furniture in front of them
