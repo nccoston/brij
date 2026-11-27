@@ -4,6 +4,7 @@
  *
  *   click                        climb
  *   any key, or right-click      dive
+ *   the CLIMB and DIVE buttons   the same two, for a phone (Fight::keys)
  *
  * It uses the machinery of the plantation railway (rail.scc): the picture is
  * three screens wide and repeats every 640 pixels, and the camera moves in
@@ -154,7 +155,7 @@ room Flight {
     }
 
     script input(int area, int cmd, int btn) {
-        if(area == 4 || btn == 2)
+        if(area == 4 || btn == 2 || (area == 1 && VAR_MOUSE_X >= KEYS_X))
             downNow = 1;
         else
             upNow = 1;
@@ -241,8 +242,15 @@ room Flight {
         initCharset(ResRoom::dialogCharset);
         setCurrentVerb(fightHint);
         initVerb();
-        setVerbName("Click to climb. Any key or right-click dives.");
-        Fight::label(fightHint, 160, 184, 15);
+        setVerbName("Click the picture to climb. Any key dives too.");
+        Fight::label(fightHint, 160, 147, 15);
+        setCurrentVerb(fightBtnA);
+        initVerb();
+        setVerbName("CLIMB");
+        setCurrentVerb(fightBtnB);
+        initVerb();
+        setVerbName("DIVE");
+        Fight::keys();
         initCharset(ResRoom::chtest);
 
         gap = 130;
@@ -282,6 +290,14 @@ room Flight {
                     if(want == 1 && by < UNDER_CLOUD + 4) downNow = 1;
                     if(want == 2 && by > OVER_WAVE - 4) upNow = 1;
                 }
+            }
+
+            // a thumb held on a button keeps her climbing or diving
+            if(VAR_LEFTBTN_HOLD && VAR_MOUSE_Y >= KEYS_Y) {
+                if(VAR_MOUSE_X >= KEYS_X)
+                    downNow = 1;
+                else
+                    upNow = 1;
             }
 
             // ---- Brij
@@ -451,6 +467,7 @@ room Flight {
         }
 
         // ---- the men run out of petrol, and Brij comes down by the cove's light
+        Fight::unkeys();
         Fight::unlabel(fightHint);
         drawBox(0, 144, 319, 199, 0);
         VAR_VERB_SCRIPT = ResRoom::inputHandler;

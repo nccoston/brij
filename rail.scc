@@ -3,6 +3,7 @@
  *
  *   click                        pump (each click is one stroke of the lever)
  *   right-click, or any key      duck under a branch
+ *   the PUMP and DUCK buttons    the same two, for a phone (Fight::keys)
  *
  * He can pump while he is ducked: the two are asked for separately, so a key
  * held down with one hand and clicking with the other both count.
@@ -99,7 +100,7 @@ room Rail {
     }
 
     script input(int area, int cmd, int btn) {
-        if(area == 4 || btn == 2)
+        if(area == 4 || btn == 2 || (area == 1 && VAR_MOUSE_X >= KEYS_X))
             duckNow = 1;
         else
             pumpNow = 1;
@@ -172,8 +173,15 @@ room Rail {
         initCharset(ResRoom::dialogCharset);
         setCurrentVerb(fightHint);
         initVerb();
-        setVerbName("Click to pump. Hold any key, or right-click, to duck.");
-        Fight::label(fightHint, 160, 184, 15);
+        setVerbName("Click the picture to pump. Any key ducks too.");
+        Fight::label(fightHint, 160, 147, 15);
+        setCurrentVerb(fightBtnA);
+        initVerb();
+        setVerbName("PUMP");
+        setCurrentVerb(fightBtnB);
+        initVerb();
+        setVerbName("DUCK");
+        Fight::keys();
         initCharset(ResRoom::chtest);
 
         gap = 130;
@@ -199,6 +207,8 @@ room Rail {
                 if(VAR_RETURN) duckNow = 1;
                 if(power < 80) pumpNow = 1;
             }
+            // a thumb held on DUCK keeps him down, as a held key does
+            if(VAR_LEFTBTN_HOLD && VAR_MOUSE_Y >= KEYS_Y && VAR_MOUSE_X >= KEYS_X) duckNow = 1;
 
             // ---- Brij
             if(stun > 0) {
@@ -400,6 +410,7 @@ room Rail {
         }
 
         // ---- stopped, with the men upside down in a heap of henequen
+        Fight::unkeys();
         Fight::unlabel(fightHint);
         drawBox(0, 144, 319, 199, 0);
         VAR_VERB_SCRIPT = ResRoom::inputHandler;

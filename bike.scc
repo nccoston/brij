@@ -4,6 +4,7 @@
  *
  *   click                        pedal (each click is one push on the pedals)
  *   any key, or right-click      hop the bicycle over a puddle
+ *   the PEDAL and HOP buttons    the same two, for a phone (Fight::keys)
  *
  * It is built like the plantation railway (rail.scc): the picture is three
  * screens wide and repeats every 640 pixels, the camera moves in steps of 8
@@ -125,7 +126,7 @@ room Bike {
     }
 
     script input(int area, int cmd, int btn) {
-        if(area == 4 || btn == 2)
+        if(area == 4 || btn == 2 || (area == 1 && VAR_MOUSE_X >= KEYS_X))
             hopNow = 1;
         else
             pedalNow = 1;
@@ -214,8 +215,15 @@ room Bike {
         initCharset(ResRoom::dialogCharset);
         setCurrentVerb(fightHint);
         initVerb();
-        setVerbName("Click to pedal. Any key or right-click hops a puddle.");
-        Fight::label(fightHint, 160, 184, 15);
+        setVerbName("Click the picture to pedal. Any key hops too.");
+        Fight::label(fightHint, 160, 147, 15);
+        setCurrentVerb(fightBtnA);
+        initVerb();
+        setVerbName("PEDAL");
+        setCurrentVerb(fightBtnB);
+        initVerb();
+        setVerbName("HOP");
+        Fight::keys();
         initCharset(ResRoom::chtest);
 
         gap = 138;
@@ -431,6 +439,7 @@ room Bike {
         }
 
         // ---- stopped, past the sheep
+        Fight::unkeys();
         Fight::unlabel(fightHint);
         drawBox(0, 144, 319, 199, 0);
         VAR_VERB_SCRIPT = ResRoom::inputHandler;
