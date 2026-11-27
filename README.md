@@ -42,6 +42,14 @@ Makefile or pass it: `make BIN=/path/to/scummc/bin tentacle`. Then add the
 folder containing `tentacle.000` and `tentacle.001` to ScummVM; it is detected
 as Day of the Tentacle, which is the documented way to run ScummC games.
 
+ScummC needs one fix first: `tools/scummc-cycle-ids.patch` (apply it in the
+ScummC source with `git apply`, then rebuild `scc`). Without it the compiler
+writes each colour cycle's number from memory it has already freed, so water
+and fire stand still, and now and then a room gets a number ScummVM refuses
+("Invalid color cycle index"), which is how the title screen once went live
+broken. `python3 tools/checkbuild.py` checks a build for this, and
+`tools/web.sh` runs it before packing.
+
 Boot parameters jump to any point for testing (`scummvm -b 1 <target>` is the
 workshop without the intro; the full table is in `design.md`). Adding 1000
 makes the game play itself: `-b 1109`, `-b 1209` and `-b 1309` run the Team,

@@ -16,6 +16,8 @@ TAG=$(cd "$SCUMMVM" && git describe --tags 2>/dev/null || echo master)
 
 [ -f "$BUILD/scummvm.wasm" ] || { echo "No compiled ScummVM in $BUILD"; exit 1; }
 [ -f "$ROOT/tentacle.001" ] || { echo "Build the game first: make tentacle"; exit 1; }
+# Nothing is packed if the build has something in it that stops ScummVM dead.
+python3 "$ROOT/tools/checkbuild.py" "$ROOT/tentacle.001"
 
 rm -rf "$WEB"
 mkdir -p "$WEB/data/games/brij" "$WEB/doc"

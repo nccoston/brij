@@ -16,3 +16,4 @@ debug_*.png
 # The browser edition ships the built game.
 !web/data/games/brij/tentacle.000
 !web/data/games/brij/tentacle.001
+__pycache__/

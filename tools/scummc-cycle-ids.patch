@@ -1,0 +1,35 @@
+diff --git a/scc_roobj.c b/scc_roobj.c
+index d18b5c8..a4c13d1 100644
+--- a/scc_roobj.c
++++ b/scc_roobj.c
+@@ -424,6 +424,7 @@ int scc_roobj_add_cycl(scc_roobj_t* ro, scc_symbol_t* sym,
+ 
+   c = calloc(1,sizeof(scc_roobj_cycl_t));
+   c->sym = sym;
++  c->id = sym->addr;
+   c->freq = freq;
+   c->flags = flags;
+   c->start = start;
+@@ -1400,7 +1401,7 @@ int scc_roobj_cycl_size(scc_roobj_cycl_t* c) {
+ int scc_roobj_write_cycl(scc_roobj_cycl_t* c, scc_fd_t* fd) {
+   
+   while(c) {
+-    scc_fd_w8(fd,c->sym->addr);
++    scc_fd_w8(fd,c->id);
+     scc_fd_w16(fd,0);
+     scc_fd_w16be(fd,c->freq);
+     scc_fd_w16be(fd,c->flags);
+diff --git a/scc_roobj.h b/scc_roobj.h
+index d3a2415..9147292 100644
+--- a/scc_roobj.h
++++ b/scc_roobj.h
+@@ -44,6 +44,9 @@ struct scc_roobj_cycl_st {
+   scc_roobj_cycl_t* next;
+ 
+   scc_symbol_t* sym;
++  /// The cycle's number, copied here because the symbol is freed at the
++  /// end of its room, before the room is written.
++  int id;
+   int freq,flags;
+   int start,end;
+ };
