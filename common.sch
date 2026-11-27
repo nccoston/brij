@@ -42,6 +42,10 @@ int invOffset;
 
 // Object classes
 class Openable, Pickable, Person;
+// Low: Brij goes down on one knee to reach it. NoHands: he doesn't reach for
+// it at all (ways out, and things whose own script moves him).
+// Paper: something in his pockets that he holds up to read.
+class Low, NoHands, Paper;
 
 // Preposition inserted between verb and second object ("to", "with")
 char *sntcPrepo;
@@ -51,6 +55,35 @@ bit skipIntro;
 
 // actor -> object mapping for actors that respond to verbs
 int *actorObject;
+
+// actor -> 1 while a script holds them in a pose, so that talking doesn't
+// swap the pose for a talking picture (see ResRoom::pose)
+int *posed;
+
+// Brij's extra animations (costumes/brij.scost), for ResRoom::pose
+#define BRIJ_REACH      6
+#define BRIJ_REACH_UP   7
+#define BRIJ_CROUCH     8
+#define BRIJ_REACH_BACK 9
+#define BRIJ_READ       10
+#define BRIJ_STARTLED   11
+#define BRIJ_CLIMB      12
+#define BRIJ_PUSH       13
+#define BRIJ_PULL       14
+#define BRIJ_STRIKE     15
+#define BRIJ_SING       16
+// The clerk's (costumes/clerk.scost)
+#define CLERK_BACK      6
+#define CLERK_SEARCH    7
+#define CLERK_PANIC     8
+#define CLERK_GIVE      9
+// animateActor numbers the engine gives a meaning to
+#define ANIM_WALK       2
+#define ANIM_STAND      252
+#define FACE_WEST       248
+#define FACE_EAST       249
+#define FACE_SOUTH      250
+#define FACE_NORTH      251
 
 // Actors
 actor brij;
@@ -70,6 +103,9 @@ actor foreman;
 actor tan;
 actor nani;
 actor hollister;
+// Hollister's man: any of the Detroit gentlemen in grey hats (Fists path)
+actor goon;
+#define GOON_COLOR      3
 #define CLERK_COLOR     7
 #define DAD_COLOR       10
 #define MAEVE_COLOR     12
@@ -207,6 +243,9 @@ room ResRoom {
     script singNote(int who, int n);
     script singSong(int who);
     script captionAt(int y);
+    script pose(int who, int anim);
+    script tap(int anim, int ticks);
+    script handsOn(int vrb, int objA, int objB);
     script overhead();
     script enterPlace();
     script goRoom(int dest);

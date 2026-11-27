@@ -48,3 +48,21 @@ anim talkStop = {
     S = { body(standS) };
     N = { body(standS) };
 };
+
+/* What the clerk does at his shelves: six poses from paintings/clerk_act.png, 88x96. */
+picture act = { glob = "../graphics/clerk/act_??.bmp", position = { -44, -96 } };
+
+anim back @ 6 = { E = { body(act00) }; W = { body(act00) }; S = { body(act00) }; N = { body(act00) }; };
+anim search @ 7 = {
+    E = { body(act01, act01, act01, act01, act00, act00, act02, act02, act02, act02, act00, act00) };
+    W = { body(act01, act01, act01, act01, act00, act00, act02, act02, act02, act02, act00, act00) };
+    S = { body(act01, act01, act01, act01, act00, act00, act02, act02, act02, act02, act00, act00) };
+    N = { body(act01, act01, act01, act01, act00, act00, act02, act02, act02, act02, act00, act00) };
+};
+anim panic @ 8 = {
+    E = { body(act03, act03, act03, act04, act04, act04) };
+    W = { body(act03, act03, act03, act04, act04, act04) };
+    S = { body(act03, act03, act03, act04, act04, act04) };
+    N = { body(act03, act03, act03, act04, act04, act04) };
+};
+anim give @ 9 = { E = { body(act05) }; W = { body(act05) }; S = { body(act05) }; N = { body(act05) }; };

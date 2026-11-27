@@ -157,7 +157,7 @@ room Study {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Letters from the Hollister Radio Corporation. He kept offering more money for Grandpa's patents.");
+            egoSay("Letters from the Hollister Radio Corporation."); waitForMessage(); egoSay("He kept offering more money for Grandpa's patents.");
             waitForMessage();
             egoSay("The last one just says: 'We will have the long-wave patents either way.'");
             return;
@@ -173,6 +173,7 @@ room Study {
         w = 24;
         h = 24;
         name = "drawer";
+        class = { Low };
         dir = NORTH;
         hs_x = 10;
         hs_y = 30;
@@ -235,6 +236,7 @@ room Study {
         w = 32;
         h = 96;
         name = "door";
+        class = { NoHands };
         dir = EAST;
         hs_x = -4;
         hs_y = 96;

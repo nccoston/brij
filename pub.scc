@@ -19,6 +19,7 @@ room Pub {
     zplane = { "graphics/rooms/pub_mask1.bmp" };
     boxd = "graphics/rooms/pub.box";
     trans = 0;
+#include "graphics/rooms/pub_cycles.sch"
 
     bit beenHere, metMaeve, toldSon, heardTerms;
 
@@ -119,7 +120,7 @@ room Pub {
                 waitForMessage();
                 switch(selectedSentence) {
                 case 0:
-                    actorSay(maeve, "And I'm the Queen of Connacht. Every man who comes asking is somebody's son.");
+                    actorSay(maeve, "And I'm the Queen of Connacht."); waitForMessage(); actorSay(maeve, "Every man who comes asking is somebody's son.");
                     waitForMessage();
                     actorSay(maeve, "I'd want more than your word for it.");
                     toldSon = 1;
@@ -182,7 +183,7 @@ room Pub {
                 return;
             }
             if(objB == Inventory::notebook) {
-                actorSay(maeve, "Scribbles and tide tables. I've seen the like, mind. A woman sat in that corner all January filling one.");
+                actorSay(maeve, "Scribbles and tide tables. I've seen the like, mind."); waitForMessage(); actorSay(maeve, "A woman sat in that corner all January filling one.");
                 return;
             }
             actorSay(maeve, "Keep it. I've a houseful of things people have left.");
@@ -323,6 +324,7 @@ room Pub {
         w = 24;
         h = 80;
         name = "door";
+        class = { NoHands };
         dir = EAST;
         hs_x = 4;
         hs_y = 82;

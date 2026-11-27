@@ -133,7 +133,7 @@ room Workshop {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Dad's old brass lamp. He soldered half of the set under it and I soldered the rest.");
+            egoSay("Dad's old brass lamp."); waitForMessage(); egoSay("He soldered half of the set under it and I soldered the rest.");
             return;
         case Use:
         case Push:
@@ -296,6 +296,7 @@ room Workshop {
         w = 40;
         h = 80;
         name = "door";
+        class = { NoHands };
         dir = NORTH;
         hs_x = 18;
         hs_y = 84;

@@ -32,7 +32,7 @@ room Cable {
             delay(60);
             actorSay(tan, "The page is gone. Cut out.");
             waitForMessage();
-            actorSay(tan, "A man from an American radio firm looked at the logs this spring. I left him alone for four minutes.");
+            actorSay(tan, "A man from an American radio firm looked at the logs this spring."); waitForMessage(); actorSay(tan, "I left him alone for four minutes.");
             waitForMessage();
             actorSay(tan, "I am so very sorry.");
             waitForMessage();
@@ -93,7 +93,7 @@ room Cable {
                 case 1:
                     actorSay(tan, "The cable rang like a temple bell.");
                     waitForMessage();
-                    actorSay(tan, "Your mother wrote down where it came from. Your father wrote down your mother's name.");
+                    actorSay(tan, "Your mother wrote down where it came from."); waitForMessage(); actorSay(tan, "Your father wrote down your mother's name.");
                     waitForMessage();
                     break;
                 case 2:
@@ -130,7 +130,7 @@ room Cable {
                 return;
             }
             if(objB == Inventory::photo) {
-                actorSay(tan, "The waterfront, 1911. I was standing just out of the picture, holding your grandmother's parasol.");
+                actorSay(tan, "The waterfront, 1911."); waitForMessage(); actorSay(tan, "I was standing just out of the picture, holding your grandmother's parasol.");
                 return;
             }
             actorSay(tan, "You are very kind, but no.");
@@ -160,6 +160,7 @@ room Cable {
         w = 48;
         h = 88;
         name = "veranda door";
+        class = { NoHands };
         dir = WEST;
         hs_x = 56;
         hs_y = 96;
@@ -239,7 +240,7 @@ room Cable {
                 return;
             }
             if(gotBearing) {
-                egoSay("Forty-one seventeen south, one seventy-four forty-nine east. The rubbing shows it clearly.");
+                egoSay("Forty-one seventeen south, one seventy-four forty-nine east."); waitForMessage(); egoSay("The rubbing shows it clearly.");
                 return;
             }
             egoSay("March 1911. The page for the fourteenth is cut out clean, with a razor.");
@@ -253,7 +254,7 @@ room Cable {
                 egoSay("Mr. Tan's hand comes down on it before mine gets there.");
                 return;
             }
-            egoSay("The page I want is gone. But the page underneath has dents in it. I need something to rub over them.");
+            egoSay("The page I want is gone. But the page underneath has dents in it."); waitForMessage(); egoSay("I need something to rub over them.");
             return;
         case UsedWith:
             unless(letterGiven) {
@@ -303,7 +304,7 @@ room Cable {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Forty years of station logs. Every message that ever crossed the Bay of Bengal, by date.");
+            egoSay("Forty years of station logs."); waitForMessage(); egoSay("Every message that ever crossed the Bay of Bengal, by date.");
             return;
         case PickUp:
         case Open:
@@ -318,6 +319,7 @@ room Cable {
         w = 32;
         h = 80;
         name = "bead curtain";
+        class = { NoHands };
         dir = EAST;
         hs_x = 4;
         hs_y = 88;
@@ -346,9 +348,9 @@ room Cable {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Every telegraph cable in the eastern seas. Somebody has pencilled four small bells on it, years ago.");
+            egoSay("Every telegraph cable in the eastern seas."); waitForMessage(); egoSay("Somebody has pencilled four small bells on it, years ago.");
             waitForMessage();
-            egoSay("One off Yucatan. One off Ireland. One right here. And one where the paper runs out, far to the south.");
+            egoSay("One off Yucatan. One off Ireland. One right here."); waitForMessage(); egoSay("And one where the paper runs out, far to the south.");
             return;
         }
     }
@@ -365,7 +367,7 @@ room Cable {
                 delay(30);
                 startSound(ResRoom::songSnd);
                 delay(150);
-                actorSay(tan, "The needle has stopped. Twenty-five years it has swung, and now it has stopped.");
+                actorSay(tan, "The needle has stopped."); waitForMessage(); actorSay(tan, "Twenty-five years it has swung, and now it has stopped.");
                 waitForMessage();
                 actorSay(tan, "Well done, Brij.");
                 waitForMessage();
@@ -425,7 +427,7 @@ room Cable {
         unless(beenHere) {
             beenHere = 1;
             waitForActor(VAR_EGO);
-            egoSay("The cable station. Twenty-five years ago two night clerks sat at that desk and heard the sea ring.");
+            egoSay("The cable station."); waitForMessage(); egoSay("Twenty-five years ago two night clerks sat at that desk and heard the sea ring.");
         }
     }
 }

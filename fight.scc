@@ -1,0 +1,286 @@
+/* BRIJ - fist fights, in the manner of Fate of Atlantis. Only the Fists path
+ * has them.
+ *
+ * The verbs go away and two strength bars take their place. Click to punch;
+ * right-click, or press any key, to put your guard up. The other man stands
+ * with his guard up, then draws his fist back, then swings:
+ *
+ *   - a punch at his guard gets through one time in four
+ *   - a punch while his fist is drawn back is a race: half the time it lands
+ *     first and stops him, half the time he lands his
+ *   - block his swing and he is wide open for a moment: a punch then always lands
+ *
+ * Nobody is hurt. When Brij's bar runs out he sits down, gets up again with
+ * three points and the other man gets one back, so a fight can't be lost,
+ * only made longer. Each fall also slows the other man down a little.
+ *
+ * Time here is counted in ticks of 4/60 of a second.
+ */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "verbs.sch"
+#include "fight.sch"
+
+room Fight {
+
+    int press;                  // what the player has just asked for: 1 punch, 2 block
+    int bHP, fHP, fMax;
+
+    // Takes the place of the usual input script while a fight is on.
+    script input(int area, int cmd, int btn) {
+        if(area == 4 || btn == 2)
+            press = 2;
+        else
+            press = 1;
+    }
+
+    // The bars: Brij's on the left in yellow, the other man's on the right in red.
+    script bars() {
+        int i, w;
+
+        drawBox(20, 162, 132, 176, 15);
+        drawBox(22, 164, 130, 174, 0);
+        for(i = 0 ; i < bHP ; i++)
+            drawBox(24 + 21 * i, 166, 24 + 21 * i + 18, 172, 6);
+        drawBox(188, 162, 300, 176, 15);
+        drawBox(190, 164, 298, 174, 0);
+        w = 105 / fMax;
+        for(i = 0 ; i < fHP ; i++)
+            drawBox(192 + w * i, 166, 192 + w * i + w - 3, 172, 5);
+    }
+
+    script label(int vrb, int x, int y, int colour) {
+        setCurrentVerb(vrb);
+        setVerbXY(x, y);
+        setVerbBackColor(0);
+        setVerbColor(colour);
+        setVerbHiColor(colour);
+        setVerbDimColor(colour);
+        verbCenter();
+        setVerbOn();
+        redrawVerb();
+    }
+
+    script unlabel(int vrb) {
+        setCurrentVerb(vrb);
+        setVerbOff();
+        redrawVerb();
+        killVerb();
+    }
+
+    // One bout against foe, who has hp points and is as quick as lvl says
+    // (0 slow, 3 Hollister). The other man is moved to arm's length from Brij,
+    // on the side he is already on. It ends with the foe sitting on the
+    // floor. Wait for it with  do breakScript() while(isScriptRunning(Fight::bout));
+    script bout(int foe, int hp, int lvl) {
+        int bState, bTimer, fState, fTimer, fNext, land, back, bx, by, fx, fy, falls, gap;
+
+        // bState: 0 guard, 1 punching, 2 blocking, 3 hit
+        // fState: 0 guard, 1 fist drawn back, 2 swinging, 3 wide open, 4 hit, 6 blocking
+        gFightWon = 0;
+        bHP = 5;
+        fHP = hp;
+        fMax = hp;
+        press = 0;
+        falls = 0;
+        bx = getObjectX(VAR_EGO);
+        by = getObjectY(VAR_EGO);
+        fx = getObjectX(foe);
+        fy = getObjectY(foe);
+        back = 2;
+        if(fx < bx) back = -2;
+        // arm's length apart, at whatever size they are drawn here
+        gap = (42 * getActorXScale(VAR_EGO)) / 255;
+        if(gap < 14) gap = 14;
+        fx = bx + (back / 2) * gap;
+        fy = by;
+        putActorAt(foe, fx, fy, VAR_ROOM);
+
+        Verbs::showVerbs(0);
+        VAR_VERB_SCRIPT = input;
+        initCharset(ResRoom::dialogCharset);
+        setCurrentVerb(fightYou);
+        initVerb();
+        setVerbName("BRIJ");
+        label(fightYou, 76, 150, 6);
+        setCurrentVerb(fightFoe);
+        initVerb();
+        if(foe == hollister)
+            setVerbName("HOLLISTER");
+        else
+            setVerbName("HOLLISTER'S MAN");
+        label(fightFoe, 244, 150, 5);
+        setCurrentVerb(fightHint);
+        initVerb();
+        setVerbName("Click to punch. Right-click or any key to block.");
+        label(fightHint, 160, 184, 15);
+        initCharset(ResRoom::chtest);
+        bars();
+
+        if(back > 0) {
+            animateActor(VAR_EGO, FACE_EAST);
+            animateActor(foe, FACE_WEST);
+        } else {
+            animateActor(VAR_EGO, FACE_WEST);
+            animateActor(foe, FACE_EAST);
+        }
+        ResRoom::pose(VAR_EGO, FIGHT_GUARD);
+        ResRoom::pose(foe, FIGHT_GUARD);
+        bState = 0;
+        bTimer = 0;
+        fState = 0;
+        fTimer = 0;
+        fNext = 24;
+
+        while(fHP > 0) {
+            delay(4);
+            // playing by itself: guard up when he draws back, hit him when he's open
+            if(gTest) {
+                if(fState == 1) press = 2;
+                if(fState == 3) press = 1;
+            }
+
+            // ---- Brij
+            if(bTimer > 0) bTimer--;
+            if(bState && bTimer == 0) {
+                bState = 0;
+                putActorAt(VAR_EGO, bx, by, VAR_ROOM);
+                animateActor(VAR_EGO, FIGHT_GUARD);
+            }
+            if(press && bState == 0) {
+                if(press == 1) {
+                    bState = 1;
+                    bTimer = 6;
+                    animateActor(VAR_EGO, FIGHT_PUNCH);
+                    land = 0;
+                    if(fState == 3) land = 1;
+                    if(fState == 1) if(getRandomNumber(99) < 50) land = 1;
+                    if(fState == 0 || fState == 6) if(getRandomNumber(99) < 25) land = 1;
+                    if(fState == 4 || fState == 2) land = 0;
+                    if(land) {
+                        fHP--;
+                        fState = 4;
+                        fTimer = 8;
+                        fNext = 10 + getRandomNumber(14);
+                        animateActor(foe, FIGHT_HIT);
+                        putActorAt(foe, fx + 2 * back, fy, VAR_ROOM);
+                        startSound(ResRoom::thumpSnd);
+                        bars();
+                    } else if(fState == 0) {
+                        fState = 6;
+                        fTimer = 5;
+                        animateActor(foe, FIGHT_BLOCK);
+                        startSound(ResRoom::clickSnd);
+                    }
+                } else {
+                    bState = 2;
+                    bTimer = 14;
+                    animateActor(VAR_EGO, FIGHT_BLOCK);
+                }
+            }
+            press = 0;
+            if(fHP == 0) break;
+
+            // ---- the other man
+            if(fTimer > 0) fTimer--;
+            if(fState == 0 || fState == 6) {
+                if(fNext > 0) fNext--;
+                if(fState == 6 && fTimer == 0) {
+                    fState = 0;
+                    animateActor(foe, FIGHT_GUARD);
+                }
+                if(fNext == 0) {
+                    // he draws his fist back: this is the warning
+                    fState = 1;
+                    fTimer = 13 - 2 * lvl;
+                    animateActor(foe, FIGHT_WINDUP);
+                }
+            } else if(fTimer == 0) {
+                switch(fState) {
+                case 1:
+                    // he swings
+                    animateActor(foe, FIGHT_PUNCH);
+                    if(bState == 2) {
+                        // on Brij's arms: he is left wide open
+                        // and Brij's arms come down at once, ready to hit back
+                        startSound(ResRoom::clickSnd);
+                        fState = 3;
+                        fTimer = 13 - 2 * lvl;
+                        bTimer = 2;
+                    } else {
+                        fState = 2;
+                        fTimer = 5;
+                        bHP--;
+                        bState = 3;
+                        bTimer = 8;
+                        animateActor(VAR_EGO, FIGHT_HIT);
+                        putActorAt(VAR_EGO, bx - 2 * back, by, VAR_ROOM);
+                        startSound(ResRoom::thumpSnd);
+                        bars();
+                    }
+                    break;
+                default:
+                    // back to his guard
+                    fState = 0;
+                    fNext = 14 + getRandomNumber(20) - 3 * lvl;
+                    putActorAt(foe, fx, fy, VAR_ROOM);
+                    animateActor(foe, FIGHT_GUARD);
+                    break;
+                }
+            }
+
+            // ---- Brij's bar has run out: he sits down, and gets up again
+            if(bHP == 0) {
+                delay(24);
+                animateActor(VAR_EGO, FIGHT_DOWN);
+                putActorAt(foe, fx, fy, VAR_ROOM);
+                animateActor(foe, FIGHT_GUARD);
+                delay(40);
+                if(falls == 0)
+                    actorSay(foe, "Stay down, kid.");
+                else
+                    actorSay(foe, "You don't learn, do you?");
+                waitForMessage();
+                egoSay("No.");
+                waitForMessage();
+                // every fall makes the next round easier: he slows down, and
+                // after the second he stops getting his breath back
+                falls++;
+                bHP = 3;
+                if(lvl > 0) lvl--;
+                if(falls < 3) if(fHP < fMax) fHP++;
+                bars();
+                putActorAt(VAR_EGO, bx, by, VAR_ROOM);
+                animateActor(VAR_EGO, FIGHT_GUARD);
+                bState = 0;
+                bTimer = 0;
+                fState = 0;
+                fNext = 30;
+                press = 0;
+            }
+        }
+
+        // ---- he goes down
+        delay(20);
+        animateActor(foe, FIGHT_DOWN);
+        startSound(ResRoom::thumpSnd);
+        putActorAt(VAR_EGO, bx, by, VAR_ROOM);
+        animateActor(VAR_EGO, FIGHT_WIN);
+        delay(70);
+
+        unlabel(fightHint);
+        unlabel(fightYou);
+        unlabel(fightFoe);
+        drawBox(0, 144, 319, 199, 0);
+        ResRoom::pose(VAR_EGO, 0);
+        if(back > 0)
+            animateActor(VAR_EGO, FACE_EAST);
+        else
+            animateActor(VAR_EGO, FACE_WEST);
+        posed[foe] = 0;
+        VAR_VERB_SCRIPT = ResRoom::inputHandler;
+        Verbs::showVerbs(1);
+        gFightWon = 1;
+    }
+}

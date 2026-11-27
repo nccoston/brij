@@ -14,6 +14,7 @@
 
 room Title {
     image = "graphics/rooms/title.bmp";
+#include "graphics/rooms/title_cycles.sch"
 
     // A click starts the opening: the four stones ring, then the workshop.
     script proceed(int area, int cmd, int btn) {
@@ -150,6 +151,55 @@ room ResRoom {
     // centred at a fixed height (for narration: actorSay(0xFF, ...)); overhead()
     // puts speech back over the speaker's head. Call overhead() before anybody
     // talks after a caption.
+    // Hold somebody in one of their extra animations until pose(who, 0), which
+    // stands them up again. While posed they don't get a talking picture.
+    script pose(int who, int anim) {
+        if(anim) {
+            posed[who] = 1;
+            animateActor(who, anim);
+        } else {
+            posed[who] = 0;
+            animateActor(who, ANIM_STAND);
+        }
+    }
+
+    // Brij does something quick with his hands, and the caller doesn't wait.
+    script tap(int anim, int ticks) {
+        pose(VAR_EGO, anim);
+        delay(ticks);
+        pose(VAR_EGO, 0);
+    }
+
+    // Brij puts a hand to whatever he takes, uses, opens, pushes or pulls.
+    // He has already walked up to it and turned to face it.
+    script handsOn(int vrb, int objA, int objB) {
+        int obj, anim;
+
+        unless(isAnyOf(vrb, [ PickUp, Use, Open, Close, Push, Pull, Give ])) return;
+        obj = 0;
+        if(objA <= 0xF) return;
+        if(getObjectOwner(objA) == 0xF) {
+            // something in the room: only if it does anything
+            unless(getObjectVerbEntrypoint(objA, vrb) || (vrb == PickUp && objA is Pickable)) return;
+            obj = objA;
+        } else if(objB) {
+            // something from his pockets, used on a thing or handed to a person
+            if(objB <= 0xF || getObjectOwner(objB) == 0xF) obj = objB;
+        }
+        unless(obj) return;
+        anim = BRIJ_REACH;
+        if(vrb == Push) anim = BRIJ_PUSH;
+        if(vrb == Pull) anim = BRIJ_PULL;
+        if(getObjectDir(VAR_EGO) == 3) anim = BRIJ_REACH_BACK;
+        if(obj > 0xF) {
+            if(obj is NoHands) return;
+            if(obj is Low) anim = BRIJ_CROUCH;
+        }
+        pose(VAR_EGO, anim);
+        delay(16);
+        pose(VAR_EGO, 0);
+    }
+
     script captionAt(int y) {
         printBegin();
         printAt(160, y);
@@ -254,19 +304,19 @@ room ResRoom {
             return;
         }
         unless(knowsCairn) {
-            actorSay(who, "Sligo. Mum's field book is at their old camp. Somebody in the pub on the quay knows where that is.");
+            actorSay(who, "Sligo. Mum's field book is at their old camp."); waitForMessage(); actorSay(who, "Somebody in the pub on the quay knows where that is.");
             return;
         }
         unless(foundNotes) {
-            actorSay(who, "Carrowmore, up the hill road from the pub. The field book is under the flat stone by the tent.");
+            actorSay(who, "Carrowmore, up the hill road from the pub."); waitForMessage(); actorSay(who, "The field book is under the flat stone by the tent.");
             return;
         }
         unless(gotKey) {
-            actorSay(who, "The strongroom key is hidden in the study in Washington. Where they met, the field book says.");
+            actorSay(who, "The strongroom key is hidden in the study in Washington."); waitForMessage(); actorSay(who, "Where they met, the field book says.");
             return;
         }
         unless(gotCoil) {
-            actorSay(who, "The long-wave coil is in the strongroom at the old works in Detroit. The key fits that door.");
+            actorSay(who, "The long-wave coil is in the strongroom at the old works in Detroit."); waitForMessage(); actorSay(who, "The key fits that door.");
             return;
         }
         unless(gotBearing) {
@@ -285,7 +335,7 @@ room ResRoom {
             return;
         }
         if(gClimax == 2) {
-            actorSay(who, "Hollister's cable is clamped to the foot of the stone. Something heavy would lever it off.");
+            actorSay(who, "Hollister's cable is clamped to the foot of the stone."); waitForMessage(); actorSay(who, "Something heavy would lever it off.");
             return;
         }
         actorSay(who, "Hum Nani's song, and find each note on the bars. The longest bar is the lowest note.");
@@ -294,6 +344,7 @@ room ResRoom {
     // Fade to black, then change room. Callers should return right after.
     script goRoom(int dest) {
         int i;
+        for(i = 0 ; i < 0x10 ; i++) posed[i] = 0;
         if(isScriptRunning(fadeIn)) stopScript(fadeIn);
         for(i = 231 ; i > 0 ; i -= 24) {
             setRoomRGBIntensity(i, i, i, 0, 255);
@@ -649,11 +700,25 @@ room ResRoom {
             objA = actorObject[objA];
         }
 
+        handsOn(vrb, act ? act : objA, objB);
+        do breakScript() while(isScriptRunning(handsOn));
+
+        // papers from his pockets are held up to be read
+        tmp = 0;
+        if(vrb == LookAt) if(objA > 0xF) if(objA is Paper) {
+            tmp = 1;
+            pose(VAR_EGO, BRIJ_READ);
+        }
+
         if(getObjectVerbEntrypoint(objA, vrb)) {
             startObject(2, objA, vrb, [ vrb, objA, objB ]);
             do breakScript() until(cursorOn);
         } else {
             defaultAction(vrb, act ? act : objA, objB);
+        }
+        if(tmp) {
+            waitForMessage();
+            pose(VAR_EGO, 0);
         }
         if(sntcPrepo && !objB) return;
         resetSntc(0);
@@ -873,6 +938,7 @@ room ResRoom {
         setScreen(0, 144);
 
         dimInt(actorObject, 0x10);
+        dimInt(posed, 0x10);
 
         initCharset(chtest);
 

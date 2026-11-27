@@ -6,11 +6,15 @@
 #include "verbs.sch"
 #include "dialog.sch"
 #include "inventory.sch"
+#include "fight.sch"
 
 // declared ahead so scripts can name them before they are defined
 room Merida {
     object clerkObj;
     object johannesObj;
+    object blades;
+    object papers;
+    object hole;
 }
 
 room Merida {
@@ -20,7 +24,76 @@ room Merida {
     boxd = "graphics/rooms/merida.box";
     trans = 0;
 
-    bit beenHere, metClerk, knowsRule, clerkBusy, fanBlown;
+    bit beenHere, metClerk, knowsRule, clerkBusy, fanBlown, fanFast, foughtHere;
+
+    // The fan turns all the time: slowly on the first notch, a blur on the second.
+    local script spin() {
+        int f;
+        f = 1;
+        while(1) {
+            if(fanFast) {
+                setObjectState(blades, 4 + (f & 1));
+                delay(4);
+            } else {
+                setObjectState(blades, f);
+                delay(12);
+            }
+            f++;
+            if(f > 3) f = 1;
+        }
+    }
+
+    // Every form in the office goes up in the air for as long as the fan is fast.
+    local script storm() {
+        int f;
+        f = 0;
+        while(fanFast) {
+            setObjectState(papers, 1 + f);
+            delay(5);
+            f++;
+            if(f > 5) f = 0;
+        }
+        setObjectState(papers, 7);
+    }
+
+    // The clerk at his counter, facing the room.
+    local script clerkFront() {
+        setCurrentActor(clerk);
+        setActorScale(255);
+        putActorAt(clerk, 152, 102, Merida);
+        ResRoom::pose(clerk, 0);
+        animateActor(clerk, FACE_SOUTH);
+    }
+
+    // The clerk at the pigeonholes on the back wall, with his back to the room.
+    local script clerkBack(int x) {
+        setCurrentActor(clerk);
+        setActorScale(230);
+        putActorAt(clerk, x, 104, Merida);
+        ResRoom::pose(clerk, CLERK_BACK);
+    }
+
+    // The clerk fetches Dad's mail from its pigeonhole and hands it over.
+    // Wait for it with  do breakScript() while(isScriptRunning(handOver));
+    local script handOver() {
+        clerkBack(160);
+        delay(30);
+        animateActor(clerk, CLERK_SEARCH);
+        delay(36);
+        setObjectState(hole, 1);
+        animateActor(clerk, CLERK_BACK);
+        delay(20);
+        clerkFront();
+        ResRoom::pose(clerk, CLERK_GIVE);
+        walkActorTo(VAR_EGO, 152, 120);
+        waitForActor(VAR_EGO);
+        animateActor(VAR_EGO, FACE_NORTH);
+        delay(10);
+        ResRoom::pose(VAR_EGO, BRIJ_REACH_BACK);
+        delay(24);
+        ResRoom::pose(clerk, 0);
+        ResRoom::pose(VAR_EGO, 0);
+    }
 
     local script leave() {
         char* sentence;
@@ -60,16 +133,58 @@ room Merida {
         egoSay("Twenty kilometres east. A cross by a cenote.");
     }
 
+    // Fists: Hollister has had a man watching the office.
+    local script doorFight() {
+        waitForMessage();
+        cutscene(2) {
+            putActorAt(goon, 78, 114, Merida);
+            walkActorTo(goon, 108, 124);
+            actorSay(goon, "Hold it, kid. That mail is spoken for.");
+            waitForActor(goon);
+            waitForMessage();
+            walkActorTo(VAR_EGO, 146, 124);
+            waitForActor(VAR_EGO);
+            actorSay(goon, "Mr. Hollister pays me to collect it.");
+            waitForMessage();
+            egoSay("It's my father's mail. Come and take it.");
+            waitForMessage();
+        }
+        Fight::bout(goon, 3, 0);
+        do breakScript() while(isScriptRunning(Fight::bout));
+        cutscene(2) {
+            actorSay(goon, "All right! All right. It's only a job.");
+            waitForMessage();
+            animateActor(goon, ANIM_STAND);
+            walkActorTo(goon, 78, 114);
+            waitForActor(goon);
+            putActorAt(goon, 0, 0, 0);
+            actorSay(clerk, "And he never signed for anything either.");
+            waitForMessage();
+            egoSay("Hollister's men are watching for me. I'd better get to that cenote.");
+            waitForMessage();
+        }
+        foughtHere = 1;
+    }
+
     // Wits: the clerk turns his back to hunt through the pigeonholes.
     local script clerkSearch() {
+        int i;
         clerkBusy = 1;
+        waitForMessage();
+        clerkBack(140);
+        animateActor(clerk, CLERK_SEARCH);
         actorSay(clerk, "Ramirez... Rendon... Requena...");
-        delay(360);
-        unless(clerkBusy) return;
+        for(i = 0 ; i < 6 ; i++) {
+            delay(60);
+            putActorAt(clerk, 140 + 5 * i, 104, Merida);
+        }
         actorSay(clerk, "Abbott... Aberdeen... no.");
-        delay(360);
-        unless(clerkBusy) return;
+        for(i = 0 ; i < 6 ; i++) {
+            delay(60);
+            putActorAt(clerk, 170 - 5 * i, 104, Merida);
+        }
         clerkBusy = 0;
+        clerkFront();
         actorSay(clerk, "Nothing for a Mrs. Abernathy, senor.");
     }
 
@@ -139,7 +254,7 @@ room Merida {
                     actorSay(clerk, "Abernathy. Abernathy. One moment, I will look.");
                     break;
                 case 3:
-                    actorSay(clerk, "And so it will stay. One more pull of that chain and it scatters every form in the office.");
+                    actorSay(clerk, "And so it will stay."); waitForMessage(); actorSay(clerk, "One more pull of that chain and it scatters every form in the office.");
                     waitForMessage();
                     actorSay(clerk, "Do not touch it.");
                     break;
@@ -164,7 +279,7 @@ room Merida {
             talkToClerk();
             return;
         case LookAt:
-            egoSay("He wears a green eyeshade and goes by the rule book. But he has kept Dad's mail safe for six months.");
+            egoSay("He wears a green eyeshade and goes by the rule book."); waitForMessage(); egoSay("But he has kept Dad's mail safe for six months.");
             return;
         case Push:
         case Pull:
@@ -209,6 +324,8 @@ room Merida {
                 waitForMessage();
                 actorSay(clerk, "Sign here. Both of you.");
                 waitForMessage();
+                handOver();
+                do breakScript() while(isScriptRunning(handOver));
             }
             takeBundle();
             return;
@@ -224,6 +341,7 @@ room Merida {
         w = 40;
         h = 88;
         name = "street door";
+        class = { NoHands };
         dir = WEST;
         hs_x = 44;
         hs_y = 96;
@@ -262,6 +380,51 @@ room Merida {
         }
     }
 
+    // What moves in the room. None of these can be clicked on.
+    object blades {
+        x = 120;
+        y = 0;
+        w = 80;
+        h = 24;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/merida/fan1.bmp" },
+            { 0, 0, "graphics/merida/fan2.bmp" },
+            { 0, 0, "graphics/merida/fan3.bmp" },
+            { 0, 0, "graphics/merida/fan4.bmp" },
+            { 0, 0, "graphics/merida/fan5.bmp" }
+        };
+        state = 1;
+    }
+
+    object papers {
+        x = 96;
+        y = 24;
+        w = 136;
+        h = 120;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/merida/papers1.bmp" },
+            { 0, 0, "graphics/merida/papers2.bmp" },
+            { 0, 0, "graphics/merida/papers3.bmp" },
+            { 0, 0, "graphics/merida/papers4.bmp" },
+            { 0, 0, "graphics/merida/papers5.bmp" },
+            { 0, 0, "graphics/merida/papers6.bmp" },
+            { 0, 0, "graphics/merida/papers7.bmp" }
+        };
+    }
+
+    object hole {
+        x = 160;
+        y = 40;
+        w = 8;
+        h = 16;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/merida/hole.bmp" }
+        };
+    }
+
     object chain {
         x = 160;
         y = 16;
@@ -273,6 +436,7 @@ room Merida {
         hs_y = 104;
 
         verb(int vrb, int objA, int objB) {
+        int i;
         case LookAt:
             egoSay("The pull chain for the fan. Two notches. The second one has a paper tag: NO.");
             return;
@@ -289,19 +453,47 @@ room Merida {
             cutscene(2) {
                 egoSay("Second notch.");
                 waitForMessage();
+                ResRoom::tap(BRIJ_REACH_BACK, 20);
+                delay(10);
                 startSound(ResRoom::fanSnd);
-                delay(90);
+                fanFast = 1;
+                delay(50);
+                storm();
+                ResRoom::pose(clerk, CLERK_PANIC);
                 actorSay(clerk, "No! Senor! The forms!");
+                for(i = 0 ; i < 10 ; i++) {
+                    putActorAt(clerk, 152 - 4 * i, 102, Merida);
+                    delay(5);
+                }
                 waitForMessage();
                 actorSay(clerk, "Madre de Dios, the money orders!");
+                for(i = 0 ; i < 12 ; i++) {
+                    putActorAt(clerk, 112 + 2 * i, 102, Merida);
+                    delay(6);
+                }
+                for(i = 0 ; i < 12 ; i++) {
+                    putActorAt(clerk, 136 - 2 * i, 102, Merida);
+                    delay(6);
+                }
                 waitForMessage();
                 egoSay("He's not looking. I can reach Dad's pigeonhole through the grille.");
+                walkActorTo(VAR_EGO, 156, 119);
+                waitForActor(VAR_EGO);
                 waitForMessage();
+                animateActor(VAR_EGO, FACE_NORTH);
+                ResRoom::pose(VAR_EGO, BRIJ_REACH_BACK);
+                delay(40);
+                setObjectState(hole, 1);
+                ResRoom::pose(VAR_EGO, 0);
                 actorSay(clerk, "I will be filing until Christmas!");
                 waitForMessage();
+                fanFast = 0;
+                do breakScript() while(isScriptRunning(storm));
+                clerkFront();
             }
             fanBlown = 1;
             takeBundle();
+            doorFight();
             return;
         }
     }
@@ -379,8 +571,9 @@ room Merida {
         hs_y = 56;
 
         verb(int vrb, int objA, int objB) {
+        int i;
         case LookAt:
-            egoSay("The public key and sounder, on my side of the grille. Whatever comes down the line clatters out right there.");
+            egoSay("The public key and sounder, on my side of the grille."); waitForMessage(); egoSay("Whatever comes down the line clatters out right there.");
             waitForMessage();
             egoSay("And whatever's keyed on it goes round the office loop and clatters out there too.");
             return;
@@ -405,9 +598,19 @@ room Merida {
             clerkBusy = 0;
             cutscene(2) {
                 startSound(ResRoom::telegraphSnd);
+                posed[VAR_EGO] = 1;
                 egoSay("SANTA MONICA CALIF STOP RELEASE ALL HELD MAIL TO BEARER STOP FAMILY STOP");
+                for(i = 0 ; i < 9 ; i++) {
+                    animateActor(VAR_EGO, BRIJ_REACH_BACK);
+                    delay(7);
+                    animateActor(VAR_EGO, ANIM_STAND);
+                    delay(5 + 4 * (i & 1));
+                }
+                posed[VAR_EGO] = 0;
                 waitForMessage();
                 delay(30);
+                if(isScriptRunning(clerkSearch)) stopScript(clerkSearch);
+                clerkFront();
                 actorSay(clerk, "The sounder! One moment, senor, one moment.");
                 waitForMessage();
                 actorSay(clerk, "Santa Monica... release all... to bearer. Family.");
@@ -416,6 +619,8 @@ room Merida {
                 waitForMessage();
                 actorSay(clerk, "But it came on the sounder, and I copied it myself. Sign here.");
                 waitForMessage();
+                handOver();
+                do breakScript() while(isScriptRunning(handOver));
             }
             takeBundle();
             return;
@@ -459,7 +664,8 @@ room Merida {
             if(gPath == PATH_WITS) {
                 gPick = 2;
                 T_PICK;
-                delay(150);
+                do breakScript() until(clerkBusy);
+                delay(90);
                 doSentence(Use, telegraphKey, 0, 0);
             }
             if(gPath == PATH_FISTS) {
@@ -469,6 +675,7 @@ room Merida {
                 T_PICK;
                 T_SETTLE;
                 doSentence(Pull, chain, 0, 0);
+                do breakScript() until(foughtHere);
             }
             delay(120);
             T_SETTLE;
@@ -488,8 +695,15 @@ room Merida {
         ResRoom::playMusic(ResRoom::yucatanMusic);
         gPlace = PLACE_YUCATAN;
         clerkBusy = 0;
+        fanFast = 0;
+        setObjectClass(blades, [ 0x80 + ClassUntouchable ]);
+        setObjectClass(papers, [ 0x80 + ClassUntouchable ]);
+        setObjectClass(hole, [ 0x80 + ClassUntouchable ]);
+        if(gotBundle) setObjectState(hole, 1);
+        if(fanBlown) setObjectState(papers, 7);
+        spin();
         actorObject[clerk] = clerkObj;
-        putActorAt(clerk, 152, 102, Merida);
+        clerkFront();
         if(gPath == PATH_TEAM) {
             actorObject[johannes] = johannesObj;
             putActorAt(johannes, 232, 126, Merida);

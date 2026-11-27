@@ -16,6 +16,7 @@ room Pier {
     zplane = { "graphics/rooms/pier_mask1.bmp" };
     boxd = "graphics/rooms/pier.box";
     trans = 0;
+#include "graphics/rooms/pier_cycles.sch"
 
     bit beenHere;
 
@@ -215,7 +216,7 @@ room Pier {
             return;
         case LookAt:
             unless(metJohannes) {
-                egoSay("A man with a suitcase receiver and a spool of wire. He has been here every night this week.");
+                egoSay("A man with a suitcase receiver and a spool of wire."); waitForMessage(); egoSay("He has been here every night this week.");
                 return;
             }
             egoSay("Johannes, Dad's oldest friend. He hears the signal too.");
@@ -245,6 +246,7 @@ room Pier {
         w = 32;
         h = 32;
         name = "boardwalk to town";
+        class = { NoHands };
         dir = EAST;
         hs_x = 14;
         hs_y = 22;
@@ -336,6 +338,7 @@ room Pier {
         w = 24;
         h = 40;
         name = "shop door";
+        class = { NoHands };
         dir = NORTH;
         hs_x = 10;
         hs_y = 40;

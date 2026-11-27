@@ -6,6 +6,7 @@
 #include "verbs.sch"
 #include "dialog.sch"
 #include "inventory.sch"
+#include "fight.sch"
 
 // declared ahead so scripts can name them before they are defined
 room Factory {
@@ -20,7 +21,7 @@ room Factory {
     boxd = "graphics/rooms/factory.box";
     trans = 0;
 
-    bit beenHere, metForeman, toldFamily, foremanGone, heardRadio;
+    bit beenHere, metForeman, toldFamily, foremanGone, heardRadio, foughtHere;
 
     // The foreman leaves the floor: a blink of darkness and he's gone.
     local script foremanLeaves() {
@@ -31,6 +32,32 @@ room Factory {
         ResRoom::fadeIn();
         do breakScript() while(isScriptRunning(ResRoom::fadeIn));
         egoSay("Nobody between me and Grandpa's door.");
+    }
+
+    // Fists: one of Hollister's men comes to see who shoved his truck.
+    local script vaultFight() {
+        cutscene(2) {
+            putActorAt(goon, 62, 112, Factory);
+            walkActorTo(goon, 138, 108);
+            actorSay(goon, "Put it back, kid. Everything in this building is Hollister property.");
+            waitForActor(goon);
+            waitForMessage();
+            walkActorTo(VAR_EGO, 176, 108);
+            waitForActor(VAR_EGO);
+            egoSay("My grandfather wound this coil. It was never Hollister's.");
+            waitForMessage();
+        }
+        Fight::bout(goon, 4, 2);
+        do breakScript() while(isScriptRunning(Fight::bout));
+        cutscene(2) {
+            actorSay(goon, "Keep it! Keep the damn coil!");
+            waitForMessage();
+            animateActor(goon, ANIM_STAND);
+            walkActorTo(goon, 62, 112);
+            waitForActor(goon);
+            putActorAt(goon, 0, 0, 0);
+        }
+        foughtHere = 1;
     }
 
     local script openStrongroom() {
@@ -61,6 +88,10 @@ room Factory {
         gotCoil = 1;
         startSound(ResRoom::pickupSnd);
         pickupObject(Inventory::coil, Inventory);
+        if(gPath == PATH_FISTS) {
+            vaultFight();
+            do breakScript() while(isScriptRunning(vaultFight));
+        }
         if(gotSong && gotBearing)
             egoSay("That's all three things. Next, New Zealand.");
     }
@@ -212,6 +243,7 @@ room Factory {
         w = 32;
         h = 72;
         name = "freight door";
+        class = { NoHands };
         dir = WEST;
         hs_x = 42;
         hs_y = 78;
@@ -240,7 +272,7 @@ room Factory {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Coil winders. Grandpa stood me on a crate at this bench when I was five and let me turn the handle.");
+            egoSay("Coil winders."); waitForMessage(); egoSay("Grandpa stood me on a crate at this bench when I was five and let me turn the handle.");
             return;
         case Use:
             egoSay("No wire on the spindles. Nobody's wound a coil here in years.");
@@ -385,7 +417,7 @@ room Factory {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("A hand truck stacked with crates of Model 6 chassis, pointed down the slope of the floor.");
+            egoSay("A hand truck stacked with crates of Model 6 chassis."); waitForMessage(); egoSay("It's pointed down the slope of the floor.");
             return;
         case Use:
         case Push:
@@ -461,6 +493,7 @@ room Factory {
             T_SETTLE;
             dbgPrint("TEST factory, foreman gone %i{foremanGone}");
             doSentence(Use, Inventory::key, 0, strongroom);
+            if(gPath == PATH_FISTS) do breakScript() until(foughtHere);
             delay(60);
             T_SETTLE;
             dbgPrint("TEST factory, coil %i{gotCoil}");
@@ -488,7 +521,7 @@ room Factory {
         unless(beenHere) {
             beenHere = 1;
             waitForActor(VAR_EGO);
-            egoSay("Grandpa's works. They've painted HOLLISTER over the name on the wall, and you can still read it underneath.");
+            egoSay("Grandpa's works. They've painted HOLLISTER over the name on the wall."); waitForMessage(); egoSay("You can still read it underneath.");
         }
     }
 }

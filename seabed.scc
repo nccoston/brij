@@ -9,6 +9,7 @@
 room Seabed {
 
     image = "graphics/rooms/seabed.bmp";
+#include "graphics/rooms/seabed_cycles.sch"
 
     // The opening: this stone rings (see Title in common.scc).
     local script introShot() {

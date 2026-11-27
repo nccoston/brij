@@ -255,7 +255,7 @@ room Jantar {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Nani's harmonium, on the bench beside her. The bellows are patched with a sari border.");
+            egoSay("Nani's harmonium, on the bench beside her."); waitForMessage(); egoSay("The bellows are patched with a sari border.");
             return;
         case Use:
         case PickUp:
@@ -270,6 +270,7 @@ room Jantar {
         w = 32;
         h = 24;
         name = "way out";
+        class = { NoHands };
         dir = EAST;
         hs_x = -22;
         hs_y = 22;
@@ -346,7 +347,7 @@ room Jantar {
         unless(beenHere) {
             beenHere = 1;
             waitForActor(VAR_EGO);
-            egoSay("The Jantar Mantar. An observatory, two hundred years old. Nani comes here most afternoons.");
+            egoSay("The Jantar Mantar. An observatory, two hundred years old."); waitForMessage(); egoSay("Nani comes here most afternoons.");
         }
     }
 }

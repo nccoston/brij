@@ -7,6 +7,7 @@
 #include "verbs.sch"
 #include "dialog.sch"
 #include "inventory.sch"
+#include "fight.sch"
 
 // declared ahead so scripts can name them before they are defined
 room Cairn {
@@ -21,7 +22,50 @@ room Cairn {
     boxd = "graphics/rooms/cairn.box";
     trans = 0;
 
-    bit beenHere;
+    bit beenHere, foughtHere;
+
+    // Fists: two of Hollister's men have followed Brij up the hill.
+    local script campFight() {
+        cutscene(2) {
+            walkActorTo(VAR_EGO, 124, 112);
+            putActorAt(goon, 236, 112, Cairn);
+            walkActorTo(goon, 170, 112);
+            actorSay(goon, "That's the book. Hand it over, kid.");
+            waitForActor(goon);
+            waitForActor(VAR_EGO);
+            waitForMessage();
+            egoSay("My mother wrote it. She didn't write it for Hollister.");
+            waitForMessage();
+        }
+        Fight::bout(goon, 3, 1);
+        do breakScript() while(isScriptRunning(Fight::bout));
+        cutscene(2) {
+            actorSay(goon, "Your turn! He hits like a mule!");
+            waitForMessage();
+            animateActor(goon, ANIM_STAND);
+            walkActorTo(goon, 236, 112);
+            waitForActor(goon);
+            delay(40);
+            // the second man is the same costume, coming the other way
+            walkActorTo(goon, 170, 112);
+            waitForActor(goon);
+            actorSay(goon, "A mule. He's a boy in braces. Watch this.");
+            waitForMessage();
+        }
+        Fight::bout(goon, 4, 1);
+        do breakScript() while(isScriptRunning(Fight::bout));
+        cutscene(2) {
+            actorSay(goon, "We never found any book. You hear? We never found it.");
+            waitForMessage();
+            animateActor(goon, ANIM_STAND);
+            walkActorTo(goon, 236, 112);
+            waitForActor(goon);
+            putActorAt(goon, 0, 0, 0);
+            egoSay("Two men, for one field book. Hollister wants the fourth stone badly.");
+            waitForMessage();
+        }
+        foughtHere = 1;
+    }
 
     // Under the flat stone: the biscuit tin, the field book, and the letter.
     local script findBook() {
@@ -52,6 +96,7 @@ room Cairn {
         foundNotes = 1;
         pickupObject(Inventory::fieldbook, Inventory);
         pickupObject(Inventory::letter, Inventory);
+        if(gPath == PATH_FISTS) campFight();
     }
 
     object johannesObj {
@@ -72,6 +117,7 @@ room Cairn {
         w = 40;
         h = 32;
         name = "path down the hill";
+        class = { NoHands };
         dir = WEST;
         hs_x = 60;
         hs_y = 20;
@@ -99,7 +145,7 @@ room Cairn {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Mum and Dad's tent. Army surplus, patched with sailcloth. It has stood empty since March.");
+            egoSay("Mum and Dad's tent. Army surplus, patched with sailcloth."); waitForMessage(); egoSay("It has stood empty since March.");
             return;
         case Open:
         case Use:
@@ -117,6 +163,7 @@ room Cairn {
         w = 16;
         h = 8;
         name = "flat stone";
+        class = { Low };
         dir = WEST;
         hs_x = 22;
         hs_y = 6;
@@ -154,7 +201,7 @@ room Cairn {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Their first field set. The battery is flat. There's a tide table with every night ticked off, up to the middle of March.");
+            egoSay("Their first field set. The battery is flat."); waitForMessage(); egoSay("There's a tide table with every night ticked off, up to the middle of March.");
             return;
         case Use:
         case PickUp:
@@ -250,6 +297,7 @@ room Cairn {
         doSentence(LookAt, table, 0, 0);
         T_SETTLE;
         doSentence(Pull, flatStone, 0, 0);
+        if(gPath == PATH_FISTS) do breakScript() until(foughtHere);
         T_SETTLE;
         doSentence(LookAt, Inventory::fieldbook, 0, 0);
         T_SETTLE;

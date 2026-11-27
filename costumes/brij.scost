@@ -120,3 +120,21 @@ anim win @ 56 = {
     N = { body(fight05) };
 };
 
+
+/* Things Brij does with his hands and feet: poses from paintings/brij_act.png
+ * and brij_move.png, 88x96. Each is the same whichever way he faces (west
+ * mirrors it), so turn him first. Numbers are for animateActor; see common.sch. */
+picture act = { glob = "../graphics/brij/act_??.bmp", position = { -44, -96 } };
+picture mov = { glob = "../graphics/brij/move_??.bmp", position = { -44, -96 } };
+
+anim reach @ 6 = { E = { body(act00) }; W = { body(act00) }; S = { body(act00) }; N = { body(act00) }; };
+anim reachUp @ 7 = { E = { body(act01) }; W = { body(act01) }; S = { body(act01) }; N = { body(act01) }; };
+anim crouch @ 8 = { E = { body(act02) }; W = { body(act02) }; S = { body(act02) }; N = { body(act02) }; };
+anim reachBack @ 9 = { E = { body(act03) }; W = { body(act03) }; S = { body(act03) }; N = { body(act03) }; };
+anim read @ 10 = { E = { body(act04) }; W = { body(act04) }; S = { body(act04) }; N = { body(act04) }; };
+anim startled @ 11 = { E = { body(act05) }; W = { body(act05) }; S = { body(act05) }; N = { body(act05) }; };
+anim climb @ 12 = { E = { body(mov00, mov00, mov06, mov06) }; W = { body(mov00, mov00, mov06, mov06) }; S = { body(mov00, mov00, mov06, mov06) }; N = { body(mov00, mov00, mov06, mov06) }; };
+anim push @ 13 = { E = { body(mov02) }; W = { body(mov02) }; S = { body(mov02) }; N = { body(mov02) }; };
+anim pull @ 14 = { E = { body(mov03) }; W = { body(mov03) }; S = { body(mov03) }; N = { body(mov03) }; };
+anim strike @ 15 = { E = { body(mov04) }; W = { body(mov04) }; S = { body(mov04) }; N = { body(mov04) }; };
+anim sing @ 16 = { E = { body(mov05) }; W = { body(mov05) }; S = { body(mov05) }; N = { body(mov05) }; };

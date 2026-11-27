@@ -33,6 +33,7 @@ FILES = [
     ("jantar.scc", "JAI", "JAIPUR: the Jantar Mantar"),
     ("cove.scc", "COVE", "NEW ZEALAND: the cove"),
     ("cave.scc", "CAVE", "NEW ZEALAND: the sea cave"),
+    ("fight.scc", "FIGHT", "THE FIGHTS (Fists path): said when Brij is knocked down"),
     ("party.scc", "PARTY", "THE FINALE: home on the pier"),
     ("ending.scc", "END", "THE ENDING"),
     ("inventory.scc", "INV", "THINGS IN BRIJ'S POCKETS"),
@@ -41,7 +42,8 @@ FILES = [
 
 SPEAKERS = {"johannes": "JOHANNES", "clerk": "CLERK", "dad": "DAD", "maeve": "MAEVE", "mum": "MUM",
             "foreman": "FOREMAN", "tan": "MR. TAN", "nani": "NANI", "hollister": "HOLLISTER",
-            "0xFF": "NARRATOR", "who": "HINT (Brij or Johannes)"}
+            "0xFF": "NARRATOR", "who": "HINT (Brij or Johannes)", "goon": "HOLLISTER'S MAN",
+            "foe": "HOLLISTER'S MAN (or Hollister)"}
 VERBS = {"LookAt": "Look at", "TalkTo": "Talk to", "PickUp": "Pick up", "UsedWith": "Use something with",
          "GivenTo": "Give something to", "WalkTo": "Walk to", "Use": "Use", "Open": "Open", "Close": "Close",
          "Push": "Push", "Pull": "Pull", "Give": "Give"}
@@ -117,11 +119,28 @@ def collect():
                               ctx=ctx, speaker=speaker, text=text))
     return items
 
+# Speech is written along the top of the picture and must not reach down to
+# anybody's face: three lines at most, even where there is least room (someone
+# standing near the edge of the screen gets a column about 152 pixels wide).
+def lines_needed(text, width=152):
+    import font
+    def w(t):
+        return sum(len(font.G.get(c, font.G[" "])[0]) + 1 for c in t)
+    n, cur = 1, 0
+    for word in text.split(" "):
+        ww = w(word)
+        if cur and cur + w(" ") + ww > width:
+            n, cur = n + 1, ww
+        else:
+            cur += (w(" ") if cur else 0) + ww
+    return n
+
 def export():
     items = collect()
     words = sum(len(i["text"].split()) for i in items if i["speaker"] != "THING")
     spoken = [i for i in items if i["speaker"] != "THING"]
     flagged = [i for i in spoken if TRIAD.search(i["text"])]
+    long = [i for i in spoken if "%" not in i["text"] and lines_needed(i["text"]) > 3]
     out = ["BRIJ AND THE LONG WAVE: every line of text in the game",
            "",
            "%d lines, about %d words." % (len(spoken), words),
@@ -132,6 +151,7 @@ def export():
            "  To cut a line, replace its words with CUT. To ask for something bigger, write a note",
            "  on a new line starting with ##.",
            "  A * before the ID marks a 'this, that, and the other' sentence (%d of them)." % len(flagged),
+           "  A ! before the ID marks a line too long to fit above the picture (%d of them): shorten it." % len(long),
            "  Plain letters only: no accents, no curly quotes, no percent signs.",
            ""]
     heading = ctx = None
@@ -147,7 +167,7 @@ def export():
             flush_names()
             heading, ctx = i["heading"], None
             out += ["", "", "=" * 78, heading, "=" * 78]
-        line = "%s[%s] %s: %s" % ("*" if i in flagged else " ", i["id"], i["speaker"], i["text"])
+        line = "%s[%s] %s: %s" % ("!" if i in long else "*" if i in flagged else " ", i["id"], i["speaker"], i["text"])
         if i["speaker"] == "THING":
             names.append(" [%s] THING: %s" % (i["id"], i["text"]))
             continue
@@ -160,6 +180,8 @@ def export():
     json.dump({i["id"]: dict(file=i["file"], text=i["text"]) for i in items}, open(SNAP, "w"), indent=0)
     print("wrote %s: %d spoken lines, %d words, %d flagged, %d names" %
           (OUT, len(spoken), words, len(flagged), len(items) - len(spoken)))
+    for i in long:
+        print("TOO LONG (%d lines): [%s] %s" % (lines_needed(i["text"]), i["id"], i["text"]))
 
 def do_import():
     snap = json.load(open(SNAP))
@@ -170,7 +192,7 @@ def do_import():
         if line.strip().startswith("##"):
             notes.append(line.strip())
             continue
-        m = re.match(r"[* ]?\[([A-Z]+-\d+)\] [^:]+: (.*)$", line)
+        m = re.match(r"[*! ]?\[([A-Z]+-\d+)\] [^:]+: (.*)$", line)
         if not m:
             continue
         key, new = m.group(1), m.group(2).strip()

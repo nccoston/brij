@@ -20,6 +20,52 @@ room Cenote {
     zplane = { "graphics/rooms/cenote_mask1.bmp" };
     boxd = "graphics/rooms/cenote.box";
     trans = 0;
+#include "graphics/rooms/cenote_cycles.sch"
+
+    // Brij on the rope ladder, small and far off. down is 1 on the way in and
+    // 0 on the way out. The ladder hangs from (44, 44) to (38, 76); the ledge he
+    // walks on starts at (60, 110).
+    // Wait for it with  do breakScript() while(isScriptRunning(climb));
+    local script climb(int down) {
+        int i, y;
+
+        setCurrentActor(VAR_EGO);
+        setActorIgnoreBoxes();
+        unless(down) {
+            // from the ledge to the foot of the ladder, getting smaller
+            animateActor(VAR_EGO, FACE_WEST);
+            animateActor(VAR_EGO, ANIM_WALK);
+            for(i = 0 ; i <= 10 ; i++) {
+                setActorScale(255 - 15 * i);
+                putActorAt(VAR_EGO, 60 - 2 * i, 110 - (34 * i) / 10, Cenote);
+                delay(4);
+            }
+        }
+        setActorScale(105);
+        animateActor(VAR_EGO, FACE_NORTH);
+        ResRoom::pose(VAR_EGO, BRIJ_CLIMB);
+        for(i = 0 ; i <= 16 ; i++) {
+            if(down) y = 44 + 2 * i;
+            else y = 76 - 2 * i;
+            putActorAt(VAR_EGO, 44 - (y - 44) / 5, y, Cenote);
+            delay(6);
+        }
+        ResRoom::pose(VAR_EGO, 0);
+        if(down) {
+            // from the foot of the ladder to the ledge, getting bigger
+            animateActor(VAR_EGO, FACE_EAST);
+            animateActor(VAR_EGO, ANIM_WALK);
+            for(i = 0 ; i <= 10 ; i++) {
+                setActorScale(105 + 15 * i);
+                putActorAt(VAR_EGO, 40 + 2 * i, 76 + (34 * i) / 10, Cenote);
+                delay(4);
+            }
+            animateActor(VAR_EGO, ANIM_STAND);
+        }
+        setCurrentActor(VAR_EGO);
+        setActorScale(255);
+        setActorFollowBoxes();
+    }
 
     local script reunion() {
         cutscene(2) {
@@ -46,7 +92,7 @@ room Cenote {
                     actorSay(johannes, "I got your letter. And your boy found you by himself.");
                     waitForMessage();
                 }
-                actorSay(mum, "There are four stones, Brij. Answer the fourth one the right way, and they all go quiet.");
+                actorSay(mum, "There are four stones, Brij."); waitForMessage(); actorSay(mum, "Answer the fourth one the right way, and they all go quiet.");
                 waitForMessage();
                 actorSay(mum, "I worked out how. It's in my field book, and my field book is in Ireland.");
                 waitForMessage();
@@ -176,7 +222,7 @@ room Cenote {
                         do breakScript() while(isScriptRunning(ResRoom::fieldBook));
                         actorSay(mum, "That's all of it. And then south, to where I was born.");
                     } else {
-                        actorSay(mum, "At Carrowmore, above Sligo. In a biscuit tin, under the flat stone at the door of our tent.");
+                        actorSay(mum, "At Carrowmore, above Sligo."); waitForMessage(); actorSay(mum, "In a biscuit tin, under the flat stone at the door of our tent.");
                         waitForMessage();
                         actorSay(mum, "Ask Maeve at Brennan's pub, on the quay. She knows the way up.");
                     }
@@ -259,7 +305,7 @@ room Cenote {
             return;
         case GivenTo:
             if(objB == Inventory::notebook) {
-                actorSay(mum, "His handwriting has got smaller. He does that when he's worried. Keep it, you'll need his tuning tables.");
+                actorSay(mum, "His handwriting has got smaller. He does that when he's worried."); waitForMessage(); actorSay(mum, "Keep it, you'll need his tuning tables.");
                 return;
             }
             if(objB == Inventory::telegram) {
@@ -305,6 +351,7 @@ room Cenote {
         w = 24;
         h = 40;
         name = "rope ladder";
+        class = { NoHands };
         dir = WEST;
         hs_x = 36;
         hs_y = 84;
@@ -315,6 +362,10 @@ room Cenote {
             return;
         case Use:
         case WalkTo:
+            cutscene(1) {
+                climb(0);
+                do breakScript() while(isScriptRunning(climb));
+            }
             ResRoom::goRoom(Merida);
             return;
         }
@@ -349,7 +400,7 @@ room Cenote {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Their field set, wired to a bar clamped to the stone. That's the transmitter I've been hearing in Santa Monica.");
+            egoSay("Their field set, wired to a bar clamped to the stone."); waitForMessage(); egoSay("That's the transmitter I've been hearing in Santa Monica.");
             return;
         case Use:
             egoSay("It's the only thing keeping the water down. I'm not touching it.");
@@ -363,6 +414,7 @@ room Cenote {
         w = 112;
         h = 16;
         name = "water";
+        class = { Low };
         dir = NORTH;
         hs_x = 50;
         hs_y = 22;
@@ -514,6 +566,12 @@ room Cenote {
             actorFace(johannes, dad);
         }
         putActorAt(VAR_EGO, 60, 110, Cenote);
+        unless(gTest) {
+            cutscene(2) {
+                climb(1);
+                do breakScript() while(isScriptRunning(climb));
+            }
+        }
         unless(foundParents) {
             reunion();
             return;

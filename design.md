@@ -125,6 +125,27 @@ North star: the VGA look of Fate of Atlantis and Last Crusade. Painted backgroun
 - Build: `make tentacle` masks the game as Day of the Tentacle so stock ScummVM will run it.
 - ScummC gotchas: no string literals as script arguments; no empty script bodies; no trailing `//` comments on `#define` lines; `#define` takes no arguments; no `%` operator; `room` is a reserved word; objects and local scripts must be declared before they are used; `cutscene(1)` hides verbs without restoring them.
 
+### Animation
+
+- **Poses.** Besides walking and talking, Brij has eleven poses (`BRIJ_REACH` to `BRIJ_SING` in `common.sch`, sliced by `tools/art.py` from `paintings/brij_act.png` and `brij_move.png`): reach, reach up, crouch, reach seen from behind, read, startled, climb, push, pull, strike, sing. The clerk has four (`paintings/clerk_act.png`). `ResRoom::pose(who, anim)` holds somebody in a pose until `pose(who, 0)`; while posed they do not get a talking picture.
+- **Hands on everything.** `ResRoom::handsOn` runs before every Pick up, Use, Open, Close, Push, Pull and Give: Brij reaches (from behind if he faces north), pushes, pulls, or goes down on one knee for objects of class `Low`. Objects of class `NoHands` (ways out, the bars on the fourth stone) are skipped. Things of class `Paper` in his pockets are held up to be read.
+- **Set pieces.** Merida: the fan turns (object states), the clerk hunts along the pigeonholes with his back turned, the forms fly, Dad's pigeonhole empties. Cenote: Brij climbs the rope ladder in and out. Cave: he strikes the bars; Hollister's clamp sparks while the transmitter is on and lies loose once levered off.
+- **Water and fire** move by colour cycling (`shimmer=` in a room's entry in `tools/art.py`, which writes `graphics/rooms/<room>_cycles.sch` for the room script to include).
+- **Speech** is written along the top of the picture, above the speaker, so it never lies across a face. No line may wrap to more than three lines in a 152-pixel column; `tools/script.py export` marks any that do with `!`.
+
+### Fights (Fists path only)
+
+`fight.scc`. The verbs go away and two strength bars take their place. Click to punch; right-click or any key to block. The other man keeps his guard up, draws his fist back (the warning), then swings. A punch at his guard lands one time in four; a punch while his fist is drawn back is an even race; block his swing and he is wide open, and a punch then always lands. When Brij's bar runs out he sits down, says "No." and gets up with three points, and the other man gets one back, so a fight cannot be lost. `Fight::bout(foe, points, quickness)`.
+
+| Where | Who | Points, quickness |
+|---|---|---|
+| Merida, after the fan | Hollister's man at the street door | 3, 0 |
+| Carrowmore, after the field book | two of Hollister's men, one after the other | 3 then 4, 1 |
+| Detroit, after the coil | Hollister's man | 4, 2 |
+| The cave | the engineer, then Hollister, who ends up sitting in the pool | 4, 2 then 6, 3 |
+
+Hollister's man is one costume (`goon`, from `paintings/goon_fight.png`) in Johannes's colour slots, since Johannes stays home on this path.
+
 ### Testing
 
 Boot parameters (`scummvm -b N brij`):
@@ -149,6 +170,8 @@ Boot parameters (`scummvm -b N brij`):
 - [x] Hosted: the game is live at https://nick-coston.com/brij/ (copied into the site repo by `tools/site.sh`).
 - [x] Second draft, part 1 (clarity): the opening, Hollister shown early, Johannes as Dad's friend, the big scenes cut to about half their lines, plainer words for the radio ideas ("groups", "bearing", "carrier" are gone).
 - [x] Second draft, part 2: the song sung by voices and learned by ear; a staged, harder last scene.
-- [ ] Still to do from part 2: the Team path as a two-person job; Hollister himself as more than one step (the Fists fights will cover that path).
+- [x] Animation pass: poses for everything Brij does with his hands, the Merida office and the rope ladder animated, moving water and fire, speech kept off faces.
+- [x] Fights on the Fists path (Merida, Carrowmore, Detroit, and the engineer and Hollister in the cave).
+- [ ] Still to do from part 2: the Team path as a two-person job; on the Team and Wits paths Hollister is still one step.
 - [ ] Second draft, part 3: three scenes with no verb menu (rail cart in the Yucatan, bicycle chase in Ireland, flying boat to New Zealand).
-- [ ] Polish: more walk frames, animated set pieces, an ear-check of the sound mix.
+- [ ] Polish: walking pictures for Hollister's man (he slides in with his fists up), more set pieces (the hand truck, the strongroom door), an ear-check of the sound mix.

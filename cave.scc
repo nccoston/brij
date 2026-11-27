@@ -6,12 +6,14 @@
 #include "verbs.sch"
 #include "dialog.sch"
 #include "inventory.sch"
+#include "fight.sch"
 
 // declared ahead so scripts can name them before they are defined
 room Cave {
     object hollisterObj;
     object johannesObj;
     object clamp;
+    object rig;
 }
 
 room Cave {
@@ -20,9 +22,27 @@ room Cave {
     zplane = { "graphics/rooms/cave_mask1.bmp" };
     boxd = "graphics/rooms/cave.box";
     trans = 0;
+#include "graphics/rooms/cave_cycles.sch"
 
     bit beenHere, listening, johannesOut, clampOff;
     int step;
+
+    // Hollister's clamp and cable: on the stone, spitting sparks while his
+    // transmitter is switched on, and lying loose once it has been levered off.
+    local script rigWatch() {
+        int f;
+        f = 0;
+        while(1) {
+            if(clampOff)
+                setObjectState(rig, 4);
+            else if(gClimax == 2) {
+                f = 1 - f;
+                setObjectState(rig, 2 + f);
+            } else
+                setObjectState(rig, 1);
+            delay(5);
+        }
+    }
 
     // Hollister leaves the cave: a blink of darkness and he's gone.
     local script hollisterLeaves() {
@@ -104,8 +124,10 @@ room Cave {
                     setShakeOn();
                     delay(60);
                     setShakeOff();
+                    ResRoom::pose(VAR_EGO, BRIJ_STARTLED);
                     egoSay("That howl! Hollister's men have switched on a transmitter from the truck.");
                     waitForMessage();
+                    ResRoom::pose(VAR_EGO, 0);
                     egoSay("I can't hear the bars. And the water is coming back up.");
                     waitForMessage();
                     if(gPath == PATH_TEAM) {
@@ -149,6 +171,7 @@ room Cave {
             return;
         }
 
+        ResRoom::tap(BRIJ_REACH_BACK, 12);
         switch(n) {
         case 1: startSound(ResRoom::bellSaSnd); break;
         case 2: startSound(ResRoom::bellReSnd); break;
@@ -231,7 +254,7 @@ room Cave {
                 case 2:
                     actorSay(hollister, "I've read the reports.");
                     waitForMessage();
-                    egoSay("Reports. You've got headphones round your neck and a stone that's rung every night for five thousand years.");
+                    egoSay("Reports. You've got headphones round your neck."); waitForMessage(); egoSay("And a stone that's rung every night for five thousand years.");
                     waitForMessage();
                     actorSay(hollister, "Fine. Thirty seconds, to see what I've bought. Then you leave.");
                     waitForMessage();
@@ -274,6 +297,7 @@ room Cave {
     object hollisterObj {
         name = "Hollister";
         verb(int vrb, int objA, int objB) {
+        int i;
         case TalkTo:
             talkToHollister();
             return;
@@ -291,9 +315,47 @@ room Cave {
             cutscene(2) {
                 egoSay("You said one more step. Here's two.");
                 waitForMessage();
-                startSound(ResRoom::thumpSnd);
-                delay(30);
+                walkActorTo(VAR_EGO, 176, 120);
+                actorSay(hollister, "Engineer! Get in here and earn your money!");
+                waitForMessage();
+                putActorAt(goon, 270, 118, Cave);
+                walkActorTo(goon, 212, 120);
+                walkActorTo(hollister, 256, 116);
+                waitForActor(goon);
+                actorSay(goon, "I only run the generator, Mr. Hollister.");
+                waitForMessage();
+                actorSay(hollister, "Today you throw boys out of caves.");
+                waitForMessage();
+            }
+            Fight::bout(goon, 4, 2);
+            do breakScript() while(isScriptRunning(Fight::bout));
+            cutscene(2) {
+                actorSay(goon, "I quit. I'm an engineer. I quit!");
+                waitForMessage();
+                animateActor(goon, ANIM_STAND);
+                walkActorTo(goon, 270, 118);
+                waitForActor(goon);
+                putActorAt(goon, 0, 0, 0);
+                actorSay(hollister, "Do I have to do everything myself?");
+                walkActorTo(hollister, 212, 120);
+                waitForActor(hollister);
+                waitForMessage();
+                actorSay(hollister, "I boxed for Yale, son.");
+                waitForMessage();
+            }
+            Fight::bout(hollister, 6, 3);
+            do breakScript() while(isScriptRunning(Fight::bout));
+            cutscene(2) {
+                // the last one sends him backwards off the shelf, into the pool round the stone
+                setCurrentActor(hollister);
+                setActorIgnoreBoxes();
+                ResRoom::pose(hollister, FIGHT_HIT);
+                for(i = 1 ; i <= 8 ; i++) {
+                    putActorAt(hollister, 212 + 3 * i, 120 - 2 * i, Cave);
+                    delay(3);
+                }
                 startSound(ResRoom::splashSnd);
+                animateActor(hollister, FIGHT_DOWN);
                 delay(60);
                 egoSay("Stay away from the water, Mr. Hollister.");
                 waitForMessage();
@@ -301,6 +363,9 @@ room Cave {
                 waitForMessage();
                 actorSay(hollister, "Get me out! Pull the plug on the whole damn thing and get me OUT!");
                 waitForMessage();
+                setCurrentActor(hollister);
+                setActorFollowBoxes();
+                posed[hollister] = 0;
             }
             hollisterLeaves();
             return;
@@ -362,6 +427,7 @@ room Cave {
         w = 48;
         h = 64;
         name = "cave mouth";
+        class = { NoHands };
         dir = WEST;
         hs_x = 90;
         hs_y = 86;
@@ -406,6 +472,7 @@ room Cave {
         w = 8;
         h = 48;
         name = "first bar";
+        class = { NoHands };
         dir = NORTH;
         hs_x = 4;
         hs_y = 80;
@@ -428,6 +495,7 @@ room Cave {
         w = 8;
         h = 48;
         name = "second bar";
+        class = { NoHands };
         dir = NORTH;
         hs_x = 4;
         hs_y = 80;
@@ -450,6 +518,7 @@ room Cave {
         w = 8;
         h = 48;
         name = "third bar";
+        class = { NoHands };
         dir = NORTH;
         hs_x = 4;
         hs_y = 80;
@@ -472,6 +541,7 @@ room Cave {
         w = 8;
         h = 48;
         name = "fourth bar";
+        class = { NoHands };
         dir = NORTH;
         hs_x = 4;
         hs_y = 80;
@@ -488,12 +558,30 @@ room Cave {
         }
     }
 
+    // The picture of the clamp and cable (see rigWatch). Not clickable: the
+    // clamp below is what the player points at.
+    object rig {
+        x = 192;
+        y = 80;
+        w = 72;
+        h = 32;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/cave/rig1.bmp" },
+            { 0, 0, "graphics/cave/rig2.bmp" },
+            { 0, 0, "graphics/cave/rig3.bmp" },
+            { 0, 0, "graphics/cave/rig4.bmp" }
+        };
+        state = 1;
+    }
+
     object clamp {
         x = 192;
         y = 88;
         w = 16;
         h = 16;
         name = "clamp";
+        class = { Low };
         dir = NORTH;
         hs_x = 0;
         hs_y = 32;
@@ -532,8 +620,11 @@ room Cave {
             cutscene(2) {
                 egoSay("Grandpa's key. Heavy brass. It makes a good lever.");
                 waitForMessage();
+                ResRoom::pose(VAR_EGO, BRIJ_CROUCH);
+                delay(20);
                 startSound(ResRoom::thumpSnd);
                 delay(30);
+                ResRoom::pose(VAR_EGO, 0);
                 clampOff = 1;
                 if(gClimax == 2) {
                     ResRoom::playAmbience(ResRoom::dripsSnd);
@@ -557,6 +648,7 @@ room Cave {
         w = 40;
         h = 48;
         name = "tunnel";
+        class = { NoHands };
         dir = EAST;
         hs_x = 4;
         hs_y = 80;
@@ -580,6 +672,7 @@ room Cave {
         int skipped;
 
         ResRoom::playAmbience(0);
+        setObjectState(rig, 0);
         ResRoom::fadeIn();
         ResRoom::captionAt(126);
         skipped = 0;
@@ -689,6 +782,8 @@ room Cave {
         ResRoom::playAmbience(ResRoom::dripsSnd);
         ResRoom::playMusic(ResRoom::stormMusic);
         gPlace = PLACE_NEWZEALAND;
+        setObjectClass(rig, [ 0x80 + ClassUntouchable ]);
+        rigWatch();
         step = 0;
         listening = 0;
         johannesOut = 0;

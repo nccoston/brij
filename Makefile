@@ -17,7 +17,7 @@ SCC_FLAGS = -V 6 -I $(SCUMMC)/include -I . -R .
 
 SRCS = common.scc verbs.scc dialog.scc actors.scc inventory.scc workshop.scc pier.scc \
        map.scc merida.scc cenote.scc pub.scc cairn.scc study.scc factory.scc cable.scc \
-       jantar.scc cove.scc cave.scc seabed.scc office.scc party.scc ending.scc
+       jantar.scc cove.scc cave.scc seabed.scc office.scc party.scc ending.scc fight.scc
 OBJS = $(SRCS:.scc=.roobj)
 CHARS = vera-gui.char talk.char ui.char
 SOUNS = title_mystery.soun voyage_theme.soun ending_theme.soun workshop_night.soun \
@@ -28,7 +28,7 @@ SOUNS = title_mystery.soun voyage_theme.soun ending_theme.soun workshop_night.so
         bell_sa.soun bell_re.soun bell_ga.soun bell_pa.soun song.soun \
         nani_sa.soun nani_re.soun nani_ga.soun nani_pa.soun \
         brij_sa.soun brij_re.soun brij_ga.soun brij_pa.soun
-NPCS = clerk dad maeve mum foreman tan nani hollister
+NPCS = clerk dad maeve mum foreman tan nani hollister goon
 SOUN = $(BIN)/soun
 
 all: brij.000
@@ -43,7 +43,7 @@ tentacle.000 tentacle.001 tentacle.sou: $(OBJS)
 tentacle: tentacle.000 tentacle.001
 	@[ -f tentacle.sou ] && cp tentacle.sou monster.sou || true
 
-%.roobj: %.scc common.sch verbs.sch dialog.sch inventory.sch workshop.sch pier.sch actors.sch brij_anim.sch johannes_anim.sch
+%.roobj: %.scc common.sch verbs.sch dialog.sch inventory.sch workshop.sch pier.sch actors.sch fight.sch brij_anim.sch johannes_anim.sch
 	$(SCC) -o $@ $(SCC_FLAGS) $<
 
 # extra dependencies: resources referenced at compile time

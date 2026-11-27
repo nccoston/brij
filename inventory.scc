@@ -10,6 +10,7 @@ room Inventory {
 
     object telegram {
         name = "telegram";
+        class = { Paper };
         states = {
             { 0, 0, "graphics/inventory/telegram.bmp" }
         };
@@ -55,6 +56,7 @@ room Inventory {
     // The log doubles as Brij's notes to himself: reading it says what's next.
     object log {
         name = "signal log";
+        class = { Paper };
         states = {
             { 0, 0, "graphics/inventory/log.bmp" }
         };
@@ -81,6 +83,7 @@ room Inventory {
 
     object bundle {
         name = "bundle of mail";
+        class = { Paper };
         states = {
             { 0, 0, "graphics/inventory/bundle.bmp" }
         };
@@ -91,7 +94,7 @@ room Inventory {
         case Open:
             egoSay("Six months of Dad's mail, tied with string. Three of the letters are from me.");
             waitForMessage();
-            egoSay("And a telegraph form with a pencil map on the back. Twenty kilometres east. A cross by a cenote.");
+            egoSay("And a telegraph form with a pencil map on the back."); waitForMessage(); egoSay("Twenty kilometres east. A cross by a cenote.");
             return;
         case Preposition:
             if(vrb == Give)
@@ -104,6 +107,7 @@ room Inventory {
 
     object notebook {
         name = "Dad's notebook";
+        class = { Paper };
         states = {
             { 0, 0, "graphics/inventory/notebook.bmp" }
         };
@@ -129,6 +133,7 @@ room Inventory {
 
     object letter {
         name = "letter of introduction";
+        class = { Paper };
         states = {
             { 0, 0, "graphics/inventory/letter.bmp" }
         };
@@ -137,7 +142,7 @@ room Inventory {
         verb(int vrb, int objA, int objB) {
         case LookAt:
         case Open:
-            egoSay("Mum's handwriting. 'Dear Mr. Tan. This is our Brij. Please show him the night of the fourteenth.'");
+            egoSay("Mum's handwriting. 'Dear Mr. Tan. This is our Brij."); waitForMessage(); egoSay("Please show him the night of the fourteenth.'");
             return;
         case Preposition:
             if(vrb == Give)
@@ -150,6 +155,7 @@ room Inventory {
 
     object photo {
         name = "photograph";
+        class = { Paper };
         states = {
             { 0, 0, "graphics/inventory/photo.bmp" }
         };
@@ -179,7 +185,7 @@ room Inventory {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Brass, heavy, stamped DETROIT WIRELESS WORKS 1909. The tag says 'For whoever remembers.'");
+            egoSay("Brass, heavy, stamped DETROIT WIRELESS WORKS 1909."); waitForMessage(); egoSay("The tag says 'For whoever remembers.'");
             return;
         case Preposition:
             if(vrb == Give)
@@ -252,6 +258,7 @@ room Inventory {
 
     object song {
         name = "Nani's song";
+        class = { Paper };
         states = {
             { 0, 0, "graphics/inventory/song.bmp" }
         };
@@ -263,7 +270,7 @@ room Inventory {
             waitForMessage();
             if(gSongMisses >= 4) {
                 // the song has gone wrong often enough: say it in bars
-                egoSay("The longest bar. Then the third, the second, the shortest, the third, and the longest again.");
+                egoSay("The longest bar."); waitForMessage(); egoSay("Then the third, the second, the shortest, the third, and the longest again.");
                 return;
             }
             egoSay("I can still hear her.");
@@ -281,6 +288,7 @@ room Inventory {
 
     object fieldbook {
         name = "Mum's field book";
+        class = { Paper };
         states = {
             { 0, 0, "graphics/inventory/fieldbook.bmp" }
         };

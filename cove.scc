@@ -17,6 +17,7 @@ room Cove {
     zplane = { "graphics/rooms/cove_mask1.bmp" };
     boxd = "graphics/rooms/cove.box";
     trans = 0;
+#include "graphics/rooms/cove_cycles.sch"
 
     bit beenHere;
 
@@ -42,6 +43,7 @@ room Cove {
         w = 24;
         h = 24;
         name = "track up the cliff";
+        class = { NoHands };
         dir = WEST;
         hs_x = 48;
         hs_y = 12;
@@ -93,7 +95,7 @@ room Cove {
                 egoSay("The set, with Grandpa's coil in it. The lead runs into the cave.");
                 return;
             }
-            egoSay("A coastwatcher's long-wave set, left under the porch. Sound enough, but there's no coil in it.");
+            egoSay("A coastwatcher's long-wave set, left under the porch."); waitForMessage(); egoSay("Sound enough, but there's no coil in it.");
             waitForMessage();
             egoSay("Somebody has taken the coil.");
             return;
@@ -176,6 +178,7 @@ room Cove {
         w = 32;
         h = 32;
         name = "cave mouth";
+        class = { NoHands };
         dir = EAST;
         hs_x = 4;
         hs_y = 36;
@@ -230,7 +233,7 @@ room Cove {
         unless(beenHere) {
             beenHere = 1;
             waitForActor(VAR_EGO);
-            egoSay("Forty-one seventeen south. Mum was born twenty miles up this coast and never knew this was here.");
+            egoSay("Forty-one seventeen south."); waitForMessage(); egoSay("Mum was born twenty miles up this coast and never knew this was here.");
         }
     }
 }

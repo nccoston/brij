@@ -16,6 +16,19 @@ room Actors {
     cost tanCost = "tan.cost";
     cost naniCost = "nani.cost";
     cost hollisterCost = "hollister.cost";
+    cost goonCost = "goon.cost";
+
+    // Brij's mouth and legs are one drawing. Left alone, the engine would swap
+    // in a talking or standing picture whenever a line starts or ends, and if he
+    // is walking at that moment his legs stop while he keeps moving. So the
+    // talking pictures are only used when he is standing still.
+    //
+    // The same goes for anybody a script is holding in a pose (reaching,
+    // searching a shelf): they keep the pose while they talk.
+    script personTalk(int who, int frame) {
+        unless(posed[who] || isActorMoving(who))
+            animateActor(who, frame);
+    }
 
     // Everybody Brij meets is set up the same way. Rooms place their own
     // people on entry, which is also when the engine works out their size.
@@ -27,16 +40,9 @@ room Actors {
         setActorTalkColor(colour);
         setActorWidth(20);
         setActorAnimSpeed(4);
+        setActorTalkScript(personTalk);
+        setActorTalkPos(0, -200);
         setObjectClass(who, [ 0x80 + Person ]);
-    }
-
-    // Brij's mouth and legs are one drawing. Left alone, the engine would swap
-    // in a talking or standing picture whenever a line starts or ends, and if he
-    // is walking at that moment his legs stop while he keeps moving. So the
-    // talking pictures are only used when he is standing still.
-    script brijTalk(int who, int frame) {
-        unless(isActorMoving(who))
-            animateActor(who, frame);
     }
 
     script setupActors() {
@@ -48,7 +54,11 @@ room Actors {
         setActorTalkColor(BRIJ_TALK_COLOR);
         setActorWidth(24);
         setActorAnimSpeed(3);
-        setActorTalkScript(brijTalk);
+        setActorTalkScript(personTalk);
+        // Speech is written along the top of the picture, above the speaker,
+        // so that it never lies across anybody's face. (This asks for a place
+        // far above the head, and the engine stops it at the top edge.)
+        setActorTalkPos(0, -200);
 
         VAR_EGO = brij;
 
@@ -61,6 +71,7 @@ room Actors {
         setupPerson(tan, tanCost, TAN_COLOR);
         setupPerson(nani, naniCost, NANI_COLOR);
         setupPerson(hollister, hollisterCost, HOLLISTER_COLOR);
+        setupPerson(goon, goonCost, GOON_COLOR);
 
         // the three who stand behind a counter are outside the walk boxes
         // and are clipped by the furniture in front of them

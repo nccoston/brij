@@ -1,13 +1,14 @@
 BRIJ AND THE LONG WAVE: every line of text in the game
 
-704 lines, about 6632 words.
+728 lines, about 6422 words.
 
 HOW TO EDIT
   Change the words after the speaker's name. Leave the [ID] at the start of the line alone.
   One line of this file is one line of speech; don't split a line in two.
   To cut a line, replace its words with CUT. To ask for something bigger, write a note
   on a new line starting with ##.
-  A * before the ID marks a 'this, that, and the other' sentence (6 of them).
+  A * before the ID marks a 'this, that, and the other' sentence (5 of them).
+  A ! before the ID marks a line too long to fit above the picture (0 of them): shorten it.
   Plain letters only: no accents, no curly quotes, no percent signs.
 
 
@@ -47,7 +48,7 @@ THE WORKSHOP, Santa Monica
  [WRK-017] BRIJ: Still there, still too faint. I need more wire in the sky.
 
   -- Look at: desk lamp --
- [WRK-019] BRIJ: Dad's old brass lamp. He soldered half of the set under it and I soldered the rest.
+ [WRK-019] BRIJ: Dad's old brass lamp.
 
   -- Use / Push / Pull: desk lamp --
  [WRK-020] BRIJ: I can't read a dial in the dark.
@@ -155,7 +156,7 @@ THE PIER, Santa Monica
  [PIER-034] JOHANNES: Keep listening.
 
   -- Look at: man with a suitcase --
- [PIER-036] BRIJ: A man with a suitcase receiver and a spool of wire. He has been here every night this week.
+ [PIER-036] BRIJ: A man with a suitcase receiver and a spool of wire.
  [PIER-037] BRIJ: Johannes, Dad's oldest friend. He hears the signal too.
 
   -- Pick up / Push / Pull: man with a suitcase --
@@ -265,126 +266,134 @@ MERIDA: the telegraph office
  [MER-004] BRIJ: Dad's mail. And on top, a telegraph form with a pencil map on the back.
  [MER-005] BRIJ: Twenty kilometres east. A cross by a cenote.
 
+  -- scene: doorFight --
+ [MER-006] HOLLISTER'S MAN: Hold it, kid. That mail is spoken for.
+ [MER-007] HOLLISTER'S MAN: Mr. Hollister pays me to collect it.
+ [MER-008] BRIJ: It's my father's mail. Come and take it.
+ [MER-009] HOLLISTER'S MAN: All right! All right. It's only a job.
+ [MER-010] CLERK: And he never signed for anything either.
+ [MER-011] BRIJ: Hollister's men are watching for me. I'd better get to that cenote.
+
   -- scene: clerkSearch --
- [MER-006] CLERK: Ramirez... Rendon... Requena...
- [MER-007] CLERK: Abbott... Aberdeen... no.
- [MER-008] CLERK: Nothing for a Mrs. Abernathy, senor.
+ [MER-012] CLERK: Ramirez... Rendon... Requena...
+ [MER-013] CLERK: Abbott... Aberdeen... no.
+ [MER-014] CLERK: Nothing for a Mrs. Abernathy, senor.
 
   -- scene: talkToClerk --
- [MER-009] CLERK: Buenas tardes. Telegrams and money orders at this window.
- [MER-010] BRIJ: I'm looking for mail held for an American engineer. He wired from here in March.
- [MER-011] CLERK: El ingeniero. Yes. Six months of it in that pigeonhole, and nobody to sign.
- [MER-012] CLERK: You. I am still finding money orders in the rafters.
- [MER-013] CLERK: Senor.
- [MER-014] BRIJ (choice): He's my father. I'll sign for it.
- [MER-015] BRIJ (choice): When did you last see him?
- [MER-016] BRIJ (choice): Is there anything for a Mrs. Abernathy?
- [MER-017] BRIJ (choice): That fan is barely turning.
- [MER-018] BRIJ (choice): Thank you.
- [MER-019] CLERK: I am sorry. The rule is clear.
- [MER-020] CLERK: Only to him, or on a wire from his family.
- [MER-021] CLERK: It must arrive on that sounder, and I must copy it myself.
- [MER-022] CLERK: In March. They sent one telegram and took the eastern road.
- [MER-023] CLERK: Abernathy. Abernathy. One moment, I will look.
- [MER-024] CLERK: And so it will stay. One more pull of that chain and it scatters every form in the office.
- [MER-025] CLERK: Do not touch it.
- [MER-026] CLERK: A sus ordenes.
+ [MER-015] CLERK: Buenas tardes. Telegrams and money orders at this window.
+ [MER-016] BRIJ: I'm looking for mail held for an American engineer. He wired from here in March.
+ [MER-017] CLERK: El ingeniero. Yes. Six months of it in that pigeonhole, and nobody to sign.
+ [MER-018] CLERK: You. I am still finding money orders in the rafters.
+ [MER-019] CLERK: Senor.
+ [MER-020] BRIJ (choice): He's my father. I'll sign for it.
+ [MER-021] BRIJ (choice): When did you last see him?
+ [MER-022] BRIJ (choice): Is there anything for a Mrs. Abernathy?
+ [MER-023] BRIJ (choice): That fan is barely turning.
+ [MER-024] BRIJ (choice): Thank you.
+ [MER-025] CLERK: I am sorry. The rule is clear.
+ [MER-026] CLERK: Only to him, or on a wire from his family.
+ [MER-027] CLERK: It must arrive on that sounder, and I must copy it myself.
+ [MER-028] CLERK: In March. They sent one telegram and took the eastern road.
+ [MER-029] CLERK: Abernathy. Abernathy. One moment, I will look.
+ [MER-030] CLERK: And so it will stay.
+ [MER-031] CLERK: Do not touch it.
+ [MER-032] CLERK: A sus ordenes.
 
   -- Look at: clerk --
- [MER-028] BRIJ: He wears a green eyeshade and goes by the rule book. But he has kept Dad's mail safe for six months.
+ [MER-034] BRIJ: He wears a green eyeshade and goes by the rule book.
 
   -- Push / Pull: clerk --
- [MER-029] BRIJ: He's behind the counter. I can't reach him.
+ [MER-035] BRIJ: He's behind the counter. I can't reach him.
 
   -- Give something to: clerk --
- [MER-030] CLERK: I sent this telegram myself. But it does not say who you are.
- [MER-031] CLERK: The office does not accept gifts, senor.
+ [MER-036] CLERK: I sent this telegram myself. But it does not say who you are.
+ [MER-037] CLERK: The office does not accept gifts, senor.
 
   -- Talk to: Johannes --
- [MER-033] JOHANNES: Ask him what his rule is first. Clerks always have one.
- [MER-034] JOHANNES: By wire, from the family. Leave this one to me.
- [MER-035] JOHANNES: My friend. That receiver on your shelf. It hasn't spoken since the rains, has it?
- [MER-036] CLERK: Since April. The valves.
- [MER-037] JOHANNES: I have a pair in my suitcase. They are yours.
- [MER-038] JOHANNES: If the rule can see his son standing here.
- [MER-039] CLERK: The rule says a wire from the family. It does not say how long the wire must be.
- [MER-040] CLERK: Sign here. Both of you.
+ [MER-039] JOHANNES: Ask him what his rule is first. Clerks always have one.
+ [MER-040] JOHANNES: By wire, from the family. Leave this one to me.
+ [MER-041] JOHANNES: My friend. That receiver on your shelf. It hasn't spoken since the rains, has it?
+ [MER-042] CLERK: Since April. The valves.
+ [MER-043] JOHANNES: I have a pair in my suitcase. They are yours.
+ [MER-044] JOHANNES: If the rule can see his son standing here.
+ [MER-045] CLERK: The rule says a wire from the family. It does not say how long the wire must be.
+ [MER-046] CLERK: Sign here. Both of you.
 
   -- Look at: Johannes --
- [MER-041] BRIJ: Johannes is reading the list of telegram rates.
+ [MER-047] BRIJ: Johannes is reading the list of telegram rates.
 
   -- Look at: street door --
- [MER-043] BRIJ: The street door. The eastern road starts at the end of the street.
+ [MER-049] BRIJ: The street door. The eastern road starts at the end of the street.
 
   -- Look at: ceiling fan --
- [MER-045] BRIJ: The fan is turning slowly. The chain has a second notch for a faster speed.
+ [MER-051] BRIJ: The fan is turning slowly. The chain has a second notch for a faster speed.
 
   -- Use / Push / Pull: ceiling fan --
- [MER-046] BRIJ: I can't reach the blades. The chain hangs lower.
+ [MER-052] BRIJ: I can't reach the blades. The chain hangs lower.
 
   -- Look at: fan chain --
- [MER-048] BRIJ: The pull chain for the fan. Two notches. The second one has a paper tag: NO.
+ [MER-054] BRIJ: The pull chain for the fan. Two notches. The second one has a paper tag: NO.
 
   -- Use / Pull: fan chain --
- [MER-049] BRIJ: Once was enough.
- [MER-050] BRIJ: That would blow every paper in the office around. I'd rather not.
- [MER-051] BRIJ: Second notch.
- [MER-052] CLERK: No! Senor! The forms!
- [MER-053] CLERK: Madre de Dios, the money orders!
- [MER-054] BRIJ: He's not looking. I can reach Dad's pigeonhole through the grille.
- [MER-055] CLERK: I will be filing until Christmas!
+ [MER-055] BRIJ: Once was enough.
+ [MER-056] BRIJ: That would blow every paper in the office around. I'd rather not.
+ [MER-057] BRIJ: Second notch.
+ [MER-058] CLERK: No! Senor! The forms!
+ [MER-059] CLERK: Madre de Dios, the money orders!
+ [MER-060] BRIJ: He's not looking. I can reach Dad's pigeonhole through the grille.
+ [MER-061] CLERK: I will be filing until Christmas!
 
   -- Look at: clock --
- [MER-057] BRIJ: Ten past three. It's four in the afternoon.
+ [MER-063] BRIJ: Ten past three. It's four in the afternoon.
 
   -- Look at: pigeonholes --
- [MER-059] BRIJ: One of them is empty now.
- [MER-060] BRIJ: Held mail. One pigeonhole is stuffed full. That will be Dad's.
+ [MER-065] BRIJ: One of them is empty now.
+ [MER-066] BRIJ: Held mail. One pigeonhole is stuffed full. That will be Dad's.
 
   -- Pick up / Use: pigeonholes --
- [MER-061] BRIJ: I can't reach them from here. The clerk is in the way.
+ [MER-067] BRIJ: I can't reach them from here. The clerk is in the way.
 
   -- Look at: grille --
- [MER-063] BRIJ: Brass bars. The gap is wide enough for an arm, if the clerk wasn't looking.
+ [MER-069] BRIJ: Brass bars. The gap is wide enough for an arm, if the clerk wasn't looking.
 
   -- Open / Pull: grille --
- [MER-064] BRIJ: It doesn't open from this side.
+ [MER-070] BRIJ: It doesn't open from this side.
 
   -- Look at: telegraph key --
- [MER-066] BRIJ: The public key and sounder, on my side of the grille. Whatever comes down the line clatters out right there.
- [MER-067] BRIJ: And whatever's keyed on it goes round the office loop and clatters out there too.
+ [MER-072] BRIJ: The public key and sounder, on my side of the grille.
+ [MER-073] BRIJ: And whatever's keyed on it goes round the office loop and clatters out there too.
 
   -- Use / Push: telegraph key --
- [MER-068] BRIJ: I've sent enough telegrams for one day.
- [MER-069] BRIJ: Forge a wire in front of a federal clerk? I'd sooner find another way.
- [MER-070] BRIJ: I've got nothing to send. Yet.
- [MER-071] BRIJ: He's looking straight at it. And at me. I need his back turned.
- [MER-072] BRIJ: SANTA MONICA CALIF STOP RELEASE ALL HELD MAIL TO BEARER STOP FAMILY STOP
- [MER-073] CLERK: The sounder! One moment, senor, one moment.
- [MER-074] CLERK: Santa Monica... release all... to bearer. Family.
- [MER-075] CLERK: Most irregular.
- [MER-076] CLERK: But it came on the sounder, and I copied it myself. Sign here.
+ [MER-074] BRIJ: I've sent enough telegrams for one day.
+ [MER-075] BRIJ: Forge a wire in front of a federal clerk? I'd sooner find another way.
+ [MER-076] BRIJ: I've got nothing to send. Yet.
+ [MER-077] BRIJ: He's looking straight at it. And at me. I need his back turned.
+ [MER-078] BRIJ: SANTA MONICA CALIF STOP RELEASE ALL HELD MAIL TO BEARER STOP FAMILY STOP
+ [MER-079] CLERK: The sounder! One moment, senor, one moment.
+ [MER-080] CLERK: Santa Monica... release all... to bearer. Family.
+ [MER-081] CLERK: Most irregular.
+ [MER-082] CLERK: But it came on the sounder, and I copied it myself. Sign here.
 
   -- Look at: shutters --
- [MER-078] BRIJ: Closed, to keep the heat out.
+ [MER-084] BRIJ: Closed, to keep the heat out.
 
   -- Open: shutters --
- [MER-079] BRIJ: It's a hundred degrees out there. They can stay shut.
+ [MER-085] BRIJ: It's a hundred degrees out there. They can stay shut.
 
   -- arriving --
- [MER-080] BRIJ: Oficina de Telegrafos, Merida. Dad's last wire went out over that counter.
+ [MER-086] BRIJ: Oficina de Telegrafos, Merida. Dad's last wire went out over that counter.
 
   -- names of things you can point at --
- [MER-027] THING: clerk
- [MER-032] THING: Johannes
- [MER-042] THING: street door
- [MER-044] THING: ceiling fan
- [MER-047] THING: fan chain
- [MER-056] THING: clock
- [MER-058] THING: pigeonholes
- [MER-062] THING: grille
- [MER-065] THING: telegraph key
- [MER-077] THING: shutters
+ [MER-033] THING: clerk
+ [MER-038] THING: Johannes
+ [MER-048] THING: street door
+ [MER-050] THING: ceiling fan
+ [MER-053] THING: fan chain
+ [MER-062] THING: clock
+ [MER-064] THING: pigeonholes
+ [MER-068] THING: grille
+ [MER-071] THING: telegraph key
+ [MER-083] THING: shutters
 
 
 ==============================================================================
@@ -400,7 +409,7 @@ THE CENOTE: Dad
  [CEN-006] DAD: So we answer it, every night. That's the signal on your set.
  [CEN-007] DAD: Johannes! I'll be damned. You got my letter.
  [CEN-008] JOHANNES: I got your letter. And your boy found you by himself.
- [CEN-009] MUM: There are four stones, Brij. Answer the fourth one the right way, and they all go quiet.
+ [CEN-009] MUM: There are four stones, Brij.
  [CEN-010] MUM: I worked out how. It's in my field book, and my field book is in Ireland.
  [CEN-011] MUM: Under the flat stone at our tent door. Ask Maeve, at Brennan's pub in Sligo.
  [CEN-012] DAD: Take my notebook. And watch out for Hollister's men.
@@ -432,7 +441,7 @@ THE CENOTE: Dad
  [CEN-034] BRIJ (choice): I'll be back.
  [CEN-035] MUM: Good. Read me the last page, so I know you can read my writing.
  [CEN-036] MUM: That's all of it. And then south, to where I was born.
- [CEN-037] MUM: At Carrowmore, above Sligo. In a biscuit tin, under the flat stone at the door of our tent.
+ [CEN-037] MUM: At Carrowmore, above Sligo.
  [CEN-038] MUM: Ask Maeve at Brennan's pub, on the quay. She knows the way up.
  [CEN-039] MUM: He owns four radio stations and has never listened to anything.
  [CEN-040] MUM: He wants to shout through the stones to the whole world.
@@ -462,7 +471,7 @@ THE CENOTE: Dad
  [CEN-056] BRIJ: She's not leaving until the stones are quiet.
 
   -- Give something to: Mum --
- [CEN-057] MUM: His handwriting has got smaller. He does that when he's worried. Keep it, you'll need his tuning tables.
+ [CEN-057] MUM: His handwriting has got smaller. He does that when he's worried.
  [CEN-058] MUM: 'Stay away from the water.' Your father never did waste words in a telegram.
  [CEN-059] MUM: You found it. You keep it, love. Everything you need is on the last page.
  [CEN-060] MUM: That's for Mr. Tan. Don't let it get wet.
@@ -480,7 +489,7 @@ THE CENOTE: Dad
  [CEN-069] BRIJ: Mum and Dad's camp. A hammock and a lantern, and a lot of empty bean tins.
 
   -- Look at: set on the crate --
- [CEN-071] BRIJ: Their field set, wired to a bar clamped to the stone. That's the transmitter I've been hearing in Santa Monica.
+ [CEN-071] BRIJ: Their field set, wired to a bar clamped to the stone.
 
   -- Use: set on the crate --
  [CEN-072] BRIJ: It's the only thing keeping the water down. I'm not touching it.
@@ -544,7 +553,7 @@ SLIGO: Brennan's pub
  [PUB-016] BRIJ (choice): What would change your mind?
  [PUB-017] BRIJ (choice): Roll up your sleeve.
  [PUB-018] BRIJ (choice): I'll let you get on.
- [PUB-019] MAEVE: And I'm the Queen of Connacht. Every man who comes asking is somebody's son.
+ [PUB-019] MAEVE: And I'm the Queen of Connacht.
  [PUB-020] MAEVE: I'd want more than your word for it.
  [PUB-021] MAEVE: Died the night of the big tide, and the nearest man who can mend it is in Dublin.
  [PUB-022] MAEVE: I'll tell you what I told the Detroit gentlemen.
@@ -563,7 +572,7 @@ SLIGO: Brennan's pub
 
   -- Give something to: landlady --
  [PUB-032] MAEVE: Don't give it to me, I wouldn't know what to do with it. The set's on the end of the bar.
- [PUB-033] MAEVE: Scribbles and tide tables. I've seen the like, mind. A woman sat in that corner all January filling one.
+ [PUB-033] MAEVE: Scribbles and tide tables. I've seen the like, mind.
  [PUB-034] MAEVE: Keep it. I've a houseful of things people have left.
 
   -- Talk to: Johannes --
@@ -634,66 +643,74 @@ SLIGO: Brennan's pub
 CARROWMORE: Mum
 ==============================================================================
 
+  -- scene: campFight --
+ [CAIRN-001] HOLLISTER'S MAN: That's the book. Hand it over, kid.
+ [CAIRN-002] BRIJ: My mother wrote it. She didn't write it for Hollister.
+ [CAIRN-003] HOLLISTER'S MAN: Your turn! He hits like a mule!
+ [CAIRN-004] HOLLISTER'S MAN: A mule. He's a boy in braces. Watch this.
+ [CAIRN-005] HOLLISTER'S MAN: We never found any book. You hear? We never found it.
+ [CAIRN-006] BRIJ: Two men, for one field book. Hollister wants the fourth stone badly.
+
   -- scene: findBook --
- [CAIRN-001] BRIJ: There's the biscuit tin, just where she said.
- [CAIRN-002] BRIJ: Mum's field book. And a letter, addressed to Mr. Tan in Singapore.
- [CAIRN-003] BRIJ: Singapore, Jaipur, Washington, Detroit.
- [CAIRN-004] BRIJ: And then south, to where Mum was born.
- [CAIRN-005] JOHANNES: Your mother makes very good lists.
+ [CAIRN-007] BRIJ: There's the biscuit tin, just where she said.
+ [CAIRN-008] BRIJ: Mum's field book. And a letter, addressed to Mr. Tan in Singapore.
+ [CAIRN-009] BRIJ: Singapore, Jaipur, Washington, Detroit.
+ [CAIRN-010] BRIJ: And then south, to where Mum was born.
+ [CAIRN-011] JOHANNES: Your mother makes very good lists.
 
   -- Look at: Johannes --
- [CAIRN-007] BRIJ: Johannes is holding his hat on in the wind.
+ [CAIRN-013] BRIJ: Johannes is holding his hat on in the wind.
 
   -- Look at: path down the hill --
-*[CAIRN-009] BRIJ: The hill road, back down to the quay and Maeve's.
+*[CAIRN-015] BRIJ: The hill road, back down to the quay and Maeve's.
 
   -- Look at: tent --
- [CAIRN-011] BRIJ: Mum and Dad's tent. Army surplus, patched with sailcloth. It has stood empty since March.
+ [CAIRN-017] BRIJ: Mum and Dad's tent. Army surplus, patched with sailcloth.
 
   -- Open / Use: tent --
- [CAIRN-012] BRIJ: Two bedrolls and a kettle. I have what I came for.
- [CAIRN-013] BRIJ: Two bedrolls and a kettle. Mum said the tin is outside, under the flat stone at the door.
+ [CAIRN-018] BRIJ: Two bedrolls and a kettle. I have what I came for.
+ [CAIRN-019] BRIJ: Two bedrolls and a kettle. Mum said the tin is outside, under the flat stone at the door.
 
   -- Look at: flat stone --
- [CAIRN-015] BRIJ: The flat stone at the tent door. The tin under it is empty now.
- [CAIRN-016] BRIJ: A flat stone at the door of the tent. The grass round it has been cut with a knife.
+ [CAIRN-021] BRIJ: The flat stone at the tent door. The tin under it is empty now.
+ [CAIRN-022] BRIJ: A flat stone at the door of the tent. The grass round it has been cut with a knife.
 
   -- Open / Use / Push / Pull / Pick up: flat stone --
- [CAIRN-017] BRIJ: There's nothing else under it.
+ [CAIRN-023] BRIJ: There's nothing else under it.
 
   -- Look at: camp table --
- [CAIRN-019] BRIJ: Their first field set. The battery is flat. There's a tide table with every night ticked off, up to the middle of March.
+ [CAIRN-025] BRIJ: Their first field set. The battery is flat.
 
   -- Use / Pick up: camp table --
- [CAIRN-020] BRIJ: The battery is flat, and I can't stay here every night to work it.
+ [CAIRN-026] BRIJ: The battery is flat, and I can't stay here every night to work it.
 
   -- Look at: dolmen --
- [CAIRN-022] BRIJ: A dolmen, five thousand years old. It was built like a roof over the bell-stone.
+ [CAIRN-028] BRIJ: A dolmen, five thousand years old. It was built like a roof over the bell-stone.
 
   -- Push / Pull: dolmen --
- [CAIRN-023] BRIJ: It has been standing for five thousand years. I can't move it.
+ [CAIRN-029] BRIJ: It has been standing for five thousand years. I can't move it.
 
   -- Look at: bell-stone --
- [CAIRN-025] BRIJ: The same carving as the stone in the cenote, and the same four bronze bars.
- [CAIRN-026] BRIJ: Nobody has answered this one since March. That's why the bay is over the quay wall.
+ [CAIRN-031] BRIJ: The same carving as the stone in the cenote, and the same four bronze bars.
+ [CAIRN-032] BRIJ: Nobody has answered this one since March. That's why the bay is over the quay wall.
 
   -- Use / Push: bell-stone --
- [CAIRN-027] BRIJ: Ringing it would only make things worse.
+ [CAIRN-033] BRIJ: Ringing it would only make things worse.
 
   -- scene: introShot --
- [CAIRN-028] NARRATOR: A stone answers it in Ireland.
+ [CAIRN-034] NARRATOR: A stone answers it in Ireland.
 
   -- arriving --
- [CAIRN-029] BRIJ: Their camp. The tent is still standing, and nobody is home.
+ [CAIRN-035] BRIJ: Their camp. The tent is still standing, and nobody is home.
 
   -- names of things you can point at --
- [CAIRN-006] THING: Johannes
- [CAIRN-008] THING: path down the hill
- [CAIRN-010] THING: tent
- [CAIRN-014] THING: flat stone
- [CAIRN-018] THING: camp table
- [CAIRN-021] THING: dolmen
- [CAIRN-024] THING: bell-stone
+ [CAIRN-012] THING: Johannes
+ [CAIRN-014] THING: path down the hill
+ [CAIRN-016] THING: tent
+ [CAIRN-020] THING: flat stone
+ [CAIRN-024] THING: camp table
+ [CAIRN-027] THING: dolmen
+ [CAIRN-030] THING: bell-stone
 
 
 ==============================================================================
@@ -737,7 +754,7 @@ WASHINGTON: Dad's study
  [STUDY-023] BRIJ: It weighs as much as I do.
 
   -- Look at: desk --
- [STUDY-025] BRIJ: Letters from the Hollister Radio Corporation. He kept offering more money for Grandpa's patents.
+ [STUDY-025] BRIJ: Letters from the Hollister Radio Corporation.
  [STUDY-026] BRIJ: The last one just says: 'We will have the long-wave patents either way.'
 
   -- Open: desk --
@@ -783,134 +800,139 @@ DETROIT: the old works
   -- scene: foremanLeaves --
  [DET-001] BRIJ: Nobody between me and Grandpa's door.
 
+  -- scene: vaultFight --
+ [DET-002] HOLLISTER'S MAN: Put it back, kid. Everything in this building is Hollister property.
+ [DET-003] BRIJ: My grandfather wound this coil. It was never Hollister's.
+ [DET-004] HOLLISTER'S MAN: Keep it! Keep the damn coil!
+
   -- scene: openStrongroom --
- [DET-002] BRIJ: It's empty now.
- [DET-003] FOREMAN: Hey. Nobody goes near that door. Mr. Hollister's orders.
- [DET-004] BRIJ: Locked. There are scratches all round the keyhole where somebody has tried to pick it.
- [DET-005] BRIJ: Dad hid the key in the study in Washington.
- [DET-006] BRIJ: Stamped Detroit Wireless Works, 1909. Same as the door.
- [DET-007] BRIJ: It opens. Grandpa's key still fits.
- [DET-008] BRIJ: And there it is on the middle shelf, under a dust sheet. The long-wave coil.
- [DET-009] BRIJ: That's all three things. Next, New Zealand.
+ [DET-005] BRIJ: It's empty now.
+ [DET-006] FOREMAN: Hey. Nobody goes near that door. Mr. Hollister's orders.
+ [DET-007] BRIJ: Locked. There are scratches all round the keyhole where somebody has tried to pick it.
+ [DET-008] BRIJ: Dad hid the key in the study in Washington.
+ [DET-009] BRIJ: Stamped Detroit Wireless Works, 1909. Same as the door.
+ [DET-010] BRIJ: It opens. Grandpa's key still fits.
+ [DET-011] BRIJ: And there it is on the middle shelf, under a dust sheet. The long-wave coil.
+ [DET-012] BRIJ: That's all three things. Next, New Zealand.
 
   -- scene: talkToForeman --
- [DET-010] FOREMAN: Works is closed to visitors. Hollister Radio property.
- [DET-011] BRIJ: It used to be Detroit Wireless.
- [DET-012] FOREMAN: I wound coils on this floor for the old man for twenty years.
- [DET-013] FOREMAN: Now I guard a door nobody's got the key to.
- [DET-014] FOREMAN: Somebody opened the old man's door. I didn't see a thing. I was elsewhere.
- [DET-015] FOREMAN: Still closed, kid.
- [DET-016] BRIJ (choice): The old man was my grandfather.
- [DET-017] BRIJ (choice): What's in the strongroom?
- [DET-018] BRIJ (choice): When do you get a break?
- [DET-019] BRIJ (choice): That hand truck looks overloaded.
- [DET-020] BRIJ (choice): Take it easy.
- [DET-021] FOREMAN: Then you've got his chin. But nobody goes near that door.
- [DET-022] FOREMAN: I like you, kid. I like my pension more.
- [DET-023] FOREMAN: The old man's long-wave gear. Mr. Hollister's had three locksmiths at it.
- [DET-024] FOREMAN: The old man built that door himself. They couldn't open it.
- [DET-025] FOREMAN: When the lunch whistle blows, I go to lunch. Union rule.
- [DET-026] FOREMAN: But it don't blow till noon.
- [DET-027] FOREMAN: Don't lean on it. Brake's shot. One shove and it's through the far wall.
- [DET-028] FOREMAN: You too, kid.
+ [DET-013] FOREMAN: Works is closed to visitors. Hollister Radio property.
+ [DET-014] BRIJ: It used to be Detroit Wireless.
+ [DET-015] FOREMAN: I wound coils on this floor for the old man for twenty years.
+ [DET-016] FOREMAN: Now I guard a door nobody's got the key to.
+ [DET-017] FOREMAN: Somebody opened the old man's door. I didn't see a thing. I was elsewhere.
+ [DET-018] FOREMAN: Still closed, kid.
+ [DET-019] BRIJ (choice): The old man was my grandfather.
+ [DET-020] BRIJ (choice): What's in the strongroom?
+ [DET-021] BRIJ (choice): When do you get a break?
+ [DET-022] BRIJ (choice): That hand truck looks overloaded.
+ [DET-023] BRIJ (choice): Take it easy.
+ [DET-024] FOREMAN: Then you've got his chin. But nobody goes near that door.
+ [DET-025] FOREMAN: I like you, kid. I like my pension more.
+ [DET-026] FOREMAN: The old man's long-wave gear. Mr. Hollister's had three locksmiths at it.
+ [DET-027] FOREMAN: The old man built that door himself. They couldn't open it.
+ [DET-028] FOREMAN: When the lunch whistle blows, I go to lunch. Union rule.
+ [DET-029] FOREMAN: But it don't blow till noon.
+ [DET-030] FOREMAN: Don't lean on it. Brake's shot. One shove and it's through the far wall.
+ [DET-031] FOREMAN: You too, kid.
 
   -- Look at: foreman --
- [DET-030] BRIJ: The foreman. He looks like he has worked here all his life.
+ [DET-033] BRIJ: The foreman. He looks like he has worked here all his life.
 
   -- Push / Pull: foreman --
- [DET-031] BRIJ: He's twice my size. I need a better idea.
+ [DET-034] BRIJ: He's twice my size. I need a better idea.
 
   -- Give something to: foreman --
- [DET-032] FOREMAN: Put that away. If I don't see it, I don't have to tell nobody about it.
- [DET-033] FOREMAN: Can't take nothing from visitors. Company rule.
+ [DET-035] FOREMAN: Put that away. If I don't see it, I don't have to tell nobody about it.
+ [DET-036] FOREMAN: Can't take nothing from visitors. Company rule.
 
   -- Talk to: Johannes --
- [DET-035] JOHANNES: Go and talk to him first. I want to hear how he talks.
- [DET-036] JOHANNES: He loves his pension. I know who frightens a man like that.
- [DET-037] JOHANNES: Good morning! Hartford Mutual. The fire policy on this building runs out at noon.
- [DET-038] JOHANNES: Unless I see the extinguisher certificates. All of them.
- [DET-039] FOREMAN: Aw, for the love of... They're in the yard office.
- [DET-040] FOREMAN: Don't touch nothing.
+ [DET-038] JOHANNES: Go and talk to him first. I want to hear how he talks.
+ [DET-039] JOHANNES: He loves his pension. I know who frightens a man like that.
+ [DET-040] JOHANNES: Good morning! Hartford Mutual. The fire policy on this building runs out at noon.
+ [DET-041] JOHANNES: Unless I see the extinguisher certificates. All of them.
+ [DET-042] FOREMAN: Aw, for the love of... They're in the yard office.
+ [DET-043] FOREMAN: Don't touch nothing.
 
   -- Look at: Johannes --
- [DET-041] BRIJ: Johannes has found a clipboard somewhere.
+ [DET-044] BRIJ: Johannes has found a clipboard somewhere.
 
   -- Look at: freight door --
- [DET-043] BRIJ: The freight door, out to the yard.
+ [DET-046] BRIJ: The freight door, out to the yard.
 
   -- Look at: winding bench --
- [DET-045] BRIJ: Coil winders. Grandpa stood me on a crate at this bench when I was five and let me turn the handle.
+ [DET-048] BRIJ: Coil winders.
 
   -- Use: winding bench --
- [DET-046] BRIJ: No wire on the spindles. Nobody's wound a coil here in years.
+ [DET-049] BRIJ: No wire on the spindles. Nobody's wound a coil here in years.
 
   -- Look at: radio --
- [DET-048] BRIJ: A Hollister Model 6. It's cheap and loud, and it can't pick up long wave at all.
+ [DET-051] BRIJ: A Hollister Model 6. It's cheap and loud, and it can't pick up long wave at all.
 
   -- Use / Open: radio --
- [DET-049] BRIJ: '...Charles Hollister, speaking to you from Detroit...'
- [DET-050] BRIJ: 'Soon, friends, one station will speak to every home on Earth at the same instant.'
- [DET-051] BRIJ: 'All it wants is the right transmitter. And we have found four.'
- [DET-052] BRIJ: He thinks they're his.
+ [DET-052] BRIJ: '...Charles Hollister, speaking to you from Detroit...'
+ [DET-053] BRIJ: 'Soon, friends, one station will speak to every home on Earth at the same instant.'
+ [DET-054] BRIJ: 'All it wants is the right transmitter. And we have found four.'
+ [DET-055] BRIJ: He thinks they're his.
 
   -- Look at: whistle cord --
- [DET-054] BRIJ: The cord for the steam whistle. It blows at noon for lunch and at five to go home.
+ [DET-057] BRIJ: The cord for the steam whistle. It blows at noon for lunch and at five to go home.
 
   -- Use / Pull: whistle cord --
- [DET-055] BRIJ: I shouldn't blow it twice.
- [DET-056] BRIJ: I could blow the lunch whistle early. But that's not how I said I'd do this.
- [DET-057] BRIJ: Lunch time.
- [DET-058] FOREMAN: That's lunch.
- [DET-059] FOREMAN: Clock's slow again. Whistle's the whistle. Don't touch nothing, kid.
+ [DET-058] BRIJ: I shouldn't blow it twice.
+ [DET-059] BRIJ: I could blow the lunch whistle early. But that's not how I said I'd do this.
+ [DET-060] BRIJ: Lunch time.
+ [DET-061] FOREMAN: That's lunch.
+ [DET-062] FOREMAN: Clock's slow again. Whistle's the whistle. Don't touch nothing, kid.
 
   -- Look at: time clock --
- [DET-061] BRIJ: Eleven-forty. One card in the rack. Twenty minutes to the lunch whistle.
+ [DET-064] BRIJ: Eleven-forty. One card in the rack. Twenty minutes to the lunch whistle.
 
   -- Use: time clock --
- [DET-062] BRIJ: I don't work here.
+ [DET-065] BRIJ: I don't work here.
 
   -- Look at: strongroom --
- [DET-064] BRIJ: Grandpa's strongroom. He built the door himself, and it's had three locksmiths at it.
+ [DET-067] BRIJ: Grandpa's strongroom. He built the door himself, and it's had three locksmiths at it.
 
   -- Use something with: strongroom --
- [DET-065] BRIJ: That won't open Grandpa's door.
+ [DET-068] BRIJ: That won't open Grandpa's door.
 
   -- Push / Pull: strongroom --
- [DET-066] BRIJ: I can't force it. Three locksmiths have tried.
+ [DET-069] BRIJ: I can't force it. Three locksmiths have tried.
 
   -- Look at: hand truck --
- [DET-068] BRIJ: A hand truck stacked with crates of Model 6 chassis, pointed down the slope of the floor.
+ [DET-071] BRIJ: A hand truck stacked with crates of Model 6 chassis.
 
   -- Use / Push: hand truck --
- [DET-069] BRIJ: It's done its work.
- [DET-070] BRIJ: It's heavy, and the brake is broken. I'd better leave it alone.
- [DET-071] BRIJ: One shove.
- [DET-072] FOREMAN: The truck! I told 'em! I TOLD 'em about that brake!
- [DET-073] FOREMAN: That's forty chassis in the yard! Don't touch nothing!
+ [DET-072] BRIJ: It's done its work.
+ [DET-073] BRIJ: It's heavy, and the brake is broken. I'd better leave it alone.
+ [DET-074] BRIJ: One shove.
+ [DET-075] FOREMAN: The truck! I told 'em! I TOLD 'em about that brake!
+ [DET-076] FOREMAN: That's forty chassis in the yard! Don't touch nothing!
 
   -- Pull: hand truck --
- [DET-074] BRIJ: It's too heavy to pull.
+ [DET-077] BRIJ: It's too heavy to pull.
 
   -- Look at: crates --
- [DET-076] BRIJ: Crates of radios. The label says HOLLISTER RADIO, ONE VOICE IN EVERY HOME.
+ [DET-079] BRIJ: Crates of radios. The label says HOLLISTER RADIO, ONE VOICE IN EVERY HOME.
 
   -- Open / Pick up: crates --
- [DET-077] BRIJ: I've mended enough Model 6s to know I don't want one.
+ [DET-080] BRIJ: I've mended enough Model 6s to know I don't want one.
 
   -- arriving --
- [DET-078] BRIJ: Grandpa's works. They've painted HOLLISTER over the name on the wall, and you can still read it underneath.
+ [DET-081] BRIJ: Grandpa's works. They've painted HOLLISTER over the name on the wall.
 
   -- names of things you can point at --
- [DET-029] THING: foreman
- [DET-034] THING: Johannes
- [DET-042] THING: freight door
- [DET-044] THING: winding bench
- [DET-047] THING: radio
- [DET-053] THING: whistle cord
- [DET-060] THING: time clock
- [DET-063] THING: strongroom
- [DET-067] THING: hand truck
- [DET-075] THING: crates
+ [DET-032] THING: foreman
+ [DET-037] THING: Johannes
+ [DET-045] THING: freight door
+ [DET-047] THING: winding bench
+ [DET-050] THING: radio
+ [DET-056] THING: whistle cord
+ [DET-063] THING: time clock
+ [DET-066] THING: strongroom
+ [DET-070] THING: hand truck
+ [DET-078] THING: crates
 
 
 ==============================================================================
@@ -922,7 +944,7 @@ SINGAPORE: the cable station
  [SING-002] MR. TAN: Yes. You have her way of standing in a doorway.
  [SING-003] MR. TAN: The night of the fourteenth of March, 1911. I wrote it in red ink.
  [SING-004] MR. TAN: The page is gone. Cut out.
- [SING-005] MR. TAN: A man from an American radio firm looked at the logs this spring. I left him alone for four minutes.
+ [SING-005] MR. TAN: A man from an American radio firm looked at the logs this spring.
  [SING-006] MR. TAN: I am so very sorry.
  [SING-007] BRIJ: He left the ledger open on the desk.
 
@@ -937,7 +959,7 @@ SINGAPORE: the cable station
  [SING-015] MR. TAN: The logs are company property.
  [SING-016] MR. TAN: If someone I know vouched for you in writing, I could show you.
  [SING-017] MR. TAN: The cable rang like a temple bell.
- [SING-018] MR. TAN: Your mother wrote down where it came from. Your father wrote down your mother's name.
+ [SING-018] MR. TAN: Your mother wrote down where it came from.
  [SING-019] MR. TAN: None. One ledger. I pressed so hard I nearly put the nib through the paper.
  [SING-020] MR. TAN: Mind the step on the veranda.
 
@@ -948,7 +970,7 @@ SINGAPORE: the cable station
  [SING-023] BRIJ: Certainly not.
 
   -- Give something to: Mr. Tan --
- [SING-024] MR. TAN: The waterfront, 1911. I was standing just out of the picture, holding your grandmother's parasol.
+ [SING-024] MR. TAN: The waterfront, 1911.
  [SING-025] MR. TAN: You are very kind, but no.
 
   -- Talk to: Johannes --
@@ -971,13 +993,13 @@ SINGAPORE: the cable station
 
   -- Look at: ledger --
  [SING-037] BRIJ: The station log. Mr. Tan's hand comes down on it before mine gets there.
- [SING-038] BRIJ: Forty-one seventeen south, one seventy-four forty-nine east. The rubbing shows it clearly.
+ [SING-038] BRIJ: Forty-one seventeen south, one seventy-four forty-nine east.
  [SING-039] BRIJ: March 1911. The page for the fourteenth is cut out clean, with a razor.
  [SING-040] BRIJ: But whoever wrote it leaned on the pen. The next page is full of dents.
 
   -- Open / Use / Pick up: ledger --
  [SING-041] BRIJ: Mr. Tan's hand comes down on it before mine gets there.
- [SING-042] BRIJ: The page I want is gone. But the page underneath has dents in it. I need something to rub over them.
+ [SING-042] BRIJ: The page I want is gone. But the page underneath has dents in it.
 
   -- Use something with: ledger --
  [SING-043] BRIJ: Mr. Tan won't let me touch it.
@@ -992,7 +1014,7 @@ SINGAPORE: the cable station
  [SING-052] BRIJ: New Zealand. Twenty miles down the coast from where Mum was born.
 
   -- Look at: ledgers --
- [SING-054] BRIJ: Forty years of station logs. Every message that ever crossed the Bay of Bengal, by date.
+ [SING-054] BRIJ: Forty years of station logs.
 
   -- Pick up / Open: ledgers --
  [SING-055] BRIJ: They're behind Mr. Tan. I can't get at them.
@@ -1004,15 +1026,15 @@ SINGAPORE: the cable station
  [SING-058] BRIJ: That's for staff only.
 
   -- Look at: cable chart --
- [SING-060] BRIJ: Every telegraph cable in the eastern seas. Somebody has pencilled four small bells on it, years ago.
- [SING-061] BRIJ: One off Yucatan. One off Ireland. One right here. And one where the paper runs out, far to the south.
+ [SING-060] BRIJ: Every telegraph cable in the eastern seas.
+ [SING-061] BRIJ: One off Yucatan. One off Ireland. One right here.
 
   -- scene: finaleShot --
- [SING-062] MR. TAN: The needle has stopped. Twenty-five years it has swung, and now it has stopped.
+ [SING-062] MR. TAN: The needle has stopped.
  [SING-063] MR. TAN: Well done, Brij.
 
   -- arriving --
- [SING-064] BRIJ: The cable station. Twenty-five years ago two night clerks sat at that desk and heard the sea ring.
+ [SING-064] BRIJ: The cable station.
 
   -- names of things you can point at --
  [SING-021] THING: Mr. Tan
@@ -1090,7 +1112,7 @@ JAIPUR: the Jantar Mantar
  [JAI-043] BRIJ: A huge marble bowl with lines cut into it. It's a map of the sky.
 
   -- Look at: harmonium --
- [JAI-045] BRIJ: Nani's harmonium, on the bench beside her. The bellows are patched with a sari border.
+ [JAI-045] BRIJ: Nani's harmonium, on the bench beside her.
 
   -- Use / Pick up: harmonium --
  [JAI-046] BRIJ: It's Nani's. I'll leave it.
@@ -1102,7 +1124,7 @@ JAIPUR: the Jantar Mantar
  [JAI-049] NANI: There. Somebody in this family can hold a tune at last.
 
   -- arriving --
- [JAI-050] BRIJ: The Jantar Mantar. An observatory, two hundred years old. Nani comes here most afternoons.
+ [JAI-050] BRIJ: The Jantar Mantar. An observatory, two hundred years old.
 
   -- names of things you can point at --
  [JAI-029] THING: Nani
@@ -1134,7 +1156,7 @@ NEW ZEALAND: the cove
 
   -- Look at: old set --
  [COVE-010] BRIJ: The set, with Grandpa's coil in it. The lead runs into the cave.
- [COVE-011] BRIJ: A coastwatcher's long-wave set, left under the porch. Sound enough, but there's no coil in it.
+ [COVE-011] BRIJ: A coastwatcher's long-wave set, left under the porch.
  [COVE-012] BRIJ: Somebody has taken the coil.
 
   -- Use / Open: old set --
@@ -1165,7 +1187,7 @@ NEW ZEALAND: the cove
  [COVE-028] BRIJ: Not yet. The song won't reach the other stones without the set.
 
   -- arriving --
- [COVE-029] BRIJ: Forty-one seventeen south. Mum was born twenty miles up this coast and never knew this was here.
+ [COVE-029] BRIJ: Forty-one seventeen south.
 
   -- names of things you can point at --
  [COVE-001] THING: Johannes
@@ -1218,7 +1240,7 @@ NEW ZEALAND: the sea cave
  [CAVE-028] HOLLISTER: It says whatever I tell it to say.
  [CAVE-029] BRIJ: It's a question. And you're about to answer it by shouting.
  [CAVE-030] HOLLISTER: I've read the reports.
- [CAVE-031] BRIJ: Reports. You've got headphones round your neck and a stone that's rung every night for five thousand years.
+ [CAVE-031] BRIJ: Reports. You've got headphones round your neck.
  [CAVE-032] HOLLISTER: Fine. Thirty seconds, to see what I've bought. Then you leave.
  [CAVE-033] HOLLISTER: Gain all the way up. Well? It's not doing anything.
  [CAVE-034] HOLLISTER: We were finished before you walked in.
@@ -1236,89 +1258,105 @@ NEW ZEALAND: the sea cave
   -- Push: Hollister --
  [CAVE-042] BRIJ: He's bigger than me. And that's not how I said I'd do this.
  [CAVE-043] BRIJ: You said one more step. Here's two.
- [CAVE-044] BRIJ: Stay away from the water, Mr. Hollister.
- [CAVE-045] HOLLISTER: I can't swim in these shoes!
- [CAVE-046] HOLLISTER: Get me out! Pull the plug on the whole damn thing and get me OUT!
+ [CAVE-044] HOLLISTER: Engineer! Get in here and earn your money!
+ [CAVE-045] HOLLISTER'S MAN: I only run the generator, Mr. Hollister.
+ [CAVE-046] HOLLISTER: Today you throw boys out of caves.
+ [CAVE-047] HOLLISTER'S MAN: I quit. I'm an engineer. I quit!
+ [CAVE-048] HOLLISTER: Do I have to do everything myself?
+ [CAVE-049] HOLLISTER: I boxed for Yale, son.
+ [CAVE-050] BRIJ: Stay away from the water, Mr. Hollister.
+ [CAVE-051] HOLLISTER: I can't swim in these shoes!
+ [CAVE-052] HOLLISTER: Get me out! Pull the plug on the whole damn thing and get me OUT!
 
   -- Pull: Hollister --
- [CAVE-047] BRIJ: I can't pull him anywhere.
+ [CAVE-053] BRIJ: I can't pull him anywhere.
 
   -- Give something to: Hollister --
- [CAVE-048] HOLLISTER: I don't want your souvenirs. I own the factory they came from.
+ [CAVE-054] HOLLISTER: I don't want your souvenirs. I own the factory they came from.
 
   -- Talk to: Johannes --
- [CAVE-050] JOHANNES: Keep him talking. I am going back to the set.
- [CAVE-051] BRIJ: Tell me about your transmitter, Mr. Hollister.
- [CAVE-052] HOLLISTER: Fifty thousand watts, the finest rig ever to leave Detroit. It cost me...
- [CAVE-053] HOLLISTER: What in blazes? The meters! Who's on my signal?
- [CAVE-054] HOLLISTER: It's melted. Fifty thousand dollars, and it has MELTED.
- [CAVE-055] HOLLISTER: Get the truck. Get the truck!
- [CAVE-056] JOHANNES: I turned your grandfather's coil all the way up.
+ [CAVE-056] JOHANNES: Keep him talking. I am going back to the set.
+ [CAVE-057] BRIJ: Tell me about your transmitter, Mr. Hollister.
+ [CAVE-058] HOLLISTER: Fifty thousand watts, the finest rig ever to leave Detroit. It cost me...
+ [CAVE-059] HOLLISTER: What in blazes? The meters! Who's on my signal?
+ [CAVE-060] HOLLISTER: It's melted. Fifty thousand dollars, and it has MELTED.
+ [CAVE-061] HOLLISTER: Get the truck. Get the truck!
+ [CAVE-062] JOHANNES: I turned your grandfather's coil all the way up.
 
   -- Look at: Johannes --
- [CAVE-057] BRIJ: Johannes keeps looking at the lead that runs back to the set.
+ [CAVE-063] BRIJ: Johannes keeps looking at the lead that runs back to the set.
 
   -- Look at: cave mouth --
- [CAVE-059] BRIJ: The way out to the cove.
+ [CAVE-065] BRIJ: The way out to the cove.
 
   -- Look at: fourth stone --
- [CAVE-061] BRIJ: The fourth stone. It's bigger than the others.
- [CAVE-062] BRIJ: Four bronze bars, the longest on the left. The longest rings lowest.
+ [CAVE-067] BRIJ: The fourth stone. It's bigger than the others.
+ [CAVE-068] BRIJ: Four bronze bars, the longest on the left. The longest rings lowest.
 
   -- Use / Push: fourth stone --
- [CAVE-063] BRIJ: The bars are what ring.
+ [CAVE-069] BRIJ: The bars are what ring.
 
   -- Look at: first bar --
- [CAVE-065] BRIJ: The longest bar. It'll ring the lowest of the four.
+ [CAVE-071] BRIJ: The longest bar. It'll ring the lowest of the four.
 
   -- Look at: second bar --
- [CAVE-067] BRIJ: The second bar, a hand shorter than the first. One step up.
+ [CAVE-073] BRIJ: The second bar, a hand shorter than the first. One step up.
 
   -- Look at: third bar --
- [CAVE-069] BRIJ: The third bar. Shorter again.
+ [CAVE-075] BRIJ: The third bar. Shorter again.
 
   -- Look at: fourth bar --
- [CAVE-071] BRIJ: The shortest bar. The highest note this stone has.
+ [CAVE-077] BRIJ: The shortest bar. The highest note this stone has.
 
   -- Look at: clamp --
- [CAVE-073] BRIJ: Hollister's cable. It isn't touching the stone any more.
- [CAVE-074] BRIJ: Hollister's cable, screwed to the foot of the stone with a brass clamp.
+ [CAVE-079] BRIJ: Hollister's cable. It isn't touching the stone any more.
+ [CAVE-080] BRIJ: Hollister's cable, screwed to the foot of the stone with a brass clamp.
 
   -- Use / Open / Pull / Push / Pick up: clamp --
- [CAVE-075] BRIJ: It's off. That's all I wanted.
- [CAVE-076] BRIJ: It's screwed down tight. I can't shift it with my fingers. I need a lever.
+ [CAVE-081] BRIJ: It's off. That's all I wanted.
+ [CAVE-082] BRIJ: It's screwed down tight. I can't shift it with my fingers. I need a lever.
 
   -- Use something with: clamp --
- [CAVE-077] BRIJ: It's already off.
- [CAVE-078] BRIJ: That won't shift it. I need something heavy to lever with.
- [CAVE-079] HOLLISTER: Touch that cable and you'll answer to me, son.
- [CAVE-080] BRIJ: Grandpa's key. Heavy brass. It makes a good lever.
- [CAVE-081] BRIJ: It's off! And the howl has stopped.
- [CAVE-082] BRIJ: Now the whole song, from the top.
- [CAVE-083] BRIJ: It's off. Whatever he meant to send down that cable, he can't now.
+ [CAVE-083] BRIJ: It's already off.
+ [CAVE-084] BRIJ: That won't shift it. I need something heavy to lever with.
+ [CAVE-085] HOLLISTER: Touch that cable and you'll answer to me, son.
+ [CAVE-086] BRIJ: Grandpa's key. Heavy brass. It makes a good lever.
+ [CAVE-087] BRIJ: It's off! And the howl has stopped.
+ [CAVE-088] BRIJ: Now the whole song, from the top.
+ [CAVE-089] BRIJ: It's off. Whatever he meant to send down that cable, he can't now.
 
   -- Look at: tunnel --
- [CAVE-085] BRIJ: Cables and bootprints. A long way off, somebody is shouting at a truck.
- [CAVE-086] BRIJ: Hollister's cables run off down there to a generator truck. I can hear it idling.
+ [CAVE-091] BRIJ: Cables and bootprints. A long way off, somebody is shouting at a truck.
+ [CAVE-092] BRIJ: Hollister's cables run off down there to a generator truck. I can hear it idling.
 
   -- Use / Walk to: tunnel --
- [CAVE-087] BRIJ: That only goes to Hollister's generator.
+ [CAVE-093] BRIJ: That only goes to Hollister's generator.
 
   -- scene: introShot --
- [CAVE-088] NARRATOR: And one more, far to the south.
- [CAVE-089] NARRATOR: When nobody answers them, the sea rises.
+ [CAVE-094] NARRATOR: And one more, far to the south.
+ [CAVE-095] NARRATOR: When nobody answers them, the sea rises.
 
   -- names of things you can point at --
  [CAVE-039] THING: Hollister
- [CAVE-049] THING: Johannes
- [CAVE-058] THING: cave mouth
- [CAVE-060] THING: fourth stone
- [CAVE-064] THING: first bar
- [CAVE-066] THING: second bar
- [CAVE-068] THING: third bar
- [CAVE-070] THING: fourth bar
- [CAVE-072] THING: clamp
- [CAVE-084] THING: tunnel
+ [CAVE-055] THING: Johannes
+ [CAVE-064] THING: cave mouth
+ [CAVE-066] THING: fourth stone
+ [CAVE-070] THING: first bar
+ [CAVE-072] THING: second bar
+ [CAVE-074] THING: third bar
+ [CAVE-076] THING: fourth bar
+ [CAVE-078] THING: clamp
+ [CAVE-090] THING: tunnel
+
+
+==============================================================================
+THE FIGHTS (Fists path): said when Brij is knocked down
+==============================================================================
+
+  -- scene: bout --
+ [FIGHT-001] HOLLISTER'S MAN (or Hollister): Stay down, kid.
+ [FIGHT-002] HOLLISTER'S MAN (or Hollister): You don't learn, do you?
+ [FIGHT-003] BRIJ: No.
 
 
 ==============================================================================
@@ -1357,7 +1395,7 @@ THINGS IN BRIJ'S POCKETS
 
   -- Look at / Open: bundle of mail --
  [INV-011] BRIJ: Six months of Dad's mail, tied with string. Three of the letters are from me.
- [INV-012] BRIJ: And a telegraph form with a pencil map on the back. Twenty kilometres east. A cross by a cenote.
+ [INV-012] BRIJ: And a telegraph form with a pencil map on the back.
 
   -- Look at / Open: Dad's notebook --
  [INV-014] BRIJ: Dad's notes on the stones, with tide tables.
@@ -1365,14 +1403,14 @@ THINGS IN BRIJ'S POCKETS
  [INV-016] BRIJ: He's called it the Long Wave.
 
   -- Look at / Open: letter of introduction --
- [INV-018] BRIJ: Mum's handwriting. 'Dear Mr. Tan. This is our Brij. Please show him the night of the fourteenth.'
+ [INV-018] BRIJ: Mum's handwriting. 'Dear Mr. Tan. This is our Brij.
 
   -- Look at: photograph --
  [INV-020] BRIJ: Mum and Dad on the Singapore waterfront, 1911.
  [INV-021] BRIJ: On the back, in Nani's hand: 'My daughter, laughing at an American.'
 
   -- Look at: strongroom key --
- [INV-023] BRIJ: Brass, heavy, stamped DETROIT WIRELESS WORKS 1909. The tag says 'For whoever remembers.'
+ [INV-023] BRIJ: Brass, heavy, stamped DETROIT WIRELESS WORKS 1909.
 
   -- Look at: long-wave coil --
  [INV-025] BRIJ: Grandpa's long-wave coil. He wound it by hand in 1909. It's as big as a hatbox.
@@ -1385,7 +1423,7 @@ THINGS IN BRIJ'S POCKETS
 
   -- Look at: Nani's song --
 *[INV-031] BRIJ: My scribble of Nani's song. I can't write music, so it's dots going up and down.
-*[INV-032] BRIJ: The longest bar. Then the third, the second, the shortest, the third, and the longest again.
+ [INV-032] BRIJ: The longest bar.
  [INV-033] BRIJ: I can still hear her.
 
   -- names of things you can point at --
@@ -1423,15 +1461,15 @@ HINTS, AND WHAT BRIJ SAYS WHEN NOTHING SPECIAL HAPPENS
   -- scene: hint --
  [GEN-011] HINT (Brij or Johannes): Merida first. The telegraph office is still holding the mail nobody collected.
  [GEN-012] HINT (Brij or Johannes): The map in the bundle says twenty kilometres east of Merida. A cross by a cenote.
- [GEN-013] HINT (Brij or Johannes): Sligo. Mum's field book is at their old camp. Somebody in the pub on the quay knows where that is.
- [GEN-014] HINT (Brij or Johannes): Carrowmore, up the hill road from the pub. The field book is under the flat stone by the tent.
- [GEN-015] HINT (Brij or Johannes): The strongroom key is hidden in the study in Washington. Where they met, the field book says.
- [GEN-016] HINT (Brij or Johannes): The long-wave coil is in the strongroom at the old works in Detroit. The key fits that door.
+ [GEN-013] HINT (Brij or Johannes): Sligo. Mum's field book is at their old camp.
+ [GEN-014] HINT (Brij or Johannes): Carrowmore, up the hill road from the pub.
+ [GEN-015] HINT (Brij or Johannes): The strongroom key is hidden in the study in Washington.
+ [GEN-016] HINT (Brij or Johannes): The long-wave coil is in the strongroom at the old works in Detroit.
  [GEN-017] HINT (Brij or Johannes): Where the fourth stone is: that's in the 1911 log at the cable station in Singapore.
  [GEN-018] HINT (Brij or Johannes): Jaipur. Nani sits at the Jantar Mantar, and she has the song.
  [GEN-019] HINT (Brij or Johannes): Nani won't sing for a stranger. Take her the photograph from the workshop wall.
  [GEN-020] HINT (Brij or Johannes): New Zealand. The coil goes into the old set at the cove.
- [GEN-021] HINT (Brij or Johannes): Hollister's cable is clamped to the foot of the stone. Something heavy would lever it off.
+ [GEN-021] HINT (Brij or Johannes): Hollister's cable is clamped to the foot of the stone.
  [GEN-022] HINT (Brij or Johannes): Hum Nani's song, and find each note on the bars. The longest bar is the lowest note.
 
   -- scene: defaultAction --

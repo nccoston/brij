@@ -77,7 +77,7 @@
 },
 "WRK-019": {
 "file": "workshop.scc",
-"text": "Dad's old brass lamp. He soldered half of the set under it and I soldered the rest."
+"text": "Dad's old brass lamp."
 },
 "WRK-020": {
 "file": "workshop.scc",
@@ -341,7 +341,7 @@
 },
 "PIER-036": {
 "file": "pier.scc",
-"text": "A man with a suitcase receiver and a spool of wire. He has been here every night this week."
+"text": "A man with a suitcase receiver and a spool of wire."
 },
 "PIER-037": {
 "file": "pier.scc",
@@ -529,301 +529,325 @@
 },
 "MER-006": {
 "file": "merida.scc",
-"text": "Ramirez... Rendon... Requena..."
+"text": "Hold it, kid. That mail is spoken for."
 },
 "MER-007": {
 "file": "merida.scc",
-"text": "Abbott... Aberdeen... no."
+"text": "Mr. Hollister pays me to collect it."
 },
 "MER-008": {
 "file": "merida.scc",
-"text": "Nothing for a Mrs. Abernathy, senor."
+"text": "It's my father's mail. Come and take it."
 },
 "MER-009": {
 "file": "merida.scc",
-"text": "Buenas tardes. Telegrams and money orders at this window."
+"text": "All right! All right. It's only a job."
 },
 "MER-010": {
 "file": "merida.scc",
-"text": "I'm looking for mail held for an American engineer. He wired from here in March."
+"text": "And he never signed for anything either."
 },
 "MER-011": {
 "file": "merida.scc",
-"text": "El ingeniero. Yes. Six months of it in that pigeonhole, and nobody to sign."
+"text": "Hollister's men are watching for me. I'd better get to that cenote."
 },
 "MER-012": {
 "file": "merida.scc",
-"text": "You. I am still finding money orders in the rafters."
+"text": "Ramirez... Rendon... Requena..."
 },
 "MER-013": {
 "file": "merida.scc",
-"text": "Senor."
+"text": "Abbott... Aberdeen... no."
 },
 "MER-014": {
 "file": "merida.scc",
-"text": "He's my father. I'll sign for it."
+"text": "Nothing for a Mrs. Abernathy, senor."
 },
 "MER-015": {
 "file": "merida.scc",
-"text": "When did you last see him?"
+"text": "Buenas tardes. Telegrams and money orders at this window."
 },
 "MER-016": {
 "file": "merida.scc",
-"text": "Is there anything for a Mrs. Abernathy?"
+"text": "I'm looking for mail held for an American engineer. He wired from here in March."
 },
 "MER-017": {
 "file": "merida.scc",
-"text": "That fan is barely turning."
+"text": "El ingeniero. Yes. Six months of it in that pigeonhole, and nobody to sign."
 },
 "MER-018": {
 "file": "merida.scc",
-"text": "Thank you."
+"text": "You. I am still finding money orders in the rafters."
 },
 "MER-019": {
 "file": "merida.scc",
-"text": "I am sorry. The rule is clear."
+"text": "Senor."
 },
 "MER-020": {
 "file": "merida.scc",
-"text": "Only to him, or on a wire from his family."
+"text": "He's my father. I'll sign for it."
 },
 "MER-021": {
 "file": "merida.scc",
-"text": "It must arrive on that sounder, and I must copy it myself."
+"text": "When did you last see him?"
 },
 "MER-022": {
 "file": "merida.scc",
-"text": "In March. They sent one telegram and took the eastern road."
+"text": "Is there anything for a Mrs. Abernathy?"
 },
 "MER-023": {
 "file": "merida.scc",
-"text": "Abernathy. Abernathy. One moment, I will look."
+"text": "That fan is barely turning."
 },
 "MER-024": {
 "file": "merida.scc",
-"text": "And so it will stay. One more pull of that chain and it scatters every form in the office."
+"text": "Thank you."
 },
 "MER-025": {
 "file": "merida.scc",
-"text": "Do not touch it."
+"text": "I am sorry. The rule is clear."
 },
 "MER-026": {
 "file": "merida.scc",
-"text": "A sus ordenes."
+"text": "Only to him, or on a wire from his family."
 },
 "MER-027": {
 "file": "merida.scc",
-"text": "clerk"
+"text": "It must arrive on that sounder, and I must copy it myself."
 },
 "MER-028": {
 "file": "merida.scc",
-"text": "He wears a green eyeshade and goes by the rule book. But he has kept Dad's mail safe for six months."
+"text": "In March. They sent one telegram and took the eastern road."
 },
 "MER-029": {
 "file": "merida.scc",
-"text": "He's behind the counter. I can't reach him."
+"text": "Abernathy. Abernathy. One moment, I will look."
 },
 "MER-030": {
 "file": "merida.scc",
-"text": "I sent this telegram myself. But it does not say who you are."
+"text": "And so it will stay."
 },
 "MER-031": {
 "file": "merida.scc",
-"text": "The office does not accept gifts, senor."
+"text": "Do not touch it."
 },
 "MER-032": {
 "file": "merida.scc",
-"text": "Johannes"
+"text": "A sus ordenes."
 },
 "MER-033": {
 "file": "merida.scc",
-"text": "Ask him what his rule is first. Clerks always have one."
+"text": "clerk"
 },
 "MER-034": {
 "file": "merida.scc",
-"text": "By wire, from the family. Leave this one to me."
+"text": "He wears a green eyeshade and goes by the rule book."
 },
 "MER-035": {
 "file": "merida.scc",
-"text": "My friend. That receiver on your shelf. It hasn't spoken since the rains, has it?"
+"text": "He's behind the counter. I can't reach him."
 },
 "MER-036": {
 "file": "merida.scc",
-"text": "Since April. The valves."
+"text": "I sent this telegram myself. But it does not say who you are."
 },
 "MER-037": {
 "file": "merida.scc",
-"text": "I have a pair in my suitcase. They are yours."
+"text": "The office does not accept gifts, senor."
 },
 "MER-038": {
 "file": "merida.scc",
-"text": "If the rule can see his son standing here."
+"text": "Johannes"
 },
 "MER-039": {
 "file": "merida.scc",
-"text": "The rule says a wire from the family. It does not say how long the wire must be."
+"text": "Ask him what his rule is first. Clerks always have one."
 },
 "MER-040": {
 "file": "merida.scc",
-"text": "Sign here. Both of you."
+"text": "By wire, from the family. Leave this one to me."
 },
 "MER-041": {
 "file": "merida.scc",
-"text": "Johannes is reading the list of telegram rates."
+"text": "My friend. That receiver on your shelf. It hasn't spoken since the rains, has it?"
 },
 "MER-042": {
 "file": "merida.scc",
-"text": "street door"
+"text": "Since April. The valves."
 },
 "MER-043": {
 "file": "merida.scc",
-"text": "The street door. The eastern road starts at the end of the street."
+"text": "I have a pair in my suitcase. They are yours."
 },
 "MER-044": {
 "file": "merida.scc",
-"text": "ceiling fan"
+"text": "If the rule can see his son standing here."
 },
 "MER-045": {
 "file": "merida.scc",
-"text": "The fan is turning slowly. The chain has a second notch for a faster speed."
+"text": "The rule says a wire from the family. It does not say how long the wire must be."
 },
 "MER-046": {
 "file": "merida.scc",
-"text": "I can't reach the blades. The chain hangs lower."
+"text": "Sign here. Both of you."
 },
 "MER-047": {
 "file": "merida.scc",
-"text": "fan chain"
+"text": "Johannes is reading the list of telegram rates."
 },
 "MER-048": {
 "file": "merida.scc",
-"text": "The pull chain for the fan. Two notches. The second one has a paper tag: NO."
+"text": "street door"
 },
 "MER-049": {
 "file": "merida.scc",
-"text": "Once was enough."
+"text": "The street door. The eastern road starts at the end of the street."
 },
 "MER-050": {
 "file": "merida.scc",
-"text": "That would blow every paper in the office around. I'd rather not."
+"text": "ceiling fan"
 },
 "MER-051": {
 "file": "merida.scc",
-"text": "Second notch."
+"text": "The fan is turning slowly. The chain has a second notch for a faster speed."
 },
 "MER-052": {
 "file": "merida.scc",
-"text": "No! Senor! The forms!"
+"text": "I can't reach the blades. The chain hangs lower."
 },
 "MER-053": {
 "file": "merida.scc",
-"text": "Madre de Dios, the money orders!"
+"text": "fan chain"
 },
 "MER-054": {
 "file": "merida.scc",
-"text": "He's not looking. I can reach Dad's pigeonhole through the grille."
+"text": "The pull chain for the fan. Two notches. The second one has a paper tag: NO."
 },
 "MER-055": {
 "file": "merida.scc",
-"text": "I will be filing until Christmas!"
+"text": "Once was enough."
 },
 "MER-056": {
 "file": "merida.scc",
-"text": "clock"
+"text": "That would blow every paper in the office around. I'd rather not."
 },
 "MER-057": {
 "file": "merida.scc",
-"text": "Ten past three. It's four in the afternoon."
+"text": "Second notch."
 },
 "MER-058": {
 "file": "merida.scc",
-"text": "pigeonholes"
+"text": "No! Senor! The forms!"
 },
 "MER-059": {
 "file": "merida.scc",
-"text": "One of them is empty now."
+"text": "Madre de Dios, the money orders!"
 },
 "MER-060": {
 "file": "merida.scc",
-"text": "Held mail. One pigeonhole is stuffed full. That will be Dad's."
+"text": "He's not looking. I can reach Dad's pigeonhole through the grille."
 },
 "MER-061": {
 "file": "merida.scc",
-"text": "I can't reach them from here. The clerk is in the way."
+"text": "I will be filing until Christmas!"
 },
 "MER-062": {
 "file": "merida.scc",
-"text": "grille"
+"text": "clock"
 },
 "MER-063": {
 "file": "merida.scc",
-"text": "Brass bars. The gap is wide enough for an arm, if the clerk wasn't looking."
+"text": "Ten past three. It's four in the afternoon."
 },
 "MER-064": {
 "file": "merida.scc",
-"text": "It doesn't open from this side."
+"text": "pigeonholes"
 },
 "MER-065": {
 "file": "merida.scc",
-"text": "telegraph key"
+"text": "One of them is empty now."
 },
 "MER-066": {
 "file": "merida.scc",
-"text": "The public key and sounder, on my side of the grille. Whatever comes down the line clatters out right there."
+"text": "Held mail. One pigeonhole is stuffed full. That will be Dad's."
 },
 "MER-067": {
 "file": "merida.scc",
-"text": "And whatever's keyed on it goes round the office loop and clatters out there too."
+"text": "I can't reach them from here. The clerk is in the way."
 },
 "MER-068": {
 "file": "merida.scc",
-"text": "I've sent enough telegrams for one day."
+"text": "grille"
 },
 "MER-069": {
 "file": "merida.scc",
-"text": "Forge a wire in front of a federal clerk? I'd sooner find another way."
+"text": "Brass bars. The gap is wide enough for an arm, if the clerk wasn't looking."
 },
 "MER-070": {
 "file": "merida.scc",
-"text": "I've got nothing to send. Yet."
+"text": "It doesn't open from this side."
 },
 "MER-071": {
 "file": "merida.scc",
-"text": "He's looking straight at it. And at me. I need his back turned."
+"text": "telegraph key"
 },
 "MER-072": {
 "file": "merida.scc",
-"text": "SANTA MONICA CALIF STOP RELEASE ALL HELD MAIL TO BEARER STOP FAMILY STOP"
+"text": "The public key and sounder, on my side of the grille."
 },
 "MER-073": {
 "file": "merida.scc",
-"text": "The sounder! One moment, senor, one moment."
+"text": "And whatever's keyed on it goes round the office loop and clatters out there too."
 },
 "MER-074": {
 "file": "merida.scc",
-"text": "Santa Monica... release all... to bearer. Family."
+"text": "I've sent enough telegrams for one day."
 },
 "MER-075": {
 "file": "merida.scc",
-"text": "Most irregular."
+"text": "Forge a wire in front of a federal clerk? I'd sooner find another way."
 },
 "MER-076": {
 "file": "merida.scc",
-"text": "But it came on the sounder, and I copied it myself. Sign here."
+"text": "I've got nothing to send. Yet."
 },
 "MER-077": {
 "file": "merida.scc",
-"text": "shutters"
+"text": "He's looking straight at it. And at me. I need his back turned."
 },
 "MER-078": {
 "file": "merida.scc",
-"text": "Closed, to keep the heat out."
+"text": "SANTA MONICA CALIF STOP RELEASE ALL HELD MAIL TO BEARER STOP FAMILY STOP"
 },
 "MER-079": {
 "file": "merida.scc",
-"text": "It's a hundred degrees out there. They can stay shut."
+"text": "The sounder! One moment, senor, one moment."
 },
 "MER-080": {
+"file": "merida.scc",
+"text": "Santa Monica... release all... to bearer. Family."
+},
+"MER-081": {
+"file": "merida.scc",
+"text": "Most irregular."
+},
+"MER-082": {
+"file": "merida.scc",
+"text": "But it came on the sounder, and I copied it myself. Sign here."
+},
+"MER-083": {
+"file": "merida.scc",
+"text": "shutters"
+},
+"MER-084": {
+"file": "merida.scc",
+"text": "Closed, to keep the heat out."
+},
+"MER-085": {
+"file": "merida.scc",
+"text": "It's a hundred degrees out there. They can stay shut."
+},
+"MER-086": {
 "file": "merida.scc",
 "text": "Oficina de Telegrafos, Merida. Dad's last wire went out over that counter."
 },
@@ -861,7 +885,7 @@
 },
 "CEN-009": {
 "file": "cenote.scc",
-"text": "There are four stones, Brij. Answer the fourth one the right way, and they all go quiet."
+"text": "There are four stones, Brij."
 },
 "CEN-010": {
 "file": "cenote.scc",
@@ -973,7 +997,7 @@
 },
 "CEN-037": {
 "file": "cenote.scc",
-"text": "At Carrowmore, above Sligo. In a biscuit tin, under the flat stone at the door of our tent."
+"text": "At Carrowmore, above Sligo."
 },
 "CEN-038": {
 "file": "cenote.scc",
@@ -1053,7 +1077,7 @@
 },
 "CEN-057": {
 "file": "cenote.scc",
-"text": "His handwriting has got smaller. He does that when he's worried. Keep it, you'll need his tuning tables."
+"text": "His handwriting has got smaller. He does that when he's worried."
 },
 "CEN-058": {
 "file": "cenote.scc",
@@ -1109,7 +1133,7 @@
 },
 "CEN-071": {
 "file": "cenote.scc",
-"text": "Their field set, wired to a bar clamped to the stone. That's the transmitter I've been hearing in Santa Monica."
+"text": "Their field set, wired to a bar clamped to the stone."
 },
 "CEN-072": {
 "file": "cenote.scc",
@@ -1237,7 +1261,7 @@
 },
 "PUB-019": {
 "file": "pub.scc",
-"text": "And I'm the Queen of Connacht. Every man who comes asking is somebody's son."
+"text": "And I'm the Queen of Connacht."
 },
 "PUB-020": {
 "file": "pub.scc",
@@ -1293,7 +1317,7 @@
 },
 "PUB-033": {
 "file": "pub.scc",
-"text": "Scribbles and tide tables. I've seen the like, mind. A woman sat in that corner all January filling one."
+"text": "Scribbles and tide tables. I've seen the like, mind."
 },
 "PUB-034": {
 "file": "pub.scc",
@@ -1433,117 +1457,141 @@
 },
 "CAIRN-001": {
 "file": "cairn.scc",
-"text": "There's the biscuit tin, just where she said."
+"text": "That's the book. Hand it over, kid."
 },
 "CAIRN-002": {
 "file": "cairn.scc",
-"text": "Mum's field book. And a letter, addressed to Mr. Tan in Singapore."
+"text": "My mother wrote it. She didn't write it for Hollister."
 },
 "CAIRN-003": {
 "file": "cairn.scc",
-"text": "Singapore, Jaipur, Washington, Detroit."
+"text": "Your turn! He hits like a mule!"
 },
 "CAIRN-004": {
 "file": "cairn.scc",
-"text": "And then south, to where Mum was born."
+"text": "A mule. He's a boy in braces. Watch this."
 },
 "CAIRN-005": {
 "file": "cairn.scc",
-"text": "Your mother makes very good lists."
+"text": "We never found any book. You hear? We never found it."
 },
 "CAIRN-006": {
 "file": "cairn.scc",
-"text": "Johannes"
+"text": "Two men, for one field book. Hollister wants the fourth stone badly."
 },
 "CAIRN-007": {
 "file": "cairn.scc",
-"text": "Johannes is holding his hat on in the wind."
+"text": "There's the biscuit tin, just where she said."
 },
 "CAIRN-008": {
 "file": "cairn.scc",
-"text": "path down the hill"
+"text": "Mum's field book. And a letter, addressed to Mr. Tan in Singapore."
 },
 "CAIRN-009": {
 "file": "cairn.scc",
-"text": "The hill road, back down to the quay and Maeve's."
+"text": "Singapore, Jaipur, Washington, Detroit."
 },
 "CAIRN-010": {
 "file": "cairn.scc",
-"text": "tent"
+"text": "And then south, to where Mum was born."
 },
 "CAIRN-011": {
 "file": "cairn.scc",
-"text": "Mum and Dad's tent. Army surplus, patched with sailcloth. It has stood empty since March."
+"text": "Your mother makes very good lists."
 },
 "CAIRN-012": {
 "file": "cairn.scc",
-"text": "Two bedrolls and a kettle. I have what I came for."
+"text": "Johannes"
 },
 "CAIRN-013": {
 "file": "cairn.scc",
-"text": "Two bedrolls and a kettle. Mum said the tin is outside, under the flat stone at the door."
+"text": "Johannes is holding his hat on in the wind."
 },
 "CAIRN-014": {
 "file": "cairn.scc",
-"text": "flat stone"
+"text": "path down the hill"
 },
 "CAIRN-015": {
 "file": "cairn.scc",
-"text": "The flat stone at the tent door. The tin under it is empty now."
+"text": "The hill road, back down to the quay and Maeve's."
 },
 "CAIRN-016": {
 "file": "cairn.scc",
-"text": "A flat stone at the door of the tent. The grass round it has been cut with a knife."
+"text": "tent"
 },
 "CAIRN-017": {
 "file": "cairn.scc",
-"text": "There's nothing else under it."
+"text": "Mum and Dad's tent. Army surplus, patched with sailcloth."
 },
 "CAIRN-018": {
 "file": "cairn.scc",
-"text": "camp table"
+"text": "Two bedrolls and a kettle. I have what I came for."
 },
 "CAIRN-019": {
 "file": "cairn.scc",
-"text": "Their first field set. The battery is flat. There's a tide table with every night ticked off, up to the middle of March."
+"text": "Two bedrolls and a kettle. Mum said the tin is outside, under the flat stone at the door."
 },
 "CAIRN-020": {
 "file": "cairn.scc",
-"text": "The battery is flat, and I can't stay here every night to work it."
+"text": "flat stone"
 },
 "CAIRN-021": {
 "file": "cairn.scc",
-"text": "dolmen"
+"text": "The flat stone at the tent door. The tin under it is empty now."
 },
 "CAIRN-022": {
 "file": "cairn.scc",
-"text": "A dolmen, five thousand years old. It was built like a roof over the bell-stone."
+"text": "A flat stone at the door of the tent. The grass round it has been cut with a knife."
 },
 "CAIRN-023": {
 "file": "cairn.scc",
-"text": "It has been standing for five thousand years. I can't move it."
+"text": "There's nothing else under it."
 },
 "CAIRN-024": {
 "file": "cairn.scc",
-"text": "bell-stone"
+"text": "camp table"
 },
 "CAIRN-025": {
 "file": "cairn.scc",
-"text": "The same carving as the stone in the cenote, and the same four bronze bars."
+"text": "Their first field set. The battery is flat."
 },
 "CAIRN-026": {
 "file": "cairn.scc",
-"text": "Nobody has answered this one since March. That's why the bay is over the quay wall."
+"text": "The battery is flat, and I can't stay here every night to work it."
 },
 "CAIRN-027": {
 "file": "cairn.scc",
-"text": "Ringing it would only make things worse."
+"text": "dolmen"
 },
 "CAIRN-028": {
 "file": "cairn.scc",
-"text": "A stone answers it in Ireland."
+"text": "A dolmen, five thousand years old. It was built like a roof over the bell-stone."
 },
 "CAIRN-029": {
+"file": "cairn.scc",
+"text": "It has been standing for five thousand years. I can't move it."
+},
+"CAIRN-030": {
+"file": "cairn.scc",
+"text": "bell-stone"
+},
+"CAIRN-031": {
+"file": "cairn.scc",
+"text": "The same carving as the stone in the cenote, and the same four bronze bars."
+},
+"CAIRN-032": {
+"file": "cairn.scc",
+"text": "Nobody has answered this one since March. That's why the bay is over the quay wall."
+},
+"CAIRN-033": {
+"file": "cairn.scc",
+"text": "Ringing it would only make things worse."
+},
+"CAIRN-034": {
+"file": "cairn.scc",
+"text": "A stone answers it in Ireland."
+},
+"CAIRN-035": {
 "file": "cairn.scc",
 "text": "Their camp. The tent is still standing, and nobody is home."
 },
@@ -1645,7 +1693,7 @@
 },
 "STUDY-025": {
 "file": "study.scc",
-"text": "Letters from the Hollister Radio Corporation. He kept offering more money for Grandpa's patents."
+"text": "Letters from the Hollister Radio Corporation."
 },
 "STUDY-026": {
 "file": "study.scc",
@@ -1709,311 +1757,323 @@
 },
 "DET-002": {
 "file": "factory.scc",
-"text": "It's empty now."
+"text": "Put it back, kid. Everything in this building is Hollister property."
 },
 "DET-003": {
 "file": "factory.scc",
-"text": "Hey. Nobody goes near that door. Mr. Hollister's orders."
+"text": "My grandfather wound this coil. It was never Hollister's."
 },
 "DET-004": {
 "file": "factory.scc",
-"text": "Locked. There are scratches all round the keyhole where somebody has tried to pick it."
+"text": "Keep it! Keep the damn coil!"
 },
 "DET-005": {
 "file": "factory.scc",
-"text": "Dad hid the key in the study in Washington."
+"text": "It's empty now."
 },
 "DET-006": {
 "file": "factory.scc",
-"text": "Stamped Detroit Wireless Works, 1909. Same as the door."
+"text": "Hey. Nobody goes near that door. Mr. Hollister's orders."
 },
 "DET-007": {
 "file": "factory.scc",
-"text": "It opens. Grandpa's key still fits."
+"text": "Locked. There are scratches all round the keyhole where somebody has tried to pick it."
 },
 "DET-008": {
 "file": "factory.scc",
-"text": "And there it is on the middle shelf, under a dust sheet. The long-wave coil."
+"text": "Dad hid the key in the study in Washington."
 },
 "DET-009": {
 "file": "factory.scc",
-"text": "That's all three things. Next, New Zealand."
+"text": "Stamped Detroit Wireless Works, 1909. Same as the door."
 },
 "DET-010": {
 "file": "factory.scc",
-"text": "Works is closed to visitors. Hollister Radio property."
+"text": "It opens. Grandpa's key still fits."
 },
 "DET-011": {
 "file": "factory.scc",
-"text": "It used to be Detroit Wireless."
+"text": "And there it is on the middle shelf, under a dust sheet. The long-wave coil."
 },
 "DET-012": {
 "file": "factory.scc",
-"text": "I wound coils on this floor for the old man for twenty years."
+"text": "That's all three things. Next, New Zealand."
 },
 "DET-013": {
 "file": "factory.scc",
-"text": "Now I guard a door nobody's got the key to."
+"text": "Works is closed to visitors. Hollister Radio property."
 },
 "DET-014": {
 "file": "factory.scc",
-"text": "Somebody opened the old man's door. I didn't see a thing. I was elsewhere."
+"text": "It used to be Detroit Wireless."
 },
 "DET-015": {
 "file": "factory.scc",
-"text": "Still closed, kid."
+"text": "I wound coils on this floor for the old man for twenty years."
 },
 "DET-016": {
 "file": "factory.scc",
-"text": "The old man was my grandfather."
+"text": "Now I guard a door nobody's got the key to."
 },
 "DET-017": {
 "file": "factory.scc",
-"text": "What's in the strongroom?"
+"text": "Somebody opened the old man's door. I didn't see a thing. I was elsewhere."
 },
 "DET-018": {
 "file": "factory.scc",
-"text": "When do you get a break?"
+"text": "Still closed, kid."
 },
 "DET-019": {
 "file": "factory.scc",
-"text": "That hand truck looks overloaded."
+"text": "The old man was my grandfather."
 },
 "DET-020": {
 "file": "factory.scc",
-"text": "Take it easy."
+"text": "What's in the strongroom?"
 },
 "DET-021": {
 "file": "factory.scc",
-"text": "Then you've got his chin. But nobody goes near that door."
+"text": "When do you get a break?"
 },
 "DET-022": {
 "file": "factory.scc",
-"text": "I like you, kid. I like my pension more."
+"text": "That hand truck looks overloaded."
 },
 "DET-023": {
 "file": "factory.scc",
-"text": "The old man's long-wave gear. Mr. Hollister's had three locksmiths at it."
+"text": "Take it easy."
 },
 "DET-024": {
 "file": "factory.scc",
-"text": "The old man built that door himself. They couldn't open it."
+"text": "Then you've got his chin. But nobody goes near that door."
 },
 "DET-025": {
 "file": "factory.scc",
-"text": "When the lunch whistle blows, I go to lunch. Union rule."
+"text": "I like you, kid. I like my pension more."
 },
 "DET-026": {
 "file": "factory.scc",
-"text": "But it don't blow till noon."
+"text": "The old man's long-wave gear. Mr. Hollister's had three locksmiths at it."
 },
 "DET-027": {
 "file": "factory.scc",
-"text": "Don't lean on it. Brake's shot. One shove and it's through the far wall."
+"text": "The old man built that door himself. They couldn't open it."
 },
 "DET-028": {
 "file": "factory.scc",
-"text": "You too, kid."
+"text": "When the lunch whistle blows, I go to lunch. Union rule."
 },
 "DET-029": {
 "file": "factory.scc",
-"text": "foreman"
+"text": "But it don't blow till noon."
 },
 "DET-030": {
 "file": "factory.scc",
-"text": "The foreman. He looks like he has worked here all his life."
+"text": "Don't lean on it. Brake's shot. One shove and it's through the far wall."
 },
 "DET-031": {
 "file": "factory.scc",
-"text": "He's twice my size. I need a better idea."
+"text": "You too, kid."
 },
 "DET-032": {
 "file": "factory.scc",
-"text": "Put that away. If I don't see it, I don't have to tell nobody about it."
+"text": "foreman"
 },
 "DET-033": {
 "file": "factory.scc",
-"text": "Can't take nothing from visitors. Company rule."
+"text": "The foreman. He looks like he has worked here all his life."
 },
 "DET-034": {
 "file": "factory.scc",
-"text": "Johannes"
+"text": "He's twice my size. I need a better idea."
 },
 "DET-035": {
 "file": "factory.scc",
-"text": "Go and talk to him first. I want to hear how he talks."
+"text": "Put that away. If I don't see it, I don't have to tell nobody about it."
 },
 "DET-036": {
 "file": "factory.scc",
-"text": "He loves his pension. I know who frightens a man like that."
+"text": "Can't take nothing from visitors. Company rule."
 },
 "DET-037": {
 "file": "factory.scc",
-"text": "Good morning! Hartford Mutual. The fire policy on this building runs out at noon."
+"text": "Johannes"
 },
 "DET-038": {
 "file": "factory.scc",
-"text": "Unless I see the extinguisher certificates. All of them."
+"text": "Go and talk to him first. I want to hear how he talks."
 },
 "DET-039": {
 "file": "factory.scc",
-"text": "Aw, for the love of... They're in the yard office."
+"text": "He loves his pension. I know who frightens a man like that."
 },
 "DET-040": {
 "file": "factory.scc",
-"text": "Don't touch nothing."
+"text": "Good morning! Hartford Mutual. The fire policy on this building runs out at noon."
 },
 "DET-041": {
 "file": "factory.scc",
-"text": "Johannes has found a clipboard somewhere."
+"text": "Unless I see the extinguisher certificates. All of them."
 },
 "DET-042": {
 "file": "factory.scc",
-"text": "freight door"
+"text": "Aw, for the love of... They're in the yard office."
 },
 "DET-043": {
 "file": "factory.scc",
-"text": "The freight door, out to the yard."
+"text": "Don't touch nothing."
 },
 "DET-044": {
 "file": "factory.scc",
-"text": "winding bench"
+"text": "Johannes has found a clipboard somewhere."
 },
 "DET-045": {
 "file": "factory.scc",
-"text": "Coil winders. Grandpa stood me on a crate at this bench when I was five and let me turn the handle."
+"text": "freight door"
 },
 "DET-046": {
 "file": "factory.scc",
-"text": "No wire on the spindles. Nobody's wound a coil here in years."
+"text": "The freight door, out to the yard."
 },
 "DET-047": {
 "file": "factory.scc",
-"text": "radio"
+"text": "winding bench"
 },
 "DET-048": {
 "file": "factory.scc",
-"text": "A Hollister Model 6. It's cheap and loud, and it can't pick up long wave at all."
+"text": "Coil winders."
 },
 "DET-049": {
 "file": "factory.scc",
-"text": "'...Charles Hollister, speaking to you from Detroit...'"
+"text": "No wire on the spindles. Nobody's wound a coil here in years."
 },
 "DET-050": {
 "file": "factory.scc",
-"text": "'Soon, friends, one station will speak to every home on Earth at the same instant.'"
+"text": "radio"
 },
 "DET-051": {
 "file": "factory.scc",
-"text": "'All it wants is the right transmitter. And we have found four.'"
+"text": "A Hollister Model 6. It's cheap and loud, and it can't pick up long wave at all."
 },
 "DET-052": {
 "file": "factory.scc",
-"text": "He thinks they're his."
+"text": "'...Charles Hollister, speaking to you from Detroit...'"
 },
 "DET-053": {
 "file": "factory.scc",
-"text": "whistle cord"
+"text": "'Soon, friends, one station will speak to every home on Earth at the same instant.'"
 },
 "DET-054": {
 "file": "factory.scc",
-"text": "The cord for the steam whistle. It blows at noon for lunch and at five to go home."
+"text": "'All it wants is the right transmitter. And we have found four.'"
 },
 "DET-055": {
 "file": "factory.scc",
-"text": "I shouldn't blow it twice."
+"text": "He thinks they're his."
 },
 "DET-056": {
 "file": "factory.scc",
-"text": "I could blow the lunch whistle early. But that's not how I said I'd do this."
+"text": "whistle cord"
 },
 "DET-057": {
 "file": "factory.scc",
-"text": "Lunch time."
+"text": "The cord for the steam whistle. It blows at noon for lunch and at five to go home."
 },
 "DET-058": {
 "file": "factory.scc",
-"text": "That's lunch."
+"text": "I shouldn't blow it twice."
 },
 "DET-059": {
 "file": "factory.scc",
-"text": "Clock's slow again. Whistle's the whistle. Don't touch nothing, kid."
+"text": "I could blow the lunch whistle early. But that's not how I said I'd do this."
 },
 "DET-060": {
 "file": "factory.scc",
-"text": "time clock"
+"text": "Lunch time."
 },
 "DET-061": {
 "file": "factory.scc",
-"text": "Eleven-forty. One card in the rack. Twenty minutes to the lunch whistle."
+"text": "That's lunch."
 },
 "DET-062": {
 "file": "factory.scc",
-"text": "I don't work here."
+"text": "Clock's slow again. Whistle's the whistle. Don't touch nothing, kid."
 },
 "DET-063": {
 "file": "factory.scc",
-"text": "strongroom"
+"text": "time clock"
 },
 "DET-064": {
 "file": "factory.scc",
-"text": "Grandpa's strongroom. He built the door himself, and it's had three locksmiths at it."
+"text": "Eleven-forty. One card in the rack. Twenty minutes to the lunch whistle."
 },
 "DET-065": {
 "file": "factory.scc",
-"text": "That won't open Grandpa's door."
+"text": "I don't work here."
 },
 "DET-066": {
 "file": "factory.scc",
-"text": "I can't force it. Three locksmiths have tried."
+"text": "strongroom"
 },
 "DET-067": {
 "file": "factory.scc",
-"text": "hand truck"
+"text": "Grandpa's strongroom. He built the door himself, and it's had three locksmiths at it."
 },
 "DET-068": {
 "file": "factory.scc",
-"text": "A hand truck stacked with crates of Model 6 chassis, pointed down the slope of the floor."
+"text": "That won't open Grandpa's door."
 },
 "DET-069": {
 "file": "factory.scc",
-"text": "It's done its work."
+"text": "I can't force it. Three locksmiths have tried."
 },
 "DET-070": {
 "file": "factory.scc",
-"text": "It's heavy, and the brake is broken. I'd better leave it alone."
+"text": "hand truck"
 },
 "DET-071": {
 "file": "factory.scc",
-"text": "One shove."
+"text": "A hand truck stacked with crates of Model 6 chassis."
 },
 "DET-072": {
 "file": "factory.scc",
-"text": "The truck! I told 'em! I TOLD 'em about that brake!"
+"text": "It's done its work."
 },
 "DET-073": {
 "file": "factory.scc",
-"text": "That's forty chassis in the yard! Don't touch nothing!"
+"text": "It's heavy, and the brake is broken. I'd better leave it alone."
 },
 "DET-074": {
 "file": "factory.scc",
-"text": "It's too heavy to pull."
+"text": "One shove."
 },
 "DET-075": {
 "file": "factory.scc",
-"text": "crates"
+"text": "The truck! I told 'em! I TOLD 'em about that brake!"
 },
 "DET-076": {
 "file": "factory.scc",
-"text": "Crates of radios. The label says HOLLISTER RADIO, ONE VOICE IN EVERY HOME."
+"text": "That's forty chassis in the yard! Don't touch nothing!"
 },
 "DET-077": {
 "file": "factory.scc",
-"text": "I've mended enough Model 6s to know I don't want one."
+"text": "It's too heavy to pull."
 },
 "DET-078": {
 "file": "factory.scc",
-"text": "Grandpa's works. They've painted HOLLISTER over the name on the wall, and you can still read it underneath."
+"text": "crates"
+},
+"DET-079": {
+"file": "factory.scc",
+"text": "Crates of radios. The label says HOLLISTER RADIO, ONE VOICE IN EVERY HOME."
+},
+"DET-080": {
+"file": "factory.scc",
+"text": "I've mended enough Model 6s to know I don't want one."
+},
+"DET-081": {
+"file": "factory.scc",
+"text": "Grandpa's works. They've painted HOLLISTER over the name on the wall."
 },
 "SING-001": {
 "file": "cable.scc",
@@ -2033,7 +2093,7 @@
 },
 "SING-005": {
 "file": "cable.scc",
-"text": "A man from an American radio firm looked at the logs this spring. I left him alone for four minutes."
+"text": "A man from an American radio firm looked at the logs this spring."
 },
 "SING-006": {
 "file": "cable.scc",
@@ -2085,7 +2145,7 @@
 },
 "SING-018": {
 "file": "cable.scc",
-"text": "Your mother wrote down where it came from. Your father wrote down your mother's name."
+"text": "Your mother wrote down where it came from."
 },
 "SING-019": {
 "file": "cable.scc",
@@ -2109,7 +2169,7 @@
 },
 "SING-024": {
 "file": "cable.scc",
-"text": "The waterfront, 1911. I was standing just out of the picture, holding your grandmother's parasol."
+"text": "The waterfront, 1911."
 },
 "SING-025": {
 "file": "cable.scc",
@@ -2165,7 +2225,7 @@
 },
 "SING-038": {
 "file": "cable.scc",
-"text": "Forty-one seventeen south, one seventy-four forty-nine east. The rubbing shows it clearly."
+"text": "Forty-one seventeen south, one seventy-four forty-nine east."
 },
 "SING-039": {
 "file": "cable.scc",
@@ -2181,7 +2241,7 @@
 },
 "SING-042": {
 "file": "cable.scc",
-"text": "The page I want is gone. But the page underneath has dents in it. I need something to rub over them."
+"text": "The page I want is gone. But the page underneath has dents in it."
 },
 "SING-043": {
 "file": "cable.scc",
@@ -2229,7 +2289,7 @@
 },
 "SING-054": {
 "file": "cable.scc",
-"text": "Forty years of station logs. Every message that ever crossed the Bay of Bengal, by date."
+"text": "Forty years of station logs."
 },
 "SING-055": {
 "file": "cable.scc",
@@ -2253,15 +2313,15 @@
 },
 "SING-060": {
 "file": "cable.scc",
-"text": "Every telegraph cable in the eastern seas. Somebody has pencilled four small bells on it, years ago."
+"text": "Every telegraph cable in the eastern seas."
 },
 "SING-061": {
 "file": "cable.scc",
-"text": "One off Yucatan. One off Ireland. One right here. And one where the paper runs out, far to the south."
+"text": "One off Yucatan. One off Ireland. One right here."
 },
 "SING-062": {
 "file": "cable.scc",
-"text": "The needle has stopped. Twenty-five years it has swung, and now it has stopped."
+"text": "The needle has stopped."
 },
 "SING-063": {
 "file": "cable.scc",
@@ -2269,7 +2329,7 @@
 },
 "SING-064": {
 "file": "cable.scc",
-"text": "The cable station. Twenty-five years ago two night clerks sat at that desk and heard the sea ring."
+"text": "The cable station."
 },
 "JAI-001": {
 "file": "jantar.scc",
@@ -2449,7 +2509,7 @@
 },
 "JAI-045": {
 "file": "jantar.scc",
-"text": "Nani's harmonium, on the bench beside her. The bellows are patched with a sari border."
+"text": "Nani's harmonium, on the bench beside her."
 },
 "JAI-046": {
 "file": "jantar.scc",
@@ -2469,7 +2529,7 @@
 },
 "JAI-050": {
 "file": "jantar.scc",
-"text": "The Jantar Mantar. An observatory, two hundred years old. Nani comes here most afternoons."
+"text": "The Jantar Mantar. An observatory, two hundred years old."
 },
 "COVE-001": {
 "file": "cove.scc",
@@ -2513,7 +2573,7 @@
 },
 "COVE-011": {
 "file": "cove.scc",
-"text": "A coastwatcher's long-wave set, left under the porch. Sound enough, but there's no coil in it."
+"text": "A coastwatcher's long-wave set, left under the porch."
 },
 "COVE-012": {
 "file": "cove.scc",
@@ -2585,7 +2645,7 @@
 },
 "COVE-029": {
 "file": "cove.scc",
-"text": "Forty-one seventeen south. Mum was born twenty miles up this coast and never knew this was here."
+"text": "Forty-one seventeen south."
 },
 "CAVE-001": {
 "file": "cave.scc",
@@ -2709,7 +2769,7 @@
 },
 "CAVE-031": {
 "file": "cave.scc",
-"text": "Reports. You've got headphones round your neck and a stone that's rung every night for five thousand years."
+"text": "Reports. You've got headphones round your neck."
 },
 "CAVE-032": {
 "file": "cave.scc",
@@ -2761,187 +2821,223 @@
 },
 "CAVE-044": {
 "file": "cave.scc",
-"text": "Stay away from the water, Mr. Hollister."
+"text": "Engineer! Get in here and earn your money!"
 },
 "CAVE-045": {
 "file": "cave.scc",
-"text": "I can't swim in these shoes!"
+"text": "I only run the generator, Mr. Hollister."
 },
 "CAVE-046": {
 "file": "cave.scc",
-"text": "Get me out! Pull the plug on the whole damn thing and get me OUT!"
+"text": "Today you throw boys out of caves."
 },
 "CAVE-047": {
 "file": "cave.scc",
-"text": "I can't pull him anywhere."
+"text": "I quit. I'm an engineer. I quit!"
 },
 "CAVE-048": {
 "file": "cave.scc",
-"text": "I don't want your souvenirs. I own the factory they came from."
+"text": "Do I have to do everything myself?"
 },
 "CAVE-049": {
 "file": "cave.scc",
-"text": "Johannes"
+"text": "I boxed for Yale, son."
 },
 "CAVE-050": {
 "file": "cave.scc",
-"text": "Keep him talking. I am going back to the set."
+"text": "Stay away from the water, Mr. Hollister."
 },
 "CAVE-051": {
 "file": "cave.scc",
-"text": "Tell me about your transmitter, Mr. Hollister."
+"text": "I can't swim in these shoes!"
 },
 "CAVE-052": {
 "file": "cave.scc",
-"text": "Fifty thousand watts, the finest rig ever to leave Detroit. It cost me..."
+"text": "Get me out! Pull the plug on the whole damn thing and get me OUT!"
 },
 "CAVE-053": {
 "file": "cave.scc",
-"text": "What in blazes? The meters! Who's on my signal?"
+"text": "I can't pull him anywhere."
 },
 "CAVE-054": {
 "file": "cave.scc",
-"text": "It's melted. Fifty thousand dollars, and it has MELTED."
+"text": "I don't want your souvenirs. I own the factory they came from."
 },
 "CAVE-055": {
 "file": "cave.scc",
-"text": "Get the truck. Get the truck!"
+"text": "Johannes"
 },
 "CAVE-056": {
 "file": "cave.scc",
-"text": "I turned your grandfather's coil all the way up."
+"text": "Keep him talking. I am going back to the set."
 },
 "CAVE-057": {
 "file": "cave.scc",
-"text": "Johannes keeps looking at the lead that runs back to the set."
+"text": "Tell me about your transmitter, Mr. Hollister."
 },
 "CAVE-058": {
 "file": "cave.scc",
-"text": "cave mouth"
+"text": "Fifty thousand watts, the finest rig ever to leave Detroit. It cost me..."
 },
 "CAVE-059": {
 "file": "cave.scc",
-"text": "The way out to the cove."
+"text": "What in blazes? The meters! Who's on my signal?"
 },
 "CAVE-060": {
 "file": "cave.scc",
-"text": "fourth stone"
+"text": "It's melted. Fifty thousand dollars, and it has MELTED."
 },
 "CAVE-061": {
 "file": "cave.scc",
-"text": "The fourth stone. It's bigger than the others."
+"text": "Get the truck. Get the truck!"
 },
 "CAVE-062": {
 "file": "cave.scc",
-"text": "Four bronze bars, the longest on the left. The longest rings lowest."
+"text": "I turned your grandfather's coil all the way up."
 },
 "CAVE-063": {
 "file": "cave.scc",
-"text": "The bars are what ring."
+"text": "Johannes keeps looking at the lead that runs back to the set."
 },
 "CAVE-064": {
 "file": "cave.scc",
-"text": "first bar"
+"text": "cave mouth"
 },
 "CAVE-065": {
 "file": "cave.scc",
-"text": "The longest bar. It'll ring the lowest of the four."
+"text": "The way out to the cove."
 },
 "CAVE-066": {
 "file": "cave.scc",
-"text": "second bar"
+"text": "fourth stone"
 },
 "CAVE-067": {
 "file": "cave.scc",
-"text": "The second bar, a hand shorter than the first. One step up."
+"text": "The fourth stone. It's bigger than the others."
 },
 "CAVE-068": {
 "file": "cave.scc",
-"text": "third bar"
+"text": "Four bronze bars, the longest on the left. The longest rings lowest."
 },
 "CAVE-069": {
 "file": "cave.scc",
-"text": "The third bar. Shorter again."
+"text": "The bars are what ring."
 },
 "CAVE-070": {
 "file": "cave.scc",
-"text": "fourth bar"
+"text": "first bar"
 },
 "CAVE-071": {
 "file": "cave.scc",
-"text": "The shortest bar. The highest note this stone has."
+"text": "The longest bar. It'll ring the lowest of the four."
 },
 "CAVE-072": {
 "file": "cave.scc",
-"text": "clamp"
+"text": "second bar"
 },
 "CAVE-073": {
 "file": "cave.scc",
-"text": "Hollister's cable. It isn't touching the stone any more."
+"text": "The second bar, a hand shorter than the first. One step up."
 },
 "CAVE-074": {
 "file": "cave.scc",
-"text": "Hollister's cable, screwed to the foot of the stone with a brass clamp."
+"text": "third bar"
 },
 "CAVE-075": {
 "file": "cave.scc",
-"text": "It's off. That's all I wanted."
+"text": "The third bar. Shorter again."
 },
 "CAVE-076": {
 "file": "cave.scc",
-"text": "It's screwed down tight. I can't shift it with my fingers. I need a lever."
+"text": "fourth bar"
 },
 "CAVE-077": {
 "file": "cave.scc",
-"text": "It's already off."
+"text": "The shortest bar. The highest note this stone has."
 },
 "CAVE-078": {
 "file": "cave.scc",
-"text": "That won't shift it. I need something heavy to lever with."
+"text": "clamp"
 },
 "CAVE-079": {
 "file": "cave.scc",
-"text": "Touch that cable and you'll answer to me, son."
+"text": "Hollister's cable. It isn't touching the stone any more."
 },
 "CAVE-080": {
 "file": "cave.scc",
-"text": "Grandpa's key. Heavy brass. It makes a good lever."
+"text": "Hollister's cable, screwed to the foot of the stone with a brass clamp."
 },
 "CAVE-081": {
 "file": "cave.scc",
-"text": "It's off! And the howl has stopped."
+"text": "It's off. That's all I wanted."
 },
 "CAVE-082": {
 "file": "cave.scc",
-"text": "Now the whole song, from the top."
+"text": "It's screwed down tight. I can't shift it with my fingers. I need a lever."
 },
 "CAVE-083": {
 "file": "cave.scc",
-"text": "It's off. Whatever he meant to send down that cable, he can't now."
+"text": "It's already off."
 },
 "CAVE-084": {
 "file": "cave.scc",
-"text": "tunnel"
+"text": "That won't shift it. I need something heavy to lever with."
 },
 "CAVE-085": {
 "file": "cave.scc",
-"text": "Cables and bootprints. A long way off, somebody is shouting at a truck."
+"text": "Touch that cable and you'll answer to me, son."
 },
 "CAVE-086": {
 "file": "cave.scc",
-"text": "Hollister's cables run off down there to a generator truck. I can hear it idling."
+"text": "Grandpa's key. Heavy brass. It makes a good lever."
 },
 "CAVE-087": {
 "file": "cave.scc",
-"text": "That only goes to Hollister's generator."
+"text": "It's off! And the howl has stopped."
 },
 "CAVE-088": {
 "file": "cave.scc",
-"text": "And one more, far to the south."
+"text": "Now the whole song, from the top."
 },
 "CAVE-089": {
 "file": "cave.scc",
+"text": "It's off. Whatever he meant to send down that cable, he can't now."
+},
+"CAVE-090": {
+"file": "cave.scc",
+"text": "tunnel"
+},
+"CAVE-091": {
+"file": "cave.scc",
+"text": "Cables and bootprints. A long way off, somebody is shouting at a truck."
+},
+"CAVE-092": {
+"file": "cave.scc",
+"text": "Hollister's cables run off down there to a generator truck. I can hear it idling."
+},
+"CAVE-093": {
+"file": "cave.scc",
+"text": "That only goes to Hollister's generator."
+},
+"CAVE-094": {
+"file": "cave.scc",
+"text": "And one more, far to the south."
+},
+"CAVE-095": {
+"file": "cave.scc",
 "text": "When nobody answers them, the sea rises."
+},
+"FIGHT-001": {
+"file": "fight.scc",
+"text": "Stay down, kid."
+},
+"FIGHT-002": {
+"file": "fight.scc",
+"text": "You don't learn, do you?"
+},
+"FIGHT-003": {
+"file": "fight.scc",
+"text": "No."
 },
 "PARTY-001": {
 "file": "party.scc",
@@ -3033,7 +3129,7 @@
 },
 "INV-012": {
 "file": "inventory.scc",
-"text": "And a telegraph form with a pencil map on the back. Twenty kilometres east. A cross by a cenote."
+"text": "And a telegraph form with a pencil map on the back."
 },
 "INV-013": {
 "file": "inventory.scc",
@@ -3057,7 +3153,7 @@
 },
 "INV-018": {
 "file": "inventory.scc",
-"text": "Mum's handwriting. 'Dear Mr. Tan. This is our Brij. Please show him the night of the fourteenth.'"
+"text": "Mum's handwriting. 'Dear Mr. Tan. This is our Brij."
 },
 "INV-019": {
 "file": "inventory.scc",
@@ -3077,7 +3173,7 @@
 },
 "INV-023": {
 "file": "inventory.scc",
-"text": "Brass, heavy, stamped DETROIT WIRELESS WORKS 1909. The tag says 'For whoever remembers.'"
+"text": "Brass, heavy, stamped DETROIT WIRELESS WORKS 1909."
 },
 "INV-024": {
 "file": "inventory.scc",
@@ -3113,7 +3209,7 @@
 },
 "INV-032": {
 "file": "inventory.scc",
-"text": "The longest bar. Then the third, the second, the shortest, the third, and the longest again."
+"text": "The longest bar."
 },
 "INV-033": {
 "file": "inventory.scc",
@@ -3173,19 +3269,19 @@
 },
 "GEN-013": {
 "file": "common.scc",
-"text": "Sligo. Mum's field book is at their old camp. Somebody in the pub on the quay knows where that is."
+"text": "Sligo. Mum's field book is at their old camp."
 },
 "GEN-014": {
 "file": "common.scc",
-"text": "Carrowmore, up the hill road from the pub. The field book is under the flat stone by the tent."
+"text": "Carrowmore, up the hill road from the pub."
 },
 "GEN-015": {
 "file": "common.scc",
-"text": "The strongroom key is hidden in the study in Washington. Where they met, the field book says."
+"text": "The strongroom key is hidden in the study in Washington."
 },
 "GEN-016": {
 "file": "common.scc",
-"text": "The long-wave coil is in the strongroom at the old works in Detroit. The key fits that door."
+"text": "The long-wave coil is in the strongroom at the old works in Detroit."
 },
 "GEN-017": {
 "file": "common.scc",
@@ -3205,7 +3301,7 @@
 },
 "GEN-021": {
 "file": "common.scc",
-"text": "Hollister's cable is clamped to the foot of the stone. Something heavy would lever it off."
+"text": "Hollister's cable is clamped to the foot of the stone."
 },
 "GEN-022": {
 "file": "common.scc",

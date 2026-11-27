@@ -13,6 +13,7 @@ room Party {
     zplane = { "graphics/rooms/party_mask1.bmp" };
     boxd = "graphics/rooms/party.box";
     trans = 0;
+#include "graphics/rooms/party_cycles.sch"
 
     // One dancer: how high off the deck, and (if dir is 0 or more) which way to
     // face. Directions: 0 west, 1 east, 2 south. Facing west mirrors the dance.
@@ -59,8 +60,12 @@ room Party {
                 egoSay("Mum. I can hold the tune. Listen.");
                 waitForMessage();
                 ResRoom::playAmbience(0);
+                animateActor(VAR_EGO, FACE_SOUTH);
+                ResRoom::pose(VAR_EGO, BRIJ_SING);
                 ResRoom::singSong(VOICE_BRIJ);
                 do breakScript() while(isScriptRunning(ResRoom::singSong));
+                ResRoom::pose(VAR_EGO, 0);
+                animateActor(VAR_EGO, FACE_WEST);
                 actorSay(mum, "That's it. That's my mother's song.");
                 waitForMessage();
                 actorSay(dad, "Then there's only one thing to do.");
