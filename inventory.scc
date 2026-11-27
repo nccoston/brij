@@ -251,7 +251,7 @@ room Inventory {
     }
 
     object song {
-        name = "song sheet";
+        name = "Nani's song";
         states = {
             { 0, 0, "graphics/inventory/song.bmp" }
         };
@@ -259,9 +259,16 @@ room Inventory {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Nani's handwriting. Sa, Ga, Re, Pa, Ga, Sa.");
+            egoSay("My scribble of Nani's song. I can't write music, so it's dots going up and down.");
             waitForMessage();
-            egoSay("Sa is home, she said. Re is one step up, Ga is the next, and Pa is as far as the song goes.");
+            if(gSongMisses >= 4) {
+                // the song has gone wrong often enough: say it in bars
+                egoSay("The longest bar. Then the third, the second, the shortest, the third, and the longest again.");
+                return;
+            }
+            egoSay("I can still hear her.");
+            waitForMessage();
+            ResRoom::singSong(VOICE_NANI);
             return;
         case Preposition:
             if(vrb == Give)

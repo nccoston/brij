@@ -110,6 +110,18 @@ int gTest, gPick;
 // closing scenes (see cave.scc, and finaleShot in the rooms it visits).
 int gFinale;
 
+// How many times the song has gone wrong at the fourth stone. After a few,
+// Brij's scribble of the song says which bars to strike.
+int gSongMisses;
+
+// Where the last scene has got to (see strike in cave.scc): 0 the first two
+// notes, 1 the first four, 2 Hollister's transmitter is howling, 3 all six.
+int gClimax;
+
+// Who sings (see ResRoom::singSong).
+#define VOICE_NANI 0
+#define VOICE_BRIJ 1
+
 // The opening: 0 normally, 1 to 4 while the four stones are shown ringing
 // before the game starts (see introShot in the rooms it visits).
 int gIntro;
@@ -177,6 +189,14 @@ room ResRoom {
     sound bellGaSnd;
     sound bellPaSnd;
     sound songSnd;
+    sound naniSaSnd;
+    sound naniReSnd;
+    sound naniGaSnd;
+    sound naniPaSnd;
+    sound brijSaSnd;
+    sound brijReSnd;
+    sound brijGaSnd;
+    sound brijPaSnd;
 
     script playMusic(int snd);
     script playAmbience(int snd);
@@ -184,6 +204,8 @@ room ResRoom {
     script blackOut();
     script hint(int who);
     script fieldBook();
+    script singNote(int who, int n);
+    script singSong(int who);
     script captionAt(int y);
     script overhead();
     script enterPlace();

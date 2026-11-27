@@ -61,7 +61,6 @@ room Factory {
         gotCoil = 1;
         startSound(ResRoom::pickupSnd);
         pickupObject(Inventory::coil, Inventory);
-        setObjectOwner(Inventory::key, 0);
         if(gotSong && gotBearing)
             egoSay("That's all three things. Next, New Zealand.");
     }

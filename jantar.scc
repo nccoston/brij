@@ -21,10 +21,15 @@ room Jantar {
 
     bit beenHere, metNani;
 
+    // Nani sings the song. It has never been written down; the player has to
+    // remember how it goes (Brij can hum it again from his pocket).
     local script sing() {
-        startSound(ResRoom::songSnd);
-        actorSay(nani, "Sa... Ga... Re... Pa... Ga... Sa.");
-        delay(270);
+        ResRoom::playMusic(0);
+        delay(20);
+        actorSay(nani, "Aa... aa... aa... aa... aa... aa.");
+        ResRoom::singSong(VOICE_NANI);
+        do breakScript() while(isScriptRunning(ResRoom::singSong));
+        ResRoom::playMusic(ResRoom::jaipurMusic);
     }
 
     local script givePhoto() {
@@ -56,7 +61,7 @@ room Jantar {
                 waitForMessage();
                 actorSay(nani, "Six notes. It starts at home, and it comes back home.");
                 waitForMessage();
-                actorSay(nani, "I have written it down for you, because you are your mother's child.");
+                actorSay(nani, "It has never been written down. Keep it in your head, and hum it when you need it.");
                 waitForMessage();
             } override {
                 if(VAR_OVERRIDE) {
@@ -73,7 +78,7 @@ room Jantar {
         if(gotCoil && gotBearing)
             egoSay("That's all three things. Next, New Zealand.");
         else
-            egoSay("Sa, Ga, Re, Pa, Ga, Sa. Six notes.");
+            egoSay("Six notes. I'll hum it all the way to New Zealand.");
     }
 
     local script talkToNani() {

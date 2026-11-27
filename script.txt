@@ -1,13 +1,13 @@
 BRIJ AND THE LONG WAVE: every line of text in the game
 
-683 lines, about 6409 words.
+704 lines, about 6632 words.
 
 HOW TO EDIT
   Change the words after the speaker's name. Leave the [ID] at the start of the line alone.
   One line of this file is one line of speech; don't split a line in two.
   To cut a line, replace its words with CUT. To ask for something bigger, write a note
   on a new line starting with ##.
-  A * before the ID marks a 'this, that, and the other' sentence (5 of them).
+  A * before the ID marks a 'this, that, and the other' sentence (6 of them).
   Plain letters only: no accents, no curly quotes, no percent signs.
 
 
@@ -127,10 +127,10 @@ THE PIER, Santa Monica
  [PIER-006] JOHANNES: One thing first. Do you want company?
  [PIER-007] BRIJ (choice): Come with me, Johannes.
  [PIER-008] BRIJ (choice): I'll go alone, and use my head.
- [PIER-009] BRIJ (choice): I'll go alone. And I'm done asking nicely.
+ [PIER-009] BRIJ (choice): I'll go alone, and use my fists.
  [PIER-010] JOHANNES: I hoped you would ask. I'll bring the suitcase.
  [PIER-011] JOHANNES: Your father would say the same. I'll keep listening here.
- [PIER-012] JOHANNES: Then be careful who you lean on. I'll keep listening here.
+ [PIER-012] JOHANNES: Then mind who you hit. I'll keep listening here.
 
   -- scene: talkToJohannes --
  [PIER-013] BRIJ: That's our knock. Only Mum and Dad know that knock.
@@ -1031,7 +1031,7 @@ JAIPUR: the Jantar Mantar
 ==============================================================================
 
   -- scene: sing --
- [JAI-001] NANI: Sa... Ga... Re... Pa... Ga... Sa.
+ [JAI-001] NANI: Aa... aa... aa... aa... aa... aa.
 
   -- scene: givePhoto --
  [JAI-002] NANI: I took this.
@@ -1044,9 +1044,9 @@ JAIPUR: the Jantar Mantar
  [JAI-009] NANI: That girl could not hold a tune in a bucket.
  [JAI-010] NANI: My grandmother called it the answer. When the sea asks, you answer.
  [JAI-011] NANI: Six notes. It starts at home, and it comes back home.
- [JAI-012] NANI: I have written it down for you, because you are your mother's child.
+ [JAI-012] NANI: It has never been written down. Keep it in your head, and hum it when you need it.
  [JAI-013] BRIJ: That's all three things. Next, New Zealand.
- [JAI-014] BRIJ: Sa, Ga, Re, Pa, Ga, Sa. Six notes.
+ [JAI-014] BRIJ: Six notes. I'll hum it all the way to New Zealand.
 
   -- scene: talkToNani --
  [JAI-015] BRIJ: Namaste. Nani?
@@ -1189,108 +1189,136 @@ NEW ZEALAND: the sea cave
  [CAVE-005] JOHANNES: Nothing. I have not heard nothing since May. It is beautiful.
  [CAVE-006] BRIJ: They'll be hearing that everywhere.
 
+  -- scene: roundDone --
+ [CAVE-007] BRIJ: It answered! And the water has dropped a little.
+ [CAVE-008] BRIJ: It wants more of the song. From the top, and further this time.
+ [CAVE-009] BRIJ: Four notes, and it gave four back.
+ [CAVE-010] BRIJ: Something clicked on the end of Hollister's cable. Good thing I took that clamp off.
+ [CAVE-011] BRIJ: Now the whole song.
+ [CAVE-012] BRIJ: That howl! Hollister's men have switched on a transmitter from the truck.
+ [CAVE-013] BRIJ: I can't hear the bars. And the water is coming back up.
+ [CAVE-014] JOHANNES: His cable, Brij! It is clamped to the stone!
+
   -- scene: strike --
- [CAVE-007] BRIJ: He has the gain turned all the way up. One note should do it.
- [CAVE-008] HOLLISTER: AAAGH!
- [CAVE-009] HOLLISTER: My ears! Turn it off! Get me out of this hole!
- [CAVE-010] BRIJ: That's what it sounds like, Mr. Hollister.
- [CAVE-011] HOLLISTER: Hands off the stone, son. One word from me and it's switched on.
- [CAVE-012] BRIJ: No. That's not how she sang it. From the top.
- [CAVE-013] BRIJ: The song starts at home. Sa. The longest bar.
+ [CAVE-015] BRIJ: He has the gain turned all the way up. One note should do it.
+ [CAVE-016] HOLLISTER: AAAGH!
+ [CAVE-017] HOLLISTER: My ears! Turn it off! Get me out of this hole!
+ [CAVE-018] BRIJ: That's what it sounds like, Mr. Hollister.
+ [CAVE-019] HOLLISTER: Hands off the stone, son. One word from me and it's switched on.
+ [CAVE-020] BRIJ: I can't hear the bars over that howl. His cable is still clamped to the stone.
+ [CAVE-021] BRIJ: No. That's not how she sang it. From the top.
 
   -- scene: talkToHollister --
- [CAVE-014] HOLLISTER: Make it quick. I go on the air at dawn.
- [CAVE-015] BRIJ (choice): Drive that stone and the sea comes up. Everywhere.
- [CAVE-016] BRIJ (choice): You don't know what the stone is asking.
- [CAVE-017] BRIJ (choice): Have you ever actually listened to it?
- [CAVE-018] BRIJ (choice): We're not finished.
- [CAVE-019] HOLLISTER: The sea is not my department.
- [CAVE-020] HOLLISTER: It says whatever I tell it to say.
- [CAVE-021] BRIJ: It's a question. And you're about to answer it by shouting.
- [CAVE-022] HOLLISTER: I've read the reports.
- [CAVE-023] BRIJ: Reports. You've got headphones round your neck and a stone that's rung every night for five thousand years.
- [CAVE-024] HOLLISTER: Fine. Thirty seconds, to see what I've bought. Then you leave.
- [CAVE-025] HOLLISTER: Gain all the way up. Well? It's not doing anything.
- [CAVE-026] HOLLISTER: We were finished before you walked in.
+ [CAVE-022] HOLLISTER: Make it quick. I go on the air at dawn.
+ [CAVE-023] BRIJ (choice): Drive that stone and the sea comes up. Everywhere.
+ [CAVE-024] BRIJ (choice): You don't know what the stone is asking.
+ [CAVE-025] BRIJ (choice): Have you ever actually listened to it?
+ [CAVE-026] BRIJ (choice): We're not finished.
+ [CAVE-027] HOLLISTER: The sea is not my department.
+ [CAVE-028] HOLLISTER: It says whatever I tell it to say.
+ [CAVE-029] BRIJ: It's a question. And you're about to answer it by shouting.
+ [CAVE-030] HOLLISTER: I've read the reports.
+ [CAVE-031] BRIJ: Reports. You've got headphones round your neck and a stone that's rung every night for five thousand years.
+ [CAVE-032] HOLLISTER: Fine. Thirty seconds, to see what I've bought. Then you leave.
+ [CAVE-033] HOLLISTER: Gain all the way up. Well? It's not doing anything.
+ [CAVE-034] HOLLISTER: We were finished before you walked in.
 
   -- scene: confrontation --
- [CAVE-027] HOLLISTER: That's far enough. You're the grandson.
- [CAVE-028] BRIJ: And you're the man who cuts telegraph lines.
- [CAVE-029] HOLLISTER: I'm going to speak to every wireless set on Earth at once.
- [CAVE-030] HOLLISTER: One more step and my engineer switches it on.
+ [CAVE-035] HOLLISTER: That's far enough. You're the grandson.
+ [CAVE-036] BRIJ: And you're the man who cuts telegraph lines.
+ [CAVE-037] HOLLISTER: I'm going to speak to every wireless set on Earth at once.
+ [CAVE-038] HOLLISTER: One more step and my engineer switches it on.
 
   -- Look at: Hollister --
- [CAVE-032] BRIJ: He has his headphones on, with the gain turned all the way up.
- [CAVE-033] BRIJ: Hollister. He's wearing an expensive overcoat, and headphones round his neck.
+ [CAVE-040] BRIJ: He has his headphones on, with the gain turned all the way up.
+ [CAVE-041] BRIJ: Hollister. He's wearing an expensive overcoat, and headphones round his neck.
 
   -- Push: Hollister --
- [CAVE-034] BRIJ: He's bigger than me. And that's not how I said I'd do this.
- [CAVE-035] BRIJ: You said one more step. Here's two.
- [CAVE-036] BRIJ: Stay away from the water, Mr. Hollister.
- [CAVE-037] HOLLISTER: I can't swim in these shoes!
- [CAVE-038] HOLLISTER: Get me out! Pull the plug on the whole damn thing and get me OUT!
+ [CAVE-042] BRIJ: He's bigger than me. And that's not how I said I'd do this.
+ [CAVE-043] BRIJ: You said one more step. Here's two.
+ [CAVE-044] BRIJ: Stay away from the water, Mr. Hollister.
+ [CAVE-045] HOLLISTER: I can't swim in these shoes!
+ [CAVE-046] HOLLISTER: Get me out! Pull the plug on the whole damn thing and get me OUT!
 
   -- Pull: Hollister --
- [CAVE-039] BRIJ: I can't pull him anywhere.
+ [CAVE-047] BRIJ: I can't pull him anywhere.
 
   -- Give something to: Hollister --
- [CAVE-040] HOLLISTER: I don't want your souvenirs. I own the factory they came from.
+ [CAVE-048] HOLLISTER: I don't want your souvenirs. I own the factory they came from.
 
   -- Talk to: Johannes --
- [CAVE-042] JOHANNES: Keep him talking. I am going back to the set.
- [CAVE-043] BRIJ: Tell me about your transmitter, Mr. Hollister.
- [CAVE-044] HOLLISTER: Fifty thousand watts, the finest rig ever to leave Detroit. It cost me...
- [CAVE-045] HOLLISTER: What in blazes? The meters! Who's on my signal?
- [CAVE-046] HOLLISTER: It's melted. Fifty thousand dollars, and it has MELTED.
- [CAVE-047] HOLLISTER: Get the truck. Get the truck!
- [CAVE-048] JOHANNES: I turned your grandfather's coil all the way up.
+ [CAVE-050] JOHANNES: Keep him talking. I am going back to the set.
+ [CAVE-051] BRIJ: Tell me about your transmitter, Mr. Hollister.
+ [CAVE-052] HOLLISTER: Fifty thousand watts, the finest rig ever to leave Detroit. It cost me...
+ [CAVE-053] HOLLISTER: What in blazes? The meters! Who's on my signal?
+ [CAVE-054] HOLLISTER: It's melted. Fifty thousand dollars, and it has MELTED.
+ [CAVE-055] HOLLISTER: Get the truck. Get the truck!
+ [CAVE-056] JOHANNES: I turned your grandfather's coil all the way up.
 
   -- Look at: Johannes --
- [CAVE-049] BRIJ: Johannes keeps looking at the lead that runs back to the set.
+ [CAVE-057] BRIJ: Johannes keeps looking at the lead that runs back to the set.
 
   -- Look at: cave mouth --
- [CAVE-051] BRIJ: The way out to the cove.
+ [CAVE-059] BRIJ: The way out to the cove.
 
   -- Look at: fourth stone --
- [CAVE-053] BRIJ: The fourth stone. It's bigger than the others.
- [CAVE-054] BRIJ: Four bronze bars, the longest on the left. The longest rings lowest.
+ [CAVE-061] BRIJ: The fourth stone. It's bigger than the others.
+ [CAVE-062] BRIJ: Four bronze bars, the longest on the left. The longest rings lowest.
 
   -- Use / Push: fourth stone --
- [CAVE-055] BRIJ: The bars are what ring.
+ [CAVE-063] BRIJ: The bars are what ring.
 
   -- Look at: first bar --
- [CAVE-057] BRIJ: The longest bar. It'll ring the lowest of the four.
+ [CAVE-065] BRIJ: The longest bar. It'll ring the lowest of the four.
 
   -- Look at: second bar --
- [CAVE-059] BRIJ: The second bar, a hand shorter than the first. One step up.
+ [CAVE-067] BRIJ: The second bar, a hand shorter than the first. One step up.
 
   -- Look at: third bar --
- [CAVE-061] BRIJ: The third bar. Shorter again.
+ [CAVE-069] BRIJ: The third bar. Shorter again.
 
   -- Look at: fourth bar --
- [CAVE-063] BRIJ: The shortest bar. The highest note this stone has.
+ [CAVE-071] BRIJ: The shortest bar. The highest note this stone has.
+
+  -- Look at: clamp --
+ [CAVE-073] BRIJ: Hollister's cable. It isn't touching the stone any more.
+ [CAVE-074] BRIJ: Hollister's cable, screwed to the foot of the stone with a brass clamp.
+
+  -- Use / Open / Pull / Push / Pick up: clamp --
+ [CAVE-075] BRIJ: It's off. That's all I wanted.
+ [CAVE-076] BRIJ: It's screwed down tight. I can't shift it with my fingers. I need a lever.
+
+  -- Use something with: clamp --
+ [CAVE-077] BRIJ: It's already off.
+ [CAVE-078] BRIJ: That won't shift it. I need something heavy to lever with.
+ [CAVE-079] HOLLISTER: Touch that cable and you'll answer to me, son.
+ [CAVE-080] BRIJ: Grandpa's key. Heavy brass. It makes a good lever.
+ [CAVE-081] BRIJ: It's off! And the howl has stopped.
+ [CAVE-082] BRIJ: Now the whole song, from the top.
+ [CAVE-083] BRIJ: It's off. Whatever he meant to send down that cable, he can't now.
 
   -- Look at: tunnel --
- [CAVE-065] BRIJ: Cables and bootprints. A long way off, somebody is shouting at a truck.
- [CAVE-066] BRIJ: Hollister's cables run off down there to a generator truck. I can hear it idling.
+ [CAVE-085] BRIJ: Cables and bootprints. A long way off, somebody is shouting at a truck.
+ [CAVE-086] BRIJ: Hollister's cables run off down there to a generator truck. I can hear it idling.
 
   -- Use / Walk to: tunnel --
- [CAVE-067] BRIJ: That only goes to Hollister's generator.
+ [CAVE-087] BRIJ: That only goes to Hollister's generator.
 
   -- scene: introShot --
- [CAVE-068] NARRATOR: And one more, far to the south.
- [CAVE-069] NARRATOR: When nobody answers them, the sea rises.
+ [CAVE-088] NARRATOR: And one more, far to the south.
+ [CAVE-089] NARRATOR: When nobody answers them, the sea rises.
 
   -- names of things you can point at --
- [CAVE-031] THING: Hollister
- [CAVE-041] THING: Johannes
- [CAVE-050] THING: cave mouth
- [CAVE-052] THING: fourth stone
- [CAVE-056] THING: first bar
- [CAVE-058] THING: second bar
- [CAVE-060] THING: third bar
- [CAVE-062] THING: fourth bar
- [CAVE-064] THING: tunnel
+ [CAVE-039] THING: Hollister
+ [CAVE-049] THING: Johannes
+ [CAVE-058] THING: cave mouth
+ [CAVE-060] THING: fourth stone
+ [CAVE-064] THING: first bar
+ [CAVE-066] THING: second bar
+ [CAVE-068] THING: third bar
+ [CAVE-070] THING: fourth bar
+ [CAVE-072] THING: clamp
+ [CAVE-084] THING: tunnel
 
 
 ==============================================================================
@@ -1355,9 +1383,10 @@ THINGS IN BRIJ'S POCKETS
   -- Look at: spare tube --
  [INV-029] BRIJ: A type 80 rectifier off my own shelf. Still in its carton.
 
-  -- Look at: song sheet --
- [INV-031] BRIJ: Nani's handwriting. Sa, Ga, Re, Pa, Ga, Sa.
-*[INV-032] BRIJ: Sa is home, she said. Re is one step up, Ga is the next, and Pa is as far as the song goes.
+  -- Look at: Nani's song --
+*[INV-031] BRIJ: My scribble of Nani's song. I can't write music, so it's dots going up and down.
+*[INV-032] BRIJ: The longest bar. Then the third, the second, the shortest, the third, and the longest again.
+ [INV-033] BRIJ: I can still hear her.
 
   -- names of things you can point at --
  [INV-001] THING: telegram
@@ -1371,8 +1400,8 @@ THINGS IN BRIJ'S POCKETS
  [INV-024] THING: long-wave coil
  [INV-026] THING: pencil
  [INV-028] THING: spare tube
- [INV-030] THING: song sheet
- [INV-033] THING: Mum's field book
+ [INV-030] THING: Nani's song
+ [INV-034] THING: Mum's field book
 
 
 ==============================================================================
@@ -1402,29 +1431,30 @@ HINTS, AND WHAT BRIJ SAYS WHEN NOTHING SPECIAL HAPPENS
  [GEN-018] HINT (Brij or Johannes): Jaipur. Nani sits at the Jantar Mantar, and she has the song.
  [GEN-019] HINT (Brij or Johannes): Nani won't sing for a stranger. Take her the photograph from the workshop wall.
  [GEN-020] HINT (Brij or Johannes): New Zealand. The coil goes into the old set at the cove.
- [GEN-021] HINT (Brij or Johannes): Sa, Ga, Re, Pa, Ga, Sa. The longest bar is Sa.
+ [GEN-021] HINT (Brij or Johannes): Hollister's cable is clamped to the foot of the stone. Something heavy would lever it off.
+ [GEN-022] HINT (Brij or Johannes): Hum Nani's song, and find each note on the bars. The longest bar is the lowest note.
 
   -- scene: defaultAction --
- [GEN-022] BRIJ: I don't think they'd appreciate that.
- [GEN-023] BRIJ: I don't need that.
- [GEN-024] BRIJ: I can't use a person.
- [GEN-025] BRIJ: That wouldn't help either of us.
- [GEN-026] BRIJ: That doesn't work.
- [GEN-027] BRIJ: I don't know how to use that.
- [GEN-028] BRIJ: I'd rather hold on to it.
- [GEN-029] BRIJ: I can't give that away.
- [GEN-030] BRIJ: Someone I haven't met yet.
- [GEN-031] BRIJ: Nothing special about it.
- [GEN-032] BRIJ: I'm not going to shove anybody.
- [GEN-033] BRIJ: It won't budge.
- [GEN-034] BRIJ: I'm not going to drag anybody.
- [GEN-035] BRIJ: It won't move.
- [GEN-036] BRIJ: People don't open.
- [GEN-037] BRIJ: That doesn't open.
- [GEN-038] BRIJ: It's already open.
- [GEN-039] BRIJ: People don't close.
- [GEN-040] BRIJ: That doesn't close.
- [GEN-041] BRIJ: It's already closed.
- [GEN-042] BRIJ: They don't seem to be listening.
- [GEN-043] BRIJ: It doesn't answer.
- [GEN-044] BRIJ: No.
+ [GEN-023] BRIJ: I don't think they'd appreciate that.
+ [GEN-024] BRIJ: I don't need that.
+ [GEN-025] BRIJ: I can't use a person.
+ [GEN-026] BRIJ: That wouldn't help either of us.
+ [GEN-027] BRIJ: That doesn't work.
+ [GEN-028] BRIJ: I don't know how to use that.
+ [GEN-029] BRIJ: I'd rather hold on to it.
+ [GEN-030] BRIJ: I can't give that away.
+ [GEN-031] BRIJ: Someone I haven't met yet.
+ [GEN-032] BRIJ: Nothing special about it.
+ [GEN-033] BRIJ: I'm not going to shove anybody.
+ [GEN-034] BRIJ: It won't budge.
+ [GEN-035] BRIJ: I'm not going to drag anybody.
+ [GEN-036] BRIJ: It won't move.
+ [GEN-037] BRIJ: People don't open.
+ [GEN-038] BRIJ: That doesn't open.
+ [GEN-039] BRIJ: It's already open.
+ [GEN-040] BRIJ: People don't close.
+ [GEN-041] BRIJ: That doesn't close.
+ [GEN-042] BRIJ: It's already closed.
+ [GEN-043] BRIJ: They don't seem to be listening.
+ [GEN-044] BRIJ: It doesn't answer.
+ [GEN-045] BRIJ: No.

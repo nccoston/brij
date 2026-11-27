@@ -61,7 +61,15 @@ There are four ancient **bell-stones**, each with four bronze bars, in the Yucat
 | Cove, New Zealand | | put the coil in the coastwatcher's set | | | |
 | Sea cave | Hollister | get him away from the stone | Johannes overloads his carrier from the set | talk him into putting his headphones on, then ring a bar | push him in the water |
 
-Then the artifact puzzle: four bars, longest lowest. Sa Ga Re Pa Ga Sa is bars 1, 3, 2, 4, 3, 1. A wrong note starts the song again.
+**The song.** Nani sings it; it has never been written down. The singing is real voices: for each singer (Nani, Brij) one take from the music model is cut into the four notes by `tools/song.py`, nudged onto pitch, and played back note by note. The bronze bars are tuned to Nani's key, so the player can match her notes to the bars by ear. Brij's pocket holds only a scribble: looking at it plays Nani's voice again.
+
+**The last scene.** Four bars, longest lowest. The song is bars 1, 3, 2, 4, 3, 1, but nobody says so.
+1. Get Hollister away from the stone (one way per path).
+2. The stone takes the song in rounds: the first two notes, then the first four. Each time it answers and the water drops. A wrong first note costs nothing, so the bars can be tried; a wrong note part-way starts the round again.
+3. After the second round Hollister's men switch on a transmitter from the truck. The howl drowns the bars and the water comes back. His cable is clamped to the foot of the stone; Grandpa's brass key levers the clamp off. (Take the clamp off earlier and this never happens.)
+4. All six notes, and the finale begins.
+
+If the song goes wrong four times, the scribble says which bars to strike, so a player with no sound is not stuck.
 
 Unlocks: Ireland after the cenote; Washington, Detroit, Singapore and Jaipur after the field book; New Zealand once Brij has the coil, the bearing and the song.
 
@@ -140,6 +148,7 @@ Boot parameters (`scummvm -b N brij`):
 - [x] M6: Mum and Dad together (found in the cenote; Ireland holds the field book), and a finale with the song heard round the world, the voyage home and a dance on the pier.
 - [x] Hosted: the game is live at https://nick-coston.com/brij/ (copied into the site repo by `tools/site.sh`).
 - [x] Second draft, part 1 (clarity): the opening, Hollister shown early, Johannes as Dad's friend, the big scenes cut to about half their lines, plainer words for the radio ideas ("groups", "bearing", "carrier" are gone).
-- [ ] Second draft, part 2: the song sung by voices and learned by ear; a staged, harder climax; the Team path as a two-person job.
+- [x] Second draft, part 2: the song sung by voices and learned by ear; a staged, harder last scene.
+- [ ] Still to do from part 2: the Team path as a two-person job; Hollister himself as more than one step (the Fists fights will cover that path).
 - [ ] Second draft, part 3: three scenes with no verb menu (rail cart in the Yucatan, bicycle chase in Ireland, flying boat to New Zealand).
 - [ ] Polish: more walk frames, animated set pieces, an ear-check of the sound mix.

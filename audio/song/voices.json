@@ -1,0 +1,4 @@
+{
+ "nani": {"take": "audio/takes/nani_scale_1.mp3", "notes": [1, 2, 4, 3], "seconds": 1.2},
+ "brij": {"take": "audio/takes/brij_scale_1.mp3", "notes": [2, 1, 0, 0], "seconds": 1.2}
+}

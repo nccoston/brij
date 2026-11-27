@@ -98,6 +98,14 @@ room ResRoom {
     sound bellGaSnd = "bell_ga.soun";
     sound bellPaSnd = "bell_pa.soun";
     sound songSnd = "song.soun";
+    sound naniSaSnd = "nani_sa.soun";
+    sound naniReSnd = "nani_re.soun";
+    sound naniGaSnd = "nani_ga.soun";
+    sound naniPaSnd = "nani_pa.soun";
+    sound brijSaSnd = "brij_sa.soun";
+    sound brijReSnd = "brij_re.soun";
+    sound brijGaSnd = "brij_ga.soun";
+    sound brijPaSnd = "brij_pa.soun";
 
     // Switch the looping music; 0 stops it.
     script playMusic(int snd) {
@@ -162,6 +170,43 @@ room ResRoom {
         VAR_VERB_SCRIPT = inputHandler;
         Verbs::showVerbs(1);
         ResRoom::fadeIn();
+    }
+
+    // One sung note. who is VOICE_NANI or VOICE_BRIJ; n is 1 to 4, lowest first
+    // (the same numbering as the bars on the fourth stone).
+    script singNote(int who, int n) {
+        if(who == VOICE_NANI) {
+            switch(n) {
+            case 1: startSound(naniSaSnd); break;
+            case 2: startSound(naniReSnd); break;
+            case 3: startSound(naniGaSnd); break;
+            case 4: startSound(naniPaSnd); break;
+            }
+        } else {
+            switch(n) {
+            case 1: startSound(brijSaSnd); break;
+            case 2: startSound(brijReSnd); break;
+            case 3: startSound(brijGaSnd); break;
+            case 4: startSound(brijPaSnd); break;
+            }
+        }
+    }
+
+    // The family song, six notes, in a human voice. Takes about seven seconds;
+    // wait for it with  do breakScript() while(isScriptRunning(ResRoom::singSong));
+    script singSong(int who) {
+        singNote(who, 1);
+        delay(66);
+        singNote(who, 3);
+        delay(66);
+        singNote(who, 2);
+        delay(66);
+        singNote(who, 4);
+        delay(66);
+        singNote(who, 3);
+        delay(66);
+        singNote(who, 1);
+        delay(80);
     }
 
     // Brij reads the list at the back of Mum's field book. It tells him which
@@ -239,7 +284,11 @@ room ResRoom {
             actorSay(who, "New Zealand. The coil goes into the old set at the cove.");
             return;
         }
-        actorSay(who, "Sa, Ga, Re, Pa, Ga, Sa. The longest bar is Sa.");
+        if(gClimax == 2) {
+            actorSay(who, "Hollister's cable is clamped to the foot of the stone. Something heavy would lever it off.");
+            return;
+        }
+        actorSay(who, "Hum Nani's song, and find each note on the bars. The longest bar is the lowest note.");
     }
 
     // Fade to black, then change room. Callers should return right after.
@@ -738,6 +787,7 @@ room ResRoom {
         if(where == 16) { gotKey = 1; pickupObject(Inventory::key, Inventory); }
         if(where >= 19) {
             gotKey = 1; gotBearing = 1; gotSong = 1; gotCoil = 1;
+            pickupObject(Inventory::key, Inventory);
             pickupObject(Inventory::song, Inventory);
             pickupObject(Inventory::coil, Inventory);
         }

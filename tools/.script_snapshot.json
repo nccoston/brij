@@ -233,7 +233,7 @@
 },
 "PIER-009": {
 "file": "pier.scc",
-"text": "I'll go alone. And I'm done asking nicely."
+"text": "I'll go alone, and use my fists."
 },
 "PIER-010": {
 "file": "pier.scc",
@@ -245,7 +245,7 @@
 },
 "PIER-012": {
 "file": "pier.scc",
-"text": "Then be careful who you lean on. I'll keep listening here."
+"text": "Then mind who you hit. I'll keep listening here."
 },
 "PIER-013": {
 "file": "pier.scc",
@@ -2273,7 +2273,7 @@
 },
 "JAI-001": {
 "file": "jantar.scc",
-"text": "Sa... Ga... Re... Pa... Ga... Sa."
+"text": "Aa... aa... aa... aa... aa... aa."
 },
 "JAI-002": {
 "file": "jantar.scc",
@@ -2317,7 +2317,7 @@
 },
 "JAI-012": {
 "file": "jantar.scc",
-"text": "I have written it down for you, because you are your mother's child."
+"text": "It has never been written down. Keep it in your head, and hum it when you need it."
 },
 "JAI-013": {
 "file": "jantar.scc",
@@ -2325,7 +2325,7 @@
 },
 "JAI-014": {
 "file": "jantar.scc",
-"text": "Sa, Ga, Re, Pa, Ga, Sa. Six notes."
+"text": "Six notes. I'll hum it all the way to New Zealand."
 },
 "JAI-015": {
 "file": "jantar.scc",
@@ -2613,253 +2613,333 @@
 },
 "CAVE-007": {
 "file": "cave.scc",
-"text": "He has the gain turned all the way up. One note should do it."
+"text": "It answered! And the water has dropped a little."
 },
 "CAVE-008": {
 "file": "cave.scc",
-"text": "AAAGH!"
+"text": "It wants more of the song. From the top, and further this time."
 },
 "CAVE-009": {
 "file": "cave.scc",
-"text": "My ears! Turn it off! Get me out of this hole!"
+"text": "Four notes, and it gave four back."
 },
 "CAVE-010": {
 "file": "cave.scc",
-"text": "That's what it sounds like, Mr. Hollister."
+"text": "Something clicked on the end of Hollister's cable. Good thing I took that clamp off."
 },
 "CAVE-011": {
 "file": "cave.scc",
-"text": "Hands off the stone, son. One word from me and it's switched on."
+"text": "Now the whole song."
 },
 "CAVE-012": {
 "file": "cave.scc",
-"text": "No. That's not how she sang it. From the top."
+"text": "That howl! Hollister's men have switched on a transmitter from the truck."
 },
 "CAVE-013": {
 "file": "cave.scc",
-"text": "The song starts at home. Sa. The longest bar."
+"text": "I can't hear the bars. And the water is coming back up."
 },
 "CAVE-014": {
 "file": "cave.scc",
-"text": "Make it quick. I go on the air at dawn."
+"text": "His cable, Brij! It is clamped to the stone!"
 },
 "CAVE-015": {
 "file": "cave.scc",
-"text": "Drive that stone and the sea comes up. Everywhere."
+"text": "He has the gain turned all the way up. One note should do it."
 },
 "CAVE-016": {
 "file": "cave.scc",
-"text": "You don't know what the stone is asking."
+"text": "AAAGH!"
 },
 "CAVE-017": {
 "file": "cave.scc",
-"text": "Have you ever actually listened to it?"
+"text": "My ears! Turn it off! Get me out of this hole!"
 },
 "CAVE-018": {
 "file": "cave.scc",
-"text": "We're not finished."
+"text": "That's what it sounds like, Mr. Hollister."
 },
 "CAVE-019": {
 "file": "cave.scc",
-"text": "The sea is not my department."
+"text": "Hands off the stone, son. One word from me and it's switched on."
 },
 "CAVE-020": {
 "file": "cave.scc",
-"text": "It says whatever I tell it to say."
+"text": "I can't hear the bars over that howl. His cable is still clamped to the stone."
 },
 "CAVE-021": {
 "file": "cave.scc",
-"text": "It's a question. And you're about to answer it by shouting."
+"text": "No. That's not how she sang it. From the top."
 },
 "CAVE-022": {
 "file": "cave.scc",
-"text": "I've read the reports."
+"text": "Make it quick. I go on the air at dawn."
 },
 "CAVE-023": {
 "file": "cave.scc",
-"text": "Reports. You've got headphones round your neck and a stone that's rung every night for five thousand years."
+"text": "Drive that stone and the sea comes up. Everywhere."
 },
 "CAVE-024": {
 "file": "cave.scc",
-"text": "Fine. Thirty seconds, to see what I've bought. Then you leave."
+"text": "You don't know what the stone is asking."
 },
 "CAVE-025": {
 "file": "cave.scc",
-"text": "Gain all the way up. Well? It's not doing anything."
+"text": "Have you ever actually listened to it?"
 },
 "CAVE-026": {
 "file": "cave.scc",
-"text": "We were finished before you walked in."
+"text": "We're not finished."
 },
 "CAVE-027": {
 "file": "cave.scc",
-"text": "That's far enough. You're the grandson."
+"text": "The sea is not my department."
 },
 "CAVE-028": {
 "file": "cave.scc",
-"text": "And you're the man who cuts telegraph lines."
+"text": "It says whatever I tell it to say."
 },
 "CAVE-029": {
 "file": "cave.scc",
-"text": "I'm going to speak to every wireless set on Earth at once."
+"text": "It's a question. And you're about to answer it by shouting."
 },
 "CAVE-030": {
 "file": "cave.scc",
-"text": "One more step and my engineer switches it on."
+"text": "I've read the reports."
 },
 "CAVE-031": {
 "file": "cave.scc",
-"text": "Hollister"
+"text": "Reports. You've got headphones round your neck and a stone that's rung every night for five thousand years."
 },
 "CAVE-032": {
 "file": "cave.scc",
-"text": "He has his headphones on, with the gain turned all the way up."
+"text": "Fine. Thirty seconds, to see what I've bought. Then you leave."
 },
 "CAVE-033": {
 "file": "cave.scc",
-"text": "Hollister. He's wearing an expensive overcoat, and headphones round his neck."
+"text": "Gain all the way up. Well? It's not doing anything."
 },
 "CAVE-034": {
 "file": "cave.scc",
-"text": "He's bigger than me. And that's not how I said I'd do this."
+"text": "We were finished before you walked in."
 },
 "CAVE-035": {
 "file": "cave.scc",
-"text": "You said one more step. Here's two."
+"text": "That's far enough. You're the grandson."
 },
 "CAVE-036": {
 "file": "cave.scc",
-"text": "Stay away from the water, Mr. Hollister."
+"text": "And you're the man who cuts telegraph lines."
 },
 "CAVE-037": {
 "file": "cave.scc",
-"text": "I can't swim in these shoes!"
+"text": "I'm going to speak to every wireless set on Earth at once."
 },
 "CAVE-038": {
 "file": "cave.scc",
-"text": "Get me out! Pull the plug on the whole damn thing and get me OUT!"
+"text": "One more step and my engineer switches it on."
 },
 "CAVE-039": {
 "file": "cave.scc",
-"text": "I can't pull him anywhere."
+"text": "Hollister"
 },
 "CAVE-040": {
 "file": "cave.scc",
-"text": "I don't want your souvenirs. I own the factory they came from."
+"text": "He has his headphones on, with the gain turned all the way up."
 },
 "CAVE-041": {
 "file": "cave.scc",
-"text": "Johannes"
+"text": "Hollister. He's wearing an expensive overcoat, and headphones round his neck."
 },
 "CAVE-042": {
 "file": "cave.scc",
-"text": "Keep him talking. I am going back to the set."
+"text": "He's bigger than me. And that's not how I said I'd do this."
 },
 "CAVE-043": {
 "file": "cave.scc",
-"text": "Tell me about your transmitter, Mr. Hollister."
+"text": "You said one more step. Here's two."
 },
 "CAVE-044": {
 "file": "cave.scc",
-"text": "Fifty thousand watts, the finest rig ever to leave Detroit. It cost me..."
+"text": "Stay away from the water, Mr. Hollister."
 },
 "CAVE-045": {
 "file": "cave.scc",
-"text": "What in blazes? The meters! Who's on my signal?"
+"text": "I can't swim in these shoes!"
 },
 "CAVE-046": {
 "file": "cave.scc",
-"text": "It's melted. Fifty thousand dollars, and it has MELTED."
+"text": "Get me out! Pull the plug on the whole damn thing and get me OUT!"
 },
 "CAVE-047": {
 "file": "cave.scc",
-"text": "Get the truck. Get the truck!"
+"text": "I can't pull him anywhere."
 },
 "CAVE-048": {
 "file": "cave.scc",
-"text": "I turned your grandfather's coil all the way up."
+"text": "I don't want your souvenirs. I own the factory they came from."
 },
 "CAVE-049": {
 "file": "cave.scc",
-"text": "Johannes keeps looking at the lead that runs back to the set."
+"text": "Johannes"
 },
 "CAVE-050": {
 "file": "cave.scc",
-"text": "cave mouth"
+"text": "Keep him talking. I am going back to the set."
 },
 "CAVE-051": {
 "file": "cave.scc",
-"text": "The way out to the cove."
+"text": "Tell me about your transmitter, Mr. Hollister."
 },
 "CAVE-052": {
 "file": "cave.scc",
-"text": "fourth stone"
+"text": "Fifty thousand watts, the finest rig ever to leave Detroit. It cost me..."
 },
 "CAVE-053": {
 "file": "cave.scc",
-"text": "The fourth stone. It's bigger than the others."
+"text": "What in blazes? The meters! Who's on my signal?"
 },
 "CAVE-054": {
 "file": "cave.scc",
-"text": "Four bronze bars, the longest on the left. The longest rings lowest."
+"text": "It's melted. Fifty thousand dollars, and it has MELTED."
 },
 "CAVE-055": {
 "file": "cave.scc",
-"text": "The bars are what ring."
+"text": "Get the truck. Get the truck!"
 },
 "CAVE-056": {
 "file": "cave.scc",
-"text": "first bar"
+"text": "I turned your grandfather's coil all the way up."
 },
 "CAVE-057": {
 "file": "cave.scc",
-"text": "The longest bar. It'll ring the lowest of the four."
+"text": "Johannes keeps looking at the lead that runs back to the set."
 },
 "CAVE-058": {
 "file": "cave.scc",
-"text": "second bar"
+"text": "cave mouth"
 },
 "CAVE-059": {
 "file": "cave.scc",
-"text": "The second bar, a hand shorter than the first. One step up."
+"text": "The way out to the cove."
 },
 "CAVE-060": {
 "file": "cave.scc",
-"text": "third bar"
+"text": "fourth stone"
 },
 "CAVE-061": {
 "file": "cave.scc",
-"text": "The third bar. Shorter again."
+"text": "The fourth stone. It's bigger than the others."
 },
 "CAVE-062": {
 "file": "cave.scc",
-"text": "fourth bar"
+"text": "Four bronze bars, the longest on the left. The longest rings lowest."
 },
 "CAVE-063": {
 "file": "cave.scc",
-"text": "The shortest bar. The highest note this stone has."
+"text": "The bars are what ring."
 },
 "CAVE-064": {
 "file": "cave.scc",
-"text": "tunnel"
+"text": "first bar"
 },
 "CAVE-065": {
 "file": "cave.scc",
-"text": "Cables and bootprints. A long way off, somebody is shouting at a truck."
+"text": "The longest bar. It'll ring the lowest of the four."
 },
 "CAVE-066": {
 "file": "cave.scc",
-"text": "Hollister's cables run off down there to a generator truck. I can hear it idling."
+"text": "second bar"
 },
 "CAVE-067": {
 "file": "cave.scc",
-"text": "That only goes to Hollister's generator."
+"text": "The second bar, a hand shorter than the first. One step up."
 },
 "CAVE-068": {
 "file": "cave.scc",
-"text": "And one more, far to the south."
+"text": "third bar"
 },
 "CAVE-069": {
+"file": "cave.scc",
+"text": "The third bar. Shorter again."
+},
+"CAVE-070": {
+"file": "cave.scc",
+"text": "fourth bar"
+},
+"CAVE-071": {
+"file": "cave.scc",
+"text": "The shortest bar. The highest note this stone has."
+},
+"CAVE-072": {
+"file": "cave.scc",
+"text": "clamp"
+},
+"CAVE-073": {
+"file": "cave.scc",
+"text": "Hollister's cable. It isn't touching the stone any more."
+},
+"CAVE-074": {
+"file": "cave.scc",
+"text": "Hollister's cable, screwed to the foot of the stone with a brass clamp."
+},
+"CAVE-075": {
+"file": "cave.scc",
+"text": "It's off. That's all I wanted."
+},
+"CAVE-076": {
+"file": "cave.scc",
+"text": "It's screwed down tight. I can't shift it with my fingers. I need a lever."
+},
+"CAVE-077": {
+"file": "cave.scc",
+"text": "It's already off."
+},
+"CAVE-078": {
+"file": "cave.scc",
+"text": "That won't shift it. I need something heavy to lever with."
+},
+"CAVE-079": {
+"file": "cave.scc",
+"text": "Touch that cable and you'll answer to me, son."
+},
+"CAVE-080": {
+"file": "cave.scc",
+"text": "Grandpa's key. Heavy brass. It makes a good lever."
+},
+"CAVE-081": {
+"file": "cave.scc",
+"text": "It's off! And the howl has stopped."
+},
+"CAVE-082": {
+"file": "cave.scc",
+"text": "Now the whole song, from the top."
+},
+"CAVE-083": {
+"file": "cave.scc",
+"text": "It's off. Whatever he meant to send down that cable, he can't now."
+},
+"CAVE-084": {
+"file": "cave.scc",
+"text": "tunnel"
+},
+"CAVE-085": {
+"file": "cave.scc",
+"text": "Cables and bootprints. A long way off, somebody is shouting at a truck."
+},
+"CAVE-086": {
+"file": "cave.scc",
+"text": "Hollister's cables run off down there to a generator truck. I can hear it idling."
+},
+"CAVE-087": {
+"file": "cave.scc",
+"text": "That only goes to Hollister's generator."
+},
+"CAVE-088": {
+"file": "cave.scc",
+"text": "And one more, far to the south."
+},
+"CAVE-089": {
 "file": "cave.scc",
 "text": "When nobody answers them, the sea rises."
 },
@@ -3025,17 +3105,21 @@
 },
 "INV-030": {
 "file": "inventory.scc",
-"text": "song sheet"
+"text": "Nani's song"
 },
 "INV-031": {
 "file": "inventory.scc",
-"text": "Nani's handwriting. Sa, Ga, Re, Pa, Ga, Sa."
+"text": "My scribble of Nani's song. I can't write music, so it's dots going up and down."
 },
 "INV-032": {
 "file": "inventory.scc",
-"text": "Sa is home, she said. Re is one step up, Ga is the next, and Pa is as far as the song goes."
+"text": "The longest bar. Then the third, the second, the shortest, the third, and the longest again."
 },
 "INV-033": {
+"file": "inventory.scc",
+"text": "I can still hear her."
+},
+"INV-034": {
 "file": "inventory.scc",
 "text": "Mum's field book"
 },
@@ -3121,97 +3205,101 @@
 },
 "GEN-021": {
 "file": "common.scc",
-"text": "Sa, Ga, Re, Pa, Ga, Sa. The longest bar is Sa."
+"text": "Hollister's cable is clamped to the foot of the stone. Something heavy would lever it off."
 },
 "GEN-022": {
 "file": "common.scc",
-"text": "I don't think they'd appreciate that."
+"text": "Hum Nani's song, and find each note on the bars. The longest bar is the lowest note."
 },
 "GEN-023": {
 "file": "common.scc",
-"text": "I don't need that."
+"text": "I don't think they'd appreciate that."
 },
 "GEN-024": {
 "file": "common.scc",
-"text": "I can't use a person."
+"text": "I don't need that."
 },
 "GEN-025": {
 "file": "common.scc",
-"text": "That wouldn't help either of us."
+"text": "I can't use a person."
 },
 "GEN-026": {
 "file": "common.scc",
-"text": "That doesn't work."
+"text": "That wouldn't help either of us."
 },
 "GEN-027": {
 "file": "common.scc",
-"text": "I don't know how to use that."
+"text": "That doesn't work."
 },
 "GEN-028": {
 "file": "common.scc",
-"text": "I'd rather hold on to it."
+"text": "I don't know how to use that."
 },
 "GEN-029": {
 "file": "common.scc",
-"text": "I can't give that away."
+"text": "I'd rather hold on to it."
 },
 "GEN-030": {
 "file": "common.scc",
-"text": "Someone I haven't met yet."
+"text": "I can't give that away."
 },
 "GEN-031": {
 "file": "common.scc",
-"text": "Nothing special about it."
+"text": "Someone I haven't met yet."
 },
 "GEN-032": {
 "file": "common.scc",
-"text": "I'm not going to shove anybody."
+"text": "Nothing special about it."
 },
 "GEN-033": {
 "file": "common.scc",
-"text": "It won't budge."
+"text": "I'm not going to shove anybody."
 },
 "GEN-034": {
 "file": "common.scc",
-"text": "I'm not going to drag anybody."
+"text": "It won't budge."
 },
 "GEN-035": {
 "file": "common.scc",
-"text": "It won't move."
+"text": "I'm not going to drag anybody."
 },
 "GEN-036": {
 "file": "common.scc",
-"text": "People don't open."
+"text": "It won't move."
 },
 "GEN-037": {
 "file": "common.scc",
-"text": "That doesn't open."
+"text": "People don't open."
 },
 "GEN-038": {
 "file": "common.scc",
-"text": "It's already open."
+"text": "That doesn't open."
 },
 "GEN-039": {
 "file": "common.scc",
-"text": "People don't close."
+"text": "It's already open."
 },
 "GEN-040": {
 "file": "common.scc",
-"text": "That doesn't close."
+"text": "People don't close."
 },
 "GEN-041": {
 "file": "common.scc",
-"text": "It's already closed."
+"text": "That doesn't close."
 },
 "GEN-042": {
 "file": "common.scc",
-"text": "They don't seem to be listening."
+"text": "It's already closed."
 },
 "GEN-043": {
 "file": "common.scc",
-"text": "It doesn't answer."
+"text": "They don't seem to be listening."
 },
 "GEN-044": {
+"file": "common.scc",
+"text": "It doesn't answer."
+},
+"GEN-045": {
 "file": "common.scc",
 "text": "No."
 }

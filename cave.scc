@@ -11,6 +11,7 @@
 room Cave {
     object hollisterObj;
     object johannesObj;
+    object clamp;
 }
 
 room Cave {
@@ -20,7 +21,7 @@ room Cave {
     boxd = "graphics/rooms/cave.box";
     trans = 0;
 
-    bit beenHere, listening, johannesOut;
+    bit beenHere, listening, johannesOut, clampOff;
     int step;
 
     // Hollister leaves the cave: a blink of darkness and he's gone.
@@ -70,9 +71,56 @@ room Cave {
         ResRoom::goRoom(Cenote);
     }
 
+    // A round of the song has been played right. The stone answers, and asks
+    // for more: two notes, then four, then (after Hollister's last trick) all six.
+    local script roundDone() {
+        if(gClimax == 3) {
+            finale();
+            return;
+        }
+        cutscene(2) {
+            delay(50);
+            setShakeOn();
+            startSound(ResRoom::bellSaSnd);
+            delay(40);
+            setShakeOff();
+            if(gClimax == 0) {
+                egoSay("It answered! And the water has dropped a little.");
+                waitForMessage();
+                egoSay("It wants more of the song. From the top, and further this time.");
+                waitForMessage();
+                gClimax = 1;
+            } else {
+                egoSay("Four notes, and it gave four back.");
+                waitForMessage();
+                if(clampOff) {
+                    egoSay("Something clicked on the end of Hollister's cable. Good thing I took that clamp off.");
+                    waitForMessage();
+                    egoSay("Now the whole song.");
+                    waitForMessage();
+                    gClimax = 3;
+                } else {
+                    ResRoom::playAmbience(ResRoom::tuneSnd);
+                    setShakeOn();
+                    delay(60);
+                    setShakeOff();
+                    egoSay("That howl! Hollister's men have switched on a transmitter from the truck.");
+                    waitForMessage();
+                    egoSay("I can't hear the bars. And the water is coming back up.");
+                    waitForMessage();
+                    if(gPath == PATH_TEAM) {
+                        actorSay(johannes, "His cable, Brij! It is clamped to the stone!");
+                        waitForMessage();
+                    }
+                    gClimax = 2;
+                }
+            }
+        }
+    }
+
     // One bar struck. n is 1 to 4, longest bar first.
     local script strike(int n) {
-        int want;
+        int want, need;
 
         unless(hollisterGone) {
             if(listening) {
@@ -96,6 +144,11 @@ room Cave {
             return;
         }
 
+        if(gClimax == 2) {
+            egoSay("I can't hear the bars over that howl. His cable is still clamped to the stone.");
+            return;
+        }
+
         switch(n) {
         case 1: startSound(ResRoom::bellSaSnd); break;
         case 2: startSound(ResRoom::bellReSnd); break;
@@ -103,6 +156,7 @@ room Cave {
         case 4: startSound(ResRoom::bellPaSnd); break;
         }
 
+        // the song, in bars: lowest, third, second, highest, third, lowest
         switch(step) {
         case 0: want = 1; break;
         case 1: want = 3; break;
@@ -111,24 +165,28 @@ room Cave {
         case 4: want = 3; break;
         default: want = 1; break;
         }
+        // the stone wants the first two notes, then the first four, then all six
+        need = 2;
+        if(gClimax == 1) need = 4;
+        if(gClimax == 3) need = 6;
 
         if(n == want) {
             step++;
-            if(step == 6) {
+            if(step == need) {
                 step = 0;
-                finale();
+                roundDone();
             }
             return;
         }
+        // A wrong first note costs nothing: the player has to be able to try the
+        // bars to hear them. A wrong note part-way through starts the round again.
+        // (step is cleared before the pause, so a quick next strike is not lost)
         if(step > 0) {
+            step = 0;
+            gSongMisses++;
             delay(40);
             egoSay("No. That's not how she sang it. From the top.");
-        } else if(n != 1) {
-            delay(40);
-            egoSay("The song starts at home. Sa. The longest bar.");
         }
-        step = 0;
-        if(n == 1) step = 1;
     }
 
     local script talkToHollister() {
@@ -430,6 +488,69 @@ room Cave {
         }
     }
 
+    object clamp {
+        x = 192;
+        y = 88;
+        w = 16;
+        h = 16;
+        name = "clamp";
+        dir = NORTH;
+        hs_x = 0;
+        hs_y = 32;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            if(clampOff)
+                egoSay("Hollister's cable. It isn't touching the stone any more.");
+            else
+                egoSay("Hollister's cable, screwed to the foot of the stone with a brass clamp.");
+            return;
+        case Use:
+        case Open:
+        case Pull:
+        case Push:
+        case PickUp:
+            if(clampOff) {
+                egoSay("It's off. That's all I wanted.");
+                return;
+            }
+            egoSay("It's screwed down tight. I can't shift it with my fingers. I need a lever.");
+            return;
+        case UsedWith:
+            if(clampOff) {
+                egoSay("It's already off.");
+                return;
+            }
+            if(objB != Inventory::key) {
+                egoSay("That won't shift it. I need something heavy to lever with.");
+                return;
+            }
+            unless(hollisterGone) {
+                actorSay(hollister, "Touch that cable and you'll answer to me, son.");
+                return;
+            }
+            cutscene(2) {
+                egoSay("Grandpa's key. Heavy brass. It makes a good lever.");
+                waitForMessage();
+                startSound(ResRoom::thumpSnd);
+                delay(30);
+                clampOff = 1;
+                if(gClimax == 2) {
+                    ResRoom::playAmbience(ResRoom::dripsSnd);
+                    egoSay("It's off! And the howl has stopped.");
+                    waitForMessage();
+                    egoSay("Now the whole song, from the top.");
+                    waitForMessage();
+                    gClimax = 3;
+                } else {
+                    egoSay("It's off. Whatever he meant to send down that cable, he can't now.");
+                    waitForMessage();
+                }
+            }
+            return;
+        }
+    }
+
     object tunnel {
         x = 232;
         y = 40;
@@ -515,11 +636,35 @@ room Cave {
             T_SETTLE;
         }
         dbgPrint("TEST cave, hollister gone %i{hollisterGone}");
-        // one wrong note first, then the song
+        // round one, with a wrong note first
         doSentence(Use, bar1, 0, 0);
         T_SETTLE;
         doSentence(Use, bar2, 0, 0);
         T_SETTLE;
+        doSentence(Use, bar1, 0, 0);
+        T_SETTLE;
+        doSentence(Use, bar3, 0, 0);
+        T_SETTLE;
+        dbgPrint("TEST cave, round one done, climax %i{gClimax}");
+        // round two, then Hollister's transmitter
+        doSentence(Use, bar1, 0, 0);
+        T_SETTLE;
+        doSentence(Use, bar3, 0, 0);
+        T_SETTLE;
+        doSentence(Use, bar2, 0, 0);
+        T_SETTLE;
+        doSentence(Use, bar4, 0, 0);
+        T_SETTLE;
+        dbgPrint("TEST cave, round two done, climax %i{gClimax}");
+        doSentence(Use, bar1, 0, 0);
+        T_SETTLE;
+        doSentence(LookAt, Inventory::song, 0, 0);
+        T_SETTLE;
+        delay(480);
+        doSentence(Use, Inventory::key, 0, clamp);
+        T_SETTLE;
+        dbgPrint("TEST cave, clamp off %i{clampOff}, climax %i{gClimax}");
+        // the whole song
         doSentence(Use, bar1, 0, 0);
         T_SETTLE;
         doSentence(Use, bar3, 0, 0);

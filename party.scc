@@ -59,8 +59,8 @@ room Party {
                 egoSay("Mum. I can hold the tune. Listen.");
                 waitForMessage();
                 ResRoom::playAmbience(0);
-                startSound(ResRoom::songSnd);
-                delay(260);
+                ResRoom::singSong(VOICE_BRIJ);
+                do breakScript() while(isScriptRunning(ResRoom::singSong));
                 actorSay(mum, "That's it. That's my mother's song.");
                 waitForMessage();
                 actorSay(dad, "Then there's only one thing to do.");

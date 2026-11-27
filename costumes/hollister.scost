@@ -48,3 +48,57 @@ anim talkStop = {
     S = { body(standS) };
     N = { body(standS) };
 };
+
+/* The fights: six poses from paintings/hollister_fight.png, 88x96. Each animation is one
+ * pose; facing west mirrors it. The numbers are the same in every fighter's costume. */
+picture fight = { glob = "../graphics/hollister/fight_??.bmp", position = { -44, -96 } };
+
+anim guard @ 32 = {
+    E = { body(fight00) };
+    W = { body(fight00) };
+    S = { body(fight00) };
+    N = { body(fight00) };
+};
+
+anim windup @ 36 = {
+    E = { body(fight01) };
+    W = { body(fight01) };
+    S = { body(fight01) };
+    N = { body(fight01) };
+};
+
+anim punch @ 40 = {
+    E = { body(fight02) };
+    W = { body(fight02) };
+    S = { body(fight02) };
+    N = { body(fight02) };
+};
+
+anim block @ 44 = {
+    E = { body(fight03) };
+    W = { body(fight03) };
+    S = { body(fight03) };
+    N = { body(fight03) };
+};
+
+anim hit @ 48 = {
+    E = { body(fight04) };
+    W = { body(fight04) };
+    S = { body(fight04) };
+    N = { body(fight04) };
+};
+
+anim down @ 52 = {
+    E = { body(fight05) };
+    W = { body(fight05) };
+    S = { body(fight05) };
+    N = { body(fight05) };
+};
+
+anim win @ 56 = {
+    E = { body(fight00) };
+    W = { body(fight00) };
+    S = { body(fight00) };
+    N = { body(fight00) };
+};
+

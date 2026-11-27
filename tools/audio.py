@@ -54,7 +54,12 @@ MIX = {
 }
 
 # The lullaby the stones are waiting for: Sa Ga Re Pa Ga Sa.
-NOTES = {"sa": 261.63, "re": 293.66, "ga": 329.63, "pa": 392.00}
+# The bronze bars are tuned to the key Nani sings in (see tools/song.py, which
+# cuts each singer's four notes out of one take and writes audio/song/key.json).
+import json
+_key = json.load(open(os.path.join(ROOT, "audio", "song", "key.json")))
+NOTES = {n: _key["nani"] * 2 ** (st / 12.0) for n, st in (("sa", 0), ("re", 2), ("ga", 4), ("pa", 7))}
+VOICES = ("nani", "brij")
 MELODY = ("sa", "ga", "re", "pa", "ga", "sa")
 
 def bell(freq, seconds=1.6):
@@ -144,6 +149,12 @@ def main():
             a = trim(a)
         write_voc(os.path.join(OUT, name + ".voc"), to_u8(a, level))
         print("%-16s %6.1fs" % (name, len(a) / RATE))
+    # the song as sung: four notes for each voice, cut by tools/song.py
+    for voice in VOICES:
+        for note in NOTES:
+            a = decode(os.path.join(SRC, "song", "%s_%s.wav" % (voice, note)))
+            write_voc(os.path.join(OUT, "%s_%s.voc" % (voice, note)), to_u8(a, 0.90))
+    print("%-16s cut from the takes" % "sung notes")
     synth()
 
 if __name__ == "__main__":

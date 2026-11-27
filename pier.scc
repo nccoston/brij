@@ -58,7 +58,7 @@ room Pier {
         sentence[0] = "I'll go alone, and use my head.";
         Dialog::dialogAdd(sentence);
         sentence = 0;
-        sentence[0] = "I'll go alone. And I'm done asking nicely.";
+        sentence[0] = "I'll go alone, and use my fists.";
         Dialog::dialogAdd(sentence);
         sentence = 0;
         Dialog::dialogStart(BRIJ_DIM_COLOR, BRIJ_COLOR);
@@ -79,7 +79,7 @@ room Pier {
                 break;
             case 2:
                 gPath = PATH_FISTS;
-                actorSay(johannes, "Then be careful who you lean on. I'll keep listening here.");
+                actorSay(johannes, "Then mind who you hit. I'll keep listening here.");
                 break;
             }
             waitForMessage();

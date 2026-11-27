@@ -25,7 +25,9 @@ SOUNS = title_mystery.soun voyage_theme.soun ending_theme.soun workshop_night.so
         storm_music.soun finale.soun waves.soun storm.soun drips.soun pubfire.soun \
         radio_tune.soun signal.soun door.soun pickup.soun wire.soun pencil.soun telegraph.soun \
         whistle.soun fan.soun splash.soun vault.soun thump.soun click.soun cart.soun \
-        bell_sa.soun bell_re.soun bell_ga.soun bell_pa.soun song.soun
+        bell_sa.soun bell_re.soun bell_ga.soun bell_pa.soun song.soun \
+        nani_sa.soun nani_re.soun nani_ga.soun nani_pa.soun \
+        brij_sa.soun brij_re.soun brij_ga.soun brij_pa.soun
 NPCS = clerk dad maeve mum foreman tan nani hollister
 SOUN = $(BIN)/soun
 
