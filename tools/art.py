@@ -1450,6 +1450,49 @@ def obj_factory(cv, pal, out):
             c.px(x - ox - 8 * k, y - oy + k // 6, v)
         write_bmp8(os.path.join(out, "truck%02d.bmp" % (k + 1)), c, pal)
 
+# --------------------------------------------------------------------------
+# The pub: the arm-wrestle. paintings/arm_wrestle.png is one row of five
+# pictures of Brij and Maeve together (even; he is winning; she is winning;
+# he has lost; he has won). For the contest the two actors are taken out of
+# the room and this object is shown instead, at the left-hand end of the bar:
+# Brij stands in front of it and Maeve behind, so whatever of the picture
+# falls where the bar is (the room's mask) is left out. Every pixel is given
+# the nearest of the two people's own costume colours, so they look exactly
+# as they do when they are actors.
+# --------------------------------------------------------------------------
+ARM_OBJ = (72, 32, 80, 80)            # the object: x, y, w, h
+ARM_FEET = 106                        # Brij's feet stand on this line
+ARM_HEIGHT = 62                       # how tall the pair is drawn (Brij is leaning)
+
+def obj_pub(cv, pal, out):
+    ox, oy, ow, oh = ARM_OBJ
+    rows = decode(os.path.join(P, "arm_wrestle.png"))
+    blobs = find_blobs(rows, 5)
+    assert len(blobs) == 5, "arm wrestle sheet: expected 5 pairs, got %d" % len(blobs)
+    feet = max(b[0][3] for b in blobs)
+    last = blobs[4][0]
+    scale = ARM_HEIGHT / (last[3] - last[1])
+    colours = [(i, pal[i]) for i in list(range(NPC_BASE + 1, NPC_BASE + 32)) + list(range(EGO_BASE + 1, EGO_BASE + 32))]
+    cache = {}
+    def index(p):
+        if p not in cache:
+            cache[p] = min(colours, key=lambda c: (c[1][0] - p[0]) ** 2 + (c[1][1] - p[1]) ** 2 + (c[1][2] - p[2]) ** 2)[0]
+        return cache[p]
+    bars = ROOMS["pub"]["mask"]
+    for k, (box, mask) in enumerate(blobs):
+        f = shrink(rows, mask, (box[0], box[1], box[2], feet), scale, ow, 72)
+        c = Canvas(ow, oh, 0)
+        top = ARM_FEET - 72 - oy
+        for y, line in enumerate(f):
+            for x, p in enumerate(line):
+                if p is None:
+                    continue
+                rx, ry = ox + x, oy + top + y
+                if any(x0 <= rx < x1 and y0 <= ry < y1 for x0, y0, x1, y1 in bars):
+                    continue                 # behind the bar
+                c.px(x, top + y, index(tuple(p[:3])))
+        write_bmp8(os.path.join(out, "arm%d.bmp" % (k + 1)), c, pal)
+
 def post_cairn(cv, pal):
     """The flat stone at the tent door, where Mum hid the biscuit tin."""
     top, side, dark = (room_colour(pal, c) for c in ((148, 150, 140), (104, 108, 100), (58, 64, 56)))
@@ -1504,7 +1547,7 @@ ROOMS = {
                      shimmer=[dict(kind="water", box=(58, 84, 300, 112), tint=(230, 255, 250))], boxes=[
         {"name": "ledge", "pts": [(52, 106), (226, 106), (226, 117), (52, 117)]},
     ], stand=[("npc", 214, 114), ("mum", 190, 113), ("brijE", 152, 115), ("johannes", 96, 114)]),
-    "pub":      dict(painting="pub.png", npc="maeve", shimmer=[dict(kind="fire", box=(168, 48, 224, 100))], mask=[(108, 71, 200, 108)], boxes=[
+    "pub":      dict(painting="pub.png", npc="maeve", objects=obj_pub, shimmer=[dict(kind="fire", box=(168, 48, 224, 100))], mask=[(108, 71, 200, 108)], boxes=[
         {"name": "back",  "pts": [(88, 108), (270, 108), (270, 118), (88, 118)]},
         {"name": "front", "pts": [(92, 118), (268, 118), (268, 140), (92, 140)]},
     ], stand=[("npc", 150, 100), ("brij", 152, 124), ("johannes", 226, 124)]),

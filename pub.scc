@@ -28,13 +28,32 @@ room Pub {
     bit sawProgramme;
 
     // ---- Fists: the arm-wrestle. Click to push, any key to hold (and the two
-    // buttons, for a phone). Maeve rests, draws breath, and heaves. Push while
-    // she rests; hold while she heaves, or she takes four points back, and
-    // more if he pushes into it. Holding all the time gets nowhere: he can't
-    // push while he is braced. arm runs from 0 (his arm is down) to 16 (hers).
-    // Each loss makes the next go easier, and after three she goes gently.
+    // buttons, for a phone). Maeve rests, says "Hup!" and draws breath, then
+    // heaves. Push while she rests. Press hold once any time after "Hup!" and
+    // he is braced for the whole heave, and she tires herself out against him;
+    // if he isn't braced the heave takes five points back. arm runs from 0 (his
+    // arm is down) to 16 (hers). Each loss gives more warning and longer rests,
+    // and after three she goes gently.
     int pushNow, holdNow, arm, losses;
     bit armWon;
+
+    // The two of them at it, in place of the two actors: see obj_pub in
+    // tools/art.py. 1 even, 2 he is winning, 3 she is winning, 4 he has lost,
+    // 5 he has won.
+    object armPair {
+        x = 72;
+        y = 32;
+        w = 80;
+        h = 80;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/pub/arm1.bmp" },
+            { 0, 0, "graphics/pub/arm2.bmp" },
+            { 0, 0, "graphics/pub/arm3.bmp" },
+            { 0, 0, "graphics/pub/arm4.bmp" },
+            { 0, 0, "graphics/pub/arm5.bmp" }
+        };
+    }
 
     script input(int area, int cmd, int btn) {
         if(area == 4 || btn == 2 || (area == 1 && VAR_MOUSE_X >= KEYS_X))
@@ -51,19 +70,24 @@ room Pub {
 
     // Wait for it with  do breakScript() while(isScriptRunning(wrestle));
     local script wrestle() {
-        int phase, timer, brace, cool, drift, lit, want, was;
+        int phase, timer, braced, cool, drift, lit, want, was, pose, shown;
 
         // phase: 0 she rests, 1 she draws breath (the warning), 2 she heaves
         armWon = 0;
         cutscene(1) {
-            // he leans in from the end of the bar, so that she can be seen
-            walkActorTo(VAR_EGO, 180, 110);
+            walkActorTo(VAR_EGO, 124, 112);
             waitForActor(VAR_EGO);
-            animateActor(VAR_EGO, FACE_WEST);
-            animateActor(maeve, FACE_EAST);
+            // a blink of darkness, and they are at the end of the bar with
+            // their elbows on the wood
+            ResRoom::blackOut();
+            do breakScript() while(isScriptRunning(ResRoom::blackOut));
+            putActorAt(VAR_EGO, 0, 0, 0);
+            putActorAt(maeve, 0, 0, 0);
+            setObjectState(armPair, 1);
+            ResRoom::fadeIn();
+            do breakScript() while(isScriptRunning(ResRoom::fadeIn));
         }
         ResRoom::showCursor();
-        ResRoom::pose(VAR_EGO, BRIJ_PUSH);
         VAR_VERB_SCRIPT = input;
         initCharset(ResRoom::dialogCharset);
         setCurrentVerb(fightYou);
@@ -86,14 +110,20 @@ room Pub {
         setVerbName("HOLD");
         Fight::keys();
         initCharset(ResRoom::chtest);
+        // her "Hup!" is written over her head (she is not an actor just now)
+        printBegin();
+        printAt(132, 30);
+        printColor(MAEVE_COLOR);
+        printCenter();
+        printEnd();
 
         arm = 8;
         phase = 0;
-        timer = 24;
-        brace = 0;
+        timer = 36;
+        braced = 0;
         cool = 0;
         drift = 0;
-        lit = 0;
+        shown = 1;
         pushNow = 0;
         holdNow = 0;
         armBar();
@@ -111,17 +141,15 @@ room Pub {
                 else
                     holdNow = 1;
             }
-            // a thumb held on HOLD keeps him braced, as a held key does
+            // a thumb held on HOLD counts, as a held key does
             if(VAR_LEFTBTN_HOLD && VAR_MOUSE_Y >= KEYS_Y && VAR_MOUSE_X >= KEYS_X) holdNow = 1;
 
-            if(brace > 0) brace--;
-            if(holdNow) brace = 6;
+            // one press of hold, any time after "Hup!", lasts the whole heave
+            if(holdNow && phase != 0) braced = 1;
             if(cool > 0) cool--;
-            if(pushNow && cool == 0 && brace == 0) {
+            if(pushNow && cool == 0 && phase == 0) {
                 cool = 2;
-                if(phase == 0) arm++;
-                // a push into her heave only helps her
-                if(phase == 2) arm--;
+                arm++;
             }
             pushNow = 0;
             holdNow = 0;
@@ -130,14 +158,14 @@ room Pub {
             if(phase == 0) {
                 // his arm creeps back if he isn't pushing
                 drift++;
-                if(drift >= 8) {
+                if(drift >= 12) {
                     drift = 0;
                     arm--;
                 }
                 if(timer <= 0) {
                     phase = 1;
-                    timer = 6 + 3 * losses;
-                    actorSay(maeve, "Hup!");
+                    timer = 14 + 4 * losses;
+                    actorSay(0xFF, "Hup!");
                 }
             } else if(phase == 1) {
                 if(timer <= 0) {
@@ -145,20 +173,33 @@ room Pub {
                     timer = 8;
                 }
             } else {
-                if(brace == 0) {
-                    if(losses < 3)
-                        arm -= (timer & 1);
-                    else if(timer == 4)
+                unless(braced) {
+                    // five points, or two when she is going gently
+                    if(losses < 3) {
+                        if(timer >= 3) arm--;
+                    } else if(timer == 6 || timer == 3)
                         arm--;
                 }
                 if(timer <= 0) {
+                    // she has worn herself out against his arm
+                    if(braced) arm++;
                     phase = 0;
-                    timer = 18 + 4 * losses + getRandomNumber(8);
+                    timer = 28 + 4 * losses + getRandomNumber(8);
                     drift = 0;
+                    braced = 0;
                 }
             }
             if(arm < 0) arm = 0;
             if(arm != was) armBar();
+
+            // the picture follows the bar
+            pose = 1;
+            if(arm >= 11) pose = 2;
+            if(arm <= 5) pose = 3;
+            if(pose != shown) {
+                setObjectState(armPair, pose);
+                shown = pose;
+            }
 
             // the buttons say when: PUSH while she rests, HOLD when she doesn't
             want = 2;
@@ -171,21 +212,36 @@ room Pub {
         }
 
         startSound(ResRoom::thumpSnd);
-        delay(30);
-        if(arm >= 16)
+        if(arm >= 16) {
             armWon = 1;
-        else
+            setObjectState(armPair, 5);
+        } else {
             losses++;
+            setObjectState(armPair, 4);
+        }
         dbgPrint("TEST pub, arm-wrestle won %i{armWon}, lost so far %i{losses}");
         Fight::unkeys();
         Fight::unlabel(fightHint);
         Fight::unlabel(fightYou);
         Fight::unlabel(fightFoe);
         drawBox(0, 144, 319, 199, 0);
-        ResRoom::pose(VAR_EGO, 0);
-        animateActor(VAR_EGO, FACE_WEST);
-        animateActor(maeve, FACE_SOUTH);
         VAR_VERB_SCRIPT = ResRoom::inputHandler;
+        cutscene(1) {
+            actorSay(0xFF, "");
+            delay(90);
+            // another blink, and they are themselves again
+            ResRoom::blackOut();
+            do breakScript() while(isScriptRunning(ResRoom::blackOut));
+            setObjectState(armPair, 0);
+            putActorAt(maeve, 150, 100, Pub);
+            animateActor(maeve, FACE_SOUTH);
+            putActorAt(VAR_EGO, 196, 120, Pub);
+            animateActor(VAR_EGO, FACE_WEST);
+            ResRoom::overhead();
+            ResRoom::fadeIn();
+            do breakScript() while(isScriptRunning(ResRoom::fadeIn));
+        }
+        ResRoom::showCursor();
         // (the verbs come back at the end of the scene that follows)
     }
 
@@ -310,9 +366,9 @@ room Pub {
                     actorSay(maeve, "Ah, now. Elbow on the wood.");
                     waitForMessage();
                     if(losses >= 3)
-                        actorSay(maeve, "I'll go gently this time. Push when I rest. Hold when I heave.");
+                        actorSay(maeve, "I'll go gently this time. Push when I rest. When I say Hup, hold on.");
                     else
-                        actorSay(maeve, "Push when I rest. Hold when I heave, or I'll have you.");
+                        actorSay(maeve, "Push when I rest. When I say Hup, hold on, or I'll have you.");
                     wrestled = 1;
                     break;
                 case 4:
@@ -672,6 +728,8 @@ room Pub {
         gPlace = PLACE_IRELAND;
         actorObject[maeve] = maeveObj;
         putActorAt(maeve, 150, 100, Pub);
+        setObjectClass(armPair, [ 0x80 + ClassUntouchable ]);
+        setObjectState(armPair, 0);
         if(gPath == PATH_TEAM) {
             actorObject[johannes] = johannesObj;
             putActorAt(johannes, 226, 124, Pub);
