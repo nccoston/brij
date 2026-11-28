@@ -14,10 +14,14 @@
  * to go under one and over the next. Each press moves the plane 12 pixels;
  * holding a key keeps it diving.
  *
- * Brij can't lose. A cloud gives him a bolt of lightning and a wave a faceful
- * of spray, and either slows the plane for a moment, which lets the men gain.
- * If they catch him they shout at him through a megaphone and then have to
- * ease off, because they are burning too much petrol. In the end they run out.
+ * A cloud gives him a bolt of lightning and a wave a faceful of spray, and
+ * either slows the plane for a moment, which lets the men gain. Twice when
+ * they catch him they shout at him through a megaphone and then have to ease
+ * off, because they are burning too much petrol (the yellow pips beside the
+ * strip). The third time they force him round, and the flight starts again.
+ * It gets easier each time, as on the railway (see rail.scc), and after three
+ * lost flights they can no longer catch him at all. In the end they run out
+ * of petrol.
  *
  * The aeroplanes are two borrowed costumes (Actors::flightCast): for this
  * scene Brij's actor wears the flying boat.
@@ -49,7 +53,7 @@
 #define MEN_LEVEL   11
 
 // how far the flight is, in camera steps of 8 pixels
-#define FLIGHT_GOAL  190
+#define FLIGHT_GOAL  170
 // how high and how low the hull can go, and where it sits on the water
 #define SKY_TOP    44
 #define SKY_LOW    116
@@ -68,6 +72,8 @@ room Flight {
     int lastLeg;                // the end of the flight: only the first cloud is left
     // the flight's own numbers (a script can only have sixteen of its own)
     int cam, bx, by, cx, cy, gap, acc, cacc, period, cperiod, dist, climb, dive, stun, cstun, safe;
+    // how many more times he can be caught, and how many flights have been lost
+    int lives, tries;
 
     object wave1 {
         x = 40;
@@ -183,7 +189,9 @@ room Flight {
     // The strip under the picture: how far along everybody is.
     local script strip(int dist, int gap) {
         int x;
-        drawBox(38, 166, 282, 174, 0);
+        drawBox(8, 166, 282, 174, 0);
+        for(x = 0 ; x < lives ; x++)
+            drawBox(10 + 9 * x, 167, 15 + 9 * x, 171, 6);
         drawBox(40, 171, 280, 172, 13);
         drawBox(276, 163, 277, 172, 15);
         drawBox(278, 163, 283, 166, 7);
@@ -242,7 +250,7 @@ room Flight {
         initCharset(ResRoom::dialogCharset);
         setCurrentVerb(fightHint);
         initVerb();
-        setVerbName("Click the picture to climb. Any key dives too.");
+        setVerbName("Click to climb. Any key to dive.");
         Fight::label(fightHint, 160, 147, 15);
         setCurrentVerb(fightBtnA);
         initVerb();
@@ -253,6 +261,8 @@ room Flight {
         Fight::keys();
         initCharset(ResRoom::chtest);
 
+        lives = 3;
+        tries = 0;
         gap = 130;
         dist = 0;
         lastLeg = 0;
@@ -274,10 +284,10 @@ room Flight {
 
             // ---- playing by itself: under the clouds and over the waves. To try
             // everything, it flies straight on at the start, through whatever
-            // comes, until the men have caught it once.
+            // comes, until it has lost the flight once.
             if(gTest) {
                 ticks++;
-                if(bumps > 0 || ticks > 900) {
+                if(tries > 0 || ticks > 3000) {
                     want = 0;
                     cloudAt(bx + NOSE + 30);
                     if(VAR_RETURN) want = 1;
@@ -374,7 +384,8 @@ room Flight {
             if(hit == 1 && !safe) {
                 // into the cloud, and the cloud answers
                 safe = 1;
-                stun = 24;
+                stun = 28;
+                gap -= 12;
                 climb = 0;
                 dive = 0;
                 hits++;
@@ -384,7 +395,8 @@ room Flight {
             if(hit == 2 && !safe) {
                 // the hull clips the top of the wave
                 safe = 1;
-                stun = 24;
+                stun = 28;
+                gap -= 12;
                 climb = 0;
                 dive = 0;
                 hits++;
@@ -397,6 +409,7 @@ room Flight {
             cperiod = 3;
             if(gap > 150) cperiod = 2;
             if(gap < 104) cperiod = 4;
+            if(tries >= 2) cperiod++;
             if(cstun > 0) {
                 cstun--;
                 if(cstun == 0) animateActor(flyers, MEN_LEVEL);
@@ -439,8 +452,53 @@ room Flight {
                 putActorAt(flyers, 0, 0, 0);
 
             // ---- they catch him up: a lot of shouting, and then they have to ease off
+            // (twice; the third time the flight starts again)
             if(gap <= 88 && cstun == 0) {
-                cstun = 70;
+                if(tries < 3) lives--;
+                if(lives == 0) {
+                    cutscene(1) {
+                        animateActor(flyers, MEN_SHOUT);
+                        startSound(ResRoom::thumpSnd);
+                        actorSay(flyers, "We're right over you, kid! Turn her round!");
+                        waitForMessage();
+                        ResRoom::blackOut();
+                        do breakScript() while(isScriptRunning(ResRoom::blackOut));
+                        tries++;
+                        dbgPrint("TEST flight, flight lost %i{tries}");
+                        lives = 3;
+                        cam = 320;
+                        setCameraAt(cam);
+                        dist = 0;
+                        gap = 130 + 24 * tries;
+                        acc = 0;
+                        cacc = 0;
+                        climb = 0;
+                        dive = 0;
+                        stun = 0;
+                        cstun = 0;
+                        safe = 0;
+                        tilt = 0;
+                        cwas = 0;
+                        bx = cam + 24;
+                        by = 98;
+                        cy = 84;
+                        putActorAt(VAR_EGO, bx, by, Flight);
+                        putActorAt(flyers, bx - gap, cy, Flight);
+                        animateActor(VAR_EGO, BOAT_LEVEL);
+                        animateActor(flyers, MEN_LEVEL);
+                        strip(dist, gap);
+                        ResRoom::fadeIn();
+                        do breakScript() while(isScriptRunning(ResRoom::fadeIn));
+                        egoSay("I lost them in a cloud and came round again. One more go!");
+                        waitForMessage();
+                    }
+                    ResRoom::showCursor();
+                    upNow = 0;
+                    downNow = 0;
+                    continue;
+                }
+                strip(dist, gap);
+                cstun = 40;
                 gap = 90;
                 animateActor(flyers, MEN_SHOUT);
                 startSound(ResRoom::clickSnd);
@@ -537,7 +595,7 @@ room Flight {
         setCurrentActor(VAR_EGO);
         setActorFollowBoxes();
         flewBoat = 1;
-        dbgPrint("TEST flight, caught %i{bumps}, knocks %i{hits}");
+        dbgPrint("TEST flight, caught %i{bumps}, knocks %i{hits}, flights lost %i{tries}");
         ResRoom::goRoom(Cove);
     }
 

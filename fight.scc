@@ -6,14 +6,20 @@
  * two buttons under the bars, PUNCH and BLOCK (see keys). The other man stands
  * with his guard up, then draws his fist back, then swings:
  *
- *   - a punch at his guard gets through one time in four
- *   - a punch while his fist is drawn back is a race: half the time it lands
- *     first and stops him, half the time he lands his
+ *   - a punch at his guard hardly ever gets through, and leaves Brij's own
+ *     guard down for a moment
+ *   - a punch while his fist is drawn back is a gamble: one time in three it
+ *     lands first and stops him
  *   - block his swing and he is wide open for a moment: a punch then always lands
  *
- * Nobody is hurt. When Brij's bar runs out he sits down, gets up again with
- * three points and the other man gets one back, so a fight can't be lost,
- * only made longer. Each fall also slows the other man down a little.
+ * So hammering the button loses, and block-then-punch wins. The words on the
+ * two buttons say when: BLOCK lights up while his fist is drawn back, PUNCH
+ * lights up while he is wide open.
+ *
+ * Nobody is hurt, but a round can be lost. When Brij's bar runs out he sits
+ * down, and the round starts again from the beginning: both bars full. Each
+ * fall slows the other man down a little, and after the second Brij's wild
+ * punches start to get through more often, so nobody is stuck here for good.
  *
  * Time here is counted in ticks of 4/60 of a second.
  */
@@ -28,6 +34,7 @@ room Fight {
     int press;                  // what the player has just asked for: 1 punch, 2 block
     int bHP, fHP, fMax;
     int foeLeft;                // 1 if the other man is on the left of the picture
+    int lit, wild;              // which button is lit; how often a wild punch lands
 
     // Takes the place of the usual input script while a fight is on.
     script input(int area, int cmd, int btn) {
@@ -95,6 +102,16 @@ room Fight {
         redrawVerb();
     }
 
+    // Lights one of the two buttons up, or puts it out again.
+    script glow(int vrb, int on) {
+        setCurrentVerb(vrb);
+        if(on)
+            setVerbColor(VERB_HI_COLOR);
+        else
+            setVerbColor(VERB_COLOR);
+        redrawVerb();
+    }
+
     // Puts the two buttons under the picture. Give fightBtnA and fightBtnB
     // their words first (initVerb, setVerbName), in the dialogue lettering.
     script keys() {
@@ -155,7 +172,7 @@ room Fight {
         label(fightFoe, foeLeft ? 76 : 244, 144, 5);
         setCurrentVerb(fightHint);
         initVerb();
-        setVerbName("Click the picture to punch. Any key blocks too.");
+        setVerbName("Click to punch. Any key to block.");
         label(fightHint, 160, 168, 15);
         setCurrentVerb(fightBtnA);
         initVerb();
@@ -181,12 +198,16 @@ room Fight {
         fState = 0;
         fTimer = 0;
         fNext = 24;
+        lit = 0;
+        // how often, in a hundred, a punch at his guard gets through
+        wild = 12;
 
         while(fHP > 0) {
             delay(4);
             // playing by itself: guard up when he draws back, hit him when he's open
+            // (in the first and easiest fight it loses a round first, to try that)
             if(gTest) {
-                if(fState == 1) press = 2;
+                if(fState == 1) if(falls > 0 || fMax > 3) press = 2;
                 if(fState == 3) press = 1;
             }
             // a thumb held on BLOCK keeps his guard up, as a held key does
@@ -207,8 +228,8 @@ room Fight {
                     animateActor(VAR_EGO, FIGHT_PUNCH);
                     land = 0;
                     if(fState == 3) land = 1;
-                    if(fState == 1) if(getRandomNumber(99) < 50) land = 1;
-                    if(fState == 0 || fState == 6) if(getRandomNumber(99) < 25) land = 1;
+                    if(fState == 1) if(getRandomNumber(99) < 34) land = 1;
+                    if(fState == 0 || fState == 6) if(getRandomNumber(99) < wild) land = 1;
                     if(fState == 4 || fState == 2) land = 0;
                     if(land) {
                         fHP--;
@@ -220,8 +241,10 @@ room Fight {
                         startSound(ResRoom::thumpSnd);
                         bars();
                     } else if(fState == 0) {
+                        // on his arms: and Brij is slow getting his own back up
                         fState = 6;
                         fTimer = 5;
+                        bTimer = 9;
                         animateActor(foe, FIGHT_BLOCK);
                         startSound(ResRoom::clickSnd);
                     }
@@ -282,7 +305,18 @@ room Fight {
                 }
             }
 
-            // ---- Brij's bar has run out: he sits down, and gets up again
+            // ---- the buttons say when: BLOCK while his fist is back, PUNCH
+            // while he is wide open
+            land = 0;
+            if(fState == 1) land = 2;
+            if(fState == 3) land = 1;
+            if(land != lit) {
+                glow(fightBtnA, land == 1);
+                glow(fightBtnB, land == 2);
+                lit = land;
+            }
+
+            // ---- Brij's bar has run out: he sits down, and the round is lost
             if(bHP == 0) {
                 delay(24);
                 animateActor(VAR_EGO, FIGHT_DOWN);
@@ -296,12 +330,19 @@ room Fight {
                 waitForMessage();
                 egoSay("No.");
                 waitForMessage();
-                // every fall makes the next round easier: he slows down, and
-                // after the second he stops getting his breath back
+                if(falls == 1) {
+                    egoSay("Block first. Then hit him while he's open.");
+                    waitForMessage();
+                }
+                // the round starts again, both bars full. Every fall makes the
+                // next one easier: he slows down, and from the second on Brij's
+                // wild punches get through more often
                 falls++;
-                bHP = 3;
+                dbgPrint("TEST fight, round lost %i{falls}");
+                bHP = 5;
+                fHP = fMax;
                 if(lvl > 0) lvl--;
-                if(falls < 3) if(fHP < fMax) fHP++;
+                if(falls >= 2) wild += 12;
                 bars();
                 putActorAt(VAR_EGO, bx, by, VAR_ROOM);
                 animateActor(VAR_EGO, FIGHT_GUARD);

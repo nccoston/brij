@@ -256,6 +256,27 @@ room Inventory {
         }
     }
 
+    // Team, Merida: Johannes's spare valves, for the clerk's dead receiver.
+    object valves {
+        name = "pair of valves";
+        states = {
+            { 0, 0, "graphics/inventory/tube.bmp" }
+        };
+        state = 1;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("Two wireless valves from Johannes's suitcase, wrapped in a sock.");
+            return;
+        case Preposition:
+            if(vrb == Give)
+                sntcPrepo[0] = "to";
+            else
+                sntcPrepo[0] = "with";
+            return;
+        }
+    }
+
     object song {
         name = "Nani's song";
         class = { Paper };

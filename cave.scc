@@ -23,6 +23,8 @@ room Cave {
 #include "graphics/rooms/cave_cycles.sch"
 
     bit beenHere, listening, johannesOut, cableOff;
+    // Wits: Hollister has said what it would take to make him listen
+    bit askedListen;
     int step;
 
     // Brij goes up to the mouth of the tunnel, where Hollister's cable is
@@ -268,14 +270,10 @@ room Cave {
                     egoSay("It's a question. And you're about to answer it by shouting.");
                     break;
                 case 2:
-                    actorSay(hollister, "I've read the reports.");
+                    actorSay(hollister, "I've read the reports. I don't take lessons from a boy.");
                     waitForMessage();
-                    egoSay("Reports. You've got headphones round your neck."); waitForMessage(); egoSay("And a stone that's rung every night for five thousand years.");
-                    waitForMessage();
-                    actorSay(hollister, "Fine. Thirty seconds, to see what I've bought. Then you leave.");
-                    waitForMessage();
-                    actorSay(hollister, "Gain all the way up. Well? It's not doing anything.");
-                    listening = 1;
+                    actorSay(hollister, "Show me one thing about this stone I haven't paid for already. Then I might.");
+                    askedListen = 1;
                     break;
                 case 3:
                     actorSay(hollister, "We were finished before you walked in.");
@@ -285,6 +283,65 @@ room Cave {
             }
             Dialog::dialogClear(1);
             if(selectedSentence >= 2) break dialogLoop;
+        }
+        Dialog::dialogEnd();
+    }
+
+    // Team: three things to say to Hollister while Johannes is at the set.
+    // One of each three gets him boasting; the other two end it.
+    bit talkedEnough;
+
+    local script keepTalking() {
+        char* sentence;
+        int round, right;
+
+        talkedEnough = 0;
+        for(round = 0 ; round < 3 ; round++) {
+            sentence = 0;
+            if(round == 0) sentence[0] = "How big is your transmitter?";
+            if(round == 1) sentence[0] = "It will never work.";
+            if(round == 2) sentence[0] = "What will you say to the whole world?";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            if(round == 0) sentence[0] = "You're a thief, Mr. Hollister.";
+            if(round == 1) sentence[0] = "Did you build it yourself?";
+            if(round == 2) sentence[0] = "Let me past.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+            if(round == 0) sentence[0] = "Please stop this.";
+            if(round == 1) sentence[0] = "My father says you're wrong.";
+            if(round == 2) sentence[0] = "The sea is coming up behind you.";
+            Dialog::dialogAdd(sentence);
+            sentence = 0;
+
+            Dialog::dialogStart(BRIJ_DIM_COLOR, BRIJ_COLOR);
+            do breakScript() while(selectedSentence < 0);
+            Dialog::dialogHide();
+            right = 0;
+            if(round == 1) right = 1;
+            cutscene() {
+                sentence = dialogList[selectedSentence];
+                egoSay("%s{sentence}");
+                waitForMessage();
+                if(selectedSentence == right) {
+                    if(round == 0) {
+                        actorSay(hollister, "Fifty thousand watts. The biggest rig that ever left Detroit.");
+                        waitForMessage();
+                        actorSay(hollister, "It came down that tunnel in eleven crates.");
+                    }
+                    if(round == 1) {
+                        actorSay(hollister, "I built everything I own. I started with one shop and a soldering iron.");
+                        waitForMessage();
+                        actorSay(hollister, "Now there's a Hollister set in every third house in America.");
+                    }
+                    if(round == 2)
+                        actorSay(hollister, "Good morning. This is Charles Hollister. And after that, son...");
+                    waitForMessage();
+                }
+            }
+            Dialog::dialogClear(1);
+            if(selectedSentence != right) break;
+            if(round == 2) talkedEnough = 1;
         }
         Dialog::dialogEnd();
     }
@@ -325,7 +382,7 @@ room Cave {
             return;
         case Push:
             if(gPath != PATH_FISTS) {
-                egoSay("He's bigger than me. And that's not how I said I'd do this.");
+                egoSay("He's twice my size. I'm not shoving him anywhere.");
                 return;
             }
             cutscene(2) {
@@ -421,6 +478,23 @@ room Cave {
             egoSay("I can't pull him anywhere.");
             return;
         case GivenTo:
+            if(gPath == PATH_WITS && askedListen && !listening)
+                if(objB == Inventory::notebook || objB == Inventory::fieldbook) {
+                    cutscene(2) {
+                        actorSay(hollister, "What's this? 'Ten past three. It rang again. We answered.'");
+                        waitForMessage();
+                        actorSay(hollister, "Every night. For six months. In pencil.");
+                        waitForMessage();
+                        egoSay("They listened to it. You've got headphones round your neck and you never have.");
+                        waitForMessage();
+                        actorSay(hollister, "Fine. Thirty seconds, to hear what I've bought. Then you leave.");
+                        waitForMessage();
+                        actorSay(hollister, "Gain all the way up. Well? It's not doing anything.");
+                        waitForMessage();
+                    }
+                    listening = 1;
+                    return;
+                }
             actorSay(hollister, "I don't want your souvenirs. I own the factory they came from.");
             return;
         }
@@ -436,18 +510,35 @@ room Cave {
                 return;
             }
             cutscene(2) {
-                actorSay(johannes, "Keep him talking. I am going back to the set.");
+                actorSay(johannes, "I am going back to the set. I need three minutes.");
                 waitForMessage();
-                ResRoom::blackOut();
-                do breakScript() while(isScriptRunning(ResRoom::blackOut));
+                actorSay(johannes, "Keep him talking, Brij. Ask him about himself. Men like that love it.");
+                waitForMessage();
+                walkActorTo(johannes, 84, 112);
+                waitForActor(johannes);
                 putActorAt(johannes, 0, 0, 0);
                 johannesOut = 1;
-                ResRoom::fadeIn();
-                do breakScript() while(isScriptRunning(ResRoom::fadeIn));
-                egoSay("Tell me about your transmitter, Mr. Hollister.");
-                waitForMessage();
-                actorSay(hollister, "Fifty thousand watts, the finest rig ever to leave Detroit. It cost me...");
-                waitForMessage();
+                actorFace(hollister, VAR_EGO);
+                actorFace(VAR_EGO, hollister);
+            }
+            keepTalking();
+            do breakScript() while(isScriptRunning(keepTalking));
+            unless(talkedEnough) {
+                // he has stopped listening: Johannes comes back for another go
+                cutscene(2) {
+                    actorSay(hollister, "That's enough out of you. Stand over there and keep quiet.");
+                    waitForMessage();
+                    putActorAt(johannes, 84, 112, Cave);
+                    walkActorTo(johannes, 126, 120);
+                    waitForActor(johannes);
+                    johannesOut = 0;
+                    actorFace(johannes, VAR_EGO);
+                    actorSay(johannes, "Too soon, Brij. I was not ready. Again, and keep him boasting.");
+                    waitForMessage();
+                }
+                return;
+            }
+            cutscene(2) {
                 startSound(ResRoom::signalSnd);
                 delay(60);
                 actorSay(hollister, "What in blazes? The meters! Who's on my signal?");
@@ -721,13 +812,29 @@ room Cave {
         unless(hollisterGone) {
             doSentence(Use, bar1, 0, 0);
             T_SETTLE;
-            if(gPath == PATH_TEAM)
+            if(gPath == PATH_TEAM) {
+                // the first time it says the wrong thing, to try that
                 doSentence(TalkTo, johannes, 0, 0);
+                gPick = 1;
+                T_PICK;
+                T_SETTLE;
+                dbgPrint("TEST cave, talked enough %i{talkedEnough}");
+                doSentence(TalkTo, johannes, 0, 0);
+                gPick = 0;
+                T_PICK;
+                gPick = 1;
+                T_PICK;
+                gPick = 0;
+                T_PICK;
+            }
             if(gPath == PATH_WITS) {
                 doSentence(TalkTo, hollister, 0, 0);
                 gPick = 2;
                 T_PICK;
                 T_SETTLE;
+                doSentence(Give, Inventory::notebook, 0, hollister);
+                T_SETTLE;
+                dbgPrint("TEST cave, listening %i{listening}");
                 doSentence(Use, bar4, 0, 0);
             }
             if(gPath == PATH_FISTS) {

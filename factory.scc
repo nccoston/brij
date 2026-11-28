@@ -8,10 +8,18 @@
 #include "inventory.sch"
 #include "fight.sch"
 
+// the foreman seen from behind, busy at the bench (costumes/foreman.scost)
+#define FOREMAN_BUSY 6
+
 // declared ahead so scripts can name them before they are defined
 room Factory {
     object foremanObj;
     object johannesObj;
+    object crates;
+    object timeClock;
+    object radio;
+    object handTruck;
+    object truckRun;
 }
 
 room Factory {
@@ -22,16 +30,149 @@ room Factory {
     trans = 0;
 
     bit beenHere, metForeman, toldFamily, foremanGone, heardRadio, foughtHere;
+    // Wits: the foreman is over at the radio with his back to the clock; the
+    // clock has been put on to noon
+    bit foremanAway, clockSet;
+    // Fists: he has said Brij may stack crates; how many are on the hand truck
+    bit mayLoad;
+    int load;
+    // Team: Johannes has said what he needs
+    bit planMade;
+    // the hand truck has run away down the floor and out into the yard
+    bit truckOut;
 
-    // The foreman leaves the floor: a blink of darkness and he's gone.
+    // The hand truck itself, lifted off the painting (see post_factory in
+    // tools/art.py): picture 1 is where it was painted, and each one after
+    // that is eight pixels nearer the yard door. It can't be clicked on; the
+    // handTruck object below answers for it.
+    object truckRun {
+        x = 16;
+        y = 64;
+        w = 240;
+        h = 48;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/factory/truck01.bmp" },
+            { 0, 0, "graphics/factory/truck02.bmp" },
+            { 0, 0, "graphics/factory/truck03.bmp" },
+            { 0, 0, "graphics/factory/truck04.bmp" },
+            { 0, 0, "graphics/factory/truck05.bmp" },
+            { 0, 0, "graphics/factory/truck06.bmp" },
+            { 0, 0, "graphics/factory/truck07.bmp" },
+            { 0, 0, "graphics/factory/truck08.bmp" },
+            { 0, 0, "graphics/factory/truck09.bmp" },
+            { 0, 0, "graphics/factory/truck10.bmp" },
+            { 0, 0, "graphics/factory/truck11.bmp" },
+            { 0, 0, "graphics/factory/truck12.bmp" },
+            { 0, 0, "graphics/factory/truck13.bmp" },
+            { 0, 0, "graphics/factory/truck14.bmp" },
+            { 0, 0, "graphics/factory/truck15.bmp" },
+            { 0, 0, "graphics/factory/truck16.bmp" },
+            { 0, 0, "graphics/factory/truck17.bmp" },
+            { 0, 0, "graphics/factory/truck18.bmp" },
+            { 0, 0, "graphics/factory/truck19.bmp" },
+            { 0, 0, "graphics/factory/truck20.bmp" },
+            { 0, 0, "graphics/factory/truck21.bmp" },
+            { 0, 0, "graphics/factory/truck22.bmp" },
+            { 0, 0, "graphics/factory/truck23.bmp" },
+            { 0, 0, "graphics/factory/truck24.bmp" },
+            { 0, 0, "graphics/factory/truck25.bmp" },
+            { 0, 0, "graphics/factory/truck26.bmp" },
+            { 0, 0, "graphics/factory/truck27.bmp" },
+            { 0, 0, "graphics/factory/truck28.bmp" },
+            { 0, 0, "graphics/factory/truck29.bmp" },
+            { 0, 0, "graphics/factory/truck30.bmp" }
+        };
+        state = 1;
+    }
+
+    // Wits: the foreman can't stand Hollister's voice. He goes over to the
+    // bench to shut the radio up, and for that long his back is to the clock.
+    local script toRadio() {
+        foremanAway = 1;
+        actorSay(foreman, "Turn that off! I hear enough of him all day.");
+        walkActorTo(foreman, 100, 104);
+        waitForActor(foreman);
+        ResRoom::pose(foreman, FOREMAN_BUSY);
+        waitForMessage();
+        actorSay(foreman, "Where's the knob on this thing?");
+        delay(240);
+        actorSay(foreman, "Cheap Hollister junk.");
+        delay(200);
+        startSound(ResRoom::clickSnd);
+        stopSound(ResRoom::tuneSnd);
+        delay(40);
+        foremanAway = 0;
+        ResRoom::pose(foreman, 0);
+        walkActorTo(foreman, 150, 106);
+        waitForActor(foreman);
+        actorFace(foreman, VAR_EGO);
+    }
+
+    // The foreman leaves the floor, out through the freight door.
+    // Wait for it with  do breakScript() while(isScriptRunning(foremanLeaves));
     local script foremanLeaves() {
-        ResRoom::blackOut();
-        do breakScript() while(isScriptRunning(ResRoom::blackOut));
-        putActorAt(foreman, 0, 0, 0);
-        foremanGone = 1;
-        ResRoom::fadeIn();
-        do breakScript() while(isScriptRunning(ResRoom::fadeIn));
-        egoSay("Nobody between me and Grandpa's door.");
+        cutscene(2) {
+            if(isScriptRunning(toRadio)) stopScript(toRadio);
+            foremanAway = 0;
+            ResRoom::pose(foreman, 0);
+            walkActorTo(foreman, 58, 110);
+            waitForActor(foreman);
+            putActorAt(foreman, 0, 0, 0);
+            foremanGone = 1;
+            egoSay("Nobody between me and Grandpa's door.");
+            waitForMessage();
+        }
+    }
+
+    // Team: Brij gets down behind the crates, and Johannes does a very good
+    // insurance inspector.
+    local script hide() {
+        cutscene(2) {
+            // down behind the big crate at the front of the picture, with only
+            // his head showing over it (the crate is in the room's mask)
+            walkActorTo(VAR_EGO, 248, 126);
+            waitForActor(VAR_EGO);
+            setCurrentActor(VAR_EGO);
+            setActorIgnoreBoxes();
+            setActorZClip(1);
+            walkActorTo(VAR_EGO, 284, 141);
+            waitForActor(VAR_EGO);
+            animateActor(VAR_EGO, FACE_WEST);
+            ResRoom::pose(VAR_EGO, BRIJ_CROUCH);
+            delay(40);
+            walkActorTo(johannes, 118, 112);
+            waitForActor(johannes);
+            actorFace(johannes, foreman);
+            actorFace(foreman, johannes);
+            actorSay(johannes, "Good morning! Hartford Mutual. The fire policy on this building runs out at noon.");
+            waitForMessage();
+            actorSay(johannes, "Unless I see the extinguisher certificates. All of them.");
+            waitForMessage();
+            actorSay(foreman, "Aw, for the love of... They're in the yard office.");
+            waitForMessage();
+            actorSay(foreman, "Wait. Where'd the kid go?");
+            waitForMessage();
+            actorSay(johannes, "What kid? The certificates, please. After you.");
+            waitForMessage();
+            walkActorTo(foreman, 58, 110);
+            delay(40);
+            walkActorTo(johannes, 62, 112);
+            waitForActor(foreman);
+            putActorAt(foreman, 0, 0, 0);
+            waitForActor(johannes);
+            putActorAt(johannes, 0, 0, 0);
+            foremanGone = 1;
+            delay(30);
+            ResRoom::pose(VAR_EGO, 0);
+            walkActorTo(VAR_EGO, 248, 126);
+            waitForActor(VAR_EGO);
+            setCurrentActor(VAR_EGO);
+            setActorZClip(0);
+            setActorFollowBoxes();
+            egoSay("Nobody between me and Grandpa's door.");
+            waitForMessage();
+        }
     }
 
     // Fists: one of Hollister's men comes to see who shoved his truck.
@@ -134,7 +275,7 @@ room Factory {
             Dialog::dialogAdd(sentence);
             sentence = 0;
             if(gPath == PATH_FISTS && !gotCoil)
-                sentence[0] = "That hand truck looks overloaded.";
+                sentence[0] = "Want a hand stacking those crates?";
             Dialog::dialogAdd(sentence);
             sentence = 0;
             sentence[0] = "Take it easy.";
@@ -163,11 +304,14 @@ room Factory {
                 case 2:
                     actorSay(foreman, "When the lunch whistle blows, I go to lunch. Union rule.");
                     waitForMessage();
-                    actorSay(foreman, "But it don't blow till noon.");
+                    actorSay(foreman, "But it don't blow till noon. And I check it against that clock.");
                     break;
                 case 3:
-                    actorSay(foreman, "Don't lean on it. Brake's shot. One shove and it's through the far wall.");
+                    actorSay(foreman, "Suit yourself. Stack 'em on the hand truck.");
                     waitForMessage();
+                    actorSay(foreman, "Just don't lean on it when it's loaded. Brake's shot, and the floor runs down to the yard door.");
+                    waitForMessage();
+                    mayLoad = 1;
                     break;
                 case 4:
                     actorSay(foreman, "You too, kid.");
@@ -220,16 +364,12 @@ room Factory {
             cutscene(2) {
                 actorSay(johannes, "He loves his pension. I know who frightens a man like that.");
                 waitForMessage();
-                actorSay(johannes, "Good morning! Hartford Mutual. The fire policy on this building runs out at noon.");
+                actorSay(johannes, "But he will never leave a boy alone in here.");
                 waitForMessage();
-                actorSay(johannes, "Unless I see the extinguisher certificates. All of them.");
-                waitForMessage();
-                actorSay(foreman, "Aw, for the love of... They're in the yard office.");
-                waitForMessage();
-                actorSay(foreman, "Don't touch nothing.");
+                actorSay(johannes, "Get out of his sight, Brij. Then I begin.");
                 waitForMessage();
             }
-            foremanLeaves();
+            planMade = 1;
             return;
         case LookAt:
             egoSay("Johannes has found a clipboard somewhere.");
@@ -296,19 +436,30 @@ room Factory {
             return;
         case Use:
         case Open:
+            if(isScriptRunning(toRadio)) {
+                egoSay("It's on.");
+                return;
+            }
             cutscene(2) {
                 startSound(ResRoom::tuneSnd);
                 delay(90);
                 egoSay("'...Charles Hollister, speaking to you from Detroit...'");
                 waitForMessage();
-                egoSay("'Soon, friends, one station will speak to every home on Earth at the same instant.'");
-                waitForMessage();
-                egoSay("'All it wants is the right transmitter. And we have found four.'");
-                waitForMessage();
-                egoSay("He thinks they're his.");
-                waitForMessage();
+                // the whole speech only the first time
+                unless(heardRadio) {
+                    egoSay("'Soon, friends, one station will speak to every home on Earth at the same instant.'");
+                    waitForMessage();
+                    egoSay("'All it wants is the right transmitter. And we have found four.'");
+                    waitForMessage();
+                    egoSay("He thinks they're his.");
+                    waitForMessage();
+                }
             }
             heardRadio = 1;
+            if(gPath == PATH_WITS && !foremanGone && !gotCoil && !isScriptRunning(toRadio)) {
+                startSound(ResRoom::tuneSnd);
+                toRadio();
+            }
             return;
         }
     }
@@ -334,7 +485,11 @@ room Factory {
                 return;
             }
             if(gPath != PATH_WITS) {
-                egoSay("I could blow the lunch whistle early. But that's not how I said I'd do this.");
+                egoSay("It isn't noon yet. I'll leave it.");
+                return;
+            }
+            if(foremanAway) {
+                egoSay("Not while he's that close to the cord.");
                 return;
             }
             cutscene(2) {
@@ -342,12 +497,22 @@ room Factory {
                 waitForMessage();
                 startSound(ResRoom::whistleSnd);
                 delay(150);
-                actorSay(foreman, "That's lunch.");
-                waitForMessage();
-                actorSay(foreman, "Clock's slow again. Whistle's the whistle. Don't touch nothing, kid.");
-                waitForMessage();
+                unless(clockSet) {
+                    actorSay(foreman, "Whistle's early. Clock says eleven-forty.");
+                    waitForMessage();
+                    actorSay(foreman, "Somebody's playing games. Hands off that cord, kid.");
+                    waitForMessage();
+                } else {
+                    actorSay(foreman, "That's lunch.");
+                    waitForMessage();
+                    actorSay(foreman, "And the clock says noon. Morning went quick. Don't touch nothing, kid.");
+                    waitForMessage();
+                }
             }
-            foremanLeaves();
+            if(clockSet) {
+                foremanLeaves();
+                do breakScript() while(isScriptRunning(foremanLeaves));
+            }
             return;
         }
     }
@@ -364,10 +529,38 @@ room Factory {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Eleven-forty. One card in the rack. Twenty minutes to the lunch whistle.");
+            if(clockSet)
+                egoSay("Noon, if you believe it.");
+            else
+                egoSay("Eleven-forty. One card in the rack. Twenty minutes to the lunch whistle.");
             return;
         case Use:
-            egoSay("I don't work here.");
+        case Push:
+        case Pull:
+        case Open:
+            if(gPath != PATH_WITS || foremanGone || gotCoil) {
+                egoSay("I don't work here.");
+                return;
+            }
+            if(clockSet) {
+                egoSay("It says noon already.");
+                return;
+            }
+            unless(foremanAway) {
+                actorSay(foreman, "Hands off the clock, kid. That's my pay you're fooling with.");
+                waitForMessage();
+                egoSay("He's standing right beside it. I need him looking somewhere else.");
+                return;
+            }
+            cutscene(2) {
+                egoSay("His back is turned. Twenty minutes on.");
+                waitForMessage();
+                startSound(ResRoom::clickSnd);
+                delay(30);
+                egoSay("Noon.");
+                waitForMessage();
+            }
+            clockSet = 1;
             return;
         }
     }
@@ -411,38 +604,83 @@ room Factory {
         w = 32;
         h = 40;
         name = "hand truck";
-        dir = EAST;
-        hs_x = -6;
-        hs_y = 44;
+        dir = WEST;
+        hs_x = 38;
+        hs_y = 50;
 
         verb(int vrb, int objA, int objB) {
+        int i;
         case LookAt:
-            egoSay("A hand truck stacked with crates of Model 6 chassis."); waitForMessage(); egoSay("It's pointed down the slope of the floor.");
+            if(truckOut) {
+                egoSay("It's out in the yard, and so are forty radios.");
+                return;
+            }
+            egoSay("A hand truck with a crate of Model 6 chassis on it."); waitForMessage(); egoSay("It's pointed down the slope of the floor, at the yard door.");
             return;
         case Use:
         case Push:
+            if(truckOut) {
+                egoSay("It's out in the yard. It's done its work.");
+                return;
+            }
             if(foremanGone || gotCoil) {
-                egoSay("It's done its work.");
+                egoSay("There's nobody left to chase it.");
                 return;
             }
             if(gPath != PATH_FISTS) {
-                egoSay("It's heavy, and the brake is broken. I'd better leave it alone.");
+                egoSay("It isn't mine to move.");
+                return;
+            }
+            if(load < 2) {
+                cutscene(2) {
+                    egoSay("One shove.");
+                    waitForMessage();
+                    startSound(ResRoom::thumpSnd);
+                    delay(40);
+                    if(load == 0)
+                        egoSay("It rolls a hand's width and stops. It's too light to run away.");
+                    else
+                        egoSay("Nearly. It wants one more crate on it.");
+                    waitForMessage();
+                }
                 return;
             }
             cutscene(2) {
                 egoSay("One shove.");
                 waitForMessage();
+                ResRoom::pose(VAR_EGO, BRIJ_PUSH);
+                delay(20);
                 startSound(ResRoom::cartSnd);
-                delay(150);
-                actorSay(foreman, "The truck! I told 'em! I TOLD 'em about that brake!");
+                truckOut = 1;
+                // slowly at first, then away down the floor and out of the door
+                for(i = 2 ; i <= 30 ; i++) {
+                    setObjectState(truckRun, i);
+                    if(i < 6)
+                        delay(9);
+                    else if(i < 12)
+                        delay(5);
+                    else
+                        delay(3);
+                    if(i == 5) ResRoom::pose(VAR_EGO, 0);
+                    if(i == 9) {
+                        actorFace(foreman, freightDoor);
+                        actorSay(foreman, "The truck! I told 'em! I TOLD 'em about that brake!");
+                    }
+                }
+                setObjectState(truckRun, 0);
+                startSound(ResRoom::thumpSnd);
                 waitForMessage();
                 actorSay(foreman, "That's forty chassis in the yard! Don't touch nothing!");
                 waitForMessage();
             }
             foremanLeaves();
+            do breakScript() while(isScriptRunning(foremanLeaves));
             return;
         case Pull:
-            egoSay("It's too heavy to pull.");
+            if(truckOut)
+                egoSay("It's out in the yard.");
+            else
+                egoSay("It's too heavy to pull.");
             return;
         }
     }
@@ -459,11 +697,56 @@ room Factory {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
+            if(gPath == PATH_TEAM && planMade && !foremanGone && !gotCoil) {
+                egoSay("Crates of radios, everywhere. I could get down behind one of those.");
+                return;
+            }
             egoSay("Crates of radios. The label says HOLLISTER RADIO, ONE VOICE IN EVERY HOME.");
             return;
         case Open:
-        case PickUp:
             egoSay("I've mended enough Model 6s to know I don't want one.");
+            return;
+        case PickUp:
+        case Push:
+        case Pull:
+        case Use:
+            if(foremanGone || gotCoil) {
+                egoSay("I've mended enough Model 6s to know I don't want one.");
+                return;
+            }
+            if(gPath == PATH_TEAM && planMade) {
+                hide();
+                return;
+            }
+            if(gPath != PATH_FISTS) {
+                egoSay("I've mended enough Model 6s to know I don't want one.");
+                return;
+            }
+            unless(mayLoad) {
+                actorSay(foreman, "Hey. Leave them crates alone.");
+                return;
+            }
+            if(truckOut) {
+                egoSay("The hand truck's gone. There's nothing to stack them on.");
+                return;
+            }
+            if(load >= 2) {
+                egoSay("That's as many as the hand truck will take.");
+                return;
+            }
+            cutscene(2) {
+                load++;
+                startSound(ResRoom::thumpSnd);
+                delay(40);
+                if(load == 1)
+                    egoSay("One more crate on the hand truck. It hardly notices.");
+                else {
+                    egoSay("And another. Now it's leaning on its brake.");
+                    waitForMessage();
+                    actorSay(foreman, "That'll do, kid. Leave it be.");
+                }
+                waitForMessage();
+            }
             return;
         }
     }
@@ -481,12 +764,44 @@ room Factory {
             T_SETTLE;
             doSentence(Open, strongroom, 0, 0);
             T_SETTLE;
-            if(gPath == PATH_TEAM)
+            if(gPath == PATH_TEAM) {
                 doSentence(TalkTo, johannes, 0, 0);
-            if(gPath == PATH_WITS)
+                T_SETTLE;
+                doSentence(Use, crates, 0, 0);
+            }
+            if(gPath == PATH_WITS) {
+                // the whistle by itself, then the clock under his nose, then properly
                 doSentence(Pull, whistleCord, 0, 0);
-            if(gPath == PATH_FISTS)
+                T_SETTLE;
+                doSentence(Use, timeClock, 0, 0);
+                T_SETTLE;
+                doSentence(Use, radio, 0, 0);
+                do breakScript() until(foremanAway);
+                delay(120);
+                doSentence(Use, timeClock, 0, 0);
+                T_SETTLE;
+                dbgPrint("TEST factory, clock set %i{clockSet}");
+                do breakScript() while(foremanAway);
+                delay(120);
+                T_SETTLE;
+                doSentence(Pull, whistleCord, 0, 0);
+            }
+            if(gPath == PATH_FISTS) {
+                doSentence(TalkTo, foreman, 0, 0);
+                gPick = 3;
+                T_PICK;
+                gPick = 4;
+                T_PICK;
+                T_SETTLE;
                 doSentence(Push, handTruck, 0, 0);
+                T_SETTLE;
+                doSentence(Push, crates, 0, 0);
+                T_SETTLE;
+                doSentence(Push, crates, 0, 0);
+                T_SETTLE;
+                dbgPrint("TEST factory, load %i{load}");
+                doSentence(Push, handTruck, 0, 0);
+            }
             delay(120);
             T_SETTLE;
             delay(150);
@@ -507,8 +822,14 @@ room Factory {
         ResRoom::playAmbience(0);
         ResRoom::playMusic(ResRoom::cityMusic);
         gPlace = PLACE_DETROIT;
-        // he is always back at his post when Brij comes in
+        // he is always back at his post when Brij comes in, and so is his
+        // hand truck, unless the coil is already out of the strongroom
         foremanGone = 0;
+        foremanAway = 0;
+        setObjectClass(truckRun, [ 0x80 + ClassUntouchable ]);
+        truckOut = 0;
+        if(gotCoil && gPath == PATH_FISTS) truckOut = 1;
+        setObjectState(truckRun, truckOut ? 0 : 1);
         actorObject[foreman] = foremanObj;
         putActorAt(foreman, 150, 106, Factory);
         if(gPath == PATH_TEAM) {

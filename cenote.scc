@@ -98,7 +98,7 @@ room Cenote {
                 waitForMessage();
                 actorSay(mum, "Under the flat stone at our tent door. Ask Maeve, at Brennan's pub in Sligo.");
                 waitForMessage();
-                actorSay(dad, "Take my notebook. And watch out for Hollister's men.");
+                actorSay(dad, "Take my notebook. I'll take my mail. And watch out for Hollister's men.");
                 waitForMessage();
             } override {
                 if(VAR_OVERRIDE)
@@ -108,6 +108,8 @@ room Cenote {
         foundParents = 1;
         startSound(ResRoom::pickupSnd);
         pickupObject(Inventory::notebook, Inventory);
+        // Dad keeps his six months of mail
+        setObjectOwner(Inventory::bundle, 0);
         egoSay("Ireland, then. I'll find the field book.");
     }
 

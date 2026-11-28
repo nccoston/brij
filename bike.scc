@@ -12,8 +12,11 @@
  * the hop. It has to be started before the front wheel reaches the puddle,
  * and it cannot be held: after he lands he needs a moment before the next.
  *
- * Brij can't lose. A puddle stops him dead for a moment. If the men catch him
- * their engine stalls.
+ * A puddle stops him dead for a moment, and the men gain. Twice when they
+ * catch him their engine stalls (the yellow pips beside the strip); the third
+ * time they have him, and the ride starts again from the pub. It gets easier
+ * each time, as on the railway (see rail.scc), and after three lost rides
+ * they can no longer catch him at all.
  *
  * At the end a farmer is waiting with his sheep along the wall. Brij rides
  * past them, the farmer drives them across the lane behind him, and the
@@ -46,7 +49,7 @@
 #define MEN_SHEEP    10
 
 // how far the ride is, in camera steps of 8 pixels
-#define BIKE_GOAL  200
+#define BIKE_GOAL  170
 // the wheels stand on this line
 #define BIKE_Y     115
 // the front wheel is this far ahead of the middle of the bicycle
@@ -63,6 +66,8 @@ room Bike {
     int lastLeg;                // the end of the ride: only the first puddle is left
     // the ride's own numbers (a script can only have sixteen of its own)
     int cam, bx, cx, gap, power, acc, cacc, period, cperiod, dist, air, cool, stun, cstun, lift;
+    // how many more times he can be caught, and how many rides have been lost
+    int lives, tries;
 
     object puddle1 {
         x = 176;
@@ -157,7 +162,9 @@ room Bike {
     // The strip under the picture: how far along the lane everybody is.
     local script strip(int dist, int gap) {
         int x;
-        drawBox(38, 166, 282, 174, 0);
+        drawBox(8, 166, 282, 174, 0);
+        for(x = 0 ; x < lives ; x++)
+            drawBox(10 + 9 * x, 167, 15 + 9 * x, 171, 6);
         drawBox(40, 171, 280, 172, 13);
         drawBox(276, 163, 277, 172, 15);
         drawBox(278, 163, 283, 166, 7);
@@ -215,7 +222,7 @@ room Bike {
         initCharset(ResRoom::dialogCharset);
         setCurrentVerb(fightHint);
         initVerb();
-        setVerbName("Click the picture to pedal. Any key hops too.");
+        setVerbName("Click to pedal. Any key to hop.");
         Fight::label(fightHint, 160, 147, 15);
         setCurrentVerb(fightBtnA);
         initVerb();
@@ -226,6 +233,8 @@ room Bike {
         Fight::keys();
         initCharset(ResRoom::chtest);
 
+        lives = 3;
+        tries = 0;
         gap = 138;
         lastLeg = 0;
         power = 30;
@@ -246,13 +255,13 @@ room Bike {
             delay(2);
 
             // ---- playing by itself: keep pedalling, and hop in good time. To try
-            // everything, it dawdles at the start until the men have caught it
+            // everything, it dawdles at the start until it has lost the ride
             // once, and rides straight into the small puddle once.
             if(gTest) {
                 ticks++;
                 puddleAt(bx + BIKE_NOSE + 12);
                 if(VAR_RETURN) unless(splashes == 0 && bx >= 370 && bx <= 430) hopNow = 1;
-                if(power < 80) if(bumps > 0 || ticks > 400) pedalNow = 1;
+                if(power < 80) if(tries > 0 || ticks > 1500) pedalNow = 1;
             }
             // the last stretch runs by itself
             if(ending >= 2) {
@@ -355,6 +364,7 @@ room Bike {
                 if(gap > 130) cperiod = 3;
                 if(gap > 190) cperiod = 2;
                 if(gap < 96) cperiod = 5;
+                if(tries >= 2) cperiod++;
                 if(cstun > 0) {
                     cstun--;
                     // after a grab that misses, the engine dies
@@ -388,7 +398,51 @@ room Bike {
                 putActorAt(riders, 0, 0, 0);
 
             // ---- they catch him: the man in the sidecar grabs, and the engine stalls
+            // (twice; the third time the ride starts again)
             if(gap <= 72 && ending < 2 && cstun == 0 && air == 0) {
+                if(tries < 3) lives--;
+                if(lives == 0) {
+                    cutscene(1) {
+                        animateActor(VAR_EGO, BIKE_LOOK);
+                        animateActor(riders, MEN_GRAB);
+                        startSound(ResRoom::thumpSnd);
+                        actorSay(riders, "Got him! Off the bicycle, sonny.");
+                        waitForMessage();
+                        ResRoom::blackOut();
+                        do breakScript() while(isScriptRunning(ResRoom::blackOut));
+                        tries++;
+                        dbgPrint("TEST bike, ride lost %i{tries}");
+                        lives = 3;
+                        cam = 320;
+                        setCameraAt(cam);
+                        dist = 0;
+                        gap = 138 + 24 * tries;
+                        power = 30;
+                        acc = 0;
+                        cacc = 0;
+                        air = 0;
+                        cool = 0;
+                        stun = 0;
+                        cstun = 0;
+                        wasUnder = 0;
+                        cwasUnder = 0;
+                        bx = cam + 24;
+                        putActorAt(VAR_EGO, bx, BIKE_Y, Bike);
+                        putActorAt(riders, bx - gap, BIKE_Y, Bike);
+                        animateActor(VAR_EGO, BIKE_A);
+                        animateActor(riders, MEN_RIDE);
+                        strip(dist, gap);
+                        ResRoom::fadeIn();
+                        do breakScript() while(isScriptRunning(ResRoom::fadeIn));
+                        egoSay("I got away while they kicked their engine. One more go!");
+                        waitForMessage();
+                    }
+                    ResRoom::showCursor();
+                    pedalNow = 0;
+                    hopNow = 0;
+                    continue;
+                }
+                strip(dist, gap);
                 power = 0;
                 stun = 30;
                 cstun = 110;
@@ -491,7 +545,7 @@ room Bike {
         setCurrentActor(VAR_EGO);
         setActorFollowBoxes();
         rodeBike = 1;
-        dbgPrint("TEST bike, caught %i{bumps}, splashed %i{splashes}");
+        dbgPrint("TEST bike, caught %i{bumps}, splashed %i{splashes}, rides lost %i{tries}");
         ResRoom::goRoom(Cairn);
     }
 

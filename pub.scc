@@ -6,11 +6,13 @@
 #include "verbs.sch"
 #include "dialog.sch"
 #include "inventory.sch"
+#include "fight.sch"
 
 // declared ahead so scripts can name them before they are defined
 room Pub {
     object maeveObj;
     object johannesObj;
+    object programme;
 }
 
 room Pub {
@@ -22,6 +24,170 @@ room Pub {
 #include "graphics/rooms/pub_cycles.sch"
 
     bit beenHere, metMaeve, toldSon, heardTerms;
+    // Team: Brij has read the programme on the wall
+    bit sawProgramme;
+
+    // ---- Fists: the arm-wrestle. Click to push, any key to hold (and the two
+    // buttons, for a phone). Maeve rests, draws breath, and heaves. Push while
+    // she rests; hold while she heaves, or she takes four points back, and
+    // more if he pushes into it. Holding all the time gets nowhere: he can't
+    // push while he is braced. arm runs from 0 (his arm is down) to 16 (hers).
+    // Each loss makes the next go easier, and after three she goes gently.
+    int pushNow, holdNow, arm, losses;
+    bit armWon;
+
+    script input(int area, int cmd, int btn) {
+        if(area == 4 || btn == 2 || (area == 1 && VAR_MOUSE_X >= KEYS_X))
+            holdNow = 1;
+        else
+            pushNow = 1;
+    }
+
+    local script armBar() {
+        drawBox(58, 153, 262, 165, 15);
+        drawBox(60, 155, 260, 163, 5);
+        if(arm > 0) drawBox(60, 155, 60 + (arm * 200) / 16, 163, 6);
+    }
+
+    // Wait for it with  do breakScript() while(isScriptRunning(wrestle));
+    local script wrestle() {
+        int phase, timer, brace, cool, drift, lit, want, was;
+
+        // phase: 0 she rests, 1 she draws breath (the warning), 2 she heaves
+        armWon = 0;
+        cutscene(1) {
+            // he leans in from the end of the bar, so that she can be seen
+            walkActorTo(VAR_EGO, 180, 110);
+            waitForActor(VAR_EGO);
+            animateActor(VAR_EGO, FACE_WEST);
+            animateActor(maeve, FACE_EAST);
+        }
+        ResRoom::showCursor();
+        ResRoom::pose(VAR_EGO, BRIJ_PUSH);
+        VAR_VERB_SCRIPT = input;
+        initCharset(ResRoom::dialogCharset);
+        setCurrentVerb(fightYou);
+        initVerb();
+        setVerbName("BRIJ");
+        Fight::label(fightYou, 30, 156, 6);
+        setCurrentVerb(fightFoe);
+        initVerb();
+        setVerbName("MAEVE");
+        Fight::label(fightFoe, 290, 156, 5);
+        setCurrentVerb(fightHint);
+        initVerb();
+        setVerbName("Click to push. Any key to hold.");
+        Fight::label(fightHint, 160, 168, 15);
+        setCurrentVerb(fightBtnA);
+        initVerb();
+        setVerbName("PUSH");
+        setCurrentVerb(fightBtnB);
+        initVerb();
+        setVerbName("HOLD");
+        Fight::keys();
+        initCharset(ResRoom::chtest);
+
+        arm = 8;
+        phase = 0;
+        timer = 24;
+        brace = 0;
+        cool = 0;
+        drift = 0;
+        lit = 0;
+        pushNow = 0;
+        holdNow = 0;
+        armBar();
+        Fight::glow(fightBtnA, 1);
+        lit = 1;
+
+        while(arm > 0 && arm < 16) {
+            delay(4);
+            was = arm;
+            // playing by itself: push while she rests, hold when she doesn't.
+            // The first time it does nothing at all, to try losing.
+            if(gTest) if(losses > 0) {
+                if(phase == 0)
+                    pushNow = 1;
+                else
+                    holdNow = 1;
+            }
+            // a thumb held on HOLD keeps him braced, as a held key does
+            if(VAR_LEFTBTN_HOLD && VAR_MOUSE_Y >= KEYS_Y && VAR_MOUSE_X >= KEYS_X) holdNow = 1;
+
+            if(brace > 0) brace--;
+            if(holdNow) brace = 6;
+            if(cool > 0) cool--;
+            if(pushNow && cool == 0 && brace == 0) {
+                cool = 2;
+                if(phase == 0) arm++;
+                // a push into her heave only helps her
+                if(phase == 2) arm--;
+            }
+            pushNow = 0;
+            holdNow = 0;
+
+            timer--;
+            if(phase == 0) {
+                // his arm creeps back if he isn't pushing
+                drift++;
+                if(drift >= 8) {
+                    drift = 0;
+                    arm--;
+                }
+                if(timer <= 0) {
+                    phase = 1;
+                    timer = 6 + 3 * losses;
+                    actorSay(maeve, "Hup!");
+                }
+            } else if(phase == 1) {
+                if(timer <= 0) {
+                    phase = 2;
+                    timer = 8;
+                }
+            } else {
+                if(brace == 0) {
+                    if(losses < 3)
+                        arm -= (timer & 1);
+                    else if(timer == 4)
+                        arm--;
+                }
+                if(timer <= 0) {
+                    phase = 0;
+                    timer = 18 + 4 * losses + getRandomNumber(8);
+                    drift = 0;
+                }
+            }
+            if(arm < 0) arm = 0;
+            if(arm != was) armBar();
+
+            // the buttons say when: PUSH while she rests, HOLD when she doesn't
+            want = 2;
+            if(phase == 0) want = 1;
+            if(want != lit) {
+                Fight::glow(fightBtnA, want == 1);
+                Fight::glow(fightBtnB, want == 2);
+                lit = want;
+            }
+        }
+
+        startSound(ResRoom::thumpSnd);
+        delay(30);
+        if(arm >= 16)
+            armWon = 1;
+        else
+            losses++;
+        dbgPrint("TEST pub, arm-wrestle won %i{armWon}, lost so far %i{losses}");
+        Fight::unkeys();
+        Fight::unlabel(fightHint);
+        Fight::unlabel(fightYou);
+        Fight::unlabel(fightFoe);
+        drawBox(0, 144, 319, 199, 0);
+        ResRoom::pose(VAR_EGO, 0);
+        animateActor(VAR_EGO, FACE_WEST);
+        animateActor(maeve, FACE_SOUTH);
+        VAR_VERB_SCRIPT = ResRoom::inputHandler;
+        // (the verbs come back at the end of the scene that follows)
+    }
 
     // Maeve decides Brij is who he says he is.
     local script trusted() {
@@ -141,15 +307,12 @@ room Pub {
                     heardTerms = 1;
                     break;
                 case 3:
-                    actorSay(maeve, "Ah, now. Elbow on the wood. On three.");
+                    actorSay(maeve, "Ah, now. Elbow on the wood.");
                     waitForMessage();
-                    delay(60);
-                    egoSay("I wind coils all day. My wrists are strong.");
-                    waitForMessage();
-                    delay(40);
-                    startSound(ResRoom::thumpSnd);
-                    delay(30);
-                    actorSay(maeve, "Well. There's only one woman ever did that to me, and she had your grip.");
+                    if(losses >= 3)
+                        actorSay(maeve, "I'll go gently this time. Push when I rest. Hold when I heave.");
+                    else
+                        actorSay(maeve, "Push when I rest. Hold when I heave, or I'll have you.");
                     wrestled = 1;
                     break;
                 case 4:
@@ -162,8 +325,25 @@ room Pub {
             if(selectedSentence == 4 || wrestled) break dialogLoop;
         }
         Dialog::dialogEnd();
-        if(wrestled)
+        unless(wrestled) return;
+        wrestle();
+        do breakScript() while(isScriptRunning(wrestle));
+        if(armWon) {
+            cutscene(2) {
+                egoSay("I wind coils all day. My wrists are strong.");
+                waitForMessage();
+                actorSay(maeve, "Well. There's only one woman ever did that to me, and she had your grip.");
+                waitForMessage();
+            }
             trusted();
+            return;
+        }
+        cutscene(2) {
+            actorSay(maeve, "Down you go. Nobody has beaten me since 1922, lad.");
+            waitForMessage();
+            egoSay("I'll have another go.");
+            waitForMessage();
+        }
     }
 
     object maeveObj {
@@ -209,7 +389,21 @@ room Pub {
                 actorSay(johannes, "You talk to her first. It's your mother's camp we are looking for.");
                 return;
             }
+            unless(sawProgramme) {
+                cutscene(2) {
+                    actorSay(johannes, "I know that voice, Brij. I have heard it before. But where?");
+                    waitForMessage();
+                    actorSay(johannes, "Look round the room for me. Something here will tell me.");
+                    waitForMessage();
+                }
+                return;
+            }
             cutscene(2) {
+                egoSay("Johannes. The programme on the wall. Station 2RN, Dublin, 1926.");
+                waitForMessage();
+                actorSay(johannes, "2RN! Of course. I was listening that night.");
+                waitForMessage();
+                actorFace(johannes, maeve);
                 actorSay(johannes, "Forgive me. Dublin, 1926. A woman sang The Coolin on station 2RN.");
                 waitForMessage();
                 actorSay(maeve, "How would you know that?");
@@ -323,6 +517,31 @@ room Pub {
         }
     }
 
+    object programme {
+        x = 96;
+        y = 40;
+        w = 16;
+        h = 16;
+        name = "picture";
+        dir = NORTH;
+        hs_x = 8;
+        hs_y = 70;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            setObjectName(programme, "programme");
+            egoSay("It's not a picture. It's a concert programme in a frame.");
+            waitForMessage();
+            egoSay("'Station 2RN, Dublin. 14 March 1926. Miss M. Brennan, soprano.'");
+            sawProgramme = 1;
+            return;
+        case PickUp:
+        case Pull:
+            egoSay("It's hers. It stays on the wall.");
+            return;
+        }
+    }
+
     object door {
         x = 248;
         y = 32;
@@ -402,6 +621,10 @@ room Pub {
                 T_PICK;
                 T_SETTLE;
                 doSentence(TalkTo, johannes, 0, 0);
+                T_SETTLE;
+                doSentence(LookAt, programme, 0, 0);
+                T_SETTLE;
+                doSentence(TalkTo, johannes, 0, 0);
             }
             if(gPath == PATH_WITS) {
                 gPick = 4;
@@ -415,8 +638,16 @@ room Pub {
             if(gPath == PATH_FISTS) {
                 gPick = 2;
                 T_PICK;
+                // the first go is lost, to try that; then it asks again
                 gPick = 3;
                 T_PICK;
+                T_SETTLE;
+                delay(60);
+                T_SETTLE;
+                doSentence(TalkTo, maeve, 0, 0);
+                gPick = 3;
+                T_PICK;
+                do breakScript() until(knowsCairn);
             }
             delay(120);
             T_SETTLE;

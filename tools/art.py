@@ -972,6 +972,45 @@ anim talkStart = {
 anim talkStop = { E = { body(walk04) }; W = { body(walk04) }; S = { body(walk04) }; N = { body(walk04) }; };
 """.replace("%(hw)d", str(DANCE_W // 2)).replace("%(h)d", str(DANCE_H))
 
+# People in CAST who also walk about: paintings/<name>_walk.png is one row of
+# six figures. The first four are a walk seen from the side, facing right; the
+# fifth stands still and sets the size; the sixth is seen from behind, busy
+# with something in front of him.
+WALKS = ("foreman",)
+
+SCOST_WALK_PICTURES = """picture walk = { glob = "../graphics/%(name)s/walk_??.bmp", position = { -24, -72 } };
+picture back = { path = "../graphics/%(name)s/back_00.bmp", position = { -24, -72 } };
+
+limb body;
+"""
+
+SCOST_WALK_ANIM = """anim walk = {
+    E = { body(walk00, walk00, walk01, walk01, walk02, walk02, walk03, walk03) };
+    W = { body(walk00, walk00, walk01, walk01, walk02, walk02, walk03, walk03) };
+    S = { body(standS) };
+    N = { body(back) };
+};
+
+/* seen from behind, busy with something on a bench */
+anim busy @ 6 = { E = { body(back) }; W = { body(back) }; S = { body(back) }; N = { body(back) }; };
+"""
+
+def walk_frames(name):
+    height = CAST[name][0]
+    rows = decode(os.path.join(P, name + "_walk.png"))
+    blobs = find_blobs(rows, 6)
+    assert len(blobs) == 6, "%s walk sheet: expected 6 figures, got %d" % (name, len(blobs))
+    feet = max(b[0][3] for b in blobs)
+    stand = blobs[4][0]
+    scale = height / (stand[3] - stand[1])
+    frames = {}
+    for i, (box, mask) in enumerate(blobs[:4]):
+        box = (box[0], box[1], box[2], feet)
+        frames["walk_%02d" % i] = shrink(rows, mask, box, scale, SPRITE_W, SPRITE_H, anchor="torso")
+    box, mask = blobs[5]
+    frames["back_00"] = shrink(rows, mask, (box[0], box[1], box[2], feet), scale, SPRITE_W, SPRITE_H)
+    return frames
+
 def npc_frames(name):
     height, faces_left = CAST[name]
     rows = decode(os.path.join(P, name + "_sheet.png"))
@@ -998,6 +1037,8 @@ def npc_frames(name):
         frames.update(act_frames(name))
     if name == "hollister":
         frames.update(hollister_wet_frames())
+    if name in WALKS:
+        frames.update(walk_frames(name))
     return frames
 
 def build_cast():
@@ -1014,7 +1055,13 @@ def build_cast():
         for name in group:
             mine = {k.split("/")[1]: cv for k, cv in canvases.items() if k.startswith(name + "/")}
             with open(os.path.join(ROOT, "costumes", name + ".scost"), "w") as f:
-                f.write(SCOST % {"name": name})
+                text = SCOST % {"name": name}
+                if name in WALKS:
+                    a = text.index("limb body;")
+                    b = text.index("anim stand")
+                    text = (text[:a] + SCOST_WALK_PICTURES % {"name": name} + "\n"
+                            + SCOST_WALK_ANIM + "\n" + text[b:])
+                f.write(text)
                 if name in DANCE:
                     f.write(SCOST_DANCE % {"name": name, "steps": DANCE_STEPS[name]})
                 if name in FIGHT:
@@ -1340,6 +1387,69 @@ def obj_merida(cv, pal, out):
     sheet(c, 205 - px, 78 - py, 2)
     write_bmp8(os.path.join(out, "papers7.bmp"), c, pal)
 
+# --------------------------------------------------------------------------
+# Detroit: the hand truck rolls away. The painting has the truck in it;
+# paintings/factory_notruck.png is the same painting with the truck taken out
+# (a reference edit). The room's picture is still made from the first, colour
+# for colour, so nothing else changes. Where the two differ is the truck: those
+# pixels are lifted off into an object (graphics/factory/truckNN.bmp, one
+# picture for each place along its run to the yard door) and the wall behind
+# is filled in from the second painting.
+# --------------------------------------------------------------------------
+TRUCK_BOX = (204, 64, 252, 106)       # where to look for it, in room pixels
+TRUCK_OBJ = (16, 64, 240, 48)         # the object: x, y, w, h
+TRUCK_STEPS = 30
+TRUCK = {}
+
+def post_factory(cv, pal):
+    x0, y0, x1, y1 = TRUCK_BOX
+    a = resample(center_crop(decode(os.path.join(P, "factory.png")), ROOM_W, ROOM_H), ROOM_W, ROOM_H)
+    b = resample(center_crop(decode(os.path.join(P, "factory_notruck.png")), ROOM_W, ROOM_H), ROOM_W, ROOM_H)
+    def far(x, y):
+        p, q = a[y][x], b[y][x]
+        return abs(p[0] - q[0]) + abs(p[1] - q[1]) + abs(p[2] - q[2]) > 18
+    # (the edit also redrew the edge of the nearest crate, low on the right:
+    # that is not truck, and stays as it was painted)
+    mask = [[x0 <= x < x1 and y0 <= y < y1 and not (x >= 241 and y >= 76) and far(x, y)
+             for x in range(ROOM_W)] for y in range(ROOM_H)]
+    for _ in range(2):                  # close pinholes inside it
+        for y in range(y0 + 1, y1 - 1):
+            for x in range(x0 + 1, x1 - 1):
+                if not mask[y][x]:
+                    n = mask[y][x - 1] + mask[y][x + 1] + mask[y - 1][x] + mask[y + 1][x]
+                    if n >= 3:
+                        mask[y][x] = True
+    for _ in range(1):                  # and drop specks outside it
+        for y in range(y0 + 1, y1 - 1):
+            for x in range(x0 + 1, x1 - 1):
+                if mask[y][x]:
+                    n = mask[y][x - 1] + mask[y][x + 1] + mask[y - 1][x] + mask[y + 1][x]
+                    if n == 0:
+                        mask[y][x] = False
+    # the wall behind, in this room's own colours
+    comp = [list(r) for r in a]
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            comp[y][x] = b[y][x]
+    roompal = pal[ROOM_FIRST:ROOM_FIRST + STILL[0]]
+    behind = dither(comp, roompal)
+    truck = []
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            if mask[y][x]:
+                truck.append((x, y, cv.d[y][x]))
+                cv.d[y][x] = ROOM_FIRST + behind[y][x]
+    TRUCK["pixels"] = truck
+
+def obj_factory(cv, pal, out):
+    ox, oy, ow, oh = TRUCK_OBJ
+    for k in range(TRUCK_STEPS):
+        c = Canvas(ow, oh, 0)
+        # eight pixels a step toward the door, and a little down the slope
+        for x, y, v in TRUCK["pixels"]:
+            c.px(x - ox - 8 * k, y - oy + k // 6, v)
+        write_bmp8(os.path.join(out, "truck%02d.bmp" % (k + 1)), c, pal)
+
 def post_cairn(cv, pal):
     """The flat stone at the tent door, where Mum hid the biscuit tin."""
     top, side, dark = (room_colour(pal, c) for c in ((148, 150, 140), (104, 108, 100), (58, 64, 56)))
@@ -1405,7 +1515,7 @@ ROOMS = {
         {"name": "back",  "pts": [(86, 110), (242, 110), (242, 120), (86, 120)]},
         {"name": "front", "pts": [(86, 120), (262, 120), (262, 138), (86, 138)]},
     ], stand=[("brij", 150, 126), ("johannes", 216, 128)]),
-    "factory":  dict(painting="factory.png", npc="foreman", boxes=[
+    "factory":  dict(painting="factory.png", npc="foreman", post=post_factory, objects=obj_factory, mask=[(254, 120, 320, 144)], boxes=[
         {"name": "back",  "pts": [(52, 102), (240, 102), (240, 112), (52, 112)], "slot": 0},
         {"name": "front", "pts": [(56, 112), (250, 112), (250, 138), (56, 138)], "slot": 0},
     ], slots=[(165, 100, 235, 138)], stand=[("npc", 172, 104), ("brij", 140, 118), ("johannes", 80, 116)]),

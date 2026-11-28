@@ -399,6 +399,11 @@ room ResRoom {
             obj = getActorAt(VAR_VIRT_MOUSE_X, VAR_VIRT_MOUSE_Y);
             if(obj == VAR_EGO)
                 obj = 0;
+            // ... except for the few small things that lie in front of somebody
+            if(obj) {
+                alt = getObjectAt(VAR_VIRT_MOUSE_X, VAR_VIRT_MOUSE_Y);
+                if(alt) if(alt is Front) obj = 0;
+            }
             if(obj) {
                 if(actorObject[obj])
                     desc = actorObject[obj];
@@ -748,6 +753,32 @@ room ResRoom {
             return;
         }
 
+        // A verb's own clickable patch is only as big as its word. A click
+        // anywhere else in its cell on the panel counts as well, so a thumb
+        // (or a hurried mouse) that lands beside the letters is not lost.
+        // (Such a click arrives as a click on the panel's own picture.)
+        if(area == 1 && (!cmd || cmd == backgroundVerb) && verbsOn && VAR_MOUSE_Y >= 152) {
+            if(VAR_MOUSE_X < 144) {
+                invCount = VAR_MOUSE_X / 48 + 3 * ((VAR_MOUSE_Y - 152) / 16);
+                switch(invCount) {
+                case 0: cmd = Give; break;
+                case 1: cmd = Open; break;
+                case 2: cmd = Close; break;
+                case 3: cmd = PickUp; break;
+                case 4: cmd = LookAt; break;
+                case 5: cmd = TalkTo; break;
+                case 6: cmd = Use; break;
+                case 7: cmd = Push; break;
+                case 8: cmd = Pull; break;
+                }
+            } else if(VAR_MOUSE_X < 160) {
+                if(VAR_MOUSE_Y < 176)
+                    cmd = invUp;
+                else
+                    cmd = invDown;
+            }
+        }
+
         if(isAnyOf(cmd, [ Give, Open, Close, PickUp, LookAt, TalkTo, Use, Push, Pull ])) {
             resetSntc(cmd);
             return;
@@ -843,7 +874,8 @@ room ResRoom {
             return;
         }
         gPath = path;
-        if(where >= 12 || where == 10) { gotBundle = 1; pickupObject(Inventory::bundle, Inventory); }
+        if(where >= 12 || where == 10) gotBundle = 1;
+        if(where == 12 || where == 25) pickupObject(Inventory::bundle, Inventory);
         if(where >= 13 || where == 10) { foundParents = 1; pickupObject(Inventory::notebook, Inventory); }
         if(where >= 14 || where == 10) knowsCairn = 1;
         if(where >= 15 || where == 10) {

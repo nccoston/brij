@@ -229,6 +229,7 @@ room Cable {
         w = 24;
         h = 8;
         name = "ledger";
+        class = { Front };
         dir = NORTH;
         hs_x = 10;
         hs_y = 44;
@@ -284,6 +285,8 @@ room Cable {
                 waitForMessage();
             }
             gotBearing = 1;
+            // the pencil has done its work
+            setObjectOwner(Inventory::pencil, 0);
             if(gotSong && gotCoil)
                 egoSay("That's all three things. Next, New Zealand.");
             else

@@ -14,8 +14,12 @@
  * screens and nobody can tell. The camera moves in steps of 8 pixels, which
  * is how the engine scrolls, and the handcar's speed is how often it steps.
  *
- * Brij can't lose. If a branch catches him he stops dead for a moment. If the
- * men catch him they are too out of breath to do anything about it.
+ * If a branch catches him he stops dead for a moment, and the men gain. He can
+ * shake them off twice (the yellow pips beside the strip); the third time
+ * they have him, and the ride starts again from the shed. Each time that
+ * happens the men start further back, the third time they also pump slower,
+ * and after three lost rides they can no longer catch him at all, so nobody
+ * is stuck here for good.
  *
  * Time is counted in ticks of 2/60 of a second.
  */
@@ -39,7 +43,7 @@
 #define MEN_CRASH  10
 
 // how far the ride is, in camera steps of 8 pixels
-#define RAIL_GOAL  210
+#define RAIL_GOAL  170
 // the wheels stand on this line
 #define RAIL_Y     116
 
@@ -50,6 +54,8 @@ room Rail {
     int pumpNow, duckNow;       // what the player has just asked for
     // the ride's own numbers (a script can only have sixteen of its own)
     int cam, bx, cx, gap, power, acc, cacc, period, cperiod, dist, duck, stun, cstun;
+    // how many more times he can be caught, and how many rides have been lost
+    int lives, tries;
 
     object tree1 {
         x = 168;
@@ -118,7 +124,9 @@ room Rail {
     // The strip under the picture: how far along the line everybody is.
     local script strip(int dist, int gap) {
         int x;
-        drawBox(38, 166, 282, 174, 0);
+        drawBox(8, 166, 282, 174, 0);
+        for(x = 0 ; x < lives ; x++)
+            drawBox(10 + 9 * x, 167, 15 + 9 * x, 171, 6);
         drawBox(40, 171, 280, 172, 13);
         drawBox(276, 163, 277, 172, 15);
         drawBox(278, 163, 283, 166, 7);
@@ -173,7 +181,7 @@ room Rail {
         initCharset(ResRoom::dialogCharset);
         setCurrentVerb(fightHint);
         initVerb();
-        setVerbName("Click the picture to pump. Any key ducks too.");
+        setVerbName("Click to pump. Any key to duck.");
         Fight::label(fightHint, 160, 147, 15);
         setCurrentVerb(fightBtnA);
         initVerb();
@@ -184,6 +192,8 @@ room Rail {
         Fight::keys();
         initCharset(ResRoom::chtest);
 
+        lives = 3;
+        tries = 0;
         gap = 130;
         power = 30;
         dist = 0;
@@ -201,11 +211,12 @@ room Rail {
         while(ending < 5) {
             delay(2);
 
-            // ---- playing by itself: keep pumping, and duck in good time
+            // ---- playing by itself: keep pumping, and duck in good time. To
+            // try everything, it stands still until it has lost the ride once.
             if(gTest) {
                 branchAt(bx + 40);
                 if(VAR_RETURN) duckNow = 1;
-                if(power < 80) pumpNow = 1;
+                if(power < 80) if(tries > 0) pumpNow = 1;
             }
             // a thumb held on DUCK keeps him down, as a held key does
             if(VAR_LEFTBTN_HOLD && VAR_MOUSE_Y >= KEYS_Y && VAR_MOUSE_X >= KEYS_X) duckNow = 1;
@@ -307,6 +318,7 @@ room Rail {
                 if(gap > 120) cperiod = 3;
                 if(gap > 180) cperiod = 2;
                 if(gap < 84) cperiod = 5;
+                if(tries >= 2) cperiod++;
                 if(ending >= 2) {
                     // on the last stretch they hang on just behind him
                     cperiod = 3;
@@ -345,8 +357,51 @@ room Rail {
             } else
                 putActorAt(chasers, 0, 0, 0);
 
-            // ---- they catch him: and can do nothing about it
+            // ---- they catch him: twice they are too out of breath to do
+            // anything about it; the third time the ride starts again
             if(gap <= 64 && ending < 2 && cstun == 0) {
+                if(tries < 3) lives--;
+                if(lives == 0) {
+                    cutscene(1) {
+                        animateActor(VAR_EGO, CART_LOOK);
+                        animateActor(chasers, MEN_TIRED);
+                        startSound(ResRoom::thumpSnd);
+                        actorSay(chasers, "Got him! Off the handcar, kid.");
+                        waitForMessage();
+                        ResRoom::blackOut();
+                        do breakScript() while(isScriptRunning(ResRoom::blackOut));
+                        tries++;
+                        dbgPrint("TEST rail, ride lost %i{tries}");
+                        lives = 3;
+                        cam = 320;
+                        setCameraAt(cam);
+                        dist = 0;
+                        gap = 130 + 24 * tries;
+                        power = 30;
+                        acc = 0;
+                        cacc = 0;
+                        duck = 0;
+                        stun = 0;
+                        cstun = 0;
+                        wasUnder = 0;
+                        cwasUnder = 0;
+                        bx = cam + 24;
+                        putActorAt(VAR_EGO, bx, RAIL_Y, Rail);
+                        putActorAt(chasers, bx - gap, RAIL_Y, Rail);
+                        animateActor(VAR_EGO, CART_UP);
+                        animateActor(chasers, MEN_PUMP);
+                        strip(dist, gap);
+                        ResRoom::fadeIn();
+                        do breakScript() while(isScriptRunning(ResRoom::fadeIn));
+                        egoSay("I got away from them at the shed. One more go!");
+                        waitForMessage();
+                    }
+                    ResRoom::showCursor();
+                    pumpNow = 0;
+                    duckNow = 0;
+                    continue;
+                }
+                strip(dist, gap);
                 power = 0;
                 stun = 30;
                 cstun = 110;
@@ -436,7 +491,7 @@ room Rail {
         setCurrentActor(VAR_EGO);
         setActorFollowBoxes();
         rodeRail = 1;
-        dbgPrint("TEST rail, bumps %i{bumps}");
+        dbgPrint("TEST rail, bumps %i{bumps}, rides lost %i{tries}");
         ResRoom::goRoom(Cenote);
     }
 

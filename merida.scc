@@ -15,6 +15,10 @@ room Merida {
     object blades;
     object papers;
     object hole;
+    object grille;
+    object shutters;
+    object chain;
+    object receiver;
 }
 
 room Merida {
@@ -25,6 +29,10 @@ room Merida {
     trans = 0;
 
     bit beenHere, metClerk, knowsRule, clerkBusy, fanBlown, fanFast, foughtHere;
+    // Fists: the shutters are open; the forms are flying and the clerk is after them
+    bit shuttersOpen, stormOn;
+    // Wits: Brij has read the names on the pigeonholes. Team: Johannes has made his offer
+    bit sawNames, dealMade;
 
     // The fan turns all the time: slowly on the first notch, a blur on the second.
     local script spin() {
@@ -47,7 +55,7 @@ room Merida {
     local script storm() {
         int f;
         f = 0;
-        while(fanFast) {
+        while(stormOn) {
             setObjectState(papers, 1 + f);
             delay(5);
             f++;
@@ -171,6 +179,77 @@ room Merida {
         foughtHere = 1;
     }
 
+    // Fists: fan on the second notch and the shutters open. Every form in the
+    // office goes up, and the clerk goes after them. The player has until he
+    // gets a hand to the chain to reach through the grille (see grabMail).
+    local script stormRun() {
+        int i, n;
+
+        stormOn = 1;
+        storm();
+        ResRoom::pose(clerk, CLERK_PANIC);
+        actorSay(clerk, "No! Senor! The forms!");
+        for(i = 0 ; i < 10 ; i++) {
+            putActorAt(clerk, 152 - 4 * i, 102, Merida);
+            delay(5);
+        }
+        waitForMessage();
+        egoSay("He's not looking! Dad's pigeonhole is just behind the grille.");
+        for(n = 0 ; n < 5 ; n++) {
+            if(n == 2) actorSay(clerk, "Madre de Dios, the money orders!");
+            for(i = 0 ; i < 12 ; i++) {
+                putActorAt(clerk, 112 + 2 * i, 102, Merida);
+                delay(6);
+            }
+            for(i = 0 ; i < 12 ; i++) {
+                putActorAt(clerk, 136 - 2 * i, 102, Merida);
+                delay(6);
+            }
+        }
+        // too slow: he gets to the chain
+        // (stormOn goes off before the first pause, so a reach for the grille
+        // that comes too late can never stop this script half-way)
+        do breakScript() until(cursorOn && !isScriptRunning(VAR_SENTENCE_SCRIPT));
+        stormOn = 0;
+        cutscene(2) {
+            for(i = 0 ; i < 6 ; i++) {
+                putActorAt(clerk, 112 + 8 * i, 102, Merida);
+                delay(5);
+            }
+            actorSay(clerk, "Basta! Enough!");
+            fanFast = 0;
+            do breakScript() while(isScriptRunning(storm));
+            clerkFront();
+            waitForMessage();
+            egoSay("He got to the chain before I got to the mail. I'll have to be quicker.");
+            waitForMessage();
+        }
+        dbgPrint("TEST merida, too slow");
+    }
+
+    // Fists: while the clerk is chasing forms, an arm through the grille.
+    local script grabMail() {
+        if(isScriptRunning(stormRun)) stopScript(stormRun);
+        cutscene(2) {
+            walkActorTo(VAR_EGO, 156, 119);
+            waitForActor(VAR_EGO);
+            animateActor(VAR_EGO, FACE_NORTH);
+            ResRoom::pose(VAR_EGO, BRIJ_REACH_BACK);
+            delay(40);
+            setObjectState(hole, 1);
+            ResRoom::pose(VAR_EGO, 0);
+            actorSay(clerk, "I will be filing until Christmas!");
+            waitForMessage();
+            fanFast = 0;
+            stormOn = 0;
+            do breakScript() while(isScriptRunning(storm));
+            clerkFront();
+        }
+        fanBlown = 1;
+        takeBundle();
+        doorFight();
+    }
+
     // Wits: the clerk turns his back to hunt through the pigeonholes.
     local script clerkSearch() {
         int i;
@@ -223,7 +302,7 @@ room Merida {
             sentence[0] = "When did you last see him?";
             Dialog::dialogAdd(sentence);
             sentence = 0;
-            if(gPath == PATH_WITS && knowsRule && !gotBundle)
+            if(gPath == PATH_WITS && knowsRule && sawNames && !gotBundle)
                 sentence[0] = "Is there anything for a Mrs. Abernathy?";
             Dialog::dialogAdd(sentence);
             sentence = 0;
@@ -259,9 +338,11 @@ room Merida {
                     actorSay(clerk, "Abernathy. Abernathy. One moment, I will look.");
                     break;
                 case 3:
-                    actorSay(clerk, "And so it will stay."); waitForMessage(); actorSay(clerk, "One more pull of that chain and it scatters every form in the office.");
+                    actorSay(clerk, "And so it will stay.");
                     waitForMessage();
-                    actorSay(clerk, "Do not touch it.");
+                    actorSay(clerk, "On the second notch, with a wind from the street, it would scatter every form I have.");
+                    waitForMessage();
+                    actorSay(clerk, "So the shutters stay closed, and nobody touches that chain.");
                     break;
                 case 4:
                     actorSay(clerk, "A sus ordenes.");
@@ -313,26 +394,27 @@ room Merida {
                 actorSay(johannes, "Ask him what his rule is first. Clerks always have one.");
                 return;
             }
+            if(dealMade) {
+                actorSay(johannes, "The receiver is on the shelf by the window. You have the hands for it, Brij.");
+                return;
+            }
             cutscene(2) {
-                actorSay(johannes, "By wire, from the family. Leave this one to me.");
+                actorSay(johannes, "By wire, from the family. Leave the talking to me.");
                 waitForMessage();
                 actorSay(johannes, "My friend. That receiver on your shelf. It hasn't spoken since the rains, has it?");
                 waitForMessage();
                 actorSay(clerk, "Since April. The valves.");
                 waitForMessage();
-                actorSay(johannes, "I have a pair in my suitcase. They are yours.");
+                actorSay(johannes, "I have a pair in my suitcase. And this boy mends wireless sets.");
                 waitForMessage();
-                actorSay(johannes, "If the rule can see his son standing here.");
+                actorSay(clerk, "If it speaks again, senor, I will read the rule again. Kindly.");
                 waitForMessage();
-                delay(40);
-                actorSay(clerk, "The rule says a wire from the family. It does not say how long the wire must be.");
+                actorSay(johannes, "Here, Brij. I talk, you mend.");
                 waitForMessage();
-                actorSay(clerk, "Sign here. Both of you.");
-                waitForMessage();
-                handOver();
-                do breakScript() while(isScriptRunning(handOver));
             }
-            takeBundle();
+            dealMade = 1;
+            startSound(ResRoom::pickupSnd);
+            pickupObject(Inventory::valves, Inventory);
             return;
         case LookAt:
             egoSay("Johannes is reading the list of telegram rates.");
@@ -441,7 +523,6 @@ room Merida {
         hs_y = 104;
 
         verb(int vrb, int objA, int objB) {
-        int i;
         case LookAt:
             egoSay("The pull chain for the fan. Two notches. The second one has a paper tag: NO.");
             return;
@@ -452,7 +533,15 @@ room Merida {
                 return;
             }
             if(gPath != PATH_FISTS) {
-                egoSay("That would blow every paper in the office around. I'd rather not.");
+                egoSay("The tag on the second notch says NO. I'll leave it be.");
+                return;
+            }
+            if(stormOn) {
+                egoSay("It's as fast as it goes.");
+                return;
+            }
+            if(fanFast) {
+                egoSay("It's on the second notch already. It wants a wind to go with it.");
                 return;
             }
             cutscene(2) {
@@ -463,42 +552,14 @@ room Merida {
                 startSound(ResRoom::fanSnd);
                 fanFast = 1;
                 delay(50);
-                storm();
-                ResRoom::pose(clerk, CLERK_PANIC);
-                actorSay(clerk, "No! Senor! The forms!");
-                for(i = 0 ; i < 10 ; i++) {
-                    putActorAt(clerk, 152 - 4 * i, 102, Merida);
-                    delay(5);
+                unless(shuttersOpen) {
+                    actorSay(clerk, "Ha! You see? The shutters are closed. No wind, no harm.");
+                    waitForMessage();
+                    egoSay("The forms are only shivering. The fan can't do it alone.");
+                    waitForMessage();
                 }
-                waitForMessage();
-                actorSay(clerk, "Madre de Dios, the money orders!");
-                for(i = 0 ; i < 12 ; i++) {
-                    putActorAt(clerk, 112 + 2 * i, 102, Merida);
-                    delay(6);
-                }
-                for(i = 0 ; i < 12 ; i++) {
-                    putActorAt(clerk, 136 - 2 * i, 102, Merida);
-                    delay(6);
-                }
-                waitForMessage();
-                egoSay("He's not looking. I can reach Dad's pigeonhole through the grille.");
-                walkActorTo(VAR_EGO, 156, 119);
-                waitForActor(VAR_EGO);
-                waitForMessage();
-                animateActor(VAR_EGO, FACE_NORTH);
-                ResRoom::pose(VAR_EGO, BRIJ_REACH_BACK);
-                delay(40);
-                setObjectState(hole, 1);
-                ResRoom::pose(VAR_EGO, 0);
-                actorSay(clerk, "I will be filing until Christmas!");
-                waitForMessage();
-                fanFast = 0;
-                do breakScript() while(isScriptRunning(storm));
-                clerkFront();
             }
-            fanBlown = 1;
-            takeBundle();
-            doorFight();
+            if(shuttersOpen) stormRun();
             return;
         }
     }
@@ -534,11 +595,20 @@ room Merida {
         case LookAt:
             if(gotBundle)
                 egoSay("One of them is empty now.");
-            else
+            else if(gPath == PATH_WITS) {
+                egoSay("Held mail, in order of name. One pigeonhole is stuffed full. That will be Dad's.");
+                waitForMessage();
+                egoSay("He reads every label before he says no. A name near the start would keep him busy.");
+                sawNames = 1;
+            } else
                 egoSay("Held mail. One pigeonhole is stuffed full. That will be Dad's.");
             return;
         case PickUp:
         case Use:
+            if(stormOn) {
+                grabMail();
+                return;
+            }
             egoSay("I can't reach them from here. The clerk is in the way.");
             return;
         }
@@ -558,8 +628,21 @@ room Merida {
         case LookAt:
             egoSay("Brass bars. The gap is wide enough for an arm, if the clerk wasn't looking.");
             return;
+        case Use:
+        case Push:
+        case PickUp:
+            if(stormOn) {
+                grabMail();
+                return;
+            }
+            egoSay("He'd see my arm go through. I need him looking somewhere else.");
+            return;
         case Open:
         case Pull:
+            if(stormOn) {
+                grabMail();
+                return;
+            }
             egoSay("It doesn't open from this side.");
             return;
         }
@@ -589,7 +672,7 @@ room Merida {
                 return;
             }
             if(gPath != PATH_WITS) {
-                egoSay("Forge a wire in front of a federal clerk? I'd sooner find another way.");
+                egoSay("I've nobody to send a wire to.");
                 return;
             }
             unless(knowsRule) {
@@ -644,10 +727,93 @@ room Merida {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Closed, to keep the heat out.");
+            if(shuttersOpen)
+                egoSay("Open a hand's width. There's a hot wind coming up the street.");
+            else
+                egoSay("Closed, to keep the heat out. And the wind.");
             return;
         case Open:
-            egoSay("It's a hundred degrees out there. They can stay shut.");
+        case Pull:
+        case Use:
+            if(shuttersOpen) {
+                egoSay("They're open.");
+                return;
+            }
+            if(gPath != PATH_FISTS || gotBundle) {
+                egoSay("It's a hundred degrees out there. They can stay shut.");
+                return;
+            }
+            cutscene(2) {
+                shuttersOpen = 1;
+                egoSay("There. A hot wind, straight off the street.");
+                waitForMessage();
+                actorSay(clerk, "Senor! Close those! The forms!");
+                waitForMessage();
+                unless(fanFast) {
+                    egoSay("In a minute. The forms on his counter are lifting at the corners. That's all.");
+                    waitForMessage();
+                }
+            }
+            if(fanFast) stormRun();
+            return;
+        case Close:
+        case Push:
+            if(shuttersOpen)
+                egoSay("No. I want that wind.");
+            else
+                egoSay("They're shut already.");
+            return;
+        }
+    }
+
+    // The clerk's own wireless, on its shelf by the window.
+    object receiver {
+        x = 222;
+        y = 28;
+        w = 20;
+        h = 30;
+        name = "receiver";
+        dir = NORTH;
+        hs_x = 8;
+        hs_y = 82;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            if(gotBundle && gPath == PATH_TEAM)
+                egoSay("It's playing a danzon from Havana.");
+            else
+                egoSay("The clerk's own receiver, on a shelf. It isn't lit. The two valves have gone grey.");
+            return;
+        case Use:
+        case Open:
+            if(gotBundle && gPath == PATH_TEAM)
+                egoSay("Leave it. He's happy.");
+            else
+                egoSay("It's dead. It wants a new pair of valves.");
+            return;
+        case UsedWith:
+            if(objB != Inventory::valves) {
+                egoSay("That won't mend a wireless.");
+                return;
+            }
+            cutscene(2) {
+                egoSay("Old valves out. New valves in. Give them a minute to warm.");
+                waitForMessage();
+                startSound(ResRoom::tuneSnd);
+                delay(120);
+                egoSay("There. That's Havana.");
+                waitForMessage();
+                actorSay(clerk, "Havana! Six months I have missed Havana.");
+                waitForMessage();
+                actorSay(clerk, "The rule says a wire from the family. It does not say how long the wire must be.");
+                waitForMessage();
+                actorSay(clerk, "Sign here. Both of you.");
+                waitForMessage();
+                handOver();
+                do breakScript() while(isScriptRunning(handOver));
+            }
+            setObjectOwner(Inventory::valves, 0);
+            takeBundle();
             return;
         }
     }
@@ -665,8 +831,17 @@ room Merida {
                 T_PICK;
                 T_SETTLE;
                 doSentence(TalkTo, johannes, 0, 0);
+                T_SETTLE;
+                dbgPrint("TEST merida, deal %i{dealMade}");
+                doSentence(Use, Inventory::valves, 0, receiver);
             }
             if(gPath == PATH_WITS) {
+                gPick = 4;
+                T_PICK;
+                T_SETTLE;
+                doSentence(LookAt, pigeonholes, 0, 0);
+                T_SETTLE;
+                doSentence(TalkTo, clerk, 0, 0);
                 gPick = 2;
                 T_PICK;
                 do breakScript() until(clerkBusy);
@@ -679,7 +854,17 @@ room Merida {
                 gPick = 4;
                 T_PICK;
                 T_SETTLE;
+                // the first time it is too slow, to try that
                 doSentence(Pull, chain, 0, 0);
+                T_SETTLE;
+                doSentence(Open, shutters, 0, 0);
+                do breakScript() until(stormOn);
+                do breakScript() while(stormOn);
+                T_SETTLE;
+                doSentence(Pull, chain, 0, 0);
+                do breakScript() until(stormOn);
+                delay(200);
+                doSentence(Use, grille, 0, 0);
                 do breakScript() until(foughtHere);
             }
             delay(120);
@@ -701,6 +886,8 @@ room Merida {
         gPlace = PLACE_YUCATAN;
         clerkBusy = 0;
         fanFast = 0;
+        stormOn = 0;
+        shuttersOpen = 0;
         setObjectClass(blades, [ 0x80 + ClassUntouchable ]);
         setObjectClass(papers, [ 0x80 + ClassUntouchable ]);
         setObjectClass(hole, [ 0x80 + ClassUntouchable ]);

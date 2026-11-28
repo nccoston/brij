@@ -28,6 +28,8 @@ verb SntcLine;
 verb invSlot0 @ 100, invSlot1 @ 101, invSlot2 @ 102, invSlot3 @ 103,
      invSlot4 @ 104, invSlot5 @ 105, invSlot6 @ 106, invSlot7 @ 107;
 verb invUp, invDown;
+// the picture of the panel itself, behind the nine verbs
+verb backgroundVerb;
 int invOffset;
 #define INVENTORY_COL   4
 #define INVENTORY_LINE  2
@@ -45,7 +47,9 @@ class Openable, Pickable, Person;
 // Low: Brij goes down on one knee to reach it. NoHands: he doesn't reach for
 // it at all (ways out, and things whose own script moves him).
 // Paper: something in his pockets that he holds up to read.
-class Low, NoHands, Paper;
+// Front: a small thing that lies in front of somebody (Mr. Tan's ledger). The
+// pointer finds it even where that person's picture overlaps it.
+class Low, NoHands, Paper, Front;
 
 // Preposition inserted between verb and second object ("to", "with")
 char *sntcPrepo;
