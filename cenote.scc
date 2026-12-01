@@ -78,13 +78,21 @@ room Cenote {
                 waitForMessage();
                 actorSay(mum, "Brij! Oh, look at you.");
                 waitForMessage();
-                actorSay(dad, "You came down that ladder like your mother. Feet first, arguing.");
+                actorSay(dad, "You heard us. I told your mother you would.");
                 waitForMessage();
                 egoSay("Six months. One telegram.");
                 waitForMessage();
-                actorSay(mum, "We couldn't leave, love. When that stone rings and nobody answers, the sea comes up.");
+                actorSay(mum, "We tried to write, love. Hollister's men cut the wire.");
                 waitForMessage();
-                actorSay(dad, "So we answer it, every night. That's the signal on your set.");
+                actorSay(mum, "They watch the office in Merida. A letter would have led them to you.");
+                waitForMessage();
+                actorSay(dad, "And we can't leave. If nobody answers that stone, the sea comes up.");
+                waitForMessage();
+                actorSay(dad, "So we answer it every night, at the bottom of your dial.");
+                waitForMessage();
+                actorSay(mum, "It was the one letter they couldn't stop.");
+                waitForMessage();
+                egoSay("I heard it. Every night, at ten past three.");
                 waitForMessage();
                 if(gPath == PATH_TEAM) {
                     actorSay(dad, "Johannes! I'll be damned. You got my letter.");
@@ -123,7 +131,7 @@ room Cenote {
         }
         dialogLoop: while(1) {
             sentence = 0;
-            sentence[0] = "Who cut the telegraph line?";
+            sentence[0] = "Why did you never write?";
             Dialog::dialogAdd(sentence);
             sentence = 0;
             sentence[0] = "What happens if nobody answers the stone?";
@@ -149,9 +157,11 @@ room Cenote {
                 waitForMessage();
                 switch(selectedSentence) {
                 case 0:
-                    actorSay(dad, "A man named Hollister. He bought your grandfather's works.");
+                    actorSay(dad, "I wrote to Johannes in March, to look out for you. Then Hollister's men came.");
                     waitForMessage();
-                    actorSay(dad, "He thinks the stones are a radio transmitter. He wants them.");
+                    actorSay(dad, "After that, anything with your name on it was a map to your door.");
+                    waitForMessage();
+                    actorSay(dad, "So we put it on the air instead, where only your set would be listening.");
                     waitForMessage();
                     break;
                 case 1:

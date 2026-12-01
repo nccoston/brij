@@ -309,7 +309,9 @@ room Factory {
                 case 3:
                     actorSay(foreman, "Suit yourself. Stack 'em on the hand truck.");
                     waitForMessage();
-                    actorSay(foreman, "Just don't lean on it when it's loaded. Brake's shot, and the floor runs down to the yard door.");
+                    actorSay(foreman, "Just don't lean on it when it's loaded. Brake's shot.");
+                    waitForMessage();
+                    actorSay(foreman, "And the floor runs down to the yard door.");
                     waitForMessage();
                     mayLoad = 1;
                     break;
