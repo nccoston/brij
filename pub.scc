@@ -11,7 +11,7 @@
 // declared ahead so scripts can name them before they are defined
 room Pub {
     object maeveObj;
-    object johannesObj;
+    object cyrusObj;
     object programme;
 }
 
@@ -432,41 +432,41 @@ room Pub {
         }
     }
 
-    // Team path: Johannes has heard her before, from very far away.
-    object johannesObj {
-        name = "Johannes";
+    // Team path: Cyrus has heard her before, from very far away.
+    object cyrusObj {
+        name = "Cyrus";
         verb(int vrb, int objA, int objB) {
         case TalkTo:
             if(knowsCairn) {
-                ResRoom::hint(johannes);
+                ResRoom::hint(cyrus);
                 return;
             }
             unless(toldSon) {
-                actorSay(johannes, "You talk to her first. It's your mother's camp we are looking for.");
+                actorSay(cyrus, "You talk to her first. It's your mum's camp we're looking for.");
                 return;
             }
             unless(sawProgramme) {
                 cutscene(2) {
-                    actorSay(johannes, "I know that voice, Brij. I have heard it before. But where?");
+                    actorSay(cyrus, "I know that voice, Brij. I've heard it before. But where?");
                     waitForMessage();
-                    actorSay(johannes, "Look round the room for me. Something here will tell me.");
+                    actorSay(cyrus, "Look round the room for me. Something here will tell me.");
                     waitForMessage();
                 }
                 return;
             }
             cutscene(2) {
-                egoSay("Johannes. The programme on the wall. Station 2RN, Dublin, 1926.");
+                egoSay("Cyrus. The programme on the wall. Station 2RN, Dublin, 1926.");
                 waitForMessage();
-                actorSay(johannes, "2RN! Of course. I was listening that night.");
+                actorSay(cyrus, "2RN! That's it. I was ten, with my first crystal set.");
                 waitForMessage();
-                actorFace(johannes, maeve);
-                actorSay(johannes, "Forgive me. Dublin, 1926. A woman sang The Coolin on station 2RN.");
+                actorFace(cyrus, maeve);
+                actorSay(cyrus, "Excuse me, ma'am. Dublin, 1926. A woman sang The Coolin on station 2RN.");
                 waitForMessage();
                 actorSay(maeve, "How would you know that?");
                 waitForMessage();
-                actorSay(johannes, "I heard it. Four thousand miles away, on a crystal set.");
+                actorSay(cyrus, "I heard it. Four thousand miles away, under my blankets.");
                 waitForMessage();
-                actorSay(johannes, "You sang it very well.");
+                actorSay(cyrus, "I never forgot it.");
                 waitForMessage();
                 delay(40);
                 actorSay(maeve, "That was my one night on the wireless.");
@@ -477,7 +477,7 @@ room Pub {
             trusted();
             return;
         case LookAt:
-            egoSay("Johannes is looking at the landlady as if he's trying to place a tune.");
+            egoSay("Cyrus is looking at the landlady as if he's trying to place a tune.");
             return;
         }
     }
@@ -676,11 +676,11 @@ room Pub {
                 gPick = 4;
                 T_PICK;
                 T_SETTLE;
-                doSentence(TalkTo, johannes, 0, 0);
+                doSentence(TalkTo, cyrus, 0, 0);
                 T_SETTLE;
                 doSentence(LookAt, programme, 0, 0);
                 T_SETTLE;
-                doSentence(TalkTo, johannes, 0, 0);
+                doSentence(TalkTo, cyrus, 0, 0);
             }
             if(gPath == PATH_WITS) {
                 gPick = 4;
@@ -731,9 +731,9 @@ room Pub {
         setObjectClass(armPair, [ 0x80 + ClassUntouchable ]);
         setObjectState(armPair, 0);
         if(gPath == PATH_TEAM) {
-            actorObject[johannes] = johannesObj;
-            putActorAt(johannes, 226, 124, Pub);
-            actorFace(johannes, maeve);
+            actorObject[cyrus] = cyrusObj;
+            putActorAt(cyrus, 226, 124, Pub);
+            actorFace(cyrus, maeve);
         }
         putActorAt(VAR_EGO, 252, 114, Pub);
         walkActorTo(VAR_EGO, 200, 122);

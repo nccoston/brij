@@ -256,7 +256,7 @@ room Inventory {
         }
     }
 
-    // Team, Merida: Johannes's spare valves, for the clerk's dead receiver.
+    // Team, Merida: the spare valves Cyrus's dad packed, for the clerk's dead receiver.
     object valves {
         name = "pair of valves";
         states = {
@@ -266,7 +266,7 @@ room Inventory {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Two wireless valves from Johannes's suitcase, wrapped in a sock.");
+            egoSay("Two wireless valves that Cyrus's dad packed for him, wrapped in a sock.");
             return;
         case Preposition:
             if(vrb == Give)

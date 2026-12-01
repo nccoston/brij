@@ -227,7 +227,7 @@ room Flight {
             egoSay("He said to keep her out of the clouds, and off the waves.");
             waitForMessage();
             if(gPath == PATH_TEAM) {
-                egoSay("Johannes is back there too, holding on to the mail bags.");
+                egoSay("Cyrus is back there too, holding on to the mail bags.");
                 waitForMessage();
             }
             // the men come up behind him

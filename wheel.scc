@@ -1,0 +1,148 @@
+/* BRIJ - the Ferris wheel at the end of the pier.
+ *
+ * The real Brij asked for this: "I want Cyrus to go on the Ferris wheel with
+ * me. With our daddies." So there are two rides. The first is a thing to
+ * find: on the pier, any time after Brij and Cyrus have met, click on the
+ * wheel and the two of them go up (room Wheel, at night). The second is in
+ * the ending, when Dad is home: everybody rides (room WheelDawn, at sunrise),
+ * Brij between Mum and Dad in one car, Cyrus and Johannes in the next.
+ *
+ * Each room is a wide picture of the wheel, and the object "ride" laid over
+ * the whole of it is a close-up of the riders in their car (see obj_ride in
+ * tools/art.py). Nobody is an actor here, so their lines are written at the
+ * top of the picture in their own speech colours (speaker).
+ */
+
+#include <scummVars6.s>
+#include "common.sch"
+#include "verbs.sch"
+#include "pier.sch"
+
+room Wheel {
+
+    image = "graphics/rooms/wheel.bmp";
+    trans = 0;
+#include "graphics/rooms/wheel_cycles.sch"
+
+    object ride {
+        x = 0;
+        y = 0;
+        w = 320;
+        h = 144;
+        states = {
+            { 0, 0, "graphics/wheel/ride.bmp" }
+        };
+    }
+
+    // The next line is said in this speech colour.
+    script speaker(int colour) {
+        printBegin();
+        printAt(160, 6);
+        printColor(colour);
+        printCenter();
+        printEnd();
+    }
+
+    local script entry() {
+        Verbs::showVerbs(0);
+        setObjectClass(ride, [ 0x80 + ClassUntouchable ]);
+        setObjectState(ride, 0);
+        ResRoom::playAmbience(ResRoom::wavesSnd);
+        ResRoom::fadeIn();
+        cutscene(1) {
+            try {
+                delay(90);
+                speaker(CYRUS_COLOR);
+                actorSay(0xFF, "It always stops at the top. That's the best part.");
+                waitForMessage();
+                delay(20);
+                // close in on the two of them in their car
+                setObjectState(ride, 1);
+                delay(40);
+                speaker(BRIJ_TALK_COLOR);
+                actorSay(0xFF, "You can see the whole bay from up here.");
+                waitForMessage();
+                speaker(CYRUS_COLOR);
+                actorSay(0xFF, "Look! That's your shop. The one with the light on.");
+                waitForMessage();
+                speaker(BRIJ_TALK_COLOR);
+                actorSay(0xFF, "I've lived on this pier all my life, and I've never been up here.");
+                waitForMessage();
+                speaker(CYRUS_COLOR);
+                actorSay(0xFF, "Then we'll come back. With our dads.");
+                waitForMessage();
+                speaker(BRIJ_TALK_COLOR);
+                actorSay(0xFF, "With our dads. When mine is home.");
+                waitForMessage();
+                delay(40);
+            } override {
+                if(VAR_OVERRIDE)
+                    actorSay(0xFF, "");
+            }
+        }
+        ResRoom::overhead();
+        Pier::rodeWheel = 1;
+        Pier::fromWheel = 1;
+        if(gTest) dbgPrint("TEST wheel, first ride");
+        ResRoom::goRoom(Pier);
+    }
+}
+
+room WheelDawn {
+
+    image = "graphics/rooms/wheeldawn.bmp";
+    trans = 0;
+#include "graphics/rooms/wheeldawn_cycles.sch"
+
+    object ride {
+        x = 0;
+        y = 0;
+        w = 320;
+        h = 144;
+        states = {
+            { 0, 0, "graphics/wheeldawn/ride.bmp" }
+        };
+    }
+
+    local script entry() {
+        Verbs::showVerbs(0);
+        setObjectClass(ride, [ 0x80 + ClassUntouchable ]);
+        setObjectState(ride, 0);
+        ResRoom::fadeIn();
+        cutscene(1) {
+            try {
+                delay(90);
+                Wheel::speaker(CYRUS_COLOR);
+                actorSay(0xFF, "It stops at the top! I told you!");
+                waitForMessage();
+                delay(20);
+                // close in: Brij between Mum and Dad, Cyrus and Johannes beside them
+                setObjectState(ride, 1);
+                delay(40);
+                Wheel::speaker(DAD_COLOR);
+                actorSay(0xFF, "It always did. I rode this wheel when I was your age.");
+                waitForMessage();
+                Wheel::speaker(MUM_COLOR);
+                actorSay(0xFF, "Hold on to your hat, Johannes.");
+                waitForMessage();
+                Wheel::speaker(JOHANNES_COLOR);
+                actorSay(0xFF, "I am holding on to everything.");
+                waitForMessage();
+                Wheel::speaker(CYRUS_COLOR);
+                actorSay(0xFF, "Brij! With our dads. Just like we said.");
+                waitForMessage();
+                Wheel::speaker(BRIJ_TALK_COLOR);
+                actorSay(0xFF, "Best ride in the world.");
+                waitForMessage();
+                delay(60);
+            } override {
+                if(VAR_OVERRIDE)
+                    actorSay(0xFF, "");
+            }
+        }
+        ResRoom::overhead();
+        if(gTest) dbgPrint("TEST wheel, everybody");
+        gFinale = 7;
+        ResRoom::goRoom(Ending);
+    }
+}

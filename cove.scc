@@ -8,7 +8,7 @@
 
 // declared ahead so scripts can name them before they are defined
 room Cove {
-    object johannesObj;
+    object cyrusObj;
 }
 
 room Cove {
@@ -21,18 +21,18 @@ room Cove {
 
     bit beenHere;
 
-    object johannesObj {
-        name = "Johannes";
+    object cyrusObj {
+        name = "Cyrus";
         verb(int vrb, int objA, int objB) {
         case TalkTo:
             if(builtSet) {
-                actorSay(johannes, "A big transmitter, and close. He is in the cave, Brij.");
+                actorSay(cyrus, "That's a big transmitter, and it's close. He's in the cave, Brij.");
                 return;
             }
-            ResRoom::hint(johannes);
+            ResRoom::hint(cyrus);
             return;
         case LookAt:
-            egoSay("Johannes is grinning into the wind.");
+            egoSay("Cyrus is grinning into the wind.");
             return;
         }
     }
@@ -217,9 +217,9 @@ room Cove {
         ResRoom::playAmbience(ResRoom::wavesSnd);
         ResRoom::playMusic(ResRoom::stormMusic);
         if(gPath == PATH_TEAM) {
-            actorObject[johannes] = johannesObj;
-            putActorAt(johannes, 130, 118, Cove);
-            actorFace(johannes, caveMouth);
+            actorObject[cyrus] = cyrusObj;
+            putActorAt(cyrus, 130, 118, Cove);
+            actorFace(cyrus, caveMouth);
         }
         if(gPlace == PLACE_NEWZEALAND && beenHere) {
             // back out of the cave

@@ -37,10 +37,12 @@ There are four ancient **bell-stones**, each with four bronze bars, in the Yucat
 
 0. **The opening.** After the title, with no input: the four stones ring one after another (cenote, Carrowmore, the seabed off Singapore, the sea cave), one caption each, ending "When nobody answers them, the sea rises." The player knows the premise before Brij does, so nobody has to explain it at length later.
 1. **Act I: Santa Monica.** Workshop and pier. Telegram, Johannes, wire, antenna, decode. Ends with the path choice.
-   - **Johannes** is Dad's oldest friend. Brij knows him from Dad's stories but has never met him. The game's first event is his knock on the shop door: the family knock (seven knocks: three quick, two slow, two quick), which Brij believes only Mum and Dad know. Brij goes down and finds him outside the door; then Johannes walks back to his receiver by the lamp post. He is named for a real friend of the author; he has no surname and no stated nationality.
+   - **Johannes** is Dad's oldest friend. Brij knows him from Dad's stories but has never met him. The game's first event is his knock on the shop door: the family knock (seven knocks: three quick, two slow, two quick), which Brij believes only Mum and Dad know. Brij goes down and finds him outside the door with his son; then Johannes walks back to his receiver by the lamp post, and stays on the pier for the rest of the game. He is named for a real friend of the author; he has no surname and no stated nationality.
+   - **Cyrus** is Johannes's son, a young man Brij's age, and from the moment they meet he is Brij's friend. He smiles all the time and hugs everybody. He is named for a real friend of the real Brij, who asked for him to be in the game; first name only, and nothing else about him is taken from life except that he has short straight dark hair, wears no hat, smiles and gives hugs. (His red jumper is ours.) On the Team path it is Cyrus who travels with Brij.
+   - **The Ferris wheel** stands at the end of the pier. The real Brij asked for it: "I want Cyrus to go on the Ferris wheel with me. With our daddies." It is a thing to find: any time after the two have met, click on the wheel and Brij and Cyrus ride it ("Then we'll come back. With our dads."). In the ending, when Dad is home, they do: see The finale.
    - After the end-of-act card, a short scene in **Hollister's office** in Detroit: he has found three stones, wants the fourth so he can speak to every wireless set on Earth, and orders the family followed.
 2. **The choice.** Johannes asks how Brij means to do this:
-   - **Team:** Johannes comes along. He is in every room, gives hints when spoken to, and solves one problem per place in his own way.
+   - **Team:** Cyrus comes along. He is in every room, gives hints when spoken to, and does his half of one job per place.
    - **Wits:** Brij alone, thinking round people.
    - **Fists:** Brij alone, leaning on things.
 3. **The travel map.** Pins appear as Brij learns where to go; a red line draws the route.
@@ -51,16 +53,16 @@ There are four ancient **bell-stones**, each with four bronze bars, in the Yucat
 
 | Place | Who | What Brij needs | Team | Wits | Fists |
 |---|---|---|---|---|---|
-| Merida telegraph office | the clerk | Dad's held mail (map to the cenote) | Johannes offers the clerk a pair of valves for his dead receiver; Brij fits them | read the names on the pigeonholes, ask for a name that isn't there so the clerk turns his back, then key a wire on the office loop before he turns round | open the shutters and pull the fan to its second notch (either order), then reach through the grille while the clerk chases his forms; then a fight at the door |
+| Merida telegraph office | the clerk | Dad's held mail (map to the cenote) | Cyrus offers the clerk a pair of valves for his dead receiver; Brij fits them | read the names on the pigeonholes, ask for a name that isn't there so the clerk turns his back, then key a wire on the office loop before he turns round | open the shutters and pull the fan to its second notch (either order), then reach through the grille while the clerk chases his forms; then a fight at the door |
 | Cenote | Mum and Dad | the truth, Dad's notebook, and where Mum's field book is | | | |
-| Brennan's pub, Sligo | Maeve | where Mum and Dad camped | Johannes knows her voice but can't place it; Brij finds the framed concert programme on the wall and tells him | mend her wireless with a tube from the workshop | arm-wrestle her (a contest the player plays, see below) |
+| Brennan's pub, Sligo | Maeve | where Mum and Dad camped | Cyrus knows her voice but can't place it (he heard her at ten, on his first crystal set); Brij finds the framed concert programme on the wall and tells him | mend her wireless with a tube from the workshop | arm-wrestle her (a contest the player plays, see below) |
 | Carrowmore | nobody: the camp they left | Mum's field book (the three errands) and her letter for Mr. Tan, under the flat stone at the tent door | | | |
 | Dad's study, Washington | | strongroom key: press Singapore on the globe ("where we met") | | | |
-| Detroit works | the foreman | Grandpa's long-wave coil (key opens the strongroom) | Johannes plays an insurance inspector, but only once Brij has got out of sight behind the crates | switch the radio on so the foreman goes to shut it up, put the time clock on to noon behind his back, then blow the lunch whistle | offer to stack crates, put two on the hand truck, then shove it; then a fight |
+| Detroit works | the foreman | Grandpa's long-wave coil (key opens the strongroom) | Cyrus plays a telegram boy with an urgent wire from Mr. Hollister, but only once Brij has got out of sight behind the crates | switch the radio on so the foreman goes to shut it up, put the time clock on to noon behind his back, then blow the lunch whistle | offer to stack crates, put two on the hand truck, then shove it; then a fight |
 | Cable station, Singapore | Mr. Tan | the bearing: give the letter, then pencil-rub the page under the one that was cut out | | | |
 | Jantar Mantar, Jaipur | Nani | the song: bring her the Singapore photograph from the workshop wall | | | |
 | Cove, New Zealand | | put the coil in the coastwatcher's set | | | |
-| Sea cave | Hollister | get him away from the stone | Johannes goes back to the set while Brij keeps Hollister boasting (three choices of what to say; a wrong one and Johannes has to start again) | ask him to listen, show him Dad's notebook (or Mum's field book) when he asks to be shown something, then ring a bar while his headphones are on | two fights, and he goes in the water |
+| Sea cave | Hollister | get him away from the stone | Cyrus goes back to the set while Brij keeps Hollister boasting (three choices of what to say; a wrong one and Cyrus has to start again) | ask him to listen, show him Dad's notebook (or Mum's field book) when he asks to be shown something, then ring a bar while his headphones are on | two fights, and he goes in the water |
 
 **Every obstacle is two or three steps.** An outside review (November 2026) found that nearly every one was a single click. Each now needs something found or set up first, and where another path's answer is tried Brij only says something neutral ("The tag on the second notch says NO. I'll leave it be."), so nothing is given away.
 
@@ -82,8 +84,9 @@ Unlocks: Ireland after the cenote; Washington, Detroit, Singapore and Jaipur aft
 1. The cave: the ground shakes, the water starts to drop.
 2. The song is heard in each place Brij has been: Mum and Dad in the cenote ("Pack the kettle. We're going home."), Maeve in the pub, Mr. Tan at the cable station, Nani in Jaipur.
 3. The map: east across the Pacific to the Yucatan for Mum and Dad, then home.
-4. The pier at sunrise: Johannes is waiting. Brij sings Mum the song, and the four of them dance. Each has a `dance` animation of six poses (sheets `paintings/*_dance.png`, cut out by `dance_frames` in `tools/art.py`); the script starts them a beat apart, turns them now and then, and has everybody jump together at the end.
-5. The last picture: THE END.
+4. The pier at sunrise: Johannes and Cyrus are waiting. Brij sings Mum the song, and the five of them dance. Each has a `dance` animation of six poses (sheets `paintings/*_dance.png`, cut out by `dance_frames` in `tools/art.py`); the script starts them a beat apart, turns them now and then, and has everybody jump together at the end.
+5. The Ferris wheel, all of them, "with our dads": Brij between Mum and Dad in one car (they are never apart), Cyrus and Johannes in the next (`wheel.scc`, room `WheelDawn`).
+6. The last picture, the five of them at the rail: THE END.
 
 Esc skips a scene at a time. The scenes are driven by `gFinale` (see `finaleShot` in the rooms, `homeward` in `map.scc`, and `party.scc`).
 
@@ -114,7 +117,11 @@ North star: the VGA look of Fate of Atlantis and Last Crusade. Painted backgroun
 - `tools/art.py` is data-driven: `ROOMS` lists each painting with its walk boxes, scale slots, furniture masks and local character; `CAST` lists character heights; `MAP_PLACES` lists the map pins. It slices sprite sheets, imports rooms (crop to 320:144, median-cut palette, Floyd-Steinberg at 80%), builds icons and the panel, and writes previews. `python3 tools/art.py debug` also writes overlays of hotspots and walk boxes read from the room scripts.
 - `tools/audio.py` converts `audio/*.mp3` to 8-bit 22 kHz mono VOC in `sounds/`, and synthesises the four bronze-bar notes and the song.
 
-**Palette contract, every room.** 0 black; 1-15 interface; 16-127 the room's own colours; 128-159 inventory icons; 160-191 the local character of that room (Mum and Dad share one set of 31 colours, so they can stand together); 192-223 Johannes; 224-255 Brij.
+**Palette contract, every room.** 0 black; 1-15 interface; 16-127 the room's own colours; 128-159 inventory icons; 160-191 the local character of that room (Mum and Dad share one set of 31 colours, so they can stand together); 192-223 the friend who travels with Brij, which is Cyrus (and Hollister's man, on the path where Cyrus stays at home); 224-255 Brij. Johannes never leaves the pier, so there he is the local character (160-191). At the party at the end those slots are Mum's and Dad's, and he is drawn in the inventory's slots instead (128-159, nothing is carried there), from a second costume file with the same pictures that `tools/art.py` writes (`johannes_party.scost`).
+
+**Twelve actors, thirteen people.** The engine has room for twelve actors and Cyrus took Johannes's. On the pier and at the party Johannes is played by the actor of Hollister's man, who is never in either place (`Actors::homeCast`; `johannes` is a `#define` for `goon` in `common.sch`, and must not be used in any other room).
+
+**The ride** (`wheel.scc`). Two rooms, night and sunrise. Each is a wide picture of the wheel with one object over the whole of it: a close-up of the riders in their car (`paintings/ride_night.png`, `ride_dawn.png`), in the room's own colours, which are cut from both pictures together. Nobody is an actor there, so the lines are written at the top in each speaker's colour. The wheel itself was added to the two pier paintings and the last picture by a reference edit, and only that corner is taken from the edited painting (`patch_from` in `tools/art.py`), so the pier is otherwise the painting Nick approved, pixel for pixel.
 
 **Panel grid.** Sentence strip y 144-151. Verbs 3x3 cells of 48x16 from x 0. Scroll arrows x 144-159. Inventory 4x2 cells of 40x24 from x 160. Everything sits on an 8-pixel grid. The engine only counts a click on a verb's letters, so `inputHandler` in `common.scc` also takes a click anywhere in a verb's cell (it arrives as a click on the panel's own picture, `backgroundVerb`) and works out which verb is under it. Things that are used up leave his pockets (Dad's mail stays with Dad, the pencil after the rubbing), so the eight slots are enough.
 
@@ -182,7 +189,7 @@ Boot parameters (`scummvm -b N brij`):
 | 1 | the workshop, skipping title and intro |
 | 3 | the opening (the four stones), then the workshop |
 | 2 | the end-of-act card |
-| 4 | out of the shop door for the first time: Johannes is waiting |
+| 4 | out of the shop door for the first time: Johannes and Cyrus are waiting (click the wheel afterwards for the ride) |
 | 9 | the pier, ready for the end of Act I |
 | P25 | the handcar chase |
 | P26 | the bicycle chase |

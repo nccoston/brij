@@ -1,4 +1,5 @@
-/* BRIJ - Room 2: Santa Monica pier, outside the shop. Johannes waits here. */
+/* BRIJ - Room 2: Santa Monica pier, outside the shop. Johannes waits here
+ * with his son Cyrus, and the Ferris wheel turns at the end of the pier. */
 
 #include <scummVars6.s>
 #include "common.sch"
@@ -9,6 +10,15 @@
 #include "workshop.sch"
 #include "pier.sch"
 #include "johannes_anim.sch"
+
+// Cyrus with his arms out for a hug (costumes/cyrus.scost)
+#define CYRUS_HUG 24
+
+// declared ahead so scripts can name them before they are defined
+room Pier {
+    object cyrusObj;
+    object ferris;
+}
 
 room Pier {
 
@@ -51,7 +61,7 @@ room Pier {
             waitForMessage();
         }
         sentence = 0;
-        sentence[0] = "Come with me, Johannes.";
+        sentence[0] = "Come with me, Cyrus.";
         Dialog::dialogAdd(sentence);
         sentence = 0;
         sentence[0] = "I'll go alone, and use my head.";
@@ -70,15 +80,17 @@ room Pier {
             switch(selectedSentence) {
             case 0:
                 gPath = PATH_TEAM;
-                actorSay(johannes, "I hoped you would ask. I'll bring the suitcase.");
+                actorSay(cyrus, "Yes! I'll get my bag.");
+                waitForMessage();
+                actorSay(johannes, "He has been packed since Tuesday. I'll keep listening here.");
                 break;
             case 1:
                 gPath = PATH_WITS;
-                actorSay(johannes, "Your father would say the same. I'll keep listening here.");
+                actorSay(johannes, "Your father would say the same. We'll keep listening here.");
                 break;
             case 2:
                 gPath = PATH_FISTS;
-                actorSay(johannes, "Then mind who you hit. I'll keep listening here.");
+                actorSay(johannes, "Then mind who you hit. We'll keep listening here.");
                 break;
             }
             waitForMessage();
@@ -211,6 +223,87 @@ room Pier {
                 return;
             }
             actorSay(johannes, "Hold on to that. You'll need it before I do.");
+            return;
+        }
+    }
+
+    // Up on the wheel, the two of them. Any time after they have met.
+    local script rideWheel() {
+        cutscene(1) {
+            actorFace(VAR_EGO, cyrus);
+            actorFace(cyrus, VAR_EGO);
+            if(rodeWheel)
+                egoSay("Cyrus. Once more round?");
+            else
+                egoSay("Cyrus. Have you been up on the wheel yet?");
+            waitForMessage();
+            if(rodeWheel)
+                actorSay(cyrus, "Yes! Come on!");
+            else
+                actorSay(cyrus, "No! I've wanted to all week. Come on!");
+            waitForMessage();
+            walkActorTo(cyrus, 306, 132);
+            walkActorTo(VAR_EGO, 298, 136);
+            waitForActor(VAR_EGO);
+        }
+        ResRoom::goRoom(Wheel);
+    }
+
+    object cyrusObj {
+        name = "Cyrus";
+        verb(int vrb, int objA, int objB) {
+        case TalkTo:
+            actorFace(cyrus, VAR_EGO);
+            if(actOneDone && gPath == PATH_TEAM) {
+                ResRoom::hint(cyrus);
+                return;
+            }
+            unless(rodeWheel) {
+                actorSay(cyrus, "The wheel is still turning, Brij. Just once round?");
+                return;
+            }
+            if(actOneDone) {
+                actorSay(cyrus, "I'm staying with Dad and the receiver. Bring them home, Brij.");
+                return;
+            }
+            actorSay(cyrus, "Dad hears bells in that thing every night. I only hear the sea.");
+            return;
+        case LookAt:
+            egoSay("Cyrus, Johannes's son. He hasn't stopped smiling since he got here.");
+            return;
+        case PickUp:
+        case Push:
+        case Pull:
+            egoSay("He'd only hug me.");
+            return;
+        case GivenTo:
+            actorSay(cyrus, "That's yours, Brij. You keep it.");
+            return;
+        }
+    }
+
+    object ferris {
+        x = 288;
+        y = 40;
+        w = 32;
+        h = 40;
+        name = "Ferris wheel";
+        class = { NoHands };
+        dir = EAST;
+        hs_x = 2;
+        hs_y = 92;
+
+        verb(int vrb, int objA, int objB) {
+        case LookAt:
+            egoSay("The Ferris wheel, at the end of the pier. Its lights are still on.");
+            return;
+        case Use:
+        case Open:
+        case WalkTo:
+        case Push:
+        case Pull:
+        case PickUp:
+            rideWheel();
             return;
         }
     }
@@ -382,6 +475,10 @@ room Pier {
         delay(60);
         T_SETTLE;
         unless(actOneDone) {
+            unless(rodeWheel) {
+                doSentence(Use, ferris, 0, 0);
+                return;
+            }
             doSentence(TalkTo, johannes, 0, 0);
             gPick = 3;
             T_PICK;
@@ -408,12 +505,19 @@ room Pier {
         ResRoom::enterPlace();
         ResRoom::playMusic(ResRoom::pierMusic);
         ResRoom::playAmbience(ResRoom::wavesSnd);
+        // Johannes has no actor of his own: see Actors::homeCast
+        Actors::homeCast(0);
         actorObject[johannes] = johannesObj;
+        actorObject[cyrus] = cyrusObj;
+        setObjectClass(ferris, [ 0x80 + ClassUntouchable ]);
         unless(metJohannes) {
-            // The knock on the shop door was his. He is waiting outside it,
-            // and when they have met he goes back to his receiver.
+            // The knock on the shop door was Johannes's. He and his son are
+            // waiting outside it. When they have all met, Johannes goes back
+            // to his receiver and Cyrus goes to look at the sea.
             putActorAt(johannes, 100, 122, Pier);
             animateActor(johannes, FACE_WEST);
+            putActorAt(cyrus, 128, 128, Pier);
+            animateActor(cyrus, FACE_WEST);
             putActorAt(VAR_EGO, 26, 104, Pier);
             cutscene(2) {
                 walkActorTo(VAR_EGO, 62, 118);
@@ -426,19 +530,67 @@ room Pier {
                 waitForMessage();
                 egoSay("Johannes! Dad's oldest friend. He talks about you all the time.");
                 waitForMessage();
-                actorSay(johannes, "He wrote to me in March. If the bells ever start, he said, go and find Brij.");
+                actorSay(johannes, "And this is my boy, Cyrus.");
+                waitForMessage();
+                // Cyrus hugs everybody
+                walkActorTo(cyrus, 84, 122);
+                waitForActor(cyrus);
+                animateActor(cyrus, FACE_WEST);
+                ResRoom::pose(cyrus, CYRUS_HUG);
+                actorSay(cyrus, "Brij! Dad has told me all about you!");
+                waitForMessage();
+                ResRoom::pose(VAR_EGO, BRIJ_STARTLED);
+                egoSay("Oof. Hello, Cyrus.");
+                waitForMessage();
+                ResRoom::pose(VAR_EGO, 0);
+                ResRoom::pose(cyrus, 0);
+                animateActor(cyrus, FACE_WEST);
+                actorSay(johannes, "He hugs everybody.");
+                waitForMessage();
+                actorSay(johannes, "Your father wrote to me in March. If the bells start, he said, go and find Brij.");
                 waitForMessage();
                 actorSay(johannes, "My receiver is set up by the lamp post. Come and listen.");
                 waitForMessage();
+                actorSay(cyrus, "And after that, the Ferris wheel! I've wanted to ride it all week.");
+                waitForMessage();
                 walkActorTo(johannes, 208, 124);
+                walkActorTo(cyrus, 170, 130);
                 waitForActor(johannes);
                 animateActor(johannes, johannes_anim_listen);
+                waitForActor(cyrus);
+                animateActor(cyrus, FACE_EAST);
             }
             metJohannes = 1;
+            setObjectClass(ferris, [ ClassUntouchable ]);
             return;
         }
+        setObjectClass(ferris, [ ClassUntouchable ]);
         putActorAt(johannes, 208, 124, Pier);
         animateActor(johannes, johannes_anim_listen);
+        putActorAt(cyrus, 170, 130, Pier);
+        animateActor(cyrus, FACE_EAST);
+        if(fromWheel) {
+            // back down from the wheel, the two of them
+            fromWheel = 0;
+            putActorAt(cyrus, 306, 132, Pier);
+            putActorAt(VAR_EGO, 298, 136, Pier);
+            cutscene(2) {
+                walkActorTo(VAR_EGO, 236, 134);
+                walkActorTo(cyrus, 262, 132);
+                waitForActor(VAR_EGO);
+                waitForActor(cyrus);
+                actorFace(VAR_EGO, cyrus);
+                animateActor(cyrus, FACE_WEST);
+                ResRoom::pose(cyrus, CYRUS_HUG);
+                actorSay(cyrus, "That was the best thing I ever did!");
+                waitForMessage();
+                ResRoom::pose(cyrus, 0);
+                animateActor(cyrus, FACE_WEST);
+                actorSay(johannes, "Now come and listen, the pair of you.");
+                waitForMessage();
+            }
+            return;
+        }
         if(gPlace != PLACE_HOME) {
             // back from the map, along the boardwalk
             gPlace = PLACE_HOME;

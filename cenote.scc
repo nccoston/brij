@@ -11,7 +11,7 @@
 room Cenote {
     object dadObj;
     object mumObj;
-    object johannesObj;
+    object cyrusObj;
 }
 
 room Cenote {
@@ -95,9 +95,9 @@ room Cenote {
                 egoSay("I heard it. Every night, at ten past three.");
                 waitForMessage();
                 if(gPath == PATH_TEAM) {
-                    actorSay(dad, "Johannes! I'll be damned. You got my letter.");
+                    actorSay(dad, "And you must be Cyrus. You have your father's grin.");
                     waitForMessage();
-                    actorSay(johannes, "I got your letter. And your boy found you by himself.");
+                    actorSay(cyrus, "He got your letter, sir. He's minding the receiver on the pier.");
                     waitForMessage();
                 }
                 actorSay(mum, "There are four stones, Brij."); waitForMessage(); actorSay(mum, "Answer the fourth one the right way, and they all go quiet.");
@@ -345,14 +345,14 @@ room Cenote {
         }
     }
 
-    object johannesObj {
-        name = "Johannes";
+    object cyrusObj {
+        name = "Cyrus";
         verb(int vrb, int objA, int objB) {
         case TalkTo:
-            ResRoom::hint(johannes);
+            ResRoom::hint(cyrus);
             return;
         case LookAt:
-            egoSay("Johannes is listening to the water drip.");
+            egoSay("Cyrus is listening to the water drip.");
             return;
         }
     }
@@ -573,9 +573,9 @@ room Cenote {
         actorObject[mum] = mumObj;
         putActorAt(mum, 190, 113, Cenote);
         if(gPath == PATH_TEAM) {
-            actorObject[johannes] = johannesObj;
-            putActorAt(johannes, 96, 114, Cenote);
-            actorFace(johannes, dad);
+            actorObject[cyrus] = cyrusObj;
+            putActorAt(cyrus, 96, 114, Cenote);
+            actorFace(cyrus, dad);
         }
         putActorAt(VAR_EGO, 60, 110, Cenote);
         unless(gTest) {

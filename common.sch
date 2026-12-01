@@ -101,8 +101,10 @@ actor brij;
 #define BRIJ_COLOR      11
 #define BRIJ_DIM_COLOR  3
 
-actor johannes;
-#define JOHANNES_COLOR  9
+// Cyrus, Johannes's son and Brij's friend: the one who travels with Brij on
+// the Team path
+actor cyrus;
+#define CYRUS_COLOR     9
 #define BRIJ_TALK_COLOR 6
 
 // The rest of the cast, with their speech colours
@@ -117,6 +119,12 @@ actor hollister;
 // Hollister's man: any of the Detroit gentlemen in grey hats (Fists path)
 actor goon;
 #define GOON_COLOR      3
+// Johannes, Cyrus's father and Dad's oldest friend, never leaves the pier. There
+// is no actor to spare for him, so on the pier and at the party at the end
+// Hollister's man (who is never in either place) wears his costume: see
+// Actors::homeCast. Everywhere else "johannes" must not be used.
+#define johannes goon
+#define JOHANNES_COLOR  7
 // Two of them on a handcar (the plantation railway)
 actor chasers;
 // The engine has room for twelve actors and these are all twelve. The scenes
@@ -207,6 +215,10 @@ room Flight;
 room Office;
 room Party;
 room Ending;
+room Wheel {
+    script speaker(int colour);
+}
+room WheelDawn;
 
 // Music and ambience that should keep looping (0 for none)
 int musicSnd, ambienceSnd;

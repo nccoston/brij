@@ -199,7 +199,7 @@ room Bike {
             egoSay("Maeve's bicycle. It's two miles up the lane to Carrowmore.");
             waitForMessage();
             if(gPath == PATH_TEAM) {
-                egoSay("Johannes is coming behind with the bags, in the pony trap.");
+                egoSay("Cyrus is coming behind with the bags, in the pony trap.");
                 waitForMessage();
             }
             // the men roll up behind him

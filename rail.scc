@@ -158,7 +158,7 @@ room Rail {
             egoSay("A handcar, on the plantation line. It runs east, to the cenote.");
             waitForMessage();
             if(gPath == PATH_TEAM) {
-                egoSay("Johannes is following with the bags, on the mule cart.");
+                egoSay("Cyrus is following with the bags, on the mule cart.");
                 waitForMessage();
             }
             // the men roll up behind him

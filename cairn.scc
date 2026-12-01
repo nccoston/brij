@@ -11,7 +11,7 @@
 
 // declared ahead so scripts can name them before they are defined
 room Cairn {
-    object johannesObj;
+    object cyrusObj;
     object flatStone;
 }
 
@@ -83,7 +83,7 @@ room Cairn {
                 egoSay("And then south, to where Mum was born.");
                 waitForMessage();
                 if(gPath == PATH_TEAM) {
-                    actorSay(johannes, "Your mother makes very good lists.");
+                    actorSay(cyrus, "Your mother makes very good lists.");
                     waitForMessage();
                 }
             } override {
@@ -99,14 +99,14 @@ room Cairn {
         if(gPath == PATH_FISTS) campFight();
     }
 
-    object johannesObj {
-        name = "Johannes";
+    object cyrusObj {
+        name = "Cyrus";
         verb(int vrb, int objA, int objB) {
         case TalkTo:
-            ResRoom::hint(johannes);
+            ResRoom::hint(cyrus);
             return;
         case LookAt:
-            egoSay("Johannes is holding his hat on in the wind.");
+            egoSay("Cyrus has pulled his sleeves down over his hands. It's cold up here.");
             return;
         }
     }
@@ -316,9 +316,9 @@ room Cairn {
         ResRoom::playMusic(ResRoom::irelandMusic);
         gPlace = PLACE_IRELAND;
         if(gPath == PATH_TEAM) {
-            actorObject[johannes] = johannesObj;
-            putActorAt(johannes, 214, 110, Cairn);
-            actorFace(johannes, dolmen);
+            actorObject[cyrus] = cyrusObj;
+            putActorAt(cyrus, 214, 110, Cairn);
+            actorFace(cyrus, dolmen);
         }
         putActorAt(VAR_EGO, 66, 108, Cairn);
         walkActorTo(VAR_EGO, 104, 110);

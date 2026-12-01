@@ -11,7 +11,7 @@
 // declared ahead so scripts can name them before they are defined
 room Merida {
     object clerkObj;
-    object johannesObj;
+    object cyrusObj;
     object blades;
     object papers;
     object hole;
@@ -31,7 +31,7 @@ room Merida {
     bit beenHere, metClerk, knowsRule, clerkBusy, fanBlown, fanFast, foughtHere;
     // Fists: the shutters are open; the forms are flying and the clerk is after them
     bit shuttersOpen, stormOn;
-    // Wits: Brij has read the names on the pigeonholes. Team: Johannes has made his offer
+    // Wits: Brij has read the names on the pigeonholes. Team: Cyrus has made his offer
     bit sawNames, dealMade;
 
     // The fan turns all the time: slowly on the first notch, a blur on the second.
@@ -381,35 +381,35 @@ room Merida {
         }
     }
 
-    // Team path: Johannes and the clerk are the same kind of man.
-    object johannesObj {
-        name = "Johannes";
+    // Team path: Cyrus does the talking and Brij does the mending.
+    object cyrusObj {
+        name = "Cyrus";
         verb(int vrb, int objA, int objB) {
         case TalkTo:
             if(gotBundle) {
-                ResRoom::hint(johannes);
+                ResRoom::hint(cyrus);
                 return;
             }
             unless(knowsRule) {
-                actorSay(johannes, "Ask him what his rule is first. Clerks always have one.");
+                actorSay(cyrus, "Ask him what his rule is first. Clerks always have one.");
                 return;
             }
             if(dealMade) {
-                actorSay(johannes, "The receiver is on the shelf by the window. You have the hands for it, Brij.");
+                actorSay(cyrus, "The receiver is on the shelf by the window. You're the one who can mend it.");
                 return;
             }
             cutscene(2) {
-                actorSay(johannes, "By wire, from the family. Leave the talking to me.");
+                actorSay(cyrus, "By wire, from the family. Leave the talking to me.");
                 waitForMessage();
-                actorSay(johannes, "My friend. That receiver on your shelf. It hasn't spoken since the rains, has it?");
+                actorSay(cyrus, "Excuse me, senor. That receiver on your shelf. It doesn't work, does it?");
                 waitForMessage();
                 actorSay(clerk, "Since April. The valves.");
                 waitForMessage();
-                actorSay(johannes, "I have a pair in my suitcase. And this boy mends wireless sets.");
+                actorSay(cyrus, "My dad packed me a spare pair. And my friend here mends wireless sets.");
                 waitForMessage();
                 actorSay(clerk, "If it speaks again, senor, I will read the rule again. Kindly.");
                 waitForMessage();
-                actorSay(johannes, "Here, Brij. I talk, you mend.");
+                actorSay(cyrus, "Here, Brij. I talk, you mend.");
                 waitForMessage();
             }
             dealMade = 1;
@@ -417,7 +417,7 @@ room Merida {
             pickupObject(Inventory::valves, Inventory);
             return;
         case LookAt:
-            egoSay("Johannes is reading the list of telegram rates.");
+            egoSay("Cyrus is reading the list of telegram rates.");
             return;
         }
     }
@@ -830,7 +830,7 @@ room Merida {
                 gPick = 4;
                 T_PICK;
                 T_SETTLE;
-                doSentence(TalkTo, johannes, 0, 0);
+                doSentence(TalkTo, cyrus, 0, 0);
                 T_SETTLE;
                 dbgPrint("TEST merida, deal %i{dealMade}");
                 doSentence(Use, Inventory::valves, 0, receiver);
@@ -897,9 +897,9 @@ room Merida {
         actorObject[clerk] = clerkObj;
         clerkFront();
         if(gPath == PATH_TEAM) {
-            actorObject[johannes] = johannesObj;
-            putActorAt(johannes, 232, 126, Merida);
-            actorFace(johannes, clerk);
+            actorObject[cyrus] = cyrusObj;
+            putActorAt(cyrus, 232, 126, Merida);
+            actorFace(cyrus, clerk);
         }
         putActorAt(VAR_EGO, 76, 112, Merida);
         walkActorTo(VAR_EGO, 112, 122);

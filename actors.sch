@@ -5,5 +5,6 @@ room Actors {
     script loadObjects();
     script bikeCast(int on);
     script flightCast(int on);
+    script homeCast(int party);
     script usualCast();
 }

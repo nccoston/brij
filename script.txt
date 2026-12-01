@@ -1,6 +1,6 @@
 BRIJ AND THE LONG WAVE: every line of text in the game
 
-865 lines, about 7618 words.
+887 lines, about 7810 words.
 
 HOW TO EDIT
   Change the words after the speaker's name. Leave the [ID] at the start of the line alone.
@@ -129,98 +129,131 @@ THE PIER, Santa Monica
 
   -- scene: choosePath --
  [PIER-006] JOHANNES: One thing first. Do you want company?
- [PIER-007] BRIJ (choice): Come with me, Johannes.
+ [PIER-007] BRIJ (choice): Come with me, Cyrus.
  [PIER-008] BRIJ (choice): I'll go alone, and use my head.
  [PIER-009] BRIJ (choice): I'll go alone, and use my fists.
- [PIER-010] JOHANNES: I hoped you would ask. I'll bring the suitcase.
- [PIER-011] JOHANNES: Your father would say the same. I'll keep listening here.
- [PIER-012] JOHANNES: Then mind who you hit. I'll keep listening here.
+ [PIER-010] CYRUS: Yes! I'll get my bag.
+ [PIER-011] JOHANNES: He has been packed since Tuesday. I'll keep listening here.
+ [PIER-012] JOHANNES: Your father would say the same. We'll keep listening here.
+ [PIER-013] JOHANNES: Then mind who you hit. We'll keep listening here.
 
   -- scene: talkToJohannes --
- [PIER-013] JOHANNES: Brij.
- [PIER-014] BRIJ (choice): What are you listening for?
- [PIER-015] BRIJ (choice): Mum and Dad have been gone since March.
- [PIER-016] BRIJ (choice): I need more wire for my antenna.
- [PIER-017] BRIJ (choice): The signal is a position. In the Yucatan.
- [PIER-018] BRIJ (choice): I'll leave you to it.
- [PIER-019] JOHANNES: The same thing you are. Ten past three, every night.
- [PIER-020] JOHANNES: It sounds like bells. It comes from the south-east, a long way off.
- [PIER-021] JOHANNES: I know. His last letter to me came from the Yucatan.
- [PIER-022] JOHANNES: And that is where the bells are coming from.
- [PIER-023] JOHANNES: There's two hundred feet on that spool, and it's yours.
- [PIER-024] JOHANNES: But first show me the last thing your father sent you.
- [PIER-025] JOHANNES: Then we're going.
- [PIER-026] JOHANNES: There's a freighter out of San Pedro on Thursday, at dawn.
- [PIER-027] BRIJ: Thursday.
- [PIER-028] JOHANNES: Keep listening.
+ [PIER-014] JOHANNES: Brij.
+ [PIER-015] BRIJ (choice): What are you listening for?
+ [PIER-016] BRIJ (choice): Mum and Dad have been gone since March.
+ [PIER-017] BRIJ (choice): I need more wire for my antenna.
+ [PIER-018] BRIJ (choice): The signal is a position. In the Yucatan.
+ [PIER-019] BRIJ (choice): I'll leave you to it.
+ [PIER-020] JOHANNES: The same thing you are. Ten past three, every night.
+ [PIER-021] JOHANNES: It sounds like bells. It comes from the south-east, a long way off.
+ [PIER-022] JOHANNES: I know. His last letter to me came from the Yucatan.
+ [PIER-023] JOHANNES: And that is where the bells are coming from.
+ [PIER-024] JOHANNES: There's two hundred feet on that spool, and it's yours.
+ [PIER-025] JOHANNES: But first show me the last thing your father sent you.
+ [PIER-026] JOHANNES: Then we're going.
+ [PIER-027] JOHANNES: There's a freighter out of San Pedro on Thursday, at dawn.
+ [PIER-028] BRIJ: Thursday.
+ [PIER-029] JOHANNES: Keep listening.
 
   -- Look at: Johannes --
- [PIER-030] BRIJ: Johannes, Dad's oldest friend. He hears the signal too.
+ [PIER-031] BRIJ: Johannes, Dad's oldest friend. He hears the signal too.
 
   -- Pick up / Push / Pull: Johannes --
- [PIER-031] BRIJ: He's bigger than he looks.
+ [PIER-032] BRIJ: He's bigger than he looks.
 
   -- Give something to: Johannes --
- [PIER-032] JOHANNES: I've read it. Keep it close.
- [PIER-033] JOHANNES: Hold on to that. You'll need it before I do.
+ [PIER-033] JOHANNES: I've read it. Keep it close.
+ [PIER-034] JOHANNES: Hold on to that. You'll need it before I do.
+
+  -- scene: rideWheel --
+ [PIER-035] BRIJ: Cyrus. Once more round?
+ [PIER-036] BRIJ: Cyrus. Have you been up on the wheel yet?
+ [PIER-037] CYRUS: Yes! Come on!
+ [PIER-038] CYRUS: No! I've wanted to all week. Come on!
+
+  -- Talk to: Cyrus --
+ [PIER-040] CYRUS: The wheel is still turning, Brij. Just once round?
+ [PIER-041] CYRUS: I'm staying with Dad and the receiver. Bring them home, Brij.
+ [PIER-042] CYRUS: Dad hears bells in that thing every night. I only hear the sea.
+
+  -- Look at: Cyrus --
+ [PIER-043] BRIJ: Cyrus, Johannes's son. He hasn't stopped smiling since he got here.
+
+  -- Pick up / Push / Pull: Cyrus --
+ [PIER-044] BRIJ: He'd only hug me.
+
+  -- Give something to: Cyrus --
+ [PIER-045] CYRUS: That's yours, Brij. You keep it.
+
+  -- Look at: Ferris wheel --
+ [PIER-047] BRIJ: The Ferris wheel, at the end of the pier. Its lights are still on.
 
   -- Look at: boardwalk to town --
- [PIER-035] BRIJ: The boardwalk into town. The streetcar goes on to San Pedro harbour.
+ [PIER-049] BRIJ: The boardwalk into town. The streetcar goes on to San Pedro harbour.
 
   -- Walk to / Use: boardwalk to town --
- [PIER-036] BRIJ: Nothing in town is open at three in the morning.
+ [PIER-050] BRIJ: Nothing in town is open at three in the morning.
 
   -- Look at: moon --
- [PIER-038] BRIJ: Nearly full. Mum and Dad can see the same moon, wherever they are.
+ [PIER-052] BRIJ: Nearly full. Mum and Dad can see the same moon, wherever they are.
 
   -- Pick up: moon --
- [PIER-039] BRIJ: Dad promised it to me when I was six. I'm still waiting.
+ [PIER-053] BRIJ: Dad promised it to me when I was six. I'm still waiting.
 
   -- Look at: lamp post --
- [PIER-041] BRIJ: My antenna wire is tied to the top of it now.
- [PIER-042] BRIJ: The only light at this end of the pier.
+ [PIER-055] BRIJ: My antenna wire is tied to the top of it now.
+ [PIER-056] BRIJ: The only light at this end of the pier.
 
   -- Push / Pull: lamp post --
- [PIER-043] BRIJ: It's bolted down.
+ [PIER-057] BRIJ: It's bolted down.
 
   -- Look at: suitcase receiver --
- [PIER-045] BRIJ: A receiver built into a suitcase. It's a better set than mine.
+ [PIER-059] BRIJ: A receiver built into a suitcase. It's a better set than mine.
 
   -- Use / Pick up / Open: suitcase receiver --
- [PIER-046] BRIJ: Not without asking.
+ [PIER-060] BRIJ: Not without asking.
 
   -- Look at: shop door --
- [PIER-048] BRIJ: Home. The shop downstairs, the workshop up.
+ [PIER-062] BRIJ: Home. The shop downstairs, the workshop up.
 
   -- Look at: sign --
- [PIER-050] BRIJ: Santa Monica Pier. The end of Route 66.
+ [PIER-064] BRIJ: Santa Monica Pier. The end of Route 66.
 
   -- Push / Pull: sign --
- [PIER-051] BRIJ: It's the city's sign. I'll leave it alone.
+ [PIER-065] BRIJ: It's the city's sign. I'll leave it alone.
 
   -- Look at: Pacific --
- [PIER-053] BRIJ: The Pacific. The signal comes from the other way, over the land to the south-east.
- [PIER-054] BRIJ: Dad said stay away from the water. He didn't say which water.
+ [PIER-067] BRIJ: The Pacific. The signal comes from the other way, over the land to the south-east.
+ [PIER-068] BRIJ: Dad said stay away from the water. He didn't say which water.
 
   -- Use / Pick up: Pacific --
- [PIER-055] BRIJ: I've no use for sea water.
+ [PIER-069] BRIJ: I've no use for sea water.
 
   -- arriving --
- [PIER-056] BRIJ: That was our knock. Who are you?
- [PIER-057] JOHANNES: Your father taught it to me before you were born. I'm Johannes.
- [PIER-058] BRIJ: Johannes! Dad's oldest friend. He talks about you all the time.
- [PIER-059] JOHANNES: He wrote to me in March. If the bells ever start, he said, go and find Brij.
- [PIER-060] JOHANNES: My receiver is set up by the lamp post. Come and listen.
+ [PIER-070] BRIJ: That was our knock. Who are you?
+ [PIER-071] JOHANNES: Your father taught it to me before you were born. I'm Johannes.
+ [PIER-072] BRIJ: Johannes! Dad's oldest friend. He talks about you all the time.
+ [PIER-073] JOHANNES: And this is my boy, Cyrus.
+ [PIER-074] CYRUS: Brij! Dad has told me all about you!
+ [PIER-075] BRIJ: Oof. Hello, Cyrus.
+ [PIER-076] JOHANNES: He hugs everybody.
+ [PIER-077] JOHANNES: Your father wrote to me in March. If the bells start, he said, go and find Brij.
+ [PIER-078] JOHANNES: My receiver is set up by the lamp post. Come and listen.
+ [PIER-079] CYRUS: And after that, the Ferris wheel! I've wanted to ride it all week.
+ [PIER-080] CYRUS: That was the best thing I ever did!
+ [PIER-081] JOHANNES: Now come and listen, the pair of you.
 
   -- names of things you can point at --
- [PIER-029] THING: Johannes
- [PIER-034] THING: boardwalk to town
- [PIER-037] THING: moon
- [PIER-040] THING: lamp post
- [PIER-044] THING: suitcase receiver
- [PIER-047] THING: shop door
- [PIER-049] THING: sign
- [PIER-052] THING: Pacific
+ [PIER-030] THING: Johannes
+ [PIER-039] THING: Cyrus
+ [PIER-046] THING: Ferris wheel
+ [PIER-048] THING: boardwalk to town
+ [PIER-051] THING: moon
+ [PIER-054] THING: lamp post
+ [PIER-058] THING: suitcase receiver
+ [PIER-061] THING: shop door
+ [PIER-063] THING: sign
+ [PIER-066] THING: Pacific
 
 
 ==============================================================================
@@ -320,18 +353,18 @@ MERIDA: the telegraph office
  [MER-043] CLERK: I sent this telegram myself. But it does not say who you are.
  [MER-044] CLERK: The office does not accept gifts, senor.
 
-  -- Talk to: Johannes --
- [MER-046] JOHANNES: Ask him what his rule is first. Clerks always have one.
- [MER-047] JOHANNES: The receiver is on the shelf by the window. You have the hands for it, Brij.
- [MER-048] JOHANNES: By wire, from the family. Leave the talking to me.
- [MER-049] JOHANNES: My friend. That receiver on your shelf. It hasn't spoken since the rains, has it?
+  -- Talk to: Cyrus --
+ [MER-046] CYRUS: Ask him what his rule is first. Clerks always have one.
+ [MER-047] CYRUS: The receiver is on the shelf by the window. You're the one who can mend it.
+ [MER-048] CYRUS: By wire, from the family. Leave the talking to me.
+ [MER-049] CYRUS: Excuse me, senor. That receiver on your shelf. It doesn't work, does it?
  [MER-050] CLERK: Since April. The valves.
- [MER-051] JOHANNES: I have a pair in my suitcase. And this boy mends wireless sets.
+ [MER-051] CYRUS: My dad packed me a spare pair. And my friend here mends wireless sets.
  [MER-052] CLERK: If it speaks again, senor, I will read the rule again. Kindly.
- [MER-053] JOHANNES: Here, Brij. I talk, you mend.
+ [MER-053] CYRUS: Here, Brij. I talk, you mend.
 
-  -- Look at: Johannes --
- [MER-054] BRIJ: Johannes is reading the list of telegram rates.
+  -- Look at: Cyrus --
+ [MER-054] BRIJ: Cyrus is reading the list of telegram rates.
 
   -- Look at: street door --
  [MER-056] BRIJ: The street door. The eastern road starts at the end of the street.
@@ -426,7 +459,7 @@ MERIDA: the telegraph office
 
   -- names of things you can point at --
  [MER-040] THING: clerk
- [MER-045] THING: Johannes
+ [MER-045] THING: Cyrus
  [MER-055] THING: street door
  [MER-057] THING: ceiling fan
  [MER-060] THING: fan chain
@@ -444,7 +477,7 @@ THE PLANTATION RAILWAY (no verbs: a handcar chase)
 
   -- scene: ride --
  [RAIL-001] BRIJ: A handcar, on the plantation line. It runs east, to the cenote.
- [RAIL-002] BRIJ: Johannes is following with the bags, on the mule cart.
+ [RAIL-002] BRIJ: Cyrus is following with the bags, on the mule cart.
  [RAIL-003] HOLLISTER'S MEN (on the handcar): There he is! That's the boy with the mail!
  [RAIL-004] BRIJ: Hollister's men. Pump!
  [RAIL-005] HOLLISTER'S MEN (on the handcar): Got him! Off the handcar, kid.
@@ -461,7 +494,7 @@ THE LANE TO CARROWMORE (no verbs: a bicycle chase)
 
   -- scene: ride --
  [BIKE-001] BRIJ: Maeve's bicycle. It's two miles up the lane to Carrowmore.
- [BIKE-002] BRIJ: Johannes is coming behind with the bags, in the pony trap.
+ [BIKE-002] BRIJ: Cyrus is coming behind with the bags, in the pony trap.
  [BIKE-003] HOLLISTER'S MEN (on the motorcycle): There he is! The kid on the bicycle!
  [BIKE-004] BRIJ: Hollister's men, on a motorcycle. Pedal!
  [BIKE-005] HOLLISTER'S MEN (on the motorcycle): Got him! Off the bicycle, sonny.
@@ -480,7 +513,7 @@ THE FLIGHT TO NEW ZEALAND (no verbs: the mail plane)
   -- scene: fly --
  [FLY-001] BRIJ: The mail plane. The pilot is asleep in the back.
  [FLY-002] BRIJ: He said to keep her out of the clouds, and off the waves.
- [FLY-003] BRIJ: Johannes is back there too, holding on to the mail bags.
+ [FLY-003] BRIJ: Cyrus is back there too, holding on to the mail bags.
  [FLY-004] HOLLISTER'S MEN (in the floatplane): There's the mail plane! Stay on his tail!
  [FLY-005] BRIJ: Hollister's men. Under the clouds and over the waves!
  [FLY-006] HOLLISTER'S MEN (in the floatplane): We're right over you, kid! Turn her round!
@@ -508,8 +541,8 @@ THE CENOTE: Dad
  [CEN-008] DAD: So we answer it every night, at the bottom of your dial.
  [CEN-009] MUM: It was the one letter they couldn't stop.
  [CEN-010] BRIJ: I heard it. Every night, at ten past three.
- [CEN-011] DAD: Johannes! I'll be damned. You got my letter.
- [CEN-012] JOHANNES: I got your letter. And your boy found you by himself.
+ [CEN-011] DAD: And you must be Cyrus. You have your father's grin.
+ [CEN-012] CYRUS: He got your letter, sir. He's minding the receiver on the pier.
  [CEN-013] MUM: There are four stones, Brij.
  [CEN-014] MUM: I worked out how. It's in my field book, and my field book is in Ireland.
  [CEN-015] MUM: Under the flat stone at our tent door. Ask Maeve, at Brennan's pub in Sligo.
@@ -581,8 +614,8 @@ THE CENOTE: Dad
  [CEN-067] MUM: That's it. That's the one. Don't sing it to me, I'll only spoil it. Take it south.
  [CEN-068] MUM: You keep that, love. You're the one who's travelling.
 
-  -- Look at: Johannes --
- [CEN-070] BRIJ: Johannes is listening to the water drip.
+  -- Look at: Cyrus --
+ [CEN-070] BRIJ: Cyrus is listening to the water drip.
 
   -- Look at: rope ladder --
  [CEN-072] BRIJ: The rope ladder back up to the jungle. Forty feet of it.
@@ -621,7 +654,7 @@ THE CENOTE: Dad
   -- names of things you can point at --
  [CEN-050] THING: Dad
  [CEN-059] THING: Mum
- [CEN-069] THING: Johannes
+ [CEN-069] THING: Cyrus
  [CEN-071] THING: rope ladder
  [CEN-073] THING: camp
  [CEN-075] THING: set on the crate
@@ -684,21 +717,21 @@ SLIGO: Brennan's pub
  [PUB-038] MAEVE: Scribbles and tide tables. I've seen the like, mind.
  [PUB-039] MAEVE: Keep it. I've a houseful of things people have left.
 
-  -- Talk to: Johannes --
- [PUB-041] JOHANNES: You talk to her first. It's your mother's camp we are looking for.
- [PUB-042] JOHANNES: I know that voice, Brij. I have heard it before. But where?
- [PUB-043] JOHANNES: Look round the room for me. Something here will tell me.
- [PUB-044] BRIJ: Johannes. The programme on the wall. Station 2RN, Dublin, 1926.
- [PUB-045] JOHANNES: 2RN! Of course. I was listening that night.
- [PUB-046] JOHANNES: Forgive me. Dublin, 1926. A woman sang The Coolin on station 2RN.
+  -- Talk to: Cyrus --
+ [PUB-041] CYRUS: You talk to her first. It's your mum's camp we're looking for.
+ [PUB-042] CYRUS: I know that voice, Brij. I've heard it before. But where?
+ [PUB-043] CYRUS: Look round the room for me. Something here will tell me.
+ [PUB-044] BRIJ: Cyrus. The programme on the wall. Station 2RN, Dublin, 1926.
+ [PUB-045] CYRUS: 2RN! That's it. I was ten, with my first crystal set.
+ [PUB-046] CYRUS: Excuse me, ma'am. Dublin, 1926. A woman sang The Coolin on station 2RN.
  [PUB-047] MAEVE: How would you know that?
- [PUB-048] JOHANNES: I heard it. Four thousand miles away, on a crystal set.
- [PUB-049] JOHANNES: You sang it very well.
+ [PUB-048] CYRUS: I heard it. Four thousand miles away, under my blankets.
+ [PUB-049] CYRUS: I never forgot it.
  [PUB-050] MAEVE: That was my one night on the wireless.
  [PUB-051] MAEVE: And one across the ocean. Sit down, the pair of you.
 
-  -- Look at: Johannes --
- [PUB-052] BRIJ: Johannes is looking at the landlady as if he's trying to place a tune.
+  -- Look at: Cyrus --
+ [PUB-052] BRIJ: Cyrus is looking at the landlady as if he's trying to place a tune.
 
   -- Look at: fire --
  [PUB-054] BRIJ: A turf fire. It's the first time I've been warm since the boat.
@@ -751,7 +784,7 @@ SLIGO: Brennan's pub
   -- names of things you can point at --
  [PUB-002] THING: Maeve
  [PUB-033] THING: landlady
- [PUB-040] THING: Johannes
+ [PUB-040] THING: Cyrus
  [PUB-053] THING: fire
  [PUB-056] THING: bottles
  [PUB-059] THING: wireless
@@ -778,10 +811,10 @@ CARROWMORE: Mum
  [CAIRN-008] BRIJ: Mum's field book. And a letter, addressed to Mr. Tan in Singapore.
  [CAIRN-009] BRIJ: Singapore, Jaipur, Washington, Detroit.
  [CAIRN-010] BRIJ: And then south, to where Mum was born.
- [CAIRN-011] JOHANNES: Your mother makes very good lists.
+ [CAIRN-011] CYRUS: Your mother makes very good lists.
 
-  -- Look at: Johannes --
- [CAIRN-013] BRIJ: Johannes is holding his hat on in the wind.
+  -- Look at: Cyrus --
+ [CAIRN-013] BRIJ: Cyrus has pulled his sleeves down over his hands. It's cold up here.
 
   -- Look at: path down the hill --
 *[CAIRN-015] BRIJ: The hill road, back down to the quay and Maeve's.
@@ -826,7 +859,7 @@ CARROWMORE: Mum
  [CAIRN-035] BRIJ: Their camp. The tent is still standing, and nobody is home.
 
   -- names of things you can point at --
- [CAIRN-012] THING: Johannes
+ [CAIRN-012] THING: Cyrus
  [CAIRN-014] THING: path down the hill
  [CAIRN-016] THING: tent
  [CAIRN-020] THING: flat stone
@@ -852,11 +885,11 @@ WASHINGTON: Dad's study
  [STUDY-010] BRIJ: The base drops open. One brass key, tagged in Dad's writing.
  [STUDY-011] BRIJ: 'For whoever remembers.'
 
-  -- Talk to: Johannes --
- [STUDY-013] JOHANNES: Where they met. So where did they meet? And what in this room knows?
+  -- Talk to: Cyrus --
+ [STUDY-013] CYRUS: Where they met. So where did they meet? And what in this room knows?
 
-  -- Look at: Johannes --
- [STUDY-014] BRIJ: Johannes is reading the spines of Dad's books with his head on one side.
+  -- Look at: Cyrus --
+ [STUDY-014] BRIJ: Cyrus is reading the spines of Dad's books with his head on one side.
 
   -- Look at: window --
  [STUDY-016] BRIJ: R Street in the rain. A black car has been parked across the way since I got here.
@@ -905,7 +938,7 @@ WASHINGTON: Dad's study
  [STUDY-039] BRIJ: Dad's study. The house has been shut since spring, and it still smells of pipe.
 
   -- names of things you can point at --
- [STUDY-012] THING: Johannes
+ [STUDY-012] THING: Cyrus
  [STUDY-015] THING: window
  [STUDY-018] THING: globe
  [STUDY-024] THING: desk
@@ -928,11 +961,11 @@ DETROIT: the old works
  [DET-004] BRIJ: Nobody between me and Grandpa's door.
 
   -- scene: hide --
- [DET-005] JOHANNES: Good morning! Hartford Mutual. The fire policy on this building runs out at noon.
- [DET-006] JOHANNES: Unless I see the extinguisher certificates. All of them.
- [DET-007] FOREMAN: Aw, for the love of... They're in the yard office.
+ [DET-005] CYRUS: Telegram for the foreman! From Mr. Hollister's office. Urgent.
+ [DET-006] CYRUS: You have to sign for it at the gate. Company rule.
+ [DET-007] FOREMAN: Aw, for the love of... All right. All right.
  [DET-008] FOREMAN: Wait. Where'd the kid go?
- [DET-009] JOHANNES: What kid? The certificates, please. After you.
+ [DET-009] CYRUS: What kid? This way, sir. After you.
  [DET-010] BRIJ: Nobody between me and Grandpa's door.
 
   -- scene: vaultFight --
@@ -983,14 +1016,14 @@ DETROIT: the old works
  [DET-046] FOREMAN: Put that away. If I don't see it, I don't have to tell nobody about it.
  [DET-047] FOREMAN: Can't take nothing from visitors. Company rule.
 
-  -- Talk to: Johannes --
- [DET-049] JOHANNES: Go and talk to him first. I want to hear how he talks.
- [DET-050] JOHANNES: He loves his pension. I know who frightens a man like that.
- [DET-051] JOHANNES: But he will never leave a boy alone in here.
- [DET-052] JOHANNES: Get out of his sight, Brij. Then I begin.
+  -- Talk to: Cyrus --
+ [DET-049] CYRUS: Go and talk to him first. I want to hear how he talks.
+ [DET-050] CYRUS: He's scared of his boss. A telegram from his boss will move him.
+ [DET-051] CYRUS: But he'll never leave you alone in here.
+ [DET-052] CYRUS: Get out of his sight, Brij. Then I'll start.
 
-  -- Look at: Johannes --
- [DET-053] BRIJ: Johannes has found a clipboard somewhere.
+  -- Look at: Cyrus --
+ [DET-053] BRIJ: Cyrus has a telegram form in his hand. I don't know where he got it.
 
   -- Look at: freight door --
  [DET-055] BRIJ: The freight door, out to the yard.
@@ -1086,7 +1119,7 @@ DETROIT: the old works
 
   -- names of things you can point at --
  [DET-043] THING: foreman
- [DET-048] THING: Johannes
+ [DET-048] THING: Cyrus
  [DET-054] THING: freight door
  [DET-056] THING: winding bench
  [DET-059] THING: radio
@@ -1135,11 +1168,11 @@ SINGAPORE: the cable station
  [SING-024] MR. TAN: The waterfront, 1911.
  [SING-025] MR. TAN: You are very kind, but no.
 
-  -- Talk to: Johannes --
- [SING-027] JOHANNES: He pressed hard. Then the page underneath is marked. Rub something soft over it.
+  -- Talk to: Cyrus --
+ [SING-027] CYRUS: He pressed hard. Then the page underneath is marked. Rub something soft over it.
 
-  -- Look at: Johannes --
- [SING-028] BRIJ: Johannes is studying the galvanometer.
+  -- Look at: Cyrus --
+ [SING-028] BRIJ: Cyrus is watching the needle on the cable meter jump.
 
   -- Look at: veranda door --
  [SING-030] BRIJ: The veranda door, out to the harbour.
@@ -1200,7 +1233,7 @@ SINGAPORE: the cable station
 
   -- names of things you can point at --
  [SING-021] THING: Mr. Tan
- [SING-026] THING: Johannes
+ [SING-026] THING: Cyrus
  [SING-029] THING: veranda door
  [SING-031] THING: galvanometer
  [SING-034] THING: pencil
@@ -1260,8 +1293,8 @@ JAIPUR: the Jantar Mantar
  [JAI-034] NANI: Anybody can send a telegram. The tax inspector had three.
  [JAI-035] NANI: What would I do with that? Put it away.
 
-  -- Look at: Johannes --
- [JAI-037] BRIJ: Johannes is pacing out the shadow of the sundial and checking it against his watch.
+  -- Look at: Cyrus --
+ [JAI-037] BRIJ: Cyrus is pacing out the shadow of the sundial and checking it against his watch.
 
   -- Look at: great sundial --
  [JAI-039] BRIJ: The biggest sundial in the world. They say it's good to two seconds.
@@ -1290,7 +1323,7 @@ JAIPUR: the Jantar Mantar
 
   -- names of things you can point at --
  [JAI-029] THING: Nani
- [JAI-036] THING: Johannes
+ [JAI-036] THING: Cyrus
  [JAI-038] THING: great sundial
  [JAI-042] THING: marble bowl
  [JAI-044] THING: harmonium
@@ -1301,11 +1334,11 @@ JAIPUR: the Jantar Mantar
 NEW ZEALAND: the cove
 ==============================================================================
 
-  -- Talk to: Johannes --
- [COVE-002] JOHANNES: A big transmitter, and close. He is in the cave, Brij.
+  -- Talk to: Cyrus --
+ [COVE-002] CYRUS: That's a big transmitter, and it's close. He's in the cave, Brij.
 
-  -- Look at: Johannes --
- [COVE-003] BRIJ: Johannes is grinning into the wind.
+  -- Look at: Cyrus --
+ [COVE-003] BRIJ: Cyrus is grinning into the wind.
 
   -- Look at: track up the cliff --
  [COVE-005] BRIJ: The track back up to the road and the Wellington bus.
@@ -1352,7 +1385,7 @@ NEW ZEALAND: the cove
  [COVE-029] BRIJ: Forty-one seventeen south.
 
   -- names of things you can point at --
- [COVE-001] THING: Johannes
+ [COVE-001] THING: Cyrus
  [COVE-004] THING: track up the cliff
  [COVE-006] THING: boat shed
  [COVE-009] THING: old set
@@ -1369,8 +1402,8 @@ NEW ZEALAND: the sea cave
  [CAVE-001] BRIJ: It's singing it back.
  [CAVE-002] BRIJ: All four of them. I can feel it through my boots.
  [CAVE-003] BRIJ: And the water's going down. Look at the rock. A hand's width already.
- [CAVE-004] JOHANNES: Listen.
- [CAVE-005] JOHANNES: Nothing. I have not heard nothing since May. It is beautiful.
+ [CAVE-004] CYRUS: Listen.
+ [CAVE-005] CYRUS: Nothing. Dad has heard those bells every night since May. It's gone quiet.
  [CAVE-006] BRIJ: They'll be hearing that everywhere.
 
   -- scene: roundDone --
@@ -1381,7 +1414,7 @@ NEW ZEALAND: the sea cave
  [CAVE-011] BRIJ: Now the whole song.
  [CAVE-012] BRIJ: That howl! Hollister's men have switched on a transmitter from the truck.
  [CAVE-013] BRIJ: I can't hear the bars. And the water is coming back up.
- [CAVE-014] JOHANNES: His cable, Brij! In the tunnel!
+ [CAVE-014] CYRUS: His cable, Brij! In the tunnel!
 
   -- scene: strike --
  [CAVE-015] BRIJ: He has the gain turned all the way up. One note should do it.
@@ -1459,18 +1492,18 @@ NEW ZEALAND: the sea cave
  [CAVE-074] HOLLISTER: Gain all the way up. Well? It's not doing anything.
  [CAVE-075] HOLLISTER: I don't want your souvenirs. I own the factory they came from.
 
-  -- Talk to: Johannes --
- [CAVE-077] JOHANNES: I am going back to the set. I need three minutes.
- [CAVE-078] JOHANNES: Keep him talking, Brij. Ask him about himself. Men like that love it.
+  -- Talk to: Cyrus --
+ [CAVE-077] CYRUS: I'm going back to the set. I need three minutes.
+ [CAVE-078] CYRUS: Keep him talking, Brij. Ask him about himself. Men like that love it.
  [CAVE-079] HOLLISTER: That's enough out of you. Stand over there and keep quiet.
- [CAVE-080] JOHANNES: Too soon, Brij. I was not ready. Again, and keep him boasting.
+ [CAVE-080] CYRUS: Too soon, Brij. I wasn't ready. Again, and keep him boasting.
  [CAVE-081] HOLLISTER: What in blazes? The meters! Who's on my signal?
  [CAVE-082] HOLLISTER: It's melted. Fifty thousand dollars, and it has MELTED.
  [CAVE-083] HOLLISTER: Get the truck. Get the truck!
- [CAVE-084] JOHANNES: I turned your grandfather's coil all the way up.
+ [CAVE-084] CYRUS: I turned your grandfather's coil all the way up.
 
-  -- Look at: Johannes --
- [CAVE-085] BRIJ: Johannes keeps looking at the lead that runs back to the set.
+  -- Look at: Cyrus --
+ [CAVE-085] BRIJ: Cyrus keeps looking at the lead that runs back to the set.
 
   -- Look at: cave mouth --
  [CAVE-087] BRIJ: The way out to the cove.
@@ -1521,7 +1554,7 @@ NEW ZEALAND: the sea cave
 
   -- names of things you can point at --
  [CAVE-051] THING: Hollister
- [CAVE-076] THING: Johannes
+ [CAVE-076] THING: Cyrus
  [CAVE-086] THING: cave mouth
  [CAVE-088] THING: fourth stone
  [CAVE-092] THING: first bar
@@ -1551,13 +1584,16 @@ THE FINALE: home on the pier
  [PARTY-002] JOHANNES: Ten past three this morning. I listened for an hour.
  [PARTY-003] JOHANNES: Nothing. Not one bell. It was beautiful.
  [PARTY-004] DAD: So you're the man with two hundred feet of wire.
- [PARTY-005] MUM: You'll stay for breakfast, Johannes. It won't be beans.
+ [PARTY-005] MUM: You'll stay for breakfast, Johannes. You and Cyrus. It won't be beans.
  [PARTY-006] BRIJ: Mum. I can hold the tune. Listen.
  [PARTY-007] MUM: That's it. That's my mother's song.
  [PARTY-008] DAD: Then there's only one thing to do.
  [PARTY-009] NARRATOR: The stones have been quiet ever since.
  [PARTY-010] NARRATOR: The tide comes in as high as it should, and no higher.
  [PARTY-011] NARRATOR: And at ten past three, the set picks up nothing at all.
+ [PARTY-012] CYRUS: Brij! The wheel! All of us. Our dads too.
+ [PARTY-013] DAD: I haven't been on that wheel since I was your age.
+ [PARTY-014] MUM: Then it's time.
 
 
 ==============================================================================
@@ -1605,7 +1641,7 @@ THINGS IN BRIJ'S POCKETS
  [INV-029] BRIJ: A type 80 rectifier off my own shelf. Still in its carton.
 
   -- Look at: pair of valves --
- [INV-031] BRIJ: Two wireless valves from Johannes's suitcase, wrapped in a sock.
+ [INV-031] BRIJ: Two wireless valves that Cyrus's dad packed for him, wrapped in a sock.
 
   -- Look at: Nani's song --
 *[INV-033] BRIJ: My scribble of Nani's song. I can't write music, so it's dots going up and down.

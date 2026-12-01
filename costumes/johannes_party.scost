@@ -1,0 +1,83 @@
+/* Made by tools/art.py from johannes.scost: the same pictures in the
+ * inventory's colours, for the party at the end. Do not edit. */
+/* BRIJ - Johannes. Frames are 48x72 with the feet on the bottom row,
+ * sliced from paintings/johannes_sheet.png and johannes_walk.png by tools/art.py.
+ * He stays at home on the pier, so he is that room's local character: palette
+ * slots 160-191. (tools/art.py writes johannes_party.scost from this file, the
+ * same pictures in slots 128-159, for the party at the end, where 160-191 are
+ * Mum's and Dad's.) West is the east frames mirrored. */
+
+palette([128-159]);
+flags = FLIP;
+
+picture standE = { path = "../graphics/johannes/stand_E.bmp", position = { -24, -72 } };
+picture standW = { path = "../graphics/johannes/stand_E.bmp", position = { -24, -72 } };
+picture standS = { path = "../graphics/johannes/stand_S.bmp", position = { -24, -72 } };
+picture standN = { path = "../graphics/johannes/stand_N.bmp", position = { -24, -72 } };
+
+picture talkE = { path = "../graphics/johannes/talk_E_00.bmp", position = { -24, -72 } };
+picture talkW = { path = "../graphics/johannes/talk_E_00.bmp", position = { -24, -72 } };
+picture talkS = { path = "../graphics/johannes/talk_S_00.bmp", position = { -24, -72 } };
+
+picture listenE = { path = "../graphics/johannes/listen_E.bmp", position = { -24, -72 } };
+picture listenW = { path = "../graphics/johannes/listen_E.bmp", position = { -24, -72 } };
+
+picture walk = { glob = "../graphics/johannes/walk_??.bmp", position = { -24, -72 } };
+
+limb body;
+
+/* He walks along the pier, from the shop door to his receiver. There are only
+ * side-on walking pictures, so toward and away from the camera he glides. */
+anim walk = {
+    E = { body(walk00, walk00, walk01, walk01, walk02, walk02, walk03, walk03) };
+    W = { body(walk00, walk00, walk01, walk01, walk02, walk02, walk03, walk03) };
+    S = { body(standS) };
+    N = { body(standN) };
+};
+
+anim stand = {
+    E = { body(standE) };
+    W = { body(standW) };
+    S = { body(standS) };
+    N = { body(standN) };
+};
+
+anim init = {
+    E = { body(standE) };
+    W = { body(standW) };
+    S = { body(standS) };
+    N = { body(standN) };
+};
+
+anim talkStart = {
+    E = { body(talkE, talkE, standE, talkE, standE, standE) };
+    W = { body(talkW, talkW, standW, talkW, standW, standW) };
+    S = { body(talkS, talkS, standS, talkS, standS, standS) };
+    N = { body(standN) };
+};
+
+anim talkStop = {
+    E = { body(standE) };
+    W = { body(standW) };
+    S = { body(standS) };
+    N = { body(standN) };
+};
+
+/* Holding a headphone to his ear, listening to the band. */
+anim listen @ 24 = {
+    E = { body(listenE) };
+    W = { body(listenW) };
+    S = { body(listenE) };
+    N = { body(listenE) };
+};
+
+/* The finale dance: six poses from paintings/johannes_dance.png, 88x96.
+ * It is the same in every direction; facing west mirrors it. */
+picture dance = { glob = "../graphics/johannes/dance_??.bmp", position = { -44, -96 } };
+
+anim dance @ 28 = {
+    E = { body(dance01, dance01, dance02, dance02, dance03, dance03, dance04, dance04, dance05, dance05, dance00, dance00, dance00, dance00, dance04, dance04) };
+    W = { body(dance01, dance01, dance02, dance02, dance03, dance03, dance04, dance04, dance05, dance05, dance00, dance00, dance00, dance00, dance04, dance04) };
+    S = { body(dance01, dance01, dance02, dance02, dance03, dance03, dance04, dance04, dance05, dance05, dance00, dance00, dance00, dance00, dance04, dance04) };
+    N = { body(dance01, dance01, dance02, dance02, dance03, dance03, dance04, dance04, dance05, dance05, dance00, dance00, dance00, dance00, dance04, dance04) };
+};

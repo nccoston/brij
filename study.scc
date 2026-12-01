@@ -8,7 +8,7 @@
 
 // declared ahead so scripts can name them before they are defined
 room Study {
-    object johannesObj;
+    object cyrusObj;
 }
 
 room Study {
@@ -73,18 +73,18 @@ room Study {
         }
     }
 
-    object johannesObj {
-        name = "Johannes";
+    object cyrusObj {
+        name = "Cyrus";
         verb(int vrb, int objA, int objB) {
         case TalkTo:
             unless(gotKey) {
-                actorSay(johannes, "Where they met. So where did they meet? And what in this room knows?");
+                actorSay(cyrus, "Where they met. So where did they meet? And what in this room knows?");
                 return;
             }
-            ResRoom::hint(johannes);
+            ResRoom::hint(cyrus);
             return;
         case LookAt:
-            egoSay("Johannes is reading the spines of Dad's books with his head on one side.");
+            egoSay("Cyrus is reading the spines of Dad's books with his head on one side.");
             return;
         }
     }
@@ -279,9 +279,9 @@ room Study {
         ResRoom::playMusic(ResRoom::cityMusic);
         gPlace = PLACE_WASHINGTON;
         if(gPath == PATH_TEAM) {
-            actorObject[johannes] = johannesObj;
-            putActorAt(johannes, 216, 128, Study);
-            actorFace(johannes, desk);
+            actorObject[cyrus] = cyrusObj;
+            putActorAt(cyrus, 216, 128, Study);
+            actorFace(cyrus, desk);
         }
         putActorAt(VAR_EGO, 236, 118, Study);
         walkActorTo(VAR_EGO, 170, 126);

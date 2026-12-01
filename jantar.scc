@@ -9,7 +9,7 @@
 // declared ahead so scripts can name them before they are defined
 room Jantar {
     object naniObj;
-    object johannesObj;
+    object cyrusObj;
 }
 
 room Jantar {
@@ -192,14 +192,14 @@ room Jantar {
         }
     }
 
-    object johannesObj {
-        name = "Johannes";
+    object cyrusObj {
+        name = "Cyrus";
         verb(int vrb, int objA, int objB) {
         case TalkTo:
-            ResRoom::hint(johannes);
+            ResRoom::hint(cyrus);
             return;
         case LookAt:
-            egoSay("Johannes is pacing out the shadow of the sundial and checking it against his watch.");
+            egoSay("Cyrus is pacing out the shadow of the sundial and checking it against his watch.");
             return;
         }
     }
@@ -338,9 +338,9 @@ room Jantar {
         actorObject[nani] = naniObj;
         putActorAt(nani, 120, 102, Jantar);
         if(gPath == PATH_TEAM) {
-            actorObject[johannes] = johannesObj;
-            putActorAt(johannes, 200, 108, Jantar);
-            actorFace(johannes, nani);
+            actorObject[cyrus] = cyrusObj;
+            putActorAt(cyrus, 200, 108, Jantar);
+            actorFace(cyrus, nani);
         }
         putActorAt(VAR_EGO, 264, 102, Jantar);
         walkActorTo(VAR_EGO, 170, 106);

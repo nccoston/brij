@@ -14,7 +14,7 @@
 // declared ahead so scripts can name them before they are defined
 room Factory {
     object foremanObj;
-    object johannesObj;
+    object cyrusObj;
     object crates;
     object timeClock;
     object radio;
@@ -36,7 +36,7 @@ room Factory {
     // Fists: he has said Brij may stack crates; how many are on the hand truck
     bit mayLoad;
     int load;
-    // Team: Johannes has said what he needs
+    // Team: Cyrus has said what he needs
     bit planMade;
     // the hand truck has run away down the floor and out into the yard
     bit truckOut;
@@ -125,8 +125,8 @@ room Factory {
         }
     }
 
-    // Team: Brij gets down behind the crates, and Johannes does a very good
-    // insurance inspector.
+    // Team: Brij gets down behind the crates, and Cyrus does a very good
+    // telegram boy.
     local script hide() {
         cutscene(2) {
             // down behind the big crate at the front of the picture, with only
@@ -141,27 +141,27 @@ room Factory {
             animateActor(VAR_EGO, FACE_WEST);
             ResRoom::pose(VAR_EGO, BRIJ_CROUCH);
             delay(40);
-            walkActorTo(johannes, 118, 112);
-            waitForActor(johannes);
-            actorFace(johannes, foreman);
-            actorFace(foreman, johannes);
-            actorSay(johannes, "Good morning! Hartford Mutual. The fire policy on this building runs out at noon.");
+            walkActorTo(cyrus, 118, 112);
+            waitForActor(cyrus);
+            actorFace(cyrus, foreman);
+            actorFace(foreman, cyrus);
+            actorSay(cyrus, "Telegram for the foreman! From Mr. Hollister's office. Urgent.");
             waitForMessage();
-            actorSay(johannes, "Unless I see the extinguisher certificates. All of them.");
+            actorSay(cyrus, "You have to sign for it at the gate. Company rule.");
             waitForMessage();
-            actorSay(foreman, "Aw, for the love of... They're in the yard office.");
+            actorSay(foreman, "Aw, for the love of... All right. All right.");
             waitForMessage();
             actorSay(foreman, "Wait. Where'd the kid go?");
             waitForMessage();
-            actorSay(johannes, "What kid? The certificates, please. After you.");
+            actorSay(cyrus, "What kid? This way, sir. After you.");
             waitForMessage();
             walkActorTo(foreman, 58, 110);
             delay(40);
-            walkActorTo(johannes, 62, 112);
+            walkActorTo(cyrus, 62, 112);
             waitForActor(foreman);
             putActorAt(foreman, 0, 0, 0);
-            waitForActor(johannes);
-            putActorAt(johannes, 0, 0, 0);
+            waitForActor(cyrus);
+            putActorAt(cyrus, 0, 0, 0);
             foremanGone = 1;
             delay(30);
             ResRoom::pose(VAR_EGO, 0);
@@ -350,31 +350,31 @@ room Factory {
         }
     }
 
-    // Team path: Johannes does a very good insurance inspector.
-    object johannesObj {
-        name = "Johannes";
+    // Team path: Cyrus does a very good telegram boy.
+    object cyrusObj {
+        name = "Cyrus";
         verb(int vrb, int objA, int objB) {
         case TalkTo:
             if(gotCoil || foremanGone) {
-                ResRoom::hint(johannes);
+                ResRoom::hint(cyrus);
                 return;
             }
             unless(metForeman) {
-                actorSay(johannes, "Go and talk to him first. I want to hear how he talks.");
+                actorSay(cyrus, "Go and talk to him first. I want to hear how he talks.");
                 return;
             }
             cutscene(2) {
-                actorSay(johannes, "He loves his pension. I know who frightens a man like that.");
+                actorSay(cyrus, "He's scared of his boss. A telegram from his boss will move him.");
                 waitForMessage();
-                actorSay(johannes, "But he will never leave a boy alone in here.");
+                actorSay(cyrus, "But he'll never leave you alone in here.");
                 waitForMessage();
-                actorSay(johannes, "Get out of his sight, Brij. Then I begin.");
+                actorSay(cyrus, "Get out of his sight, Brij. Then I'll start.");
                 waitForMessage();
             }
             planMade = 1;
             return;
         case LookAt:
-            egoSay("Johannes has found a clipboard somewhere.");
+            egoSay("Cyrus has a telegram form in his hand. I don't know where he got it.");
             return;
         }
     }
@@ -767,7 +767,7 @@ room Factory {
             doSentence(Open, strongroom, 0, 0);
             T_SETTLE;
             if(gPath == PATH_TEAM) {
-                doSentence(TalkTo, johannes, 0, 0);
+                doSentence(TalkTo, cyrus, 0, 0);
                 T_SETTLE;
                 doSentence(Use, crates, 0, 0);
             }
@@ -835,9 +835,9 @@ room Factory {
         actorObject[foreman] = foremanObj;
         putActorAt(foreman, 150, 106, Factory);
         if(gPath == PATH_TEAM) {
-            actorObject[johannes] = johannesObj;
-            putActorAt(johannes, 74, 112, Factory);
-            actorFace(johannes, foreman);
+            actorObject[cyrus] = cyrusObj;
+            putActorAt(cyrus, 74, 112, Factory);
+            actorFace(cyrus, foreman);
         }
         putActorAt(VAR_EGO, 58, 110, Factory);
         walkActorTo(VAR_EGO, 122, 120);

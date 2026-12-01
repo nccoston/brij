@@ -11,7 +11,7 @@
 // declared ahead so scripts can name them before they are defined
 room Cave {
     object hollisterObj;
-    object johannesObj;
+    object cyrusObj;
 }
 
 room Cave {
@@ -22,7 +22,7 @@ room Cave {
     trans = 0;
 #include "graphics/rooms/cave_cycles.sch"
 
-    bit beenHere, listening, johannesOut, cableOff;
+    bit beenHere, listening, cyrusOut, cableOff;
     // Wits: Hollister has said what it would take to make him listen
     bit askedListen;
     int step;
@@ -68,10 +68,10 @@ room Cave {
         do breakScript() while(isScriptRunning(ResRoom::blackOut));
         putActorAt(hollister, 0, 0, 0);
         hollisterGone = 1;
-        if(johannesOut) {
-            johannesOut = 0;
-            putActorAt(johannes, 126, 120, Cave);
-            actorFace(johannes, VAR_EGO);
+        if(cyrusOut) {
+            cyrusOut = 0;
+            putActorAt(cyrus, 126, 120, Cave);
+            actorFace(cyrus, VAR_EGO);
         }
         ResRoom::fadeIn();
         do breakScript() while(isScriptRunning(ResRoom::fadeIn));
@@ -95,10 +95,10 @@ room Cave {
             egoSay("And the water's going down. Look at the rock. A hand's width already.");
             waitForMessage();
             if(gPath == PATH_TEAM) {
-                actorSay(johannes, "Listen.");
+                actorSay(cyrus, "Listen.");
                 waitForMessage();
                 delay(60);
-                actorSay(johannes, "Nothing. I have not heard nothing since May. It is beautiful.");
+                actorSay(cyrus, "Nothing. Dad has heard those bells every night since May. It's gone quiet.");
                 waitForMessage();
             }
             egoSay("They'll be hearing that everywhere.");
@@ -149,7 +149,7 @@ room Cave {
                     egoSay("I can't hear the bars. And the water is coming back up.");
                     waitForMessage();
                     if(gPath == PATH_TEAM) {
-                        actorSay(johannes, "His cable, Brij! In the tunnel!");
+                        actorSay(cyrus, "His cable, Brij! In the tunnel!");
                         waitForMessage();
                     }
                     gClimax = 2;
@@ -287,7 +287,7 @@ room Cave {
         Dialog::dialogEnd();
     }
 
-    // Team: three things to say to Hollister while Johannes is at the set.
+    // Team: three things to say to Hollister while Cyrus is at the set.
     // One of each three gets him boasting; the other two end it.
     bit talkedEnough;
 
@@ -500,40 +500,40 @@ room Cave {
         }
     }
 
-    // Team path: while Brij keeps Hollister talking, Johannes goes back to the set.
-    object johannesObj {
-        name = "Johannes";
+    // Team path: while Brij keeps Hollister talking, Cyrus goes back to the set.
+    object cyrusObj {
+        name = "Cyrus";
         verb(int vrb, int objA, int objB) {
         case TalkTo:
             if(hollisterGone) {
-                ResRoom::hint(johannes);
+                ResRoom::hint(cyrus);
                 return;
             }
             cutscene(2) {
-                actorSay(johannes, "I am going back to the set. I need three minutes.");
+                actorSay(cyrus, "I'm going back to the set. I need three minutes.");
                 waitForMessage();
-                actorSay(johannes, "Keep him talking, Brij. Ask him about himself. Men like that love it.");
+                actorSay(cyrus, "Keep him talking, Brij. Ask him about himself. Men like that love it.");
                 waitForMessage();
-                walkActorTo(johannes, 84, 112);
-                waitForActor(johannes);
-                putActorAt(johannes, 0, 0, 0);
-                johannesOut = 1;
+                walkActorTo(cyrus, 84, 112);
+                waitForActor(cyrus);
+                putActorAt(cyrus, 0, 0, 0);
+                cyrusOut = 1;
                 actorFace(hollister, VAR_EGO);
                 actorFace(VAR_EGO, hollister);
             }
             keepTalking();
             do breakScript() while(isScriptRunning(keepTalking));
             unless(talkedEnough) {
-                // he has stopped listening: Johannes comes back for another go
+                // he has stopped listening: Cyrus comes back for another go
                 cutscene(2) {
                     actorSay(hollister, "That's enough out of you. Stand over there and keep quiet.");
                     waitForMessage();
-                    putActorAt(johannes, 84, 112, Cave);
-                    walkActorTo(johannes, 126, 120);
-                    waitForActor(johannes);
-                    johannesOut = 0;
-                    actorFace(johannes, VAR_EGO);
-                    actorSay(johannes, "Too soon, Brij. I was not ready. Again, and keep him boasting.");
+                    putActorAt(cyrus, 84, 112, Cave);
+                    walkActorTo(cyrus, 126, 120);
+                    waitForActor(cyrus);
+                    cyrusOut = 0;
+                    actorFace(cyrus, VAR_EGO);
+                    actorSay(cyrus, "Too soon, Brij. I wasn't ready. Again, and keep him boasting.");
                     waitForMessage();
                 }
                 return;
@@ -552,10 +552,10 @@ room Cave {
             }
             hollisterLeaves();
             do breakScript() while(isScriptRunning(hollisterLeaves));
-            actorSay(johannes, "I turned your grandfather's coil all the way up.");
+            actorSay(cyrus, "I turned your grandfather's coil all the way up.");
             return;
         case LookAt:
-            egoSay("Johannes keeps looking at the lead that runs back to the set.");
+            egoSay("Cyrus keeps looking at the lead that runs back to the set.");
             return;
         }
     }
@@ -814,12 +814,12 @@ room Cave {
             T_SETTLE;
             if(gPath == PATH_TEAM) {
                 // the first time it says the wrong thing, to try that
-                doSentence(TalkTo, johannes, 0, 0);
+                doSentence(TalkTo, cyrus, 0, 0);
                 gPick = 1;
                 T_PICK;
                 T_SETTLE;
                 dbgPrint("TEST cave, talked enough %i{talkedEnough}");
-                doSentence(TalkTo, johannes, 0, 0);
+                doSentence(TalkTo, cyrus, 0, 0);
                 gPick = 0;
                 T_PICK;
                 gPick = 1;
@@ -902,18 +902,18 @@ room Cave {
         gPlace = PLACE_NEWZEALAND;
         step = 0;
         listening = 0;
-        johannesOut = 0;
+        cyrusOut = 0;
         unless(hollisterGone) {
             actorObject[hollister] = hollisterObj;
             putActorAt(hollister, 236, 120, Cave);
         }
         if(gPath == PATH_TEAM) {
-            actorObject[johannes] = johannesObj;
-            putActorAt(johannes, 126, 120, Cave);
+            actorObject[cyrus] = cyrusObj;
+            putActorAt(cyrus, 126, 120, Cave);
             if(hollisterGone)
-                actorFace(johannes, stoneTop);
+                actorFace(cyrus, stoneTop);
             else
-                actorFace(johannes, hollister);
+                actorFace(cyrus, hollister);
         }
         putActorAt(VAR_EGO, 114, 118, Cave);
         unless(beenHere) {

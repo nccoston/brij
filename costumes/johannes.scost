@@ -1,8 +1,11 @@
 /* BRIJ - Johannes. Frames are 48x72 with the feet on the bottom row,
  * sliced from paintings/johannes_sheet.png and johannes_walk.png by tools/art.py.
- * Palette slots 192-223 of every room. West is the east frames mirrored. */
+ * He stays at home on the pier, so he is that room's local character: palette
+ * slots 160-191. (tools/art.py writes johannes_party.scost from this file, the
+ * same pictures in slots 128-159, for the party at the end, where 160-191 are
+ * Mum's and Dad's.) West is the east frames mirrored. */
 
-palette([192-223]);
+palette([160-191]);
 flags = FLIP;
 
 picture standE = { path = "../graphics/johannes/stand_E.bmp", position = { -24, -72 } };

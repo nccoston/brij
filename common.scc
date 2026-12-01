@@ -291,12 +291,12 @@ room ResRoom {
         waitForMessage();
     }
 
-    // What to do next, said by whoever is asked: Johannes when you talk to
+    // What to do next, said by whoever is asked: Cyrus or Johannes when you talk to
     // him, Brij when he reads his own signal log.
     script hint(int who) {
-        // Johannes turns to whoever asked him
-        if(who == johannes)
-            actorFace(johannes, VAR_EGO);
+        // Cyrus turns to whoever asked him
+        if(who == cyrus)
+            actorFace(cyrus, VAR_EGO);
         unless(gotBundle) {
             actorSay(who, "Merida first. The telegraph office is still holding the mail nobody collected.");
             return;
@@ -999,7 +999,7 @@ room ResRoom {
         // Boot parameters for testing (scummvm -b N brij):
         //   1        the workshop, skipping title and intro
         //   2        the end-of-act card
-        //   4        out of the shop door for the first time: Johannes is waiting
+        //   4        out of the shop door for the first time: Johannes and Cyrus are waiting
         //   9        the pier, ready for the end of Act One
         //   1000+    the same numbers plus 1000: the game plays itself (P09 for a whole path)
         //   P00+N    jump into the later game on path P (1 team, 2 wits, 3 fists):

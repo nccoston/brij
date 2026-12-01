@@ -27,6 +27,7 @@ ROOM_W, ROOM_H = 320, 144
 SPRITE_W, SPRITE_H = 48, 72        # every costume frame uses this canvas
 BRIJ_HEIGHT = 64                   # pixels, standing, at 100% scale
 JOHANNES_HEIGHT = 66               # includes the hat
+CYRUS_HEIGHT = 64                  # Brij's friend, and as tall as Brij
 
 # --------------------------------------------------------------------------
 # Decoding and colour reduction
@@ -326,6 +327,7 @@ DANCE_W, DANCE_H = 88, 96
 DANCE = {
     "brij":     (520, BRIJ_HEIGHT),
     "johannes": (691, JOHANNES_HEIGHT),
+    "cyrus":    (388, CYRUS_HEIGHT),
     "dad":      (682, 67),
     "mum":      (720, 62),
 }
@@ -811,7 +813,7 @@ def johannes_walk_frames():
         frames["walk_%02d" % i] = shrink(rows, mask, box, scale, SPRITE_W, SPRITE_H, anchor="torso")
     return frames
 
-def build_johannes():
+def johannes_frames():
     rows = decode(os.path.join(P, "johannes_sheet.png"))
     grid, mask = find_figures(rows)
     assert [len(r) for r in grid] == [6], "johannes sheet: expected 1 row of 6, got %s" % [len(r) for r in grid]
@@ -830,8 +832,54 @@ def build_johannes():
     frames["talk_S_00"] = graft_head(frames["stand_S"], get(3, False), rows=17)
     frames.update(dance_frames("johannes"))
     frames.update(johannes_walk_frames())
-    # Hollister's man only appears on the Fists path, where Johannes stays at
-    # home, so the two of them share Johannes's 31 colours.
+    return frames
+
+def build_johannes():
+    """Johannes stays at home on the pier, so he is that room's local
+    character (colours 160-191). At the party on the pier at the end those
+    belong to Mum and Dad, and he is drawn in the inventory's colours instead
+    (128-159: nothing is carried there), from a second costume file with the
+    same pictures. Returns (bmp palette, {frame: Canvas}) like build_cast."""
+    pal, canvases = quantise_frames(johannes_frames())
+    text = open(os.path.join(ROOT, "costumes", "johannes.scost")).read()
+    assert "palette([160-191]);" in text, "johannes.scost should use colours 160-191"
+    with open(os.path.join(ROOT, "costumes", "johannes_party.scost"), "w") as f:
+        f.write("/* Made by tools/art.py from johannes.scost: the same pictures in the\n"
+                " * inventory's colours, for the party at the end. Do not edit. */\n"
+                + text.replace("palette([160-191]);", "palette([128-159]);"))
+    return write_costume_frames("johannes", pal, canvases), canvases
+
+def cyrus_frames():
+    """Cyrus, Johannes's son and Brij's friend: one row of six facing right
+    (side, side talking, front, front talking, back, arms out for a hug),
+    plus a walking sheet and a dancing sheet."""
+    rows = decode(os.path.join(P, "cyrus_sheet.png"))
+    blobs = find_blobs(rows, 6)
+    assert len(blobs) == 6, "cyrus sheet: expected 6 figures, got %d" % len(blobs)
+    feet = max(b[0][3] for b in blobs)
+    front = blobs[2][0]
+    scale = CYRUS_HEIGHT / (front[3] - front[1])
+    def get(c, anchor="head"):
+        box, mask = blobs[c]
+        return shrink(rows, mask, (box[0], box[1], box[2], feet), scale, SPRITE_W, SPRITE_H, anchor=anchor)
+    frames = {
+        "stand_E": get(0),
+        "stand_S": get(2),
+        "stand_N": get(4),
+        "hug_E": get(5, "torso"),
+    }
+    frames["talk_E_00"] = graft_head(frames["stand_E"], get(1), rows=17)
+    frames["talk_S_00"] = graft_head(frames["stand_S"], get(3), rows=17)
+    frames.update(dance_frames("cyrus"))
+    frames.update(walk_frames("cyrus", CYRUS_HEIGHT))
+    del frames["back_00"]              # his sixth walking figure waves; it is not used
+    return frames
+
+def build_cyrus():
+    """The friend who travels with Brij has colours 192-223 of every room.
+    Hollister's man only appears on the Fists path, where Cyrus stays at
+    home, so the two of them share those 31 colours."""
+    frames = cyrus_frames()
     goon = fight_frames("goon")
     goon.update(goon_walk_frames())
     both = dict(frames)
@@ -842,9 +890,7 @@ def build_johannes():
     with open(os.path.join(ROOT, "costumes", "goon.scost"), "w") as f:
         f.write(GOON_SCOST + fight_scost("goon") + "\n")
     canvases = {k: cv for k, cv in canvases.items() if not k.startswith("goon/")}
-    return write_costume_frames("johannes", pal, canvases), canvases
-    pal, canvases = quantise_frames(frames)
-    return write_costume_frames("johannes", pal, canvases), canvases
+    return write_costume_frames("cyrus", pal, canvases), canvases
 
 # --------------------------------------------------------------------------
 # The rest of the cast. Each has a sheet of four poses in one row:
@@ -995,8 +1041,8 @@ SCOST_WALK_ANIM = """anim walk = {
 anim busy @ 6 = { E = { body(back) }; W = { body(back) }; S = { body(back) }; N = { body(back) }; };
 """
 
-def walk_frames(name):
-    height = CAST[name][0]
+def walk_frames(name, height=None):
+    height = height or CAST[name][0]
     rows = decode(os.path.join(P, name + "_walk.png"))
     blobs = find_blobs(rows, 6)
     assert len(blobs) == 6, "%s walk sheet: expected 6 figures, got %d" % (name, len(blobs))
@@ -1493,6 +1539,55 @@ def obj_pub(cv, pal, out):
                 c.px(x, top + y, index(tuple(p[:3])))
         write_bmp8(os.path.join(out, "arm%d.bmp" % (k + 1)), c, pal)
 
+# --------------------------------------------------------------------------
+# The Ferris wheel at the end of the pier. It was added to the two pier
+# paintings by a reference edit (pier_wheel.png at night, pier_dawn_wheel.png
+# at sunrise). Only the corner with the wheel in it is taken from the edited
+# painting, in the room's own colours, so that everything else on the pier is
+# still the first painting, pixel for pixel.
+# --------------------------------------------------------------------------
+def small(painting):
+    return resample(center_crop(decode(os.path.join(P, painting)), ROOM_W, ROOM_H), ROOM_W, ROOM_H)
+
+def patch_from(cv, pal, base, other, box):
+    x0, y0, x1, y1 = box
+    comp = [list(r) for r in small(base)]
+    b = small(other)
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            comp[y][x] = b[y][x]
+    idx = dither(comp, pal[ROOM_FIRST:ROOM_FIRST + STILL[0]])
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            cv.d[y][x] = ROOM_FIRST + idx[y][x]
+
+def post_pier(cv, pal):
+    patch_from(cv, pal, "pier_sign.png", "pier_wheel.png", (284, 42, 320, 100))
+
+def post_party(cv, pal):
+    patch_from(cv, pal, "pier_dawn.png", "pier_dawn_wheel.png", (268, 44, 320, 98))
+
+# --------------------------------------------------------------------------
+# The ride. Two rooms (night and sunrise), each a wide picture of the wheel
+# with a close-up of the riders in their car as an object over the whole
+# picture. The two share the room's colours, so the room's palette is cut
+# from both paintings together.
+# --------------------------------------------------------------------------
+RIDES = {"wheel": "ride_night.png", "wheeldawn": "ride_dawn.png"}
+
+def ride_extra(name):
+    return lambda: [p for r in small(RIDES[name]) for p in r]
+
+def obj_ride(name):
+    def write(cv, pal, out):
+        idx = dither(small(RIDES[name]), pal[ROOM_FIRST:ROOM_FIRST + STILL[0]])
+        c = Canvas(ROOM_W, ROOM_H, 0)
+        for y in range(ROOM_H):
+            for x in range(ROOM_W):
+                c.d[y][x] = ROOM_FIRST + idx[y][x]
+        write_bmp8(os.path.join(out, "ride.bmp"), c, pal)
+    return write
+
 def post_cairn(cv, pal):
     """The flat stone at the tent door, where Mum hid the biscuit tin."""
     top, side, dark = (room_colour(pal, c) for c in ((148, 150, 140), (104, 108, 100), (58, 64, 56)))
@@ -1503,6 +1598,8 @@ def post_cairn(cv, pal):
         cv.px(x, 109, dark)
 
 def post_ending(cv, pal):
+    # the wheel stands at the end of the pier in this picture too
+    patch_from(cv, pal, "ending_five.png", "pier_dawn_wheel.png", (292, 44, 320, 98))
     t = label("CLICK TO PLAY AGAIN", pal)
     cv.blit(t, (cv.w - t.w) // 2, 132, transparent=0)
 
@@ -1513,13 +1610,17 @@ ROOMS = {
                      shimmer=[dict(kind="water", box=(0, 106, 320, 144))]),
     "endcard":  dict(painting="endcard_text.png", post=post_endcard),
     "map":      dict(painting="map.png", post=post_map, objects=obj_map),
-    "ending":   dict(painting="ending.png", post=post_ending),
-    "party":    dict(painting="pier_dawn.png", npc="dad",
+    "ending":   dict(painting="ending_five.png", post=post_ending),
+    "wheel":    dict(painting="wheel.png", extra=ride_extra("wheel"), objects=obj_ride("wheel"),
+                     shimmer=[dict(kind="water", box=(0, 104, 320, 144))]),
+    "wheeldawn": dict(painting="wheel_dawn.png", extra=ride_extra("wheeldawn"), objects=obj_ride("wheeldawn"),
+                     shimmer=[dict(kind="water", box=(0, 96, 110, 144), test=is_any, tint=(255, 250, 215), bright=0.7)]),
+    "party":    dict(painting="pier_dawn.png", npc="dad", guest="johannes", post=post_party,
                      shimmer=[dict(kind="water", box=(212, 96, 320, 110), test=is_any, tint=(255, 250, 215), bright=0.7)],
                      boxes=[
         {"name": "deck", "pts": [(40, 114), (304, 114), (304, 138), (40, 138)], "slot": 0},
     ], slots=[(175, 108, 255, 142)],
-        stand=[("mum", 118, 130), ("brijE", 150, 128), ("npc", 184, 130), ("johannes", 244, 128)]),
+        stand=[("mum", 118, 130), ("brijE", 150, 128), ("npc", 184, 130), ("johannes", 244, 128), ("cyrus", 214, 132)]),
     "rail":     dict(painting="rail.png", npc="chasers", wide=3, extra=rail_extra, objects=obj_rail),
     "bike":     dict(painting="bike.png", npc="riders", wide=3, extra=bike_extra, objects=obj_bike),
     "flight":   dict(painting="flight.png", npc="flyers", wide=3, extra=flight_extra, objects=obj_flight),
@@ -1532,53 +1633,53 @@ ROOMS = {
         {"name": "back",  "pts": [(96, 110), (268, 110), (268, 120), (96, 120)]},
         {"name": "front", "pts": [(86, 120), (244, 120), (244, 140), (86, 140)]},
     ], stand=[("brij", 180, 128)]),
-    "pier":     dict(painting="pier_sign.png",
+    "pier":     dict(painting="pier_sign.png", npc="johannes", post=post_pier,
                      shimmer=[dict(kind="water", box=(56, 76, 320, 93))], boxes=[
         {"name": "steps", "pts": [(14, 102), (36, 102), (40, 110), (14, 110)], "slot": 1},
         {"name": "deck",  "pts": [(14, 110), (218, 110), (218, 126), (50, 126)], "slot": 0},
         {"name": "front", "pts": [(96, 126), (310, 126), (310, 140), (96, 140)], "slot": 0},
     ], slots=[(175, 108, 255, 142), (120, 100, 178, 110)],
-        stand=[("brijE", 170, 126), ("johannes", 208, 124)]),
+        stand=[("brijE", 170, 126), ("npc", 208, 124), ("cyrus", 132, 126)]),
     "merida":   dict(painting="merida.png", npc="clerk", post=post_merida, objects=obj_merida, mask=[(84, 79, 226, 108)], boxes=[
         {"name": "back",  "pts": [(72, 108), (262, 108), (262, 118), (72, 118)], "slot": 0},
         {"name": "front", "pts": [(96, 118), (262, 118), (262, 140), (96, 140)], "slot": 0},
-    ], slots=[(200, 108, 255, 140)], stand=[("npc", 152, 102), ("brij", 150, 124), ("johannes", 232, 126)]),
+    ], slots=[(200, 108, 255, 140)], stand=[("npc", 152, 102), ("brij", 150, 124), ("cyrus", 232, 126)]),
     "cenote":   dict(painting="cenote.png", npc="dad",
                      shimmer=[dict(kind="water", box=(58, 84, 300, 112), tint=(230, 255, 250))], boxes=[
         {"name": "ledge", "pts": [(52, 106), (226, 106), (226, 117), (52, 117)]},
-    ], stand=[("npc", 214, 114), ("mum", 190, 113), ("brijE", 152, 115), ("johannes", 96, 114)]),
+    ], stand=[("npc", 214, 114), ("mum", 190, 113), ("brijE", 152, 115), ("cyrus", 96, 114)]),
     "pub":      dict(painting="pub.png", npc="maeve", objects=obj_pub, shimmer=[dict(kind="fire", box=(168, 48, 224, 100))], mask=[(108, 71, 200, 108)], boxes=[
         {"name": "back",  "pts": [(88, 108), (270, 108), (270, 118), (88, 118)]},
         {"name": "front", "pts": [(92, 118), (268, 118), (268, 140), (92, 140)]},
-    ], stand=[("npc", 150, 100), ("brij", 152, 124), ("johannes", 226, 124)]),
+    ], stand=[("npc", 150, 100), ("brij", 152, 124), ("cyrus", 226, 124)]),
     "cairn":    dict(painting="cairn.png", post=post_cairn, boxes=[
         {"name": "grass", "pts": [(56, 104), (252, 104), (240, 122), (100, 122)], "slot": 0},
-    ], slots=[(118, 104, 150, 122)], stand=[("brijE", 128, 108), ("johannes", 214, 110)]),
+    ], slots=[(118, 104, 150, 122)], stand=[("brijE", 128, 108), ("cyrus", 214, 110)]),
     "study":    dict(painting="study.png", boxes=[
         {"name": "back",  "pts": [(86, 110), (242, 110), (242, 120), (86, 120)]},
         {"name": "front", "pts": [(86, 120), (262, 120), (262, 138), (86, 138)]},
-    ], stand=[("brij", 150, 126), ("johannes", 216, 128)]),
+    ], stand=[("brij", 150, 126), ("cyrus", 216, 128)]),
     "factory":  dict(painting="factory.png", npc="foreman", post=post_factory, objects=obj_factory, mask=[(254, 120, 320, 144)], boxes=[
         {"name": "back",  "pts": [(52, 102), (240, 102), (240, 112), (52, 112)], "slot": 0},
         {"name": "front", "pts": [(56, 112), (250, 112), (250, 138), (56, 138)], "slot": 0},
-    ], slots=[(165, 100, 235, 138)], stand=[("npc", 172, 104), ("brij", 140, 118), ("johannes", 80, 116)]),
+    ], slots=[(165, 100, 235, 138)], stand=[("npc", 172, 104), ("brij", 140, 118), ("cyrus", 80, 116)]),
     "cable":    dict(painting="cable.png", npc="tan", mask=[(104, 77, 202, 109)], boxes=[
         {"name": "back",  "pts": [(64, 110), (268, 110), (268, 118), (64, 118)]},
         {"name": "front", "pts": [(66, 118), (252, 118), (252, 138), (66, 138)]},
-    ], stand=[("npc", 178, 102), ("brij", 150, 124), ("johannes", 228, 124)]),
+    ], stand=[("npc", 178, 102), ("brij", 150, 124), ("cyrus", 228, 124)]),
     "jantar":   dict(painting="jantar.png", npc="nani", boxes=[
         {"name": "back",  "pts": [(64, 98), (268, 98), (268, 110), (64, 110)], "slot": 0},
         {"name": "front", "pts": [(90, 110), (262, 110), (262, 136), (90, 136)], "slot": 0},
-    ], slots=[(128, 98, 190, 136)], stand=[("npc", 120, 102), ("brijE", 96, 104), ("johannes", 200, 108)]),
+    ], slots=[(128, 98, 190, 136)], stand=[("npc", 120, 102), ("brijE", 96, 104), ("cyrus", 200, 108)]),
     "cove":     dict(painting="cove.png",
                      shimmer=[dict(kind="water", box=(96, 76, 262, 106))], boxes=[
         {"name": "back",  "pts": [(92, 106), (244, 106), (244, 112), (92, 112)], "slot": 0},
         {"name": "front", "pts": [(44, 112), (250, 112), (236, 126), (96, 126)], "slot": 0},
-    ], slots=[(112, 104, 150, 126)], stand=[("brijE", 80, 118), ("johannes", 130, 118)]),
+    ], slots=[(112, 104, 150, 126)], stand=[("brijE", 80, 118), ("cyrus", 130, 118)]),
     "cave":     dict(painting="cave.png", npc="hollister",
                      shimmer=[dict(kind="water", box=(16, 78, 280, 144), runs=4)], boxes=[
         {"name": "shelf", "pts": [(112, 112), (276, 112), (276, 124), (112, 124)]},
-    ], stand=[("npc", 236, 120), ("brijE", 140, 120), ("johannes", 118, 118)]),
+    ], stand=[("npc", 236, 120), ("brijE", 140, 120), ("cyrus", 118, 118)]),
 }
 
 def scaled(cv, factor):
@@ -1653,8 +1754,9 @@ def main():
         os.makedirs(os.path.join(G, sub), exist_ok=True)
 
     brij_pal, brij = build_brij()
-    aug_pal, aug = build_johannes()
+    aug_pal, aug = build_cyrus()
     cast = build_cast()
+    cast["johannes"] = build_johannes()
     cast["chasers"] = build_chasers()
     cast["riders"] = build_riders()
     cast["flyers"] = build_flyers()
@@ -1685,6 +1787,9 @@ def main():
         if npc:
             for i in range(1, 32):
                 pal_in[NPC_BASE + i] = cast[npc][0][i]
+        if room.get("guest"):          # somebody drawn in the inventory's colours
+            for i in range(1, 32):
+                pal_in[ICON_BASE + i] = cast[room["guest"]][0][i]
         cv, pal = import_room(name, room["painting"], pal_in, room.get("post"), room.get("shimmer", ()),
                               room.get("wide", 1), room.get("extra"))
         if "objects" in room:
@@ -1698,7 +1803,9 @@ def main():
             write_bmp1(os.path.join(G, "rooms", name + "_mask1.bmp"), m)
             write_boxes(os.path.join(G, "rooms", name + ".box"), room["boxes"], room.get("slots", ()))
         sprites = {"brij": (brij["stand_S"], EGO_BASE), "brijE": (brij["stand_E"], EGO_BASE),
-                   "johannes": (aug["stand_S"], AUG_BASE)}
+                   "cyrus": (aug["stand_S"], AUG_BASE)}
+        if room.get("guest"):
+            sprites[room["guest"]] = (cast[room["guest"]][1]["stand_S"], ICON_BASE)
         if npc:
             sprites["npc"] = (cast[npc][1]["stand_S"], NPC_BASE)
             sprites["npcE"] = (cast[npc][1]["stand_E"], NPC_BASE)
@@ -1732,6 +1839,8 @@ def main():
             slots[EGO_BASE + i] = brij_pal[i]
             if room.get("npc"):
                 slots[NPC_BASE + i] = cast[room["npc"]][0][i]
+            if room.get("guest"):
+                slots[ICON_BASE + i] = cast[room["guest"]][0][i]
         d = bytearray(open(path, "rb").read())
         at = 14 + struct.unpack("<I", d[14:18])[0]
         for s, (r, g, b) in slots.items():

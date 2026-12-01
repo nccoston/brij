@@ -8,6 +8,8 @@ room Actors {
 
     cost brijCost = "brij.cost";
     cost johannesCost = "johannes.cost";
+    cost johannesPartyCost = "johannes_party.cost";
+    cost cyrusCost = "cyrus.cost";
     cost clerkCost = "clerk.cost";
     cost dadCost = "dad.cost";
     cost maeveCost = "maeve.cost";
@@ -67,7 +69,7 @@ room Actors {
 
         VAR_EGO = brij;
 
-        setupPerson(johannes, johannesCost, JOHANNES_COLOR);
+        setupPerson(cyrus, cyrusCost, CYRUS_COLOR);
         setupPerson(clerk, clerkCost, CLERK_COLOR);
         setupPerson(dad, dadCost, DAD_COLOR);
         setupPerson(maeve, maeveCost, MAEVE_COLOR);
@@ -126,10 +128,30 @@ room Actors {
         setActorCostume(boatCost);
     }
 
+    // The pier (party 0) and the party on the pier at the end (party 1):
+    // Hollister's man wears Johannes. Johannes has two costume files with the
+    // same pictures, because his colours sit in different palette slots in
+    // the two rooms (see build_johannes in tools/art.py).
+    script homeCast(int party) {
+        borrowed = 1;
+        setCurrentActor(johannes);
+        if(party)
+            setActorCostume(johannesPartyCost);
+        else
+            setActorCostume(johannesCost);
+        setActorTalkColor(JOHANNES_COLOR);
+        setCurrentActor(VAR_EGO);
+    }
+
     // Everybody back in their own costume. ResRoom::goRoom calls this once
     // the picture has gone dark, so nobody is seen changing.
     script usualCast() {
         borrowed = 0;
+        setCurrentActor(goon);
+        setActorCostume(goonCost);
+        setActorTalkColor(GOON_COLOR);
+        setActorAnimSpeed(4);
+        actorObject[goon] = 0;
         setCurrentActor(chasers);
         setActorCostume(chasersCost);
         setCurrentActor(foreman);

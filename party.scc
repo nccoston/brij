@@ -1,10 +1,12 @@
-/* BRIJ - the finale: everybody home on the pier at sunrise, and a dance. */
+/* BRIJ - the finale: everybody home on the pier at sunrise, a dance, and
+ * then all of them up on the Ferris wheel (wheel.scc). */
 
 #include <scummVars6.s>
 #include "common.sch"
 #include "verbs.sch"
+#include "actors.sch"
 
-// the "dance" animation has the same number in all four costumes
+// the "dance" animation has the same number in all five costumes
 #define DANCE_ANIM 28
 
 room Party {
@@ -33,11 +35,15 @@ room Party {
         putActorAt(mum, 118, 130, Party);
         putActorAt(VAR_EGO, 150, 128, Party);
         putActorAt(dad, 184, 130, Party);
-        putActorAt(johannes, 244, 128, Party);
+        // Johannes has no actor of his own: see Actors::homeCast
+        Actors::homeCast(1);
+        putActorAt(johannes, 250, 128, Party);
+        putActorAt(cyrus, 216, 134, Party);
         animateActor(mum, 249);
         animateActor(VAR_EGO, 249);
         animateActor(dad, 249);
         animateActor(johannes, 248);
+        animateActor(cyrus, 248);
         ResRoom::fadeIn();
         ResRoom::captionAt(6);
 
@@ -53,7 +59,7 @@ room Party {
                 waitForMessage();
                 actorSay(dad, "So you're the man with two hundred feet of wire.");
                 waitForMessage();
-                actorSay(mum, "You'll stay for breakfast, Johannes. It won't be beans.");
+                actorSay(mum, "You'll stay for breakfast, Johannes. You and Cyrus. It won't be beans.");
                 waitForMessage();
                 animateActor(VAR_EGO, 248);
                 animateActor(mum, 249);
@@ -80,11 +86,13 @@ room Party {
                 setCurrentActor(mum); setActorAnimSpeed(6);
                 setCurrentActor(dad); setActorAnimSpeed(6);
                 setCurrentActor(johannes); setActorAnimSpeed(6);
+                setCurrentActor(cyrus); setActorAnimSpeed(6);
                 for(beat = 0 ; beat < 74 ; beat++) {
                     if(beat == 0) animateActor(VAR_EGO, DANCE_ANIM);
                     if(beat == 1) animateActor(mum, DANCE_ANIM);
                     if(beat == 2) animateActor(dad, DANCE_ANIM);
                     if(beat == 3) animateActor(johannes, DANCE_ANIM);
+                    if(beat == 4) animateActor(cyrus, DANCE_ANIM);
                     if(beat == 6)
                         actorSay(0xFF, "The stones have been quiet ever since.");
                     if(beat == 24)
@@ -94,7 +102,9 @@ room Party {
                     // now and then somebody turns round, which mirrors their steps
                     if(beat == 12) { pose(VAR_EGO, 0, 0); pose(dad, 0, 0); }
                     if(beat == 24) { pose(mum, 0, 0); pose(johannes, 0, 1); }
+                    if(beat == 30) pose(cyrus, 0, 0);
                     if(beat == 36) { pose(VAR_EGO, 0, 1); pose(dad, 0, 1); }
+                    if(beat == 54) pose(cyrus, 0, 1);
                     if(beat == 48) { pose(mum, 0, 1); pose(johannes, 0, 0); }
                     if(beat < 62)
                         delay(24);
@@ -108,10 +118,28 @@ room Party {
                             pose(mum, up, -1);
                             pose(dad, up, -1);
                             pose(johannes, up, -1);
+                            pose(cyrus, up, -1);
                             delay(4);
                         }
                     }
                 }
+                waitForMessage();
+                // and one thing more: the wheel, all of them
+                pose(VAR_EGO, 0, -1);
+                pose(mum, 0, -1);
+                pose(dad, 0, -1);
+                pose(johannes, 0, -1);
+                pose(cyrus, 0, -1);
+                ResRoom::overhead();
+                animateActor(cyrus, 248);
+                animateActor(VAR_EGO, 249);
+                animateActor(dad, 249);
+                animateActor(mum, 249);
+                actorSay(cyrus, "Brij! The wheel! All of us. Our dads too.");
+                waitForMessage();
+                actorSay(dad, "I haven't been on that wheel since I was your age.");
+                waitForMessage();
+                actorSay(mum, "Then it's time.");
                 waitForMessage();
             } override {
                 if(VAR_OVERRIDE)
@@ -122,7 +150,7 @@ room Party {
         pose(mum, 0, -1);
         pose(dad, 0, -1);
         pose(johannes, 0, -1);
-        gFinale = 7;
-        ResRoom::goRoom(Ending);
+        pose(cyrus, 0, -1);
+        ResRoom::goRoom(WheelDawn);
     }
 }
