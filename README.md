@@ -1,5 +1,9 @@
 # Brij and the Long Wave
 
+**[Play it in the browser](https://nick-coston.com/brij/)**
+
+<img src="docs/screenshot.png" alt="Brij in his radio repair shop on the Santa Monica pier, 1936" width="640">
+
 An original 1930s pulp mystery adventure written for the real SCUMM engine.
 It compiles to SCUMM v6 bytecode with [ScummC](https://github.com/AlbanBedel/scummc)
 and runs in stock [ScummVM](https://www.scummvm.org/). The look and structure
@@ -10,14 +14,23 @@ Brij runs a radio repair shop on the Santa Monica pier in 1936. His parents went
 to Ireland and then the Yucatan, and have not been heard from since. Every night
 at ten past three his set picks up a signal that shouldn't exist.
 
+The game opens with a knock on the shop door. It is Johannes, Dad's oldest
+friend, and his son Cyrus, who is Brij's friend from the moment they meet. A
+Ferris wheel stands at the end of the pier, and the two of them can ride it.
+
 The signal leads from the pier to a telegraph office in Merida, a cenote in the
 Yucatan where Mum and Dad are, a pub in Sligo, the camp they left at Carrowmore,
-a study in Washington, a
-factory in Detroit, a cable station in Singapore, the Jantar Mantar in Jaipur
-and a sea cave in New Zealand. As in Fate of Atlantis, the player chooses one
-of three ways through the middle of the game: Team, Wits or Fists.
+a study in Washington, a factory in Detroit, a cable station in Singapore, the
+Jantar Mantar in Jaipur and a sea cave in New Zealand. As in Fate of Atlantis,
+the player chooses one of three ways through the middle of the game: Team
+(Cyrus comes along), Wits or Fists. The places are the same on every path, and
+each person who stands in Brij's way has a different solution on each one.
 
-It is a complete short adventure: 19 rooms, 10 characters, about an hour of play.
+There are fist fights and three chases, and on the Fists path an arm-wrestle.
+All of them can be lost.
+
+It is a complete short adventure: 24 painted screens, a dozen characters, about
+an hour of play.
 
 See `design.md` for the story, puzzles, art direction, and technical notes.
 
@@ -32,6 +45,8 @@ See `design.md` for the story, puzzles, art direction, and technical notes.
 - `tools/font.py`   the hand-drawn pixel font
 - `tools/audio.py`  mp3 to 8-bit VOC
 - `tools/gfx.py`    shared helpers: palette contract, BMP/PNG/box writers, verb panel
+- `tools/script.py` every line of dialogue out to `script.txt` and back in
+- `docs/`           the picture at the top of this page
 - `Makefile`        `make art` rebuilds assets, `make tentacle` builds the game
 - `web-src/`, `tools/web.sh`, `web/`  the browser edition (see below)
 
@@ -53,7 +68,9 @@ broken. `python3 tools/checkbuild.py` checks a build for this, and
 Boot parameters jump to any point for testing (`scummvm -b 1 <target>` is the
 workshop without the intro; the full table is in `design.md`). Adding 1000
 makes the game play itself: `-b 1109`, `-b 1209` and `-b 1309` run the Team,
-Wits and Fists paths from the end of Act I to the ending.
+Wits and Fists paths from the end of Act I to the ending. Scenes after the
+path choice take the path as a first digit: `-b 123` is the ending on the Team
+path.
 
 ## Browser edition
 
