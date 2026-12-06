@@ -35,6 +35,9 @@ room Jantar {
     local script givePhoto() {
         cutscene(2) {
             try {
+                walkActorTo(VAR_EGO, 98, 106);
+                waitForActor(VAR_EGO);
+                animateActor(VAR_EGO, FACE_EAST);
                 actorFace(nani, VAR_EGO);
                 actorSay(nani, "I took this.");
                 waitForMessage();
@@ -46,8 +49,17 @@ room Jantar {
                 waitForMessage();
                 actorSay(nani, "Then come here, beta. Let me look at you.");
                 waitForMessage();
+                // she doesn't wait for him to come: she goes right round him
+                walkActorTo(nani, 74, 101);
+                waitForActor(nani);
+                animateActor(nani, FACE_EAST);
+                animateActor(VAR_EGO, FACE_WEST);
                 actorSay(nani, "Hm. Too thin. Her ears, his chin. You will do.");
                 waitForMessage();
+                walkActorTo(nani, 120, 102);
+                waitForActor(nani);
+                animateActor(VAR_EGO, FACE_EAST);
+                actorFace(nani, VAR_EGO);
                 egoSay("Mum says there's a song. One she could never hold.");
                 waitForMessage();
                 actorSay(nani, "That girl could not hold a tune in a bucket.");
@@ -70,6 +82,9 @@ room Jantar {
                     actorSay(0xFF, "");
                 }
             }
+            // (wherever she had got to if the scene was skipped)
+            putActorAt(nani, 120, 102, Jantar);
+            actorFace(nani, VAR_EGO);
         }
         ResRoom::playMusic(ResRoom::jaipurMusic);
         gotSong = 1;

@@ -187,24 +187,42 @@ room Merida {
 
         stormOn = 1;
         storm();
+        // (he is "posed" from here to clerkFront(), so that a line of his
+        // never swaps a talking picture in over his running legs)
         ResRoom::pose(clerk, CLERK_PANIC);
         actorSay(clerk, "No! Senor! The forms!");
+        delay(10);
+        animateActor(clerk, FACE_WEST);
+        animateActor(clerk, ANIM_WALK);
         for(i = 0 ; i < 10 ; i++) {
             putActorAt(clerk, 152 - 4 * i, 102, Merida);
-            delay(5);
+            delay(4);
         }
+        animateActor(clerk, CLERK_PANIC);
         waitForMessage();
         egoSay("He's not looking! Dad's pigeonhole is just behind the grille.");
+        // up and down behind the counter: he scurries after a form, throws up
+        // his hands, and scurries back (72 ticks each way, as it always was)
         for(n = 0 ; n < 5 ; n++) {
             if(n == 2) actorSay(clerk, "Madre de Dios, the money orders!");
-            for(i = 0 ; i < 12 ; i++) {
-                putActorAt(clerk, 112 + 2 * i, 102, Merida);
+            animateActor(clerk, FACE_EAST);
+            animateActor(clerk, ANIM_WALK);
+            for(i = 0 ; i < 10 ; i++) {
+                putActorAt(clerk, 112 + (24 * i) / 10, 102, Merida);
                 delay(6);
             }
-            for(i = 0 ; i < 12 ; i++) {
-                putActorAt(clerk, 136 - 2 * i, 102, Merida);
+            putActorAt(clerk, 136, 102, Merida);
+            animateActor(clerk, CLERK_PANIC);
+            delay(12);
+            animateActor(clerk, FACE_WEST);
+            animateActor(clerk, ANIM_WALK);
+            for(i = 0 ; i < 10 ; i++) {
+                putActorAt(clerk, 136 - (24 * i) / 10, 102, Merida);
                 delay(6);
             }
+            putActorAt(clerk, 112, 102, Merida);
+            animateActor(clerk, CLERK_PANIC);
+            delay(12);
         }
         // too slow: he gets to the chain
         // (stormOn goes off before the first pause, so a reach for the grille
@@ -212,10 +230,13 @@ room Merida {
         do breakScript() until(cursorOn && !isScriptRunning(VAR_SENTENCE_SCRIPT));
         stormOn = 0;
         cutscene(2) {
+            animateActor(clerk, FACE_EAST);
+            animateActor(clerk, ANIM_WALK);
             for(i = 0 ; i < 6 ; i++) {
                 putActorAt(clerk, 112 + 8 * i, 102, Merida);
                 delay(5);
             }
+            animateActor(clerk, CLERK_PANIC);
             actorSay(clerk, "Basta! Enough!");
             fanFast = 0;
             do breakScript() while(isScriptRunning(storm));

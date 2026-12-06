@@ -364,6 +364,10 @@ room Pub {
                     break;
                 case 3:
                     actorSay(maeve, "Ah, now. Elbow on the wood.");
+                    // she comes along to the end of the bar
+                    walkActorTo(maeve, 128, 100);
+                    waitForActor(maeve);
+                    animateActor(maeve, FACE_SOUTH);
                     waitForMessage();
                     if(losses >= 3)
                         actorSay(maeve, "I'll go gently this time. Push when I rest. When I say Hup, hold on.");
@@ -560,12 +564,18 @@ room Pub {
                 delay(120);
                 egoSay("There. Athlone.");
                 waitForMessage();
+                // she comes along the bar to hear it
+                walkActorTo(maeve, 186, 100);
+                waitForActor(maeve);
                 actorSay(maeve, "That's the first music in this house since February.");
                 waitForMessage();
                 actorSay(maeve, "A woman from New Zealand mended it once before. Same valve.");
                 waitForMessage();
                 actorSay(maeve, "Same face on her while she did it.");
                 waitForMessage();
+                walkActorTo(maeve, 150, 100);
+                waitForActor(maeve);
+                animateActor(maeve, FACE_SOUTH);
             }
             setObjectOwner(Inventory::tube, 0);
             trusted();

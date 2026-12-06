@@ -13,7 +13,7 @@ picture talkW = { path = "../graphics/foreman/talk_E_00.bmp", position = { -24, 
 picture talkS = { path = "../graphics/foreman/talk_S_00.bmp", position = { -24, -72 } };
 
 picture walk = { glob = "../graphics/foreman/walk_??.bmp", position = { -24, -72 } };
-picture back = { path = "../graphics/foreman/back_00.bmp", position = { -24, -72 } };
+picture rear = { path = "../graphics/foreman/back_00.bmp", position = { -24, -72 } };
 
 limb body;
 
@@ -21,11 +21,11 @@ anim walk = {
     E = { body(walk00, walk00, walk01, walk01, walk02, walk02, walk03, walk03) };
     W = { body(walk00, walk00, walk01, walk01, walk02, walk02, walk03, walk03) };
     S = { body(standS) };
-    N = { body(back) };
+    N = { body(rear) };
 };
 
 /* seen from behind, busy with something on a bench */
-anim busy @ 6 = { E = { body(back) }; W = { body(back) }; S = { body(back) }; N = { body(back) }; };
+anim busy @ 6 = { E = { body(rear) }; W = { body(rear) }; S = { body(rear) }; N = { body(rear) }; };
 
 anim stand = {
     E = { body(standE) };

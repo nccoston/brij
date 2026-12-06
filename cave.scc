@@ -62,19 +62,36 @@ room Cave {
         setActorFollowBoxes();
     }
 
-    // Hollister leaves the cave: a blink of darkness and he's gone.
+    // Hollister leaves the cave: away up the tunnel to his truck, getting
+    // smaller, the way Brij goes in unhook(). If Cyrus was off at the set he
+    // comes back in.
     local script hollisterLeaves() {
-        ResRoom::blackOut();
-        do breakScript() while(isScriptRunning(ResRoom::blackOut));
-        putActorAt(hollister, 0, 0, 0);
-        hollisterGone = 1;
-        if(cyrusOut) {
-            cyrusOut = 0;
-            putActorAt(cyrus, 126, 120, Cave);
-            actorFace(cyrus, VAR_EGO);
+        int i;
+
+        cutscene(2) {
+            setCurrentActor(hollister);
+            setActorIgnoreBoxes();
+            animateActor(hollister, FACE_EAST);
+            animateActor(hollister, ANIM_WALK);
+            for(i = 0 ; i <= 16 ; i++) {
+                setActorScale(255 - 10 * i);
+                putActorAt(hollister, 236 + 2 * i, 120 - (22 * i) / 8, Cave);
+                delay(6);
+            }
+            putActorAt(hollister, 0, 0, 0);
+            setCurrentActor(hollister);
+            setActorScale(255);
+            setActorFollowBoxes();
+            setCurrentActor(VAR_EGO);
+            hollisterGone = 1;
+            if(cyrusOut) {
+                cyrusOut = 0;
+                putActorAt(cyrus, 84, 112, Cave);
+                walkActorTo(cyrus, 126, 120);
+                waitForActor(cyrus);
+                actorFace(cyrus, VAR_EGO);
+            }
         }
-        ResRoom::fadeIn();
-        do breakScript() while(isScriptRunning(ResRoom::fadeIn));
     }
 
     // The answer goes out, and comes back.

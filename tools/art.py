@@ -1020,12 +1020,12 @@ anim talkStop = { E = { body(walk04) }; W = { body(walk04) }; S = { body(walk04)
 
 # People in CAST who also walk about: paintings/<name>_walk.png is one row of
 # six figures. The first four are a walk seen from the side, facing right; the
-# fifth stands still and sets the size; the sixth is seen from behind, busy
-# with something in front of him.
-WALKS = ("foreman",)
+# fifth stands still and sets the size; the sixth is seen from behind.
+WALKS = ("foreman", "hollister", "dad", "mum", "nani", "tan", "maeve", "clerk")
+BUSY = ("foreman",)        # these also stand with their back to the room, busy at a bench
 
 SCOST_WALK_PICTURES = """picture walk = { glob = "../graphics/%(name)s/walk_??.bmp", position = { -24, -72 } };
-picture back = { path = "../graphics/%(name)s/back_00.bmp", position = { -24, -72 } };
+picture rear = { path = "../graphics/%(name)s/back_00.bmp", position = { -24, -72 } };
 
 limb body;
 """
@@ -1034,11 +1034,13 @@ SCOST_WALK_ANIM = """anim walk = {
     E = { body(walk00, walk00, walk01, walk01, walk02, walk02, walk03, walk03) };
     W = { body(walk00, walk00, walk01, walk01, walk02, walk02, walk03, walk03) };
     S = { body(standS) };
-    N = { body(back) };
+    N = { body(rear) };
 };
+"""
 
+SCOST_BUSY_ANIM = """
 /* seen from behind, busy with something on a bench */
-anim busy @ 6 = { E = { body(back) }; W = { body(back) }; S = { body(back) }; N = { body(back) }; };
+anim busy @ 6 = { E = { body(rear) }; W = { body(rear) }; S = { body(rear) }; N = { body(rear) }; };
 """
 
 def walk_frames(name, height=None):
@@ -1106,7 +1108,7 @@ def build_cast():
                     a = text.index("limb body;")
                     b = text.index("anim stand")
                     text = (text[:a] + SCOST_WALK_PICTURES % {"name": name} + "\n"
-                            + SCOST_WALK_ANIM + "\n" + text[b:])
+                            + SCOST_WALK_ANIM + (SCOST_BUSY_ANIM if name in BUSY else "") + "\n" + text[b:])
                 f.write(text)
                 if name in DANCE:
                     f.write(SCOST_DANCE % {"name": name, "steps": DANCE_STEPS[name]})
@@ -1446,6 +1448,7 @@ TRUCK_BOX = (204, 64, 252, 106)       # where to look for it, in room pixels
 TRUCK_OBJ = (16, 64, 240, 48)         # the object: x, y, w, h
 TRUCK_STEPS = 30
 TRUCK = {}
+VAULT = {}
 
 def post_factory(cv, pal):
     x0, y0, x1, y1 = TRUCK_BOX
@@ -1487,6 +1490,13 @@ def post_factory(cv, pal):
                 cv.d[y][x] = ROOM_FIRST + behind[y][x]
     TRUCK["pixels"] = truck
 
+# The strongroom standing open. paintings/factory_open.png is the same
+# painting with the door swung back (a reference edit). Only the arch and the
+# door leaf are taken from it, as an object, in the room's own colours; where
+# the edit left the wall as it was, the object is clear and the first painting
+# shows through.
+VAULT_OBJ = (152, 40, 56, 64)         # the object: x, y, w, h
+
 def obj_factory(cv, pal, out):
     ox, oy, ow, oh = TRUCK_OBJ
     for k in range(TRUCK_STEPS):
@@ -1495,6 +1505,33 @@ def obj_factory(cv, pal, out):
         for x, y, v in TRUCK["pixels"]:
             c.px(x - ox - 8 * k, y - oy + k // 6, v)
         write_bmp8(os.path.join(out, "truck%02d.bmp" % (k + 1)), c, pal)
+    ox, oy, ow, oh = VAULT_OBJ
+    a, b = small("factory.png"), small("factory_open.png")
+    comp = [list(r) for r in a]
+    for y in range(oy, oy + oh):
+        for x in range(ox, ox + ow):
+            comp[y][x] = b[y][x]
+    idx = dither(comp, pal[ROOM_FIRST:ROOM_FIRST + STILL[0]])
+    def far(x, y):
+        p, q = a[y][x], b[y][x]
+        return abs(p[0] - q[0]) + abs(p[1] - q[1]) + abs(p[2] - q[2]) > 24
+    mask = [[far(ox + x, oy + y) for x in range(ow)] for y in range(oh)]
+    for _ in range(3):                  # close pinholes inside it
+        for y in range(1, oh - 1):
+            for x in range(1, ow - 1):
+                if not mask[y][x] and mask[y][x - 1] + mask[y][x + 1] + mask[y - 1][x] + mask[y + 1][x] >= 3:
+                    mask[y][x] = True
+    for y in range(1, oh - 1):          # and drop specks outside it
+        for x in range(1, ow - 1):
+            if mask[y][x] and mask[y][x - 1] + mask[y][x + 1] + mask[y - 1][x] + mask[y + 1][x] == 0:
+                mask[y][x] = False
+    c = Canvas(ow, oh, 0)
+    for y in range(oh):
+        for x in range(ow):
+            if mask[y][x]:
+                c.px(x, y, ROOM_FIRST + idx[oy + y][ox + x])
+    write_bmp8(os.path.join(out, "vault.bmp"), c, pal)
+    VAULT["mask"] = mask
 
 # --------------------------------------------------------------------------
 # The pub: the arm-wrestle. paintings/arm_wrestle.png is one row of five
@@ -1538,6 +1575,45 @@ def obj_pub(cv, pal, out):
                     continue                 # behind the bar
                 c.px(x, top + y, index(tuple(p[:3])))
         write_bmp8(os.path.join(out, "arm%d.bmp" % (k + 1)), c, pal)
+
+# --------------------------------------------------------------------------
+# The cenote: the hug. paintings/hug.png is one row of three pictures (Brij
+# and Mum in each other's arms; Dad round the pair of them; the three a step
+# apart, Mum holding Brij at arm's length). As with the arm-wrestle, the
+# actors are taken out of the room and this object is shown instead, and
+# every pixel is given the nearest of their own costume colours. Brij is at
+# the left of every picture, so each is placed by its left-hand edge and he
+# does not jump from one to the next.
+# --------------------------------------------------------------------------
+HUG_OBJ = (136, 40, 64, 80)           # the object: x, y, w, h
+HUG_FEET = 114                        # the line their feet stand on
+HUG_LEFT = 146                        # Brij's back, in room pixels
+HUG_HEIGHT = 67                       # Dad, standing up straight in the third picture
+
+def obj_cenote(cv, pal, out):
+    ox, oy, ow, oh = HUG_OBJ
+    rows = decode(os.path.join(P, "hug.png"))
+    blobs = find_blobs(rows, 3)
+    assert len(blobs) == 3, "hug sheet: expected 3 groups, got %d" % len(blobs)
+    feet = max(b[0][3] for b in blobs)
+    last = blobs[2][0]
+    scale = HUG_HEIGHT / (last[3] - last[1])
+    colours = [(i, pal[i]) for i in list(range(NPC_BASE + 1, NPC_BASE + 32)) + list(range(EGO_BASE + 1, EGO_BASE + 32))]
+    cache = {}
+    def index(p):
+        if p not in cache:
+            cache[p] = min(colours, key=lambda c: (c[1][0] - p[0]) ** 2 + (c[1][1] - p[1]) ** 2 + (c[1][2] - p[2]) ** 2)[0]
+        return cache[p]
+    for k, (box, mask) in enumerate(blobs):
+        middle = box[0] + (ow / 2 - (HUG_LEFT - ox)) / scale
+        f = shrink(rows, mask, (box[0], box[1], box[2], feet), scale, ow, 72, anchor=middle)
+        c = Canvas(ow, oh, 0)
+        top = HUG_FEET - 72 - oy
+        for y, line in enumerate(f):
+            for x, p in enumerate(line):
+                if p is not None:
+                    c.px(x, top + y, index(tuple(p[:3])))
+        write_bmp8(os.path.join(out, "hug%d.bmp" % (k + 1)), c, pal)
 
 # --------------------------------------------------------------------------
 # The Ferris wheel at the end of the pier. It was added to the two pier
@@ -1644,7 +1720,7 @@ ROOMS = {
         {"name": "back",  "pts": [(72, 108), (262, 108), (262, 118), (72, 118)], "slot": 0},
         {"name": "front", "pts": [(96, 118), (262, 118), (262, 140), (96, 140)], "slot": 0},
     ], slots=[(200, 108, 255, 140)], stand=[("npc", 152, 102), ("brij", 150, 124), ("cyrus", 232, 126)]),
-    "cenote":   dict(painting="cenote.png", npc="dad",
+    "cenote":   dict(painting="cenote.png", npc="dad", objects=obj_cenote,
                      shimmer=[dict(kind="water", box=(58, 84, 300, 112), tint=(230, 255, 250))], boxes=[
         {"name": "ledge", "pts": [(52, 106), (226, 106), (226, 117), (52, 117)]},
     ], stand=[("npc", 214, 114), ("mum", 190, 113), ("brijE", 152, 115), ("cyrus", 96, 114)]),

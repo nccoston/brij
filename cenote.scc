@@ -67,7 +67,26 @@ room Cenote {
         setActorFollowBoxes();
     }
 
+    // The three of them in each other's arms, in place of the three actors:
+    // see obj_cenote in tools/art.py. 1 Mum and Brij, 2 Dad round them both,
+    // 3 a step apart, Mum holding Brij by the shoulders.
+    object hugPair {
+        x = 136;
+        y = 40;
+        w = 64;
+        h = 80;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/cenote/hug1.bmp" },
+            { 0, 0, "graphics/cenote/hug2.bmp" },
+            { 0, 0, "graphics/cenote/hug3.bmp" }
+        };
+    }
+
     local script reunion() {
+        int skipped;
+
+        skipped = 0;
         cutscene(2) {
             try {
                 walkActorTo(VAR_EGO, 152, 114);
@@ -76,8 +95,43 @@ room Cenote {
                 actorFace(dad, VAR_EGO);
                 egoSay("Mum? Dad!");
                 waitForMessage();
-                actorSay(mum, "Brij! Oh, look at you.");
+                // Mum gets to him first, and Dad a moment after
+                walkActorTo(mum, 168, 114);
+                waitForActor(mum);
+                putActorAt(VAR_EGO, 0, 0, 0);
+                putActorAt(mum, 0, 0, 0);
+                setObjectState(hugPair, 1);
+                delay(30);
+                walkActorTo(dad, 190, 114);
+                waitForActor(dad);
+                putActorAt(dad, 0, 0, 0);
+                setObjectState(hugPair, 2);
+                delay(100);
+                setObjectState(hugPair, 3);
+                // (nobody is an actor just now, so her line is put where she is)
+                printBegin();
+                printAt(168, 4);
+                printColor(MUM_COLOR);
+                printCenter();
+                printEnd();
+                actorSay(0xFF, "Brij! Oh, look at you.");
                 waitForMessage();
+            } override {
+                if(VAR_OVERRIDE) {
+                    actorSay(0xFF, "");
+                    skipped = 1;
+                }
+            }
+            // they are themselves again, standing where the picture left them
+            setObjectState(hugPair, 0);
+            putActorAt(VAR_EGO, 152, 114, Cenote);
+            animateActor(VAR_EGO, FACE_EAST);
+            putActorAt(mum, 170, 114, Cenote);
+            animateActor(mum, FACE_WEST);
+            putActorAt(dad, 190, 114, Cenote);
+            animateActor(dad, FACE_WEST);
+            ResRoom::overhead();
+            unless(skipped) try {
                 actorSay(dad, "You heard us. I told your mother you would.");
                 waitForMessage();
                 egoSay("Six months. One telegram.");
@@ -108,10 +162,18 @@ room Cenote {
                 waitForMessage();
                 actorSay(dad, "Take my notebook. I'll take my mail. And watch out for Hollister's men.");
                 waitForMessage();
+                // back to the stone: it has to be answered tonight as well
+                walkActorTo(dad, 214, 114);
+                walkActorTo(mum, 190, 113);
+                waitForActor(dad);
             } override {
                 if(VAR_OVERRIDE)
                     actorSay(0xFF, "");
             }
+            putActorAt(dad, 214, 114, Cenote);
+            putActorAt(mum, 190, 113, Cenote);
+            actorFace(mum, VAR_EGO);
+            actorFace(dad, VAR_EGO);
         }
         foundParents = 1;
         startSound(ResRoom::pickupSnd);
@@ -568,6 +630,7 @@ room Cenote {
         ResRoom::playAmbience(ResRoom::dripsSnd);
         ResRoom::playMusic(ResRoom::yucatanMusic);
         gPlace = PLACE_YUCATAN;
+        setObjectClass(hugPair, [ 0x80 + ClassUntouchable ]);
         actorObject[dad] = dadObj;
         putActorAt(dad, 214, 114, Cenote);
         actorObject[mum] = mumObj;

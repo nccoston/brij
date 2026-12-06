@@ -16,8 +16,9 @@ room Office {
         Verbs::showVerbs(0);
         ResRoom::playAmbience(0);
         ResRoom::playMusic(ResRoom::stormMusic);
-        putActorAt(hollister, 150, 130, Office);
-        animateActor(hollister, 249);
+        // he is at the window, looking down at his factory
+        putActorAt(hollister, 84, 130, Office);
+        animateActor(hollister, 248);
         ResRoom::fadeIn();
         ResRoom::captionAt(6);
         cutscene(1) {
@@ -26,6 +27,10 @@ room Office {
                 actorSay(0xFF, "Detroit. The same morning.");
                 waitForMessage();
                 ResRoom::overhead();
+                // and crosses the room to his map
+                walkActorTo(hollister, 150, 130);
+                waitForActor(hollister);
+                animateActor(hollister, 249);
                 actorSay(hollister, "Four stones. Three of them only repeat what they hear.");
                 waitForMessage();
                 actorSay(hollister, "The fourth one speaks first. Whoever holds it can talk to every wireless set on Earth.");

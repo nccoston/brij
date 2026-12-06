@@ -41,6 +41,20 @@ room Factory {
     // the hand truck has run away down the floor and out into the yard
     bit truckOut;
 
+    // The strongroom standing open: the arch and the door leaf from the
+    // second painting (see obj_factory in tools/art.py). It can't be clicked
+    // on; the strongroom object below answers for it.
+    object vaultOpen {
+        x = 152;
+        y = 40;
+        w = 56;
+        h = 64;
+        trans = 0;
+        states = {
+            { 0, 0, "graphics/factory/vault.bmp" }
+        };
+    }
+
     // The hand truck itself, lifted off the painting (see post_factory in
     // tools/art.py): picture 1 is where it was painted, and each one after
     // that is eight pixels nearer the yard door. It can't be clicked on; the
@@ -221,10 +235,21 @@ room Factory {
             waitForMessage();
             startSound(ResRoom::vaultSnd);
             delay(120);
+            setObjectState(vaultOpen, 1);
+            // he stands back out of the doorway to look in
+            walkActorTo(VAR_EGO, 142, 108);
+            waitForActor(VAR_EGO);
+            animateActor(VAR_EGO, FACE_EAST);
             egoSay("It opens. Grandpa's key still fits.");
             waitForMessage();
             egoSay("And there it is on the middle shelf, under a dust sheet. The long-wave coil.");
             waitForMessage();
+            walkActorTo(VAR_EGO, 178, 104);
+            waitForActor(VAR_EGO);
+            animateActor(VAR_EGO, FACE_NORTH);
+            ResRoom::pose(VAR_EGO, BRIJ_REACH_BACK);
+            delay(30);
+            ResRoom::pose(VAR_EGO, 0);
         }
         gotCoil = 1;
         startSound(ResRoom::pickupSnd);
@@ -829,6 +854,9 @@ room Factory {
         foremanGone = 0;
         foremanAway = 0;
         setObjectClass(truckRun, [ 0x80 + ClassUntouchable ]);
+        setObjectClass(vaultOpen, [ 0x80 + ClassUntouchable ]);
+        // once the coil is out, the door is left standing open
+        setObjectState(vaultOpen, gotCoil ? 1 : 0);
         truckOut = 0;
         if(gotCoil && gPath == PATH_FISTS) truckOut = 1;
         setObjectState(truckRun, truckOut ? 0 : 1);

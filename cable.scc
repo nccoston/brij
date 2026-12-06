@@ -29,11 +29,18 @@ room Cable {
             waitForMessage();
             actorSay(tan, "The night of the fourteenth of March, 1911. I wrote it in red ink.");
             waitForMessage();
+            // along the desk to the ledger
+            walkActorTo(tan, 166, 102);
+            waitForActor(tan);
+            animateActor(tan, FACE_SOUTH);
             delay(60);
             actorSay(tan, "The page is gone. Cut out.");
             waitForMessage();
             actorSay(tan, "A man from an American radio firm looked at the logs this spring."); waitForMessage(); actorSay(tan, "I left him alone for four minutes.");
             waitForMessage();
+            walkActorTo(tan, 178, 102);
+            waitForActor(tan);
+            actorFace(tan, VAR_EGO);
             actorSay(tan, "I am so very sorry.");
             waitForMessage();
         }
