@@ -24,6 +24,8 @@ picture listenW = { path = "../graphics/johannes/listen_E.bmp", position = { -24
 
 picture walk = { glob = "../graphics/johannes/walk_??.bmp", position = { -24, -72 } };
 
+picture gest = { glob = "../graphics/johannes/gest_??.bmp", position = { -24, -72 } };
+
 limb body;
 
 /* He walks along the pier, from the shop door to his receiver. There are only
@@ -50,7 +52,7 @@ anim init = {
 };
 
 anim talkStart = {
-    E = { body(talkE, talkE, standE, talkE, standE, standE) };
+    E = { body(talkE, talkE, standE, talkE, standE, standE, gest00, gest00, gest01, gest00, gest01, gest00, gest00, gest01, gest01, gest00, gest01, gest01, talkE, talkE, standE, talkE, standE, standE, gest04, gest04, gest05, gest04, gest05, gest04, gest04, gest05, gest05, gest04, gest05, gest05, talkE, talkE, standE, talkE, standE, standE, gest02, gest02, gest03, gest02, gest03, gest02, gest02, gest03, gest03, gest02, gest03, gest03, talkE, talkE, standE, talkE, standE, standE, gest08, gest08, gest09, gest08, gest09, gest08, gest08, gest09, gest09, gest08, gest09, gest09, talkE, talkE, standE, talkE, standE, standE, gest06, gest06, gest07, gest06, gest07, gest06, gest06, gest07, gest07, gest06, gest07, gest07) };
     W = { body(talkW, talkW, standW, talkW, standW, standW) };
     S = { body(talkS, talkS, standS, talkS, standS, standS) };
     N = { body(standN) };

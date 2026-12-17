@@ -138,7 +138,7 @@ room Cenote {
                 waitForMessage();
                 actorSay(mum, "We tried to write, love. Hollister's men cut the wire.");
                 waitForMessage();
-                actorSay(mum, "They watch the office in Merida. A letter would have led them to you.");
+                actorSay(mum, "They watch the office in Mérida. A letter would have led them to you.");
                 waitForMessage();
                 actorSay(dad, "And we can't leave. If nobody answers that stone, the sea comes up.");
                 waitForMessage();
@@ -542,7 +542,7 @@ room Cenote {
                 setShakeOn();
                 delay(30);
                 setShakeOff();
-                actorSay(0xFF, "Every night at ten past three, a stone rings in the Yucatan.");
+                actorSay(0xFF, "Every night at ten past three, a stone rings in the Yucatán.");
                 waitForMessage();
                 delay(20);
             } override {

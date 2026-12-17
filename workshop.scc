@@ -81,7 +81,7 @@ room Workshop {
                         egoSay("Then the family knock. Stay away from the water.");
                         waitForMessage();
                         delay(30);
-                        egoSay("That's the Yucatan. It's them.");
+                        egoSay("That's the Yucatán. It's them.");
                         waitForMessage();
                     } override {
                         if(VAR_OVERRIDE)
@@ -182,7 +182,7 @@ room Workshop {
             waitForMessage();
             egoSay("Sligo, where Mum posted their last letter.");
             waitForMessage();
-            egoSay("And Merida, where Dad sent their last wire, a month later.");
+            egoSay("And Mérida, where Dad sent their last wire, a month later.");
             waitForMessage();
             egoSay("Nothing from either of them since.");
             return;

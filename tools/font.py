@@ -124,6 +124,30 @@ g("|", "#/#/#/#/#/#/#")
 g("}", "#../.#./.#./..#/.#./.#./#..")
 g("~", "...../...../.#..#/#.#.#/#..#.")
 
+# Spanish. Each sits at its Latin-1 number (n-tilde is 241, and so on), which is
+# where tools/latin1.py puts it when the scripts are compiled. Small letters
+# carry the accent in the two rows above them. The n under a tilde is a row
+# shorter, to leave a gap; the capital N under one is two rows shorter. The
+# upside-down marks hang one row below the line, as they do in print.
+g("\u00e1", "...#./..#../.###./....#/.####/#...#/.####")
+g("\u00e9", "...#./..#../.###./#...#/#####/#..../.###.")
+g("\u00ed", ".#/#./../#./#./#./#.")
+g("\u00f3", "...#./..#../.###./#...#/#...#/#...#/.###.")
+g("\u00fa", "...#./..#../#...#/#...#/#...#/#...#/.####")
+g("\u00fc", ".#.#./...../#...#/#...#/#...#/#...#/.####")
+g("\u00f1", ".##.#/#..#./...../####./#...#/#...#/#...#")
+g("\u00d1", ".##.#/#..#./#...#/##..#/#.#.#/#..##/#...#")
+# Capital vowels keep six of their seven rows, so they still read as capitals.
+# The accent is one pixel on the top row, and the letter's own top is cut back
+# beside it so the accent stands clear.
+g("\u00c1", "...#./.##../#...#/#...#/#####/#...#/#...#")
+g("\u00c9", "...#./###../#..../####./#..../#..../#####")
+g("\u00cd", "..#/##./.#./.#./.#./.#./###")
+g("\u00d3", "...#./.##../#...#/#...#/#...#/#...#/.###.")
+g("\u00da", "...#./#..../#...#/#...#/#...#/#...#/.###.")
+g("\u00bf", "...../..#../...../..#../.#.../#..../#...#/.###.")
+g("\u00a1", "./#/./#/#/#/#/#")
+
 # Characters 2 and 3 are the inventory scroll arrows.
 g("\x02", "..###../..###../..###../..###../#######/.#####./..###../...#...")
 g("\x03", "...#.../..###../.#####./#######/..###../..###../..###../..###..")
@@ -171,8 +195,8 @@ BORDER = 4
 def sheet(outline):
     cell_h = ROWS + (2 if outline else 0)
     per_row, pitch_x, pitch_y = 16, 14, cell_h + 4
-    cv = Canvas(per_row * pitch_x + 4, 8 * pitch_y + 4, 0)
-    for code in range(128):
+    cv = Canvas(per_row * pitch_x + 4, 16 * pitch_y + 4, 0)
+    for code in range(256):
         gc = glyph_canvas(chr(code), outline)
         x0 = 2 + (code % per_row) * pitch_x
         y0 = 2 + (code // per_row) * pitch_y
@@ -201,7 +225,10 @@ def main():
     lines = ["The quick brown fox jumps over the lazy dog.",
              "SPHINX OF BLACK QUARTZ, JUDGE MY VOW! 0123456789",
              "Give Open Close  Pick up Look at Talk to  Use Push Pull",
-             "\"Stay away from the water,\" he said; (why?) #$%&'*+-/:<=>@[\\]^_`{|}~"]
+             "\"Stay away from the water,\" he said; (why?) #$%&'*+-/:<=>@[\\]^_`{|}~",
+             "\u00a1Se\u00f1or! Oficina de Tel\u00e9grafos, M\u00e9rida, Yucat\u00e1n. \u00bfQu\u00e9?",
+             "Ram\u00edrez, Rend\u00f3n. A sus \u00f3rdenes. Ping\u00fcino. NI\u00d1O, a\u00f1o.",
+             "M\u00c9RIDA, YUCAT\u00c1N. \u00cdNDICE \u00daLTIMO N\u00daMERO CAMI\u00d3N \u00c1\u00c9\u00cd\u00d3\u00da AEIOU"]
     prev = Canvas(330, len(lines) * 24 + 4, 3)
     for i, line in enumerate(lines):
         prev.blit(text_canvas(line, True), 2, 2 + i * 24, transparent=0)

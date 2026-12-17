@@ -47,7 +47,7 @@ room Map {
     object yucatan {
         x = 8;
         y = 56;
-        name = "Yucatan";
+        name = "Yucatán";
         trans = 0;
         states = {
             { 0, 0, "graphics/map/yucatan.bmp" }
@@ -131,7 +131,7 @@ room Map {
         delay(30);
         travelling = 0;
         // the first time, New Zealand is a flight in the mail plane
-        if(dest == Cove && !flewBoat) dest = Flight;
+        if(dest == Cove && !flewBoat) dest = Cockpit;
         ResRoom::goRoom(dest);
     }
 
@@ -187,7 +187,7 @@ room Map {
         cutscene(1) {
             try {
                 delay(40);
-                actorSay(0xFF, "First to the Yucatan, for Mum and Dad.");
+                actorSay(0xFF, "First to the Yucatán, for Mum and Dad.");
                 // east across the Pacific: off the right-hand edge of the map and back on at the left
                 n = 6;
                 for(i = 1 ; i <= n ; i++) {

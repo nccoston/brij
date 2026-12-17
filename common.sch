@@ -212,6 +212,8 @@ room Seabed;
 room Rail;
 room Bike;
 room Flight;
+room Cockpit;
+room Ditch;
 room Office;
 room Party;
 room Ending;

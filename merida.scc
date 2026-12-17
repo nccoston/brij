@@ -190,7 +190,7 @@ room Merida {
         // (he is "posed" from here to clerkFront(), so that a line of his
         // never swaps a talking picture in over his running legs)
         ResRoom::pose(clerk, CLERK_PANIC);
-        actorSay(clerk, "No! Senor! The forms!");
+        actorSay(clerk, "No! Señor! The forms!");
         delay(10);
         animateActor(clerk, FACE_WEST);
         animateActor(clerk, ANIM_WALK);
@@ -237,7 +237,7 @@ room Merida {
                 delay(5);
             }
             animateActor(clerk, CLERK_PANIC);
-            actorSay(clerk, "Basta! Enough!");
+            actorSay(clerk, "¡Basta! Enough!");
             fanFast = 0;
             do breakScript() while(isScriptRunning(storm));
             clerkFront();
@@ -278,7 +278,7 @@ room Merida {
         waitForMessage();
         clerkBack(140);
         animateActor(clerk, CLERK_SEARCH);
-        actorSay(clerk, "Ramirez... Rendon... Requena...");
+        actorSay(clerk, "Ramírez... Rendón... Requena...");
         for(i = 0 ; i < 6 ; i++) {
             delay(60);
             putActorAt(clerk, 140 + 5 * i, 104, Merida);
@@ -290,7 +290,7 @@ room Merida {
         }
         clerkBusy = 0;
         clerkFront();
-        actorSay(clerk, "Nothing for a Mrs. Abernathy, senor.");
+        actorSay(clerk, "Nothing for a Mrs. Abernathy, señor.");
     }
 
     local script talkToClerk() {
@@ -309,7 +309,7 @@ room Merida {
                 actorSay(clerk, "You. I am still finding money orders in the rafters.");
                 waitForMessage();
             } else {
-                actorSay(clerk, "Senor.");
+                actorSay(clerk, "Señor.");
                 waitForMessage();
             }
         }
@@ -366,7 +366,7 @@ room Merida {
                     actorSay(clerk, "So the shutters stay closed, and nobody touches that chain.");
                     break;
                 case 4:
-                    actorSay(clerk, "A sus ordenes.");
+                    actorSay(clerk, "A sus órdenes.");
                     break;
                 }
                 waitForMessage();
@@ -397,7 +397,7 @@ room Merida {
                 actorSay(clerk, "I sent this telegram myself. But it does not say who you are.");
                 return;
             }
-            actorSay(clerk, "The office does not accept gifts, senor.");
+            actorSay(clerk, "The office does not accept gifts, señor.");
             return;
         }
     }
@@ -422,13 +422,13 @@ room Merida {
             cutscene(2) {
                 actorSay(cyrus, "By wire, from the family. Leave the talking to me.");
                 waitForMessage();
-                actorSay(cyrus, "Excuse me, senor. That receiver on your shelf. It doesn't work, does it?");
+                actorSay(cyrus, "Excuse me, señor. That receiver on your shelf. It doesn't work, does it?");
                 waitForMessage();
                 actorSay(clerk, "Since April. The valves.");
                 waitForMessage();
                 actorSay(cyrus, "My dad packed me a spare pair. And my friend here mends wireless sets.");
                 waitForMessage();
-                actorSay(clerk, "If it speaks again, senor, I will read the rule again. Kindly.");
+                actorSay(clerk, "If it speaks again, señor, I will read the rule again. Kindly.");
                 waitForMessage();
                 actorSay(cyrus, "Here, Brij. I talk, you mend.");
                 waitForMessage();
@@ -720,7 +720,7 @@ room Merida {
                 delay(30);
                 if(isScriptRunning(clerkSearch)) stopScript(clerkSearch);
                 clerkFront();
-                actorSay(clerk, "The sounder! One moment, senor, one moment.");
+                actorSay(clerk, "The sounder! One moment, señor, one moment.");
                 waitForMessage();
                 actorSay(clerk, "Santa Monica... release all... to bearer. Family.");
                 waitForMessage();
@@ -768,7 +768,7 @@ room Merida {
                 shuttersOpen = 1;
                 egoSay("There. A hot wind, straight off the street.");
                 waitForMessage();
-                actorSay(clerk, "Senor! Close those! The forms!");
+                actorSay(clerk, "¡Señor! Close those! The forms!");
                 waitForMessage();
                 unless(fanFast) {
                     egoSay("In a minute. The forms on his counter are lifting at the corners. That's all.");
@@ -801,7 +801,7 @@ room Merida {
         verb(int vrb, int objA, int objB) {
         case LookAt:
             if(gotBundle && gPath == PATH_TEAM)
-                egoSay("It's playing a danzon from Havana.");
+                egoSay("It's playing a danzón from Havana.");
             else
                 egoSay("The clerk's own receiver, on a shelf. It isn't lit. The two valves have gone grey.");
             return;
@@ -927,7 +927,7 @@ room Merida {
         unless(beenHere) {
             beenHere = 1;
             waitForActor(VAR_EGO);
-            egoSay("Oficina de Telegrafos, Merida. Dad's last wire went out over that counter.");
+            egoSay("Oficina de Telégrafos, Mérida. Dad's last wire went out over that counter.");
         }
     }
 }

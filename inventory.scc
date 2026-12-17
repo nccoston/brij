@@ -18,7 +18,7 @@ room Inventory {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("WESTERN UNION. MERIDA, YUCATAN. 14 MARCH 1936.");
+            egoSay("WESTERN UNION. MÉRIDA, YUCATÁN. 14 MARCH 1936.");
             waitForMessage();
             egoSay("FOUND IT STOP NOT WHAT WE THOUGHT STOP");
             waitForMessage();

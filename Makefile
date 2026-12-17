@@ -43,8 +43,14 @@ tentacle.000 tentacle.001 tentacle.sou: $(OBJS)
 tentacle: tentacle.000 tentacle.001
 	@[ -f tentacle.sou ] && cp tentacle.sou monster.sou || true
 
-%.roobj: %.scc common.sch verbs.sch dialog.sch inventory.sch workshop.sch pier.sch actors.sch fight.sch brij_anim.sch johannes_anim.sch cyrus_anim.sch
-	$(SCC) -o $@ $(SCC_FLAGS) $<
+# The scripts are UTF-8; ScummC wants one byte a character. tools/latin1.py makes
+# the copy that is compiled (see that file for which accented letters exist).
+# (Every picture a room uses is compiled into it, so a changed picture rebuilds the rooms.)
+GFX = $(wildcard graphics/*/*)
+%.roobj: %.scc tools/latin1.py $(GFX) common.sch verbs.sch dialog.sch inventory.sch workshop.sch pier.sch actors.sch fight.sch brij_anim.sch johannes_anim.sch cyrus_anim.sch
+	@mkdir -p .build
+	python3 tools/latin1.py $< .build/$<
+	$(SCC) -o $@ $(SCC_FLAGS) .build/$<
 
 # extra dependencies: resources referenced at compile time
 common.roobj: $(CHARS) $(SOUNS)
@@ -77,6 +83,7 @@ art:
 	python3 tools/audio.py
 
 clean:
+	rm -rf .build
 	rm -f *.roobj *.cost *_anim.sch *.char *.soun brij.000 brij.001 brij.sou tentacle.000 tentacle.001 tentacle.sou monster.sou
 
 .PHONY: all tentacle art clean

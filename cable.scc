@@ -360,7 +360,7 @@ room Cable {
         case LookAt:
             egoSay("Every telegraph cable in the eastern seas."); waitForMessage(); egoSay("Somebody has pencilled four small bells on it, years ago.");
             waitForMessage();
-            egoSay("One off Yucatan. One off Ireland. One right here."); waitForMessage(); egoSay("And one where the paper runs out, far to the south.");
+            egoSay("One off Yucatán. One off Ireland. One right here."); waitForMessage(); egoSay("And one where the paper runs out, far to the south.");
             return;
         }
     }

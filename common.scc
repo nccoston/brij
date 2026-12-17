@@ -298,11 +298,11 @@ room ResRoom {
         if(who == cyrus)
             actorFace(cyrus, VAR_EGO);
         unless(gotBundle) {
-            actorSay(who, "Merida first. The telegraph office is still holding the mail nobody collected.");
+            actorSay(who, "Mérida first. The telegraph office is still holding the mail nobody collected.");
             return;
         }
         unless(foundParents) {
-            actorSay(who, "The map in the bundle says twenty kilometres east of Merida. A cross by a cenote.");
+            actorSay(who, "The map in the bundle says twenty kilometres east of Mérida. A cross by a cenote.");
             return;
         }
         unless(knowsCairn) {
@@ -906,7 +906,7 @@ room ResRoom {
         case 20: startRoom(Cave); break;
         case 25: startRoom(Rail); break;
         case 26: startRoom(Bike); break;
-        case 27: startRoom(Flight); break;
+        case 27: startRoom(Cockpit); break;
         case 21: startRoom(Ending); break;
         case 24: startRoom(Office); break;
         case 22: gFinale = 1; startRoom(Cenote); break;

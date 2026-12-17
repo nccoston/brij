@@ -199,7 +199,7 @@ room Study {
 
         verb(int vrb, int objA, int objB) {
         case LookAt:
-            egoSay("Stopped at ten past three. Like the one in Merida.");
+            egoSay("Stopped at ten past three. Like the one in Mérida.");
             return;
         case Use:
         case Open:

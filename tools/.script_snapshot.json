@@ -49,7 +49,7 @@
 },
 "WRK-012": {
 "file": "workshop.scc",
-"text": "That's the Yucatan. It's them."
+"text": "That's the Yucat\u00e1n. It's them."
 },
 "WRK-013": {
 "file": "workshop.scc",
@@ -113,7 +113,7 @@
 },
 "WRK-028": {
 "file": "workshop.scc",
-"text": "And Merida, where Dad sent their last wire, a month later."
+"text": "And M\u00e9rida, where Dad sent their last wire, a month later."
 },
 "WRK-029": {
 "file": "workshop.scc",
@@ -281,7 +281,7 @@
 },
 "PIER-018": {
 "file": "pier.scc",
-"text": "The signal is a position. In the Yucatan."
+"text": "The signal is a position. In the Yucat\u00e1n."
 },
 "PIER-019": {
 "file": "pier.scc",
@@ -297,7 +297,7 @@
 },
 "PIER-022": {
 "file": "pier.scc",
-"text": "I know. His last letter to me came from the Yucatan."
+"text": "I know. His last letter to me came from the Yucat\u00e1n."
 },
 "PIER-023": {
 "file": "pier.scc",
@@ -565,7 +565,7 @@
 },
 "MAP-004": {
 "file": "map.scc",
-"text": "Yucatan"
+"text": "Yucat\u00e1n"
 },
 "MAP-005": {
 "file": "map.scc",
@@ -585,7 +585,7 @@
 },
 "MAP-009": {
 "file": "map.scc",
-"text": "First to the Yucatan, for Mum and Dad."
+"text": "First to the Yucat\u00e1n, for Mum and Dad."
 },
 "MAP-010": {
 "file": "map.scc",
@@ -637,7 +637,7 @@
 },
 "MER-012": {
 "file": "merida.scc",
-"text": "No! Senor! The forms!"
+"text": "No! Se\u00f1or! The forms!"
 },
 "MER-013": {
 "file": "merida.scc",
@@ -649,7 +649,7 @@
 },
 "MER-015": {
 "file": "merida.scc",
-"text": "Basta! Enough!"
+"text": "\u00a1Basta! Enough!"
 },
 "MER-016": {
 "file": "merida.scc",
@@ -661,7 +661,7 @@
 },
 "MER-018": {
 "file": "merida.scc",
-"text": "Ramirez... Rendon... Requena..."
+"text": "Ram\u00edrez... Rend\u00f3n... Requena..."
 },
 "MER-019": {
 "file": "merida.scc",
@@ -669,7 +669,7 @@
 },
 "MER-020": {
 "file": "merida.scc",
-"text": "Nothing for a Mrs. Abernathy, senor."
+"text": "Nothing for a Mrs. Abernathy, se\u00f1or."
 },
 "MER-021": {
 "file": "merida.scc",
@@ -689,7 +689,7 @@
 },
 "MER-025": {
 "file": "merida.scc",
-"text": "Senor."
+"text": "Se\u00f1or."
 },
 "MER-026": {
 "file": "merida.scc",
@@ -745,7 +745,7 @@
 },
 "MER-039": {
 "file": "merida.scc",
-"text": "A sus ordenes."
+"text": "A sus \u00f3rdenes."
 },
 "MER-040": {
 "file": "merida.scc",
@@ -765,7 +765,7 @@
 },
 "MER-044": {
 "file": "merida.scc",
-"text": "The office does not accept gifts, senor."
+"text": "The office does not accept gifts, se\u00f1or."
 },
 "MER-045": {
 "file": "merida.scc",
@@ -785,7 +785,7 @@
 },
 "MER-049": {
 "file": "merida.scc",
-"text": "Excuse me, senor. That receiver on your shelf. It doesn't work, does it?"
+"text": "Excuse me, se\u00f1or. That receiver on your shelf. It doesn't work, does it?"
 },
 "MER-050": {
 "file": "merida.scc",
@@ -797,7 +797,7 @@
 },
 "MER-052": {
 "file": "merida.scc",
-"text": "If it speaks again, senor, I will read the rule again. Kindly."
+"text": "If it speaks again, se\u00f1or, I will read the rule again. Kindly."
 },
 "MER-053": {
 "file": "merida.scc",
@@ -945,7 +945,7 @@
 },
 "MER-089": {
 "file": "merida.scc",
-"text": "The sounder! One moment, senor, one moment."
+"text": "The sounder! One moment, se\u00f1or, one moment."
 },
 "MER-090": {
 "file": "merida.scc",
@@ -985,7 +985,7 @@
 },
 "MER-099": {
 "file": "merida.scc",
-"text": "Senor! Close those! The forms!"
+"text": "\u00a1Se\u00f1or! Close those! The forms!"
 },
 "MER-100": {
 "file": "merida.scc",
@@ -1005,7 +1005,7 @@
 },
 "MER-104": {
 "file": "merida.scc",
-"text": "It's playing a danzon from Havana."
+"text": "It's playing a danz\u00f3n from Havana."
 },
 "MER-105": {
 "file": "merida.scc",
@@ -1045,7 +1045,7 @@
 },
 "MER-114": {
 "file": "merida.scc",
-"text": "Oficina de Telegrafos, Merida. Dad's last wire went out over that counter."
+"text": "Oficina de Tel\u00e9grafos, M\u00e9rida. Dad's last wire went out over that counter."
 },
 "RAIL-001": {
 "file": "rail.scc",
@@ -1133,55 +1133,55 @@
 },
 "FLY-001": {
 "file": "flight.scc",
-"text": "The mail plane. The pilot is asleep in the back."
+"text": "There's the mail plane! Stay on his tail!"
 },
 "FLY-002": {
 "file": "flight.scc",
-"text": "He said to keep her out of the clouds, and off the waves."
+"text": "Hollister's men. Under the clouds and over the waves!"
 },
 "FLY-003": {
 "file": "flight.scc",
-"text": "Cyrus is back there too, holding on to the mail bags."
+"text": "We're right over you, kid! Turn her round!"
 },
 "FLY-004": {
 "file": "flight.scc",
-"text": "There's the mail plane! Stay on his tail!"
+"text": "I lost them in a cloud and came round again. One more go!"
 },
 "FLY-005": {
 "file": "flight.scc",
-"text": "Hollister's men. Under the clouds and over the waves!"
+"text": "Land that boat, kid! Mr. Hollister's orders!"
 },
 "FLY-006": {
 "file": "flight.scc",
-"text": "We're right over you, kid! Turn her round!"
+"text": "I can't hear you!"
 },
 "FLY-007": {
 "file": "flight.scc",
-"text": "I lost them in a cloud and came round again. One more go!"
+"text": "Ease off! We're burning too much gas!"
 },
 "FLY-008": {
 "file": "flight.scc",
-"text": "Land that boat, kid! Mr. Hollister's orders!"
+"text": "That's it! The tank's dry! Put her down!"
 },
 "FLY-009": {
 "file": "flight.scc",
-"text": "I can't hear you!"
+"text": "There's the cove light. I'm going down."
 },
 "FLY-010": {
 "file": "flight.scc",
-"text": "Ease off! We're burning too much gas!"
+"text": "The pilot is asleep. I have the wheel."
 },
 "FLY-011": {
 "file": "flight.scc",
-"text": "That's it! The tank's dry! Put her down!"
+"text": "I've got the mail bags. Don't let go!"
 },
 "FLY-012": {
 "file": "flight.scc",
-"text": "Hey! Come back! Throw us a rope!"
+"text": "Out of the clouds, and off the waves."
 },
 "FLY-013": {
 "file": "flight.scc",
-"text": "A fishing boat will pick them up. And there's the cove light."
+"text": "Hey! Come back! Throw us a rope!"
 },
 "CEN-001": {
 "file": "cenote.scc",
@@ -1205,7 +1205,7 @@
 },
 "CEN-006": {
 "file": "cenote.scc",
-"text": "They watch the office in Merida. A letter would have led them to you."
+"text": "They watch the office in M\u00e9rida. A letter would have led them to you."
 },
 "CEN-007": {
 "file": "cenote.scc",
@@ -1521,7 +1521,7 @@
 },
 "CEN-085": {
 "file": "cenote.scc",
-"text": "Every night at ten past three, a stone rings in the Yucatan."
+"text": "Every night at ten past three, a stone rings in the Yucat\u00e1n."
 },
 "CEN-086": {
 "file": "cenote.scc",
@@ -2125,7 +2125,7 @@
 },
 "STUDY-031": {
 "file": "study.scc",
-"text": "Stopped at ten past three. Like the one in Merida."
+"text": "Stopped at ten past three. Like the one in M\u00e9rida."
 },
 "STUDY-032": {
 "file": "study.scc",
@@ -2861,7 +2861,7 @@
 },
 "SING-061": {
 "file": "cable.scc",
-"text": "One off Yucatan. One off Ireland. One right here."
+"text": "One off Yucat\u00e1n. One off Ireland. One right here."
 },
 "SING-062": {
 "file": "cable.scc",
@@ -3729,7 +3729,7 @@
 },
 "INV-002": {
 "file": "inventory.scc",
-"text": "WESTERN UNION. MERIDA, YUCATAN. 14 MARCH 1936."
+"text": "WESTERN UNION. M\u00c9RIDA, YUCAT\u00c1N. 14 MARCH 1936."
 },
 "INV-003": {
 "file": "inventory.scc",
@@ -3909,11 +3909,11 @@
 },
 "GEN-011": {
 "file": "common.scc",
-"text": "Merida first. The telegraph office is still holding the mail nobody collected."
+"text": "M\u00e9rida first. The telegraph office is still holding the mail nobody collected."
 },
 "GEN-012": {
 "file": "common.scc",
-"text": "The map in the bundle says twenty kilometres east of Merida. A cross by a cenote."
+"text": "The map in the bundle says twenty kilometres east of M\u00e9rida. A cross by a cenote."
 },
 "GEN-013": {
 "file": "common.scc",

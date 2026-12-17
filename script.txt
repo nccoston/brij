@@ -1,6 +1,6 @@
 BRIJ AND THE LONG WAVE: every line of text in the game
 
-887 lines, about 7810 words.
+887 lines, about 7795 words.
 
 HOW TO EDIT
   Change the words after the speaker's name. Leave the [ID] at the start of the line alone.
@@ -40,7 +40,7 @@ THE WORKSHOP, Santa Monica
  [WRK-009] BRIJ: There. Clear as a church bell.
  [WRK-010] BRIJ: Numbers first. Twenty forty-one north, eighty-nine oh-seven west.
  [WRK-011] BRIJ: Then the family knock. Stay away from the water.
- [WRK-012] BRIJ: That's the Yucatan. It's them.
+ [WRK-012] BRIJ: That's the Yucatán. It's them.
  [WRK-013] BRIJ: I wrote it all down.
  [WRK-014] BRIJ: Let's see what the band has to say.
  [WRK-015] BRIJ: There. The bells again, at the very bottom of the band.
@@ -65,7 +65,7 @@ THE WORKSHOP, Santa Monica
   -- Look at: map --
  [WRK-026] BRIJ: Dad's map. Two pins.
  [WRK-027] BRIJ: Sligo, where Mum posted their last letter.
- [WRK-028] BRIJ: And Merida, where Dad sent their last wire, a month later.
+ [WRK-028] BRIJ: And Mérida, where Dad sent their last wire, a month later.
  [WRK-029] BRIJ: Nothing from either of them since.
 
   -- Pick up / Pull: map --
@@ -142,11 +142,11 @@ THE PIER, Santa Monica
  [PIER-015] BRIJ (choice): What are you listening for?
  [PIER-016] BRIJ (choice): Mum and Dad have been gone since March.
  [PIER-017] BRIJ (choice): I need more wire for my antenna.
- [PIER-018] BRIJ (choice): The signal is a position. In the Yucatan.
+ [PIER-018] BRIJ (choice): The signal is a position. In the Yucatán.
  [PIER-019] BRIJ (choice): I'll leave you to it.
  [PIER-020] JOHANNES: The same thing you are. Ten past three, every night.
  [PIER-021] JOHANNES: It sounds like bells. It comes from the south-east, a long way off.
- [PIER-022] JOHANNES: I know. His last letter to me came from the Yucatan.
+ [PIER-022] JOHANNES: I know. His last letter to me came from the Yucatán.
  [PIER-023] JOHANNES: And that is where the bells are coming from.
  [PIER-024] JOHANNES: There's two hundred feet on that spool, and it's yours.
  [PIER-025] JOHANNES: But first show me the last thing your father sent you.
@@ -272,14 +272,14 @@ THE TRAVEL MAP
 ==============================================================================
 
   -- scene: homeward --
-*[MAP-009] NARRATOR: First to the Yucatan, for Mum and Dad.
+*[MAP-009] NARRATOR: First to the Yucatán, for Mum and Dad.
  [MAP-010] NARRATOR: Then home.
 
   -- names of things you can point at --
  [MAP-001] THING: Santa Monica
  [MAP-002] THING: Detroit
  [MAP-003] THING: Washington
- [MAP-004] THING: Yucatan
+ [MAP-004] THING: Yucatán
  [MAP-005] THING: Ireland
  [MAP-006] THING: Jaipur
  [MAP-007] THING: Singapore
@@ -308,26 +308,26 @@ MERIDA: the telegraph office
  [MER-011] BRIJ: Hollister's men are watching for me. I'd better get to that cenote.
 
   -- scene: stormRun --
- [MER-012] CLERK: No! Senor! The forms!
+ [MER-012] CLERK: No! Señor! The forms!
  [MER-013] BRIJ: He's not looking! Dad's pigeonhole is just behind the grille.
  [MER-014] CLERK: Madre de Dios, the money orders!
- [MER-015] CLERK: Basta! Enough!
+ [MER-015] CLERK: ¡Basta! Enough!
  [MER-016] BRIJ: He got to the chain before I got to the mail. I'll have to be quicker.
 
   -- scene: grabMail --
  [MER-017] CLERK: I will be filing until Christmas!
 
   -- scene: clerkSearch --
- [MER-018] CLERK: Ramirez... Rendon... Requena...
+ [MER-018] CLERK: Ramírez... Rendón... Requena...
  [MER-019] CLERK: Abbott... Aberdeen... no.
- [MER-020] CLERK: Nothing for a Mrs. Abernathy, senor.
+ [MER-020] CLERK: Nothing for a Mrs. Abernathy, señor.
 
   -- scene: talkToClerk --
  [MER-021] CLERK: Buenas tardes. Telegrams and money orders at this window.
  [MER-022] BRIJ: I'm looking for mail held for an American engineer. He wired from here in March.
  [MER-023] CLERK: El ingeniero. Yes. Six months of it in that pigeonhole, and nobody to sign.
  [MER-024] CLERK: You. I am still finding money orders in the rafters.
- [MER-025] CLERK: Senor.
+ [MER-025] CLERK: Señor.
  [MER-026] BRIJ (choice): He's my father. I'll sign for it.
  [MER-027] BRIJ (choice): When did you last see him?
  [MER-028] BRIJ (choice): Is there anything for a Mrs. Abernathy?
@@ -341,7 +341,7 @@ MERIDA: the telegraph office
  [MER-036] CLERK: And so it will stay.
  [MER-037] CLERK: On the second notch, with a wind from the street, it would scatter every form I have.
  [MER-038] CLERK: So the shutters stay closed, and nobody touches that chain.
- [MER-039] CLERK: A sus ordenes.
+ [MER-039] CLERK: A sus órdenes.
 
   -- Look at: clerk --
  [MER-041] BRIJ: He wears a green eyeshade and goes by the rule book.
@@ -351,16 +351,16 @@ MERIDA: the telegraph office
 
   -- Give something to: clerk --
  [MER-043] CLERK: I sent this telegram myself. But it does not say who you are.
- [MER-044] CLERK: The office does not accept gifts, senor.
+ [MER-044] CLERK: The office does not accept gifts, señor.
 
   -- Talk to: Cyrus --
  [MER-046] CYRUS: Ask him what his rule is first. Clerks always have one.
  [MER-047] CYRUS: The receiver is on the shelf by the window. You're the one who can mend it.
  [MER-048] CYRUS: By wire, from the family. Leave the talking to me.
- [MER-049] CYRUS: Excuse me, senor. That receiver on your shelf. It doesn't work, does it?
+ [MER-049] CYRUS: Excuse me, señor. That receiver on your shelf. It doesn't work, does it?
  [MER-050] CLERK: Since April. The valves.
  [MER-051] CYRUS: My dad packed me a spare pair. And my friend here mends wireless sets.
- [MER-052] CLERK: If it speaks again, senor, I will read the rule again. Kindly.
+ [MER-052] CLERK: If it speaks again, señor, I will read the rule again. Kindly.
  [MER-053] CYRUS: Here, Brij. I talk, you mend.
 
   -- Look at: Cyrus --
@@ -418,7 +418,7 @@ MERIDA: the telegraph office
  [MER-086] BRIJ: I've got nothing to send. Yet.
  [MER-087] BRIJ: He's looking straight at it. And at me. I need his back turned.
  [MER-088] BRIJ: SANTA MONICA CALIF STOP RELEASE ALL HELD MAIL TO BEARER STOP FAMILY STOP
- [MER-089] CLERK: The sounder! One moment, senor, one moment.
+ [MER-089] CLERK: The sounder! One moment, señor, one moment.
  [MER-090] CLERK: Santa Monica... release all... to bearer. Family.
  [MER-091] CLERK: Most irregular.
  [MER-092] CLERK: But it came on the sounder, and I copied it myself. Sign here.
@@ -431,7 +431,7 @@ MERIDA: the telegraph office
  [MER-096] BRIJ: They're open.
  [MER-097] BRIJ: It's a hundred degrees out there. They can stay shut.
  [MER-098] BRIJ: There. A hot wind, straight off the street.
- [MER-099] CLERK: Senor! Close those! The forms!
+ [MER-099] CLERK: ¡Señor! Close those! The forms!
  [MER-100] BRIJ: In a minute. The forms on his counter are lifting at the corners. That's all.
 
   -- Close / Push: shutters --
@@ -439,7 +439,7 @@ MERIDA: the telegraph office
  [MER-102] BRIJ: They're shut already.
 
   -- Look at: receiver --
- [MER-104] BRIJ: It's playing a danzon from Havana.
+ [MER-104] BRIJ: It's playing a danzón from Havana.
  [MER-105] BRIJ: The clerk's own receiver, on a shelf. It isn't lit. The two valves have gone grey.
 
   -- Use / Open: receiver --
@@ -455,7 +455,7 @@ MERIDA: the telegraph office
  [MER-113] CLERK: Sign here. Both of you.
 
   -- arriving --
- [MER-114] BRIJ: Oficina de Telegrafos, Merida. Dad's last wire went out over that counter.
+ [MER-114] BRIJ: Oficina de Telégrafos, Mérida. Dad's last wire went out over that counter.
 
   -- names of things you can point at --
  [MER-040] THING: clerk
@@ -511,19 +511,21 @@ THE FLIGHT TO NEW ZEALAND (no verbs: the mail plane)
 ==============================================================================
 
   -- scene: fly --
- [FLY-001] BRIJ: The mail plane. The pilot is asleep in the back.
- [FLY-002] BRIJ: He said to keep her out of the clouds, and off the waves.
- [FLY-003] BRIJ: Cyrus is back there too, holding on to the mail bags.
- [FLY-004] HOLLISTER'S MEN (in the floatplane): There's the mail plane! Stay on his tail!
- [FLY-005] BRIJ: Hollister's men. Under the clouds and over the waves!
- [FLY-006] HOLLISTER'S MEN (in the floatplane): We're right over you, kid! Turn her round!
- [FLY-007] BRIJ: I lost them in a cloud and came round again. One more go!
- [FLY-008] HOLLISTER'S MEN (in the floatplane): Land that boat, kid! Mr. Hollister's orders!
- [FLY-009] BRIJ: I can't hear you!
- [FLY-010] HOLLISTER'S MEN (in the floatplane): Ease off! We're burning too much gas!
- [FLY-011] HOLLISTER'S MEN (in the floatplane): That's it! The tank's dry! Put her down!
- [FLY-012] HOLLISTER'S MEN (in the floatplane): Hey! Come back! Throw us a rope!
- [FLY-013] BRIJ: A fishing boat will pick them up. And there's the cove light.
+ [FLY-001] HOLLISTER'S MEN (in the floatplane): There's the mail plane! Stay on his tail!
+ [FLY-002] BRIJ: Hollister's men. Under the clouds and over the waves!
+ [FLY-003] HOLLISTER'S MEN (in the floatplane): We're right over you, kid! Turn her round!
+ [FLY-004] BRIJ: I lost them in a cloud and came round again. One more go!
+ [FLY-005] HOLLISTER'S MEN (in the floatplane): Land that boat, kid! Mr. Hollister's orders!
+ [FLY-006] BRIJ: I can't hear you!
+ [FLY-007] HOLLISTER'S MEN (in the floatplane): Ease off! We're burning too much gas!
+ [FLY-008] HOLLISTER'S MEN (in the floatplane): That's it! The tank's dry! Put her down!
+ [FLY-009] BRIJ: There's the cove light. I'm going down.
+
+  -- arriving --
+ [FLY-010] NARRATOR: The pilot is asleep. I have the wheel.
+ [FLY-011] NARRATOR: I've got the mail bags. Don't let go!
+ [FLY-012] NARRATOR: Out of the clouds, and off the waves.
+ [FLY-013] NARRATOR: Hey! Come back! Throw us a rope!
 
 
 ==============================================================================
@@ -532,11 +534,11 @@ THE CENOTE: Dad
 
   -- scene: reunion --
  [CEN-001] BRIJ: Mum? Dad!
- [CEN-002] MUM: Brij! Oh, look at you.
+ [CEN-002] NARRATOR: Brij! Oh, look at you.
  [CEN-003] DAD: You heard us. I told your mother you would.
  [CEN-004] BRIJ: Six months. One telegram.
  [CEN-005] MUM: We tried to write, love. Hollister's men cut the wire.
- [CEN-006] MUM: They watch the office in Merida. A letter would have led them to you.
+ [CEN-006] MUM: They watch the office in Mérida. A letter would have led them to you.
  [CEN-007] DAD: And we can't leave. If nobody answers that stone, the sea comes up.
  [CEN-008] DAD: So we answer it every night, at the bottom of your dial.
  [CEN-009] MUM: It was the one letter they couldn't stop.
@@ -643,7 +645,7 @@ THE CENOTE: Dad
  [CEN-084] BRIJ: Mum and Dad are keeping it quiet. I shouldn't ring it.
 
   -- scene: introShot --
- [CEN-085] NARRATOR: Every night at ten past three, a stone rings in the Yucatan.
+ [CEN-085] NARRATOR: Every night at ten past three, a stone rings in the Yucatán.
 
   -- scene: finaleShot --
  [CEN-086] DAD: Listen. Something is answering it.
@@ -919,7 +921,7 @@ WASHINGTON: Dad's study
  [STUDY-029] BRIJ: Pipe cleaners and an old steamer ticket. Singapore to Penang, March 1911.
 
   -- Look at: clock --
- [STUDY-031] BRIJ: Stopped at ten past three. Like the one in Merida.
+ [STUDY-031] BRIJ: Stopped at ten past three. Like the one in Mérida.
 
   -- Use / Open: clock --
  [STUDY-032] BRIJ: I'll leave it stopped.
@@ -1222,7 +1224,7 @@ SINGAPORE: the cable station
 
   -- Look at: cable chart --
  [SING-060] BRIJ: Every telegraph cable in the eastern seas.
- [SING-061] BRIJ: One off Yucatan. One off Ireland. One right here.
+ [SING-061] BRIJ: One off Yucatán. One off Ireland. One right here.
 
   -- scene: finaleShot --
  [SING-062] MR. TAN: The needle has stopped.
@@ -1601,7 +1603,7 @@ THINGS IN BRIJ'S POCKETS
 ==============================================================================
 
   -- Look at: telegram --
- [INV-002] BRIJ: WESTERN UNION. MERIDA, YUCATAN. 14 MARCH 1936.
+ [INV-002] BRIJ: WESTERN UNION. MÉRIDA, YUCATÁN. 14 MARCH 1936.
  [INV-003] BRIJ: FOUND IT STOP NOT WHAT WE THOUGHT STOP
  [INV-004] BRIJ: STAY AWAY FROM THE WATER STOP LOVE MUM AND DAD
 
@@ -1682,8 +1684,8 @@ HINTS, AND WHAT BRIJ SAYS WHEN NOTHING SPECIAL HAPPENS
  [GEN-010] BRIJ: 'Your father hid it where we met. That is all he will say.'
 
   -- scene: hint --
- [GEN-011] HINT (Brij or Johannes): Merida first. The telegraph office is still holding the mail nobody collected.
- [GEN-012] HINT (Brij or Johannes): The map in the bundle says twenty kilometres east of Merida. A cross by a cenote.
+ [GEN-011] HINT (Brij or Johannes): Mérida first. The telegraph office is still holding the mail nobody collected.
+ [GEN-012] HINT (Brij or Johannes): The map in the bundle says twenty kilometres east of Mérida. A cross by a cenote.
  [GEN-013] HINT (Brij or Johannes): Sligo. Mum's field book is at their old camp.
  [GEN-014] HINT (Brij or Johannes): Carrowmore, up the hill road from the pub.
  [GEN-015] HINT (Brij or Johannes): The strongroom key is hidden in the study in Washington.

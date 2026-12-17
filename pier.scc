@@ -134,7 +134,7 @@ room Pier {
             Dialog::dialogAdd(sentence);
             sentence = 0;
             if(Workshop::decoded && !actOneDone)
-                sentence[0] = "The signal is a position. In the Yucatan.";
+                sentence[0] = "The signal is a position. In the Yucatán.";
             Dialog::dialogAdd(sentence);
             sentence = 0;
             sentence[0] = "I'll leave you to it.";
@@ -157,7 +157,7 @@ room Pier {
                     askedSignal = 1;
                     break;
                 case 1:
-                    actorSay(johannes, "I know. His last letter to me came from the Yucatan.");
+                    actorSay(johannes, "I know. His last letter to me came from the Yucatán.");
                     waitForMessage();
                     actorSay(johannes, "And that is where the bells are coming from.");
                     waitForMessage();

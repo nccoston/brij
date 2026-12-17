@@ -15,6 +15,8 @@ picture talkS = { path = "../graphics/nani/talk_S_00.bmp", position = { -24, -72
 picture walk = { glob = "../graphics/nani/walk_??.bmp", position = { -24, -72 } };
 picture rear = { path = "../graphics/nani/back_00.bmp", position = { -24, -72 } };
 
+picture gest = { glob = "../graphics/nani/gest_??.bmp", position = { -24, -72 } };
+
 limb body;
 
 anim walk = {
@@ -39,8 +41,8 @@ anim init = {
 };
 
 anim talkStart = {
-    E = { body(talkE, talkE, standE, talkE, standE, standE) };
-    W = { body(talkW, talkW, standW, talkW, standW, standW) };
+    E = { body(talkE, talkE, standE, talkE, standE, standE, gest00, gest00, gest01, gest00, gest01, gest00, gest00, gest01, gest01, gest00, gest01, gest01, talkE, talkE, standE, talkE, standE, standE, gest04, gest04, gest05, gest04, gest05, gest04, gest04, gest05, gest05, gest04, gest05, gest05, talkE, talkE, standE, talkE, standE, standE, gest02, gest02, gest03, gest02, gest03, gest02, gest02, gest03, gest03, gest02, gest03, gest03, talkE, talkE, standE, talkE, standE, standE, gest08, gest08, gest09, gest08, gest09, gest08, gest08, gest09, gest09, gest08, gest09, gest09, talkE, talkE, standE, talkE, standE, standE, gest06, gest06, gest07, gest06, gest07, gest06, gest06, gest07, gest07, gest06, gest07, gest07) };
+    W = { body(talkW, talkW, standW, talkW, standW, standW, gest00, gest00, gest01, gest00, gest01, gest00, gest00, gest01, gest01, gest00, gest01, gest01, talkW, talkW, standW, talkW, standW, standW, gest04, gest04, gest05, gest04, gest05, gest04, gest04, gest05, gest05, gest04, gest05, gest05, talkW, talkW, standW, talkW, standW, standW, gest02, gest02, gest03, gest02, gest03, gest02, gest02, gest03, gest03, gest02, gest03, gest03, talkW, talkW, standW, talkW, standW, standW, gest08, gest08, gest09, gest08, gest09, gest08, gest08, gest09, gest09, gest08, gest09, gest09, talkW, talkW, standW, talkW, standW, standW, gest06, gest06, gest07, gest06, gest07, gest06, gest06, gest07, gest07, gest06, gest07, gest07) };
     S = { body(talkS, talkS, standS, talkS, standS, standS) };
     N = { body(talkS, talkS, standS, talkS, standS, standS) };
 };
