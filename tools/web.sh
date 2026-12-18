@@ -32,6 +32,8 @@ cp "$BUILD/doc/COPYING" "$BUILD/doc/COPYRIGHT" "$BUILD/doc/AUTHORS" "$WEB/doc/" 
 
 # The game.
 cp "$ROOT/tentacle.000" "$ROOT/tentacle.001" "$WEB/data/games/brij/"
+# The music, which ScummVM plays as CD tracks (see tools/audio.py).
+cp "$ROOT"/sounds/track*.wav "$WEB/data/games/brij/"
 
 # ScummVM's settings for a first-time visitor.
 cat > "$WEB/scummvm.ini" <<'EOF'

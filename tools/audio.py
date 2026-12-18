@@ -5,9 +5,18 @@
 
 SCUMM's digital sound is what a 1992 Sound Blaster played: 8-bit unsigned
 mono. Each source file is decoded with macOS `afconvert`, normalised, scaled
-by its mix level, dithered down to 8 bits at 22 kHz and wrapped in a
+by its mix level, brought down to 8 bits at 22 kHz and wrapped in a
 single-block Creative Voice file in sounds/. `soun` then turns each VOC into
 a SCUMM sound resource (see the Makefile).
+
+The music is too good for 8 bits: under quiet music the 8-bit hiss is easy
+to hear. So the music goes the way the CD versions of the old games played
+theirs, as audio tracks beside the game. ScummVM plays sounds/trackN.wav
+whenever the game starts a sound resource that names CD track N (see
+cd_track). Each track is 32 kHz IMA ADPCM, a compressed WAV that every
+build of ScummVM can read, the browser's included: about a quarter of the
+size of plain 16-bit sound, and its small error follows the music up and
+down instead of hissing at a fixed level.
 """
 import os, sys, struct, array, random, subprocess, tempfile
 
@@ -15,6 +24,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "audio")
 OUT = os.path.join(ROOT, "sounds")
 RATE = 22050
+TRACK_RATE = 32000
+
+# The music, as CD tracks: name -> track number. (The finale plays once; the
+# rest go round and round until the game changes them.)
+TRACKS = {
+    "title_mystery": 1, "voyage_theme": 2, "ending_theme": 3, "workshop_night": 4,
+    "pier_nocturne": 5, "yucatan": 6, "ireland": 7, "cities": 8, "singapore": 9,
+    "jaipur": 10, "storm_music": 11, "finale": 12, "chase": 13,
+}
+ONCE = {"finale"}
 
 # name: (mix level, trim silence from both ends)
 MIX = {
@@ -113,10 +132,11 @@ def synth():
     write_voc(os.path.join(OUT, "song.voc"), to_u8(song, 0.90))
     print("%-16s synthesised" % "bells and song")
 
-def decode(path):
-    """Return mono 16-bit samples at RATE as an array('h')."""
+def decode(path, rate=None):
+    """Return mono 16-bit samples at RATE (or rate) as an array('h')."""
+    rate = rate or RATE
     tmp = tempfile.mktemp(suffix=".wav")
-    subprocess.run(["afconvert", "-f", "WAVE", "-d", "LEI16@%d" % RATE, "-c", "1", path, tmp],
+    subprocess.run(["afconvert", "-f", "WAVE", "-d", "LEI16@%d" % rate, "-c", "1", path, tmp],
                    check=True, capture_output=True)
     d = open(tmp, "rb").read()
     os.unlink(tmp)
@@ -141,14 +161,98 @@ def trim(a, threshold=400):
     return a[max(0, start - 100):min(len(a), end + 600)]
 
 def to_u8(a, level):
+    """Down to 8 bits. Each sample's rounding error is carried into the next
+    (first-order noise shaping), which moves the hiss up into the treble where
+    it is quieter to the ear, and silence stays silent. (These used to be
+    dithered, which added a steady hiss of its own.)"""
     peak = max(1, max(abs(min(a)), max(a)))
     k = level * 127.0 / peak
-    rnd = random.Random(1936)
     out = bytearray(len(a))
+    err = 0.0
     for i, s in enumerate(a):
-        v = int(round(s * k + rnd.random() - rnd.random())) + 128      # triangular dither
-        out[i] = 0 if v < 0 else 255 if v > 255 else v
+        want = s * k - err
+        q = int(round(want))
+        q = -128 if q < -128 else 127 if q > 127 else q
+        err = q - want
+        err = -1.0 if err < -1.0 else 1.0 if err > 1.0 else err
+        out[i] = q + 128
     return bytes(out)
+
+# ---- the music as CD tracks
+
+IMA_STEPS = [7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45,
+             50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130, 143, 157, 173, 190, 209, 230,
+             253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963,
+             1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327,
+             3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487,
+             12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767]
+IMA_INDEX = [-1, -1, -1, -1, 2, 4, 6, 8]
+
+def ima_adpcm(x, block=1024):
+    """Microsoft IMA ADPCM, mono: 4 bits a sample in blocks of `block` bytes.
+    Returns (data, samples per block)."""
+    spb = (block - 4) * 2 + 1
+    out = bytearray()
+    idx = 0
+    for b in range(0, len(x), spb):
+        blk = list(x[b:b + spb])
+        blk += [blk[-1]] * (spb - len(blk))
+        pred = blk[0]
+        out += struct.pack("<hBB", pred, idx, 0)
+        nib = []
+        for s in blk[1:]:
+            step = IMA_STEPS[idx]
+            diff = s - pred
+            code = 0
+            if diff < 0:
+                code, diff = 8, -diff
+            if diff >= step:
+                code |= 4; diff -= step
+            if diff >= step >> 1:
+                code |= 2; diff -= step >> 1
+            if diff >= step >> 2:
+                code |= 1
+            # the decoder's own arithmetic, so that both stay in step
+            d = step >> 3
+            if code & 4: d += step
+            if code & 2: d += step >> 1
+            if code & 1: d += step >> 2
+            pred = pred - d if code & 8 else pred + d
+            pred = -32768 if pred < -32768 else 32767 if pred > 32767 else pred
+            idx += IMA_INDEX[code & 7]
+            idx = 0 if idx < 0 else 88 if idx > 88 else idx
+            nib.append(code)
+        for k in range(0, len(nib), 2):
+            out.append(nib[k] | (nib[k + 1] << 4))
+    return bytes(out), spb
+
+def write_track(path, a, level, block=1024):
+    peak = max(1, max(abs(min(a)), max(a)))
+    k = level * 32767.0 / peak
+    x = [int(round(s * k)) for s in a]
+    data, spb = ima_adpcm(x, block)
+    fmt = struct.pack("<HHIIHHHH", 0x11, 1, TRACK_RATE, TRACK_RATE * block // spb, block, 4, 2, spb)
+    body = (b"WAVE" + b"fmt " + struct.pack("<I", len(fmt)) + fmt +
+            b"fact" + struct.pack("<I", 4) + struct.pack("<I", len(x)) +
+            b"data" + struct.pack("<I", len(data)) + data + (b"\0" if len(data) & 1 else b""))
+    with open(path, "wb") as f:
+        f.write(b"RIFF" + struct.pack("<I", len(body)) + body)
+
+def cd_track(path, track, loops):
+    """The sound resource that tells ScummVM to play CD track `track`: the
+    layout of the CD-audio sounds in the CD version of an old Lucasfilm game,
+    which ScummVM recognises in any SCUMM game. Written whole, header and
+    all, for the Makefile to copy (see %.soun: sounds/%.cd)."""
+    r = bytearray(32)
+    r[0:4] = b"SOUN"
+    r[4:8] = struct.pack(">I", 32)
+    r[8:12] = struct.pack("<I", 24)      # what makes ScummVM keep the whole block
+    r[15] = 2                            # 2: a CD track
+    r[0x18] = track
+    r[0x19] = loops                      # 0xff: round and round
+    # 0x1A..0x1F: start and end (minutes, seconds, frames); all 0, the whole track
+    with open(path, "wb") as f:
+        f.write(bytes(r))
 
 def write_voc(path, pcm):
     assert len(pcm) + 2 < 1 << 24, "sound too long for one VOC block"
@@ -162,10 +266,18 @@ def write_voc(path, pcm):
 def main():
     os.makedirs(OUT, exist_ok=True)
     for f in os.listdir(OUT):
-        if f.endswith(".voc"):
+        if f.endswith(".voc") or f.endswith(".cd") or (f.startswith("track") and f.endswith(".wav")):
             os.unlink(os.path.join(OUT, f))
     for name, (level, do_trim) in MIX.items():
         src = os.path.join(SRC, name + ".mp3")
+        if name in TRACKS:
+            a = decode(src, TRACK_RATE)
+            if do_trim:
+                a = trim(a)
+            write_track(os.path.join(OUT, "track%d.wav" % TRACKS[name]), a, level)
+            cd_track(os.path.join(OUT, name + ".cd"), TRACKS[name], 1 if name in ONCE else 0xff)
+            print("%-16s %6.1fs  CD track %d" % (name, len(a) / TRACK_RATE, TRACKS[name]))
+            continue
         a = decode(src)
         if do_trim:
             a = trim(a)

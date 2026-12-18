@@ -40,8 +40,13 @@ tentacle.000 tentacle.001 tentacle.sou: $(OBJS)
 	$(SLD) -o tentacle -key 0x69 $(OBJS)
 
 # monster.sou only exists once the game has voice/sound resources
-tentacle: tentacle.000 tentacle.001
+# The music tracks go beside the game too, where ScummVM looks for them.
+TRACKS = $(notdir $(wildcard sounds/track*.wav))
+tentacle: tentacle.000 tentacle.001 $(TRACKS)
 	@[ -f tentacle.sou ] && cp tentacle.sou monster.sou || true
+
+track%.wav: sounds/track%.wav
+	cp $< $@
 
 # The scripts are UTF-8; ScummC wants one byte a character. tools/latin1.py makes
 # the copy that is compiled (see that file for which accented letters exist).
@@ -74,6 +79,11 @@ $(NPCS:%=%.cost): %.cost: costumes/%.scost
 %.soun: sounds/%.voc
 	$(SOUN) -o $@ -voc $<
 
+# The music: a resource that only names a CD track (tools/audio.py writes it
+# whole). ScummVM plays trackN.wav, copied in beside the game.
+%.soun: sounds/%.cd
+	cp $< $@
+
 %.char: fonts/%.bmp
 	$(CHAR) -ochar $@ -ibmp $<
 
@@ -84,6 +94,6 @@ art:
 
 clean:
 	rm -rf .build
-	rm -f *.roobj *.cost *_anim.sch *.char *.soun brij.000 brij.001 brij.sou tentacle.000 tentacle.001 tentacle.sou monster.sou
+	rm -f *.roobj *.cost *_anim.sch *.char *.soun brij.000 brij.001 brij.sou tentacle.000 tentacle.001 tentacle.sou monster.sou track*.wav
 
 .PHONY: all tentacle art clean

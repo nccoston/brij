@@ -260,6 +260,24 @@
       [100, 600, 1500, 3000].forEach(function (ms) {
         setTimeout(function () { window.dispatchEvent(new Event("resize")); }, ms);
       });
+      warmMusic();
+    }
+
+    // The music is a set of separate tracks (data/games/brij/trackN.wav). Once the
+    // game is running they are fetched quietly one by one and kept ready, so a new
+    // tune starts at once instead of waiting for its download.
+    async function warmMusic() {
+      try {
+        var list = await (await realFetch("data/games/brij/index.json", { cache: "no-cache" })).json();
+        for (var name in list) {
+          if (!/^track[0-9]+\.wav$/.test(name)) continue;
+          var url = "data/games/brij/" + name;
+          if (stash[pathOf(url)]) continue;
+          var response = await realFetch(url, { cache: "no-cache" });
+          if (response.ok)
+            stash[pathOf(url)] = { bytes: new Uint8Array(await response.arrayBuffer()), type: "application/octet-stream" };
+        }
+      } catch (err) {}
     }
 
     var Module = {
